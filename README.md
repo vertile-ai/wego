@@ -1,0 +1,130 @@
+# WEGO Engine
+
+A server engine for turn-based multiplayer games, written in TypeScript on Node.js, WebSocket and Postgres. It is the engine behind WEGO, a turn-based online game by Vertile AI.
+
+The engine owns the parts every such game needs and no game wants to write twice: accounts and sessions, the request protocol, nearby-player sync, chat, the battle lifecycle, replays and persistence. Your game supplies the rules and the content through two interfaces.
+
+The combat rules and content of WEGO itself are not part of this repository. A small sample game, `examples/duel`, shows the whole API in about 600 lines.
+
+## What the engine does
+
+**Battle lifecycle: order, commit, resolve, replay.** Both sides submit orders for a round. The server locks them, asks your ruleset to resolve the round into an ordered list of events, and waits for each side to acknowledge the presentation before the next round opens. A side that misses the planning deadline gets the auto-orders your ruleset provides. Other players can spectate. Finished battles are recorded as replays and written to battle history.
+
+**Deterministic randomness.** `createBattleRandom(seed)` derives every roll from the battle seed and the context of the roll (round, action, source, target, check). The same seed and the same orders give the same events, which is what makes replays and seeded tests possible.
+
+**Accounts and sessions.** Register, log in, create and enter roles. A second login to the same account ends the first session. Each connection has a first-in, first-out request queue, and each account is handled one request at a time.
+
+**Three ways in.** Human players use a WebSocket at `/ws`; the engine hands each request to your game's `dispatch`. AI-controlled accounts use authenticated HTTP under `/api/ai/`; the engine authenticates the request and hands it to your game's `aiRequest`. Inside `aiRequest` you can also serve the Model Context Protocol with the engine's `resolveMcpRequest`. The sample routes all three into one internal function, so there is a single copy of the game logic.
+
+**Area of interest.** Players only receive movement and presence updates for players near them. Crowded areas are sent in batches, compressed above a size threshold.
+
+**Grid world.** Walkability, portals, route validation, line of sight, standable cells and a route planner over a plain grid value, plus a registry for cells blocked at runtime.
+
+**Persistence.** A Postgres pool with a schema you extend, and a section writer that saves only the parts of a player's state that changed.
+
+**Agent mode.** For tests and AI training the server can run with seeded randomness and a clock that only moves when told to through `POST /api/agent/clock/advance`. It is switched on from code, by passing `agent: { seed }` to `selectRuntime` (in the sample, to `startDuelServer`). `npm run example` runs in real mode.
+
+## Quick start
+
+You need Node.js 24 and Docker.
+
+```bash
+npm install
+```
+
+```bash
+docker compose up -d --wait postgres
+```
+
+```bash
+npm run example
+```
+
+The sample server listens on `http://127.0.0.1:4310`. Check it with:
+
+```bash
+curl http://127.0.0.1:4310/api/health
+```
+
+`PORT` changes the port. `DATABASE_URL` changes the database; the default is `postgres://engine:engine@127.0.0.1:55494/engine`, which is what `docker-compose.yml` starts.
+
+## Tests
+
+```bash
+npm test
+```
+
+The tests boot the sample server in-process on a free port and drive it through the real WebSocket and HTTP protocol. A few assertions also read the test database directly, to check what was saved. Each test server gets its own `engine_test_*` database, created from `DATABASE_URL` and dropped afterwards. They cover accounts and session replacement, state surviving a restart, movement and nearby-player pushes, chat and rate limits, a battle played to the end, determinism for a fixed seed, order timeouts, PvP with a spectator, replays, the AI HTTP API and the Model Context Protocol.
+
+```bash
+npm run build
+```
+
+runs the type check.
+
+## Writing a game
+
+A game implements two interfaces.
+
+**`GameRuntime`** (`server/game-host.ts`) plugs your game into the server shell: how to load and save a player, the rules for roles, what a player's presence looks like to others, the welcome message, `dispatch`, which handles every WebSocket request, and `aiRequest`, which handles every authenticated AI HTTP request.
+
+**`BattleRuleset`** (`server/battle-kernel.ts`) plugs your combat rules into the battle lifecycle: validating orders, auto-orders on timeout, resolving a round into events, settling the result, the view each side and each spectator gets, and what goes into a replay.
+
+The server is assembled from a few calls. This is an abridged version of `examples/duel/server.ts`:
+
+```ts
+const agent = selectRuntime(options.agent);
+const database = await openDatabase(url, { max: 5, schema: SCHEMA });
+const server = createServer();
+const { handleAiRequest } = attachGameHost(server, database, (host) => createDuelGame(host).runtime);
+serveHttp(server, { service: "duel-example", agent, handleAiRequest });
+await listen(server, port);
+```
+
+`openDatabase` creates the engine's `logins` and `accounts` tables and then runs your schema. If you use battle history or replays, add the engine's `BATTLE_HISTORY_SCHEMA`, `REPLAY_TABLE_SCHEMA` and `REPLAY_ACCESS_SCHEMA` fragments to it, as `examples/duel/server.ts` does.
+
+Start from `examples/duel`:
+
+| File | What it shows |
+| --- | --- |
+| `server.ts` | Wiring the database, host, HTTP routes and shutdown |
+| `game.ts` | `GameRuntime`: player state, walking, chat, dispatch, AI tools |
+| `battle.ts` | `BattleRuleset`: a two-unit-per-side ruleset with attack and defend |
+| `map.ts` | A hand-written grid map |
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `server/` | Host, HTTP, accounts, database, section writer, area of interest, chat, battle kernel, replays, battle history, Model Context Protocol adapter |
+| `battle/` | Seeded randomness, roll helpers, probability helpers, event collector |
+| `world/` | Grid functions, route planner, dynamic blocks, the chat message type |
+| `runtime.ts` | Clock, randomness, ids and timers, in real and agent mode |
+| `player-error.ts` | The error type whose message is shown to the player |
+| `examples/duel/` | The sample game |
+| `tests/` | End-to-end tests against the sample |
+
+## Limitations
+
+These are true of version 0.1.0 and are stated so you can decide before you build on it.
+
+- **Most error messages are in Chinese.** Messages the engine sends to players (login, rate limits, waiting for an opponent and so on) are Chinese strings and are not yet configurable. A few connection-level messages are English.
+- **Battles have two sides.** The sides are `ours` and `enemy`, and the modes are `pve` and `pvp`.
+- **Active battles live in memory.** A battle that is in progress when the server restarts is gone. Finished battles, replays and player state are in the database.
+- **You build the battle session.** The kernel runs sessions but does not create them. Your game assembles the session and registers it with the kernel, as `examples/duel/battle.ts` does. Every `BattleRuleset` hook must be implemented, even if empty.
+- **Battle state needs a `units` map.** The kernel records every resolved round for replays, so battle state must contain `units: Record<string, { id }>` even if your game never serves replays. The replay table also needs one label column of your choice.
+- **PvE access checks are yours.** In a PvE battle the kernel does not check who is asking for the view. Your game must check that the account belongs to the battle, as the sample does.
+- **The wire protocol is fixed.** Message types such as `sessionEnded`, `roles`, `error`, `playerMoved`, `playerLeft` and `playerRoutes`, the close codes 4001 (session replaced) and 1011 (save failed), the `/ws` path and the routes under `/api/ai/` are part of the engine.
+- **Account rules are fixed.** Account types are `human` and `ai`. Username and password rules live in `server/auth.ts`.
+- **Some policy values are constants.** Replays are kept 90 days and a player can favourite 50. A finished replay waits 30 minutes in memory to be picked up. Battle history is kept 10 days, and finished sessions stay in memory that long. A message can be at most 64 KiB, the chat store retains 200 messages, and crowd batching sizes and intervals are fixed.
+- **AI sessions live in memory.** Bearer tokens for AI accounts do not expire and are lost on restart.
+- **No login rate limit.** Put one in front of the server if it faces the internet.
+- **One server per process.** The runtime selected by `selectRuntime` is process-wide.
+- **`listen()` binds to 127.0.0.1.** Put a reverse proxy in front for anything else.
+- **Bigints are parsed as numbers.** Importing `server/database.ts` registers a parser for Postgres `int8` for the whole process.
+- **In agent mode pass the server clock to replay queries.** `listReplays`, `getReplay` and `updateReplayFlags` default to the wall clock.
+- **Not on npm.** Use it from source for now.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
