@@ -15,7 +15,8 @@ describe("replays and battle history", () => {
     expect(summary).toMatchObject({ mode: "pve", category: "pve", rounds: rounds.length, winnerSide: final.outcome!.winner });
     expect(summary.mine.side).toBe("ours");
 
-    const { replay } = await client.ok("replay", { replayId: summary.replayId });
+    const { replay, verification } = await client.ok("replay", { replayId: summary.replayId, verify: true });
+    expect(verification).toEqual({ ok: true });
     expect(replay.battle.accountIds.ours).toBe(welcome.player.accountId);
     expect(replay.rounds.map((round: { events: unknown[] }) => round.events)).toEqual(rounds);
     expect(replay.result).toEqual(final.outcome);
@@ -26,7 +27,14 @@ describe("replays and battle history", () => {
       return rows[0]?.phase === "finished" ? rows : undefined;
     });
     expect(sessions).toEqual([{ phase: "finished", current_round: final.round }]);
-    const commands = await server.query("SELECT count(*)::int AS count FROM battle_commands WHERE battle_id = $1", [battle.battleId]);
-    expect(commands[0].count).toBe(rounds.length * 2);
+    const commands = await server.query(
+      "SELECT round, side, effective_orders, resolved_at_ms FROM battle_commands WHERE battle_id = $1 ORDER BY round, side",
+      [battle.battleId],
+    );
+    expect(commands).toHaveLength(rounds.length * 2);
+    for (const command of commands) {
+      expect(command.resolved_at_ms).not.toBeNull();
+      expect(command.effective_orders).toEqual(replay.rounds[command.round - 1].orders[command.side]);
+    }
   });
 });

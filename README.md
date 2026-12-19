@@ -92,6 +92,33 @@ Start from `examples/duel`:
 | `battle.ts` | `BattleRuleset`: a two-unit-per-side ruleset with attack and defend |
 | `map.ts` | A hand-written grid map |
 
+### Starting a battle
+
+Call `kernel.createSession` with the opening state, game fields and timing. The kernel assigns the battle ID and PvP tokens, records entry events, registers the session, starts the timer and writes the initial history. In PvE it calls `planServerOrders` for the first round and subsequent rounds. In a hosted PvP battle the clock waits for the other account to join. See `start` and `join` in [the duel example](examples/duel/battle.ts).
+
+The `persistHistory` callback receives the latest views and only the commands accepted or resolved since the previous publication. Upsert these by battle, round and side. A presentation acknowledgement can have an empty command list. The supplied Postgres repository handles this automatically.
+
+### Recording and checking a replay
+
+When a new unit takes over an existing ID, return that ID from `ruleset.replay.substitutions(events)`. The recorder puts the replacement's full definition in `round.added`. Keep the old unit at the start of the round and apply the new definition at the replacement event. External producers can call `buildReplayRound` with a set of IDs initialized from the opening units.
+
+Playback uses the recorded events. To check whether today's rules still reproduce a match, use [verifyReplay](battle/verify-replay.ts) with a fresh simulation. Record `openingHash` before the first order and `hash` after each round, using the same JSON fields in the same order for both runs.
+
+```ts
+const check = verifyReplay(recording, {
+  stateHash: () => replayHash(game.view("ours"), game.view("enemy")),
+  apply: round => game.resolve(round.orders),
+});
+```
+
+The first mismatch returns `{ ok: false, round, expected, actual }`. Round zero means the opening changed. If the rules reject an order, the result includes the round and error. The duel example accepts `{ type: "replay", replayId, verify: true }` and checks the stored events and health against a fresh run.
+
+### Broadcasting a match
+
+To let signed-in viewers follow all PvP matches in the example, set `DUEL_BROADCAST_DIR` to a dedicated directory when starting the server. Leave it unset to keep broadcasts off. Send `broadcasts` to list matches, then `broadcast` with `replayId` and optionally `afterRound`, the number of settled rounds already received. A live match with no new rounds returns `{ waiting: true }`. Otherwise, decode `body` from base64, decompress it with gzip and parse the full JSON replay. The final result remains available after the match.
+
+For a separate producer and server, use [createReplayFeed(directory)](server/replay-feed.ts) in both processes. Publish the opening, each settled prefix and the finish. The feed omits pending orders, the battle seed and side account IDs. The game decides which matches to publish and must supply spectator-safe units, events, resolved orders, results and presentation fields. Keep private match files outside this directory.
+
 ## Layout
 
 | Path | Contents |
@@ -111,7 +138,6 @@ These are true of version 0.1.0 and are stated so you can decide before you buil
 - **Most error messages are in Chinese.** Messages the engine sends to players (login, rate limits, waiting for an opponent and so on) are Chinese strings and are not yet configurable. A few connection-level messages are English.
 - **Battles have two sides.** The sides are `ours` and `enemy`, and the modes are `pve` and `pvp`.
 - **Active battles live in memory.** A battle that is in progress when the server restarts is gone. Finished battles, replays and player state are in the database.
-- **You build the battle session.** The kernel runs sessions but does not create them. Your game assembles the session and registers it with the kernel, as `examples/duel/battle.ts` does. Every `BattleRuleset` hook must be implemented, even if empty.
 - **Battle state needs a `units` map.** The kernel records every resolved round for replays, so battle state must contain `units: Record<string, { id }>` even if your game never serves replays. The replay table also needs one label column of your choice.
 - **PvE access checks are yours.** In a PvE battle the kernel does not check who is asking for the view. Your game must check that the account belongs to the battle, as the sample does.
 - **The wire protocol is fixed.** Message types such as `sessionEnded`, `roles`, `error`, `playerMoved`, `playerLeft` and `playerRoutes`, the close codes 4001 (session replaced) and 1011 (save failed), the `/ws` path and the routes under `/api/ai/` are part of the engine.

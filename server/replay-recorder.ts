@@ -20,7 +20,7 @@ export interface ReplayRound<Order, Digest, Unit, Event> {
   orders: Record<SideId, Order[]>;
   /** Dynamic state of every unit at the start of the round. */
   start: Record<string, Digest>;
-  /** Full definitions of units that appear for the first time this round. */
+  /** Full definitions of new units and substitutions that reuse an occupied slot. */
   added: Record<string, Unit>;
   /** All events of the round, unchanged. */
   events: Event[];
@@ -95,7 +95,7 @@ export type ReplayHint = Record<string, string | undefined>;
 interface Recorder {
   initial: { units: Record<string, unknown> } | null;
   entryEvents: unknown[];
-  rounds: unknown[];
+  rounds: ReplayRound<unknown, unknown, unknown, unknown>[];
   tailEvents: unknown[];
   seen: Set<string>;
   inRound: boolean;
@@ -105,6 +105,12 @@ interface Recorder {
 }
 
 const recorders = new WeakMap<object, Recorder>();
+
+/** Read the settled prefix for a broadcast. The caller decides which games and fields are public. */
+export function recordedRounds(session: object) {
+  const { initial, rounds } = recorderFor(session);
+  return { initial, rounds: rounds as readonly ReplayRound<unknown, unknown, unknown, unknown>[] };
+}
 
 function recorderFor(session: object): Recorder {
   let recorder = recorders.get(session);
@@ -122,6 +128,28 @@ export function tapReplayEvents(session: object, events: readonly unknown[]): vo
   (recorder.rounds.length === 0 ? recorder.entryEvents : recorder.tailEvents).push(...structuredClone(events as unknown[]));
 }
 
+/** Build one settled round for either the session recorder or an external match producer. */
+export function buildReplayRound<State, Unit extends { id: string }, Order, Event, Digest>(
+  seen: Set<string>,
+  opening: State & { round: number; units: Record<string, Unit> },
+  nextState: State & { units: Record<string, Unit> },
+  events: readonly Event[],
+  orders: Record<SideId, Order[]>,
+  digest: (state: State) => Record<string, Digest>,
+  substitutions: readonly string[] = [],
+): ReplayRound<Order, Digest, Unit, Event> {
+  const added: Record<string, Unit> = {};
+  for (const state of [opening, nextState]) for (const unit of Object.values(state.units)) {
+    if (!seen.has(unit.id)) added[unit.id] = structuredClone(unit);
+    seen.add(unit.id);
+  }
+  for (const id of substitutions) if (nextState.units[id]) added[id] = structuredClone(nextState.units[id]);
+  return {
+    round: opening.round, orders: structuredClone(orders), start: digest(opening), added,
+    events: structuredClone([...events]), end: digest(nextState),
+  };
+}
+
 /**
  * Called during round resolution, before the session state is replaced by the resolved state. `opening` is the full
  * state at the start of the round; the opening of the replay is taken from the first recorded round.
@@ -134,6 +162,7 @@ export function recordReplayRound<State extends { round: number; units: Record<s
   orders: Record<SideId, Order[]>,
   meta: () => object,
   digest: (state: State) => Record<string, Digest>,
+  substitutions: readonly string[] = [],
 ): void {
   const recorder = recorderFor(session);
   if (recorder.finished) return;
@@ -141,20 +170,7 @@ export function recordReplayRound<State extends { round: number; units: Record<s
     recorder.initial = { units: structuredClone(opening.units), ...structuredClone(meta()) };
     for (const id of Object.keys(opening.units)) recorder.seen.add(id);
   }
-  const added: Record<string, unknown> = {};
-  for (const state of [opening, nextState]) for (const unit of Object.values(state.units)) {
-    if (recorder.seen.has(unit.id)) continue;
-    recorder.seen.add(unit.id);
-    added[unit.id] = structuredClone(unit);
-  }
-  recorder.rounds.push({
-    round: opening.round,
-    orders: structuredClone(orders),
-    start: digest(opening),
-    added,
-    events: structuredClone(events as unknown[]),
-    end: digest(nextState),
-  });
+  recorder.rounds.push(buildReplayRound(recorder.seen, opening, nextState, events, orders, digest, substitutions));
 }
 
 /** A participant ticks or unticks "save replay" during the battle. */

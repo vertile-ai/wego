@@ -1,7 +1,7 @@
-import { randomUUID } from "node:crypto";
 import { createBattleRandom } from "../../battle/battle-random";
 import { createEventCollector } from "../../battle/event-collector";
 import { BASIS_POINTS, type RandomSource } from "../../battle/rolls";
+import { replayHash, verifyReplay } from "../../battle/verify-replay";
 import type { BattleMode, SideId } from "../../battle/side";
 import { PlayerError } from "../../player-error";
 import { serverNow, serverUuid } from "../../runtime";
@@ -10,7 +10,8 @@ import {
   createBattleKernel, isWaitingForPvpOpponent, type BattlePhase, type BattleRuleset, type KernelSession, type LockedRound,
 } from "../../server/battle-kernel";
 import type { Database } from "../../server/database";
-import { finishReplay, type FinishedReplay, type ReplayFile } from "../../server/replay-recorder";
+import type { createReplayFeed } from "../../server/replay-feed";
+import { finishReplay, recordedRounds, type FinishedReplay, type ReplayFile } from "../../server/replay-recorder";
 import { saveReplay, type ReplayLabelColumn } from "../../server/replay-repository";
 
 /** How long each side has to submit orders. */
@@ -59,6 +60,25 @@ export interface DuelView {
 
 export type DuelReplay = ReplayFile<Unit, DuelEvent, DuelOrder, { hp: number }, DuelOutcome, BattleMode>;
 export type DuelFinished = FinishedReplay<DuelReplay>;
+
+function digest(state: DuelState) {
+  return Object.fromEntries(Object.values(state.units).map((unit) => [unit.id, { hp: unit.hp }]));
+}
+
+/** Re-run the saved orders with the current rules and compare both events and end-of-round health. */
+export function verifyDuelReplay(replay: DuelReplay) {
+  let state: DuelState = { round: 1, units: replay.initial.units };
+  let events: DuelEvent[] = [];
+  const rounds = replay.rounds.map(({ round, orders, events, end }) => ({ round, orders, hash: replayHash(events, end) }));
+  return verifyReplay({ rounds }, {
+    apply({ orders }) {
+      const result = resolveDuelRound(state, [...orders.ours, ...orders.enemy], createBattleRandom(replay.battle.seed));
+      state = result.nextState;
+      events = result.events;
+    },
+    stateHash: () => replayHash(events, digest(state)),
+  });
+}
 
 const UNIT_TYPES = {
   knight: { name: "Knight", maxHp: 30, attack: 7, defence: 4, speed: 3 },
@@ -156,6 +176,7 @@ function viewOf(session: DuelSession, side: SideId, spectator: boolean): DuelVie
 
 export interface DuelBattleOptions {
   database: Database;
+  feed?: ReturnType<typeof createReplayFeed>;
   isAi(accountId: string): boolean;
   playerName(accountId: string): string;
   /** Called once when a battle is decided. */
@@ -164,6 +185,20 @@ export interface DuelBattleOptions {
 
 /** The sample's battle store: the engine kernel plus the duel ruleset, and the two ways to start a battle. */
 export function createDuelBattles(options: DuelBattleOptions) {
+  function broadcast(session: DuelSession) {
+    if (!options.feed || session.mode !== "pvp") return;
+    const { initial, rounds } = recordedRounds(session);
+    const side = (id: SideId) => ({
+      name: session.names[id] ?? id, controller: session.aiSides[id] ? "agent" : "player",
+      lineup: Object.values(session.state.units).filter(unit => unit.side === id).map(unit => unit.name),
+    });
+    options.feed.publish({
+      replayId: session.battleId, format: "duel-replay", startedAtMs: session.startedAtMs,
+      sides: { ours: side("ours"), enemy: side("enemy") }, initial: initial ?? { units: session.state.units }, rounds,
+      finish: session.outcome ? { atMs: session.finishedAtMs!, result: session.outcome } : undefined,
+    });
+  }
+
   const ruleset: BattleRuleset<DuelSession, DuelView, LockedRound<DuelOrder>, DuelFinished> = {
     view: (session, _now, side) => viewOf(session, side, false),
     spectatorView: (session, _now, side) => viewOf(session, side, true),
@@ -179,11 +214,11 @@ export function createDuelBattles(options: DuelBattleOptions) {
       resolveDuelRound(session.state, [...locked.playerOrders, ...locked.opponentOrders], createBattleRandom(session.seed)),
     onEventsRecorded: () => {},
     settle(session) { if (session.outcome) options.finished(session); },
-    afterRound: () => {},
+    afterRound: broadcast,
     planServerOrders: (session) => autoOrders(session.state, session.opponentSide),
     presentationDurationMs: (events) => 1000 + 300 * events.length,
     replay: {
-      digest: (state) => Object.fromEntries(Object.values(state.units).map((entry) => [entry.id, { hp: entry.hp }])),
+      digest,
       initialMeta: () => ({}),
       finish: (session) => finishReplay<DuelReplay, DuelOutcome, BattleMode, unknown>(session, {
         battleId: session.battleId, mode: session.mode, seed: session.seed, playerSide: session.playerSide,
@@ -218,24 +253,11 @@ export function createDuelBattles(options: DuelBattleOptions) {
       ? [unit("ours", "knight"), unit("ours", "archer"), unit("enemy", "brigand"), unit("enemy", "chief")]
       : [unit("ours", "knight"), unit("ours", "archer"), unit("enemy", "knight"), unit("enemy", "archer")];
     const state: DuelState = { round: 1, units: Object.fromEntries(units.map((entry) => [entry.id, entry])) };
-    const session: DuelSession = {
-      // The id only names the battle; the seed is gameplay randomness and comes from the runtime.
-      battleId: `battle-${randomUUID()}`, seed: serverUuid(), mode, startedAtMs: createdAtMs, finishedAtMs: null,
-      commandHistory: [], ...(mode === "pvp" ? { accessTokens: { ours: randomUUID(), enemy: randomUUID() } } : {}),
-      state, events: [], outcome: null, playerSide: "ours", opponentSide: "enemy",
-      playerOrders: [], opponentOrders: mode === "pve" ? autoOrders(state, "enemy") : [],
-      playerFinished: false, opponentFinished: mode === "pve",
-      // A PvP battle has no planning deadline until the second account joins.
-      planningDeadlineMs: mode === "pve" ? createdAtMs + PLANNING_SECONDS * 1000 : 0,
-      planningDurationSeconds: PLANNING_SECONDS, presentationDeadlineMs: 0, awaitingPresentation: false,
-      accountIds: { ours: accountId }, aiSides: { ours: options.isAi(accountId) }, presentedSides: new Set(),
+    const session = kernel.createSession({
+      seed: serverUuid(), mode, startedAtMs: createdAtMs, state, playerSide: "ours",
+      planningDurationSeconds: PLANNING_SECONDS, accountId, ai: options.isAi(accountId),
       names: { ours: options.playerName(accountId), ...(mode === "pve" ? { enemy: "Brigands" } : {}) },
-    };
-    if (mode === "pve") kernel.recordPendingServerCommand(session, "enemy", session.opponentOrders, createdAtMs);
-    kernel.sessions.set(session.battleId, session);
-    kernel.queueHistoryWrite(session);
-    kernel.armTimer(session);
-    kernel.reportActiveBattle(session);
+    });
     return viewOf(session, "ours", false);
   }
 
@@ -252,6 +274,7 @@ export function createDuelBattles(options: DuelBattleOptions) {
     session.planningDeadlineMs = time + PLANNING_SECONDS * 1000;
     kernel.publish(session, time);
     kernel.armTimer(session);
+    broadcast(session);
     return viewOf(session, "enemy", false);
   }
 

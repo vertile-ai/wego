@@ -6,10 +6,11 @@ import { areaOf } from "../../server/area-of-interest";
 import { createChatStore, type ChatPolicy } from "../../server/chat-store";
 import type { GameHost, GameRuntime, HostConnection, HostEntry } from "../../server/game-host";
 import { resolveMcpRequest, type AiTool } from "../../server/mcp";
+import { createReplayFeed } from "../../server/replay-feed";
 import { decodeReplay, getReplay, listReplays } from "../../server/replay-repository";
 import { createSectionWriter, type Section } from "../../server/section-writer";
 import { hasLineOfSight, isValidRoute, type Cell } from "../../world/grid";
-import { createDuelBattles, REPLAY_LABEL, type DuelBattles } from "./battle";
+import { createDuelBattles, REPLAY_LABEL, verifyDuelReplay, type DuelBattles, type DuelReplay } from "./battle";
 import { SPAWN, YARD, YARD_SECTORS } from "./map";
 
 /** The per-player state the sample persists: where the player stands and its battle record. */
@@ -60,6 +61,9 @@ const AI_TOOLS: AiTool<"query" | "action">[] = [
     inputSchema: { type: "object", properties: { battleId: { type: "string" }, round: { type: "integer" }, orders: { type: "array" } }, required: ["battleId", "orders"] } },
   { name: "battle", scope: "query", description: "The current view of a battle.",
     inputSchema: { type: "object", properties: { battleId: { type: "string" } }, required: ["battleId"] } },
+  { name: "broadcasts", scope: "query", description: "List public matches.", inputSchema: { type: "object", properties: {} } },
+  { name: "broadcast", scope: "query", description: "Read the latest settled rounds of a public match.",
+    inputSchema: { type: "object", properties: { replayId: { type: "string" }, afterRound: { type: "integer" } }, required: ["replayId"] } },
 ];
 const MCP_SERVER = { name: "duel-example", version: "0.1.0", instructions: "Walk the training yard and fight battles." };
 
@@ -75,8 +79,9 @@ const publicPlayer = (entry: DuelEntry) => ({ accountId: entry.player.accountId,
 /** The sample game on the engine host: persistence, roles, presence, chat, battles and the AI entry points. */
 export function createDuelGame(host: GameHost<DuelPlayer, DuelEntry>): { runtime: GameRuntime<DuelPlayer, DuelEntry, PlayerState>; battles: DuelBattles } {
   const database = host.database;
+  const feed = process.env.DUEL_BROADCAST_DIR ? createReplayFeed(process.env.DUEL_BROADCAST_DIR) : undefined;
   const battles = createDuelBattles({
-    database,
+    database, feed,
     isAi: (accountId) => host.aiAccountIds.has(accountId),
     playerName: (accountId) => host.entry(accountId)?.player.name ?? accountId,
     finished(session) {
@@ -156,12 +161,18 @@ export function createDuelGame(host: GameHost<DuelPlayer, DuelEntry>): { runtime
         }
         return { battle };
       }
+      case "broadcasts":
+        return feed ? feed.list() : { replays: [] };
+      case "broadcast":
+        if (!feed) throw new PlayerError("Broadcasts are disabled.");
+        return feed.get(args.replayId, args.afterRound);
       case "replays":
         return { replays: await listReplays(database, accountId, REPLAY_LABEL, {}, serverNow()) };
       case "replay": {
         const stored = await getReplay(database, accountId, String(args.replayId), REPLAY_LABEL, serverNow());
         if (!stored) throw new PlayerError("Replay not found.");
-        return { summary: stored.summary, replay: decodeReplay(stored.body) };
+        const replay = decodeReplay<DuelReplay>(stored.body);
+        return { summary: stored.summary, replay, ...(args.verify ? { verification: verifyDuelReplay(replay) } : {}) };
       }
       default:
         throw new Error(`Unknown request type: ${action}.`);

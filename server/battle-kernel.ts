@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { PlayerError } from "../player-error";
 import { serverSchedule } from "../runtime";
 import type { BattleMode, SideId } from "../battle/side";
@@ -37,6 +38,7 @@ export interface BattleHistoryRecord<View, Order> {
   updatedAtMs: number;
   finishedAtMs: number | null;
   snapshots: Record<SideId, View>;
+  /** Only commands accepted or resolved since the previous publication. */
   commands: BattleCommandHistory<Order>[];
 }
 
@@ -73,6 +75,11 @@ type StateOf<Session extends AnyKernelSession> = Session["state"];
 type OrderOf<Session extends AnyKernelSession> = Session["playerOrders"][number];
 type EventOf<Session extends AnyKernelSession> = Session["events"][number];
 type OutcomeOf<Session extends AnyKernelSession> = NonNullable<Session["outcome"]>;
+
+/** Games supply the initial state and their own fields. The kernel owns the clock and order lifecycle. */
+type SessionStart<S extends AnyKernelSession> = Omit<S, keyof AnyKernelSession>
+  & Pick<S, "mode" | "state" | "playerSide" | "planningDurationSeconds" | "startedAtMs">
+  & { accountId?: string; ai?: boolean; entryEvents?: EventOf<S>[] };
 
 /** Fields of a view the kernel reads or sets. */
 export interface KernelView {
@@ -136,6 +143,8 @@ export interface BattleRuleset<Session extends AnyKernelSession, View extends Ke
     digest(state: StateOf<Session>): Record<string, unknown>;
     /** Metadata stored next to the opening units. */
     initialMeta(session: Session): object;
+    /** IDs whose occupants changed during this round, even if the slot was already recorded. */
+    substitutions?(events: readonly EventOf<Session>[]): readonly string[];
     /** Assembles the finished replay and its decision; null when there is nothing to keep. */
     finish(session: Session): Finished | null;
     /** Whether a participant ticking "save" after the battle ended still gets a local copy of this finished replay. */
@@ -183,9 +192,34 @@ export function createBattleKernel<Session extends AnyKernelSession, View extend
   const activeBattles = new Map<string, string>();
   const spectators = new Map<string, { battleId: string; side: SideId }>();
   const historyWrites = new Map<string, Promise<void>>();
+  const changedCommands = new WeakMap<Session, Set<BattleCommandHistory<Order>>>();
   /** Finished replays wait in memory for a while so clients can fetch the local copy or tick "save". */
   const finishedReplays = new Map<string, { finished: Finished; expiresAtMs: number }>();
   const replayWrites = new Map<string, Promise<void>>();
+
+  function createSession(input: SessionStart<Session>): Session {
+    const { accountId, ai = false, entryEvents, ...game } = input;
+    const { mode, playerSide, startedAtMs, planningDurationSeconds } = input;
+    const session = {
+      ...game, battleId: `battle-${randomUUID()}`, finishedAtMs: null, commandHistory: [],
+      ...(mode === "pvp" ? { accessTokens: { ours: randomUUID(), enemy: randomUUID() } } : {}),
+      events: [], outcome: null, opponentSide: playerSide === "ours" ? "enemy" : "ours",
+      playerOrders: [], opponentOrders: [], playerFinished: false, opponentFinished: mode === "pve",
+      planningDeadlineMs: mode === "pvp" && accountId !== undefined ? 0 : startedAtMs + planningDurationSeconds * 1000,
+      awaitingPresentation: false, presentationDeadlineMs: 0, presentedSides: new Set<SideId>(),
+      accountIds: accountId === undefined ? {} : { [playerSide]: accountId }, aiSides: { [playerSide]: ai },
+    } as Session;
+    if (mode === "pve") {
+      session.opponentOrders = ruleset.planServerOrders(session);
+      recordPendingServerCommand(session, session.opponentSide, session.opponentOrders, startedAtMs);
+    }
+    if (entryEvents) recordEvents(session, entryEvents);
+    sessions.set(session.battleId, session);
+    queueHistoryWrite(session);
+    armTimer(session);
+    reportActiveBattle(session);
+    return session;
+  }
 
   /** The battle really ended (not when the game continues the battle with a new state): finalize the replay, then upload it or keep it for pickup. */
   function completeReplay(session: Session): void {
@@ -281,7 +315,7 @@ export function createBattleKernel<Session extends AnyKernelSession, View extend
       return ruleset.view(session, currentTime, side);
     }
     const { submitted: submittedOrders, effective: completedOrders, ignoredActorIds } = ruleset.acceptOrders(session, side, orders, autoBattleRules);
-    session.commandHistory.push({
+    appendCommand(session, {
       round: session.state.round,
       side,
       ...(session.accountIds[side] === undefined ? {} : { accountId: session.accountIds[side] }),
@@ -346,6 +380,18 @@ export function createBattleKernel<Session extends AnyKernelSession, View extend
     return { snapshot: get(session.battleId, accessToken)!, accessToken };
   }
 
+  function trackChange(session: Session, command: BattleCommandHistory<Order>): void {
+    if (!options.persistHistory) return;
+    let changed = changedCommands.get(session);
+    if (!changed) changedCommands.set(session, changed = new Set());
+    changed.add(command);
+  }
+
+  function appendCommand(session: Session, command: BattleCommandHistory<Order>): void {
+    session.commandHistory.push(command);
+    trackChange(session, command);
+  }
+
   function markCommandResolved(
     session: Session,
     side: SideId,
@@ -354,13 +400,16 @@ export function createBattleKernel<Session extends AnyKernelSession, View extend
     resolvedAtMs: number,
   ): void {
     const round = session.state.round;
-    const existing = session.commandHistory.find((entry: BattleCommandHistory<Order>) => entry.round === round && entry.side === side);
-    if (existing) {
+    for (let i = session.commandHistory.length - 1; i >= 0; i--) {
+      const existing = session.commandHistory[i]!;
+      if (existing.round !== round) break;
+      if (existing.side !== side) continue;
       existing.effectiveOrders = structuredClone(effectiveOrders);
       existing.resolvedAtMs = resolvedAtMs;
+      trackChange(session, existing);
       return;
     }
-    session.commandHistory.push({
+    appendCommand(session, {
       round,
       side,
       ...(session.accountIds[side] === undefined ? {} : { accountId: session.accountIds[side] }),
@@ -378,7 +427,7 @@ export function createBattleKernel<Session extends AnyKernelSession, View extend
     effectiveOrders: Order[],
     acceptedAtMs: number,
   ): void {
-    session.commandHistory.push({
+    appendCommand(session, {
       round: session.state.round,
       side,
       ...(session.accountIds[side] === undefined ? {} : { accountId: session.accountIds[side] }),
@@ -398,6 +447,8 @@ export function createBattleKernel<Session extends AnyKernelSession, View extend
       ours: { ...ruleset.view(session, updatedAtMs, "ours"), events: [] },
       enemy: { ...ruleset.view(session, updatedAtMs, "enemy"), events: [] },
     };
+    // Snapshot before queueing: a pending command can be resolved before this write reaches Postgres.
+    const changed = changedCommands.get(session);
     const record: BattleHistoryRecord<View, Order> = {
       battleId: session.battleId,
       mode: session.mode,
@@ -408,8 +459,9 @@ export function createBattleKernel<Session extends AnyKernelSession, View extend
       updatedAtMs,
       finishedAtMs: session.finishedAtMs,
       snapshots,
-      commands: structuredClone(session.commandHistory),
+      commands: changed ? structuredClone([...changed]) : [],
     };
+    changed?.clear();
     const previous = historyWrites.get(session.battleId) ?? Promise.resolve();
     const write = previous.catch(() => undefined).then(() => options.persistHistory!(record));
     historyWrites.set(session.battleId, write);
@@ -609,7 +661,7 @@ export function createBattleKernel<Session extends AnyKernelSession, View extend
     options.onResolvedEvents?.(result.events);
     recordReplayRound(session, session.state, result.nextState, result.events,
       { [session.playerSide]: lockedPlayerOrders, [session.opponentSide]: lockedOpponentOrders } as Record<SideId, Order[]>,
-      () => ruleset.replay.initialMeta(session), ruleset.replay.digest);
+      () => ruleset.replay.initialMeta(session), ruleset.replay.digest, ruleset.replay.substitutions?.(result.events) ?? []);
     session.state = result.nextState;
     setReplayInRound(session, true);
     recordEvents(session, result.events);
@@ -663,10 +715,9 @@ export function createBattleKernel<Session extends AnyKernelSession, View extend
 
   return {
     // Public battle store operations.
-    get, finishPlanning, completePresentation, subscribe, current, activeBattleId, spectate, spectating, spectatorSnapshot,
+    createSession, get, finishPlanning, completePresentation, subscribe, current, activeBattleId, spectate, spectating, spectatorSnapshot,
     subscribeSpectator, leaveSpectate, battleAudience, flushHistory, shiftClock, markReplaySave, tagReplay, takeLocalReplay, flushReplays,
     // Operations for the ruleset adapter's own entry points.
     sessions, viewerSide, advanceDue, armTimer, publish, queueHistoryWrite, reportActiveBattle, recordEvents, completeReplay,
-    recordPendingServerCommand,
   };
 }
