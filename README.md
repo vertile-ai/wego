@@ -62,6 +62,23 @@ npm run build
 
 runs the type check.
 
+## Using the engine in your game
+
+The package exports TypeScript source. Use Node.js 24 with `tsx` and TypeScript's `bundler` module resolution. Set `ENGINE_COMMIT` to the full SHA of the revision you want to use. With npm 12, add `allow-remote=root` to your project's `.npmrc` to allow direct URL dependencies.
+
+```bash
+npm install --save-exact "wego-engine@https://codeload.github.com/vertile-ai/wego/tar.gz/${ENGINE_COMMIT}"
+npm install --save-dev tsx typescript @types/node @types/pg @types/ws
+```
+
+Commit the lockfile and run your entry point with `tsx`. Import modules by their package paths, for example:
+
+```ts
+import { attachGameHost } from "wego-engine/server/game-host";
+import { createBattleRandom } from "wego-engine/battle/battle-random";
+import { PlayerError } from "wego-engine/player-error";
+```
+
 ## Writing a game
 
 A game implements two interfaces.
@@ -118,6 +135,8 @@ The first mismatch returns `{ ok: false, round, expected, actual }`. Round zero 
 To let signed-in viewers follow all PvP matches in the example, set `DUEL_BROADCAST_DIR` to a dedicated directory when starting the server. Leave it unset to keep broadcasts off. Send `broadcasts` to list matches, then `broadcast` with `replayId` and optionally `afterRound`, the number of settled rounds already received. A live match with no new rounds returns `{ waiting: true }`. Otherwise, decode `body` from base64, decompress it with gzip and parse the full JSON replay. The final result remains available after the match.
 
 For a separate producer and server, use [createReplayFeed(directory)](server/replay-feed.ts) in both processes. Publish the opening, each settled prefix and the finish. The feed omits pending orders, the battle seed and side account IDs. The game decides which matches to publish and must supply spectator-safe units, events, resolved orders, results and presentation fields. Keep private match files outside this directory.
+
+Use `formatBroadcast(source)` from `wego-engine/server/replay-feed` to get the same `{ replay, summary }` in memory without writing files.
 
 ## Layout
 

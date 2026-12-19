@@ -33,6 +33,25 @@ function publicSide({ name, controller, lineup, figures }: ReplaySide) {
   return { name, controller, lineup, figures };
 }
 
+export function formatBroadcast(source: ReplayBroadcast) {
+  const { replayId, format, startedAtMs, initial, finish, presentation } = source;
+  const sides = { ours: publicSide(source.sides.ours), enemy: publicSide(source.sides.enemy) };
+  // Never serialize the producer's match, seed, pending orders, account IDs or decision snapshots.
+  const rounds = source.rounds.map(({ round, orders, events, start, end, added, presentation }) =>
+    ({ ...presentation, round, orders, events, start, end, added }));
+  const replay = {
+    ...presentation?.header, format, formatVersion: REPLAY_FORMAT_VERSION, replayId,
+    recordedAt: new Date(startedAtMs).toISOString(),
+    battle: { battleId: replayId, tournament: true, mode: "pvp", category: "pvp", playerSide: "ours", sides },
+    initial: { ...presentation?.initial, units: initial.units }, rounds, result: finish?.result,
+  };
+  const summary: BroadcastSummary = {
+    ...presentation?.summary, replayId, sides, rounds: rounds.length, startedAtMs,
+    finishedAtMs: finish?.atMs, winnerSide: finish?.result.winner,
+  };
+  return { replay, summary };
+}
+
 /** One match producer per ID. Readers share a directory containing public broadcasts only. */
 export function createReplayFeed(directory: string) {
   function eventPath(id: unknown): string {
@@ -41,22 +60,8 @@ export function createReplayFeed(directory: string) {
   }
 
   function publish(source: ReplayBroadcast): void {
-    const { replayId, format, startedAtMs, initial, finish, presentation } = source;
-    const path = eventPath(replayId);
-    const sides = { ours: publicSide(source.sides.ours), enemy: publicSide(source.sides.enemy) };
-    // Never serialize the producer's match, seed, pending orders, account IDs or decision snapshots.
-    const rounds = source.rounds.map(({ round, orders, events, start, end, added, presentation }) =>
-      ({ ...presentation, round, orders, events, start, end, added }));
-    const replay = {
-      ...presentation?.header, format, formatVersion: REPLAY_FORMAT_VERSION, replayId,
-      recordedAt: new Date(startedAtMs).toISOString(),
-      battle: { battleId: replayId, tournament: true, mode: "pvp", category: "pvp", playerSide: "ours", sides },
-      initial: { ...presentation?.initial, units: initial.units }, rounds, result: finish?.result,
-    };
-    const summary: BroadcastSummary = {
-      ...presentation?.summary, replayId, sides, rounds: rounds.length, startedAtMs,
-      finishedAtMs: finish?.atMs, winnerSide: finish?.result.winner,
-    };
+    const path = eventPath(source.replayId);
+    const { replay, summary } = formatBroadcast(source);
     mkdirSync(directory, { recursive: true });
     // Make the complete payload available before advertising the new round count.
     writeFileSync(path + ".gz.tmp", gzipSync(JSON.stringify(replay), { level: 1 }));

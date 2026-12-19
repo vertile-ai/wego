@@ -5,6 +5,13 @@
   "description": "Turn-based multiplayer game-server engine (WebSocket + Postgres) with a small sample game.",
   "license": "MIT",
   "type": "module",
+  "exports": {
+    "./server/*": "./server/*.ts",
+    "./battle/*": "./battle/*.ts",
+    "./world/*": "./world/*.ts",
+    "./runtime": "./runtime.ts",
+    "./player-error": "./player-error.ts"
+  },
   "engines": {
     "node": ">=24"
   },
