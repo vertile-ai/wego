@@ -1,0 +1,26 @@
+[package]
+name = "wego-engine-native"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+[dependencies]
+base64 = "0.23.1"
+bytes = "1.12.2"
+flate2 = { version = "1.1.11", default-features = false, features = ["zlib-rs"] }
+libc = "0.2.192"
+napi = { version = "3", default-features = false, features = ["napi4"] }
+napi-derive = "3"
+tokio = { version = "1.55.0", default-features = false, features = ["rt", "net", "time", "sync", "macros"] }
+tungstenite = { version = "0.30.0", default-features = false }
+
+[build-dependencies]
+napi-build = "2"

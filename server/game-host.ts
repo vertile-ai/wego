@@ -1,13 +1,14 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { randomBytes } from "node:crypto";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
-import { WebSocket, WebSocketServer } from "ws";
+import { WebSocket } from "ws";
 import { PlayerError } from "../player-error";
 import { ActionDeniedError } from "./action-error";
 import {
   createAccount, createLogin, createRole, findLogin, findRole, readAccountType, type LoginRecord, type RoleRules,
 } from "./accounts";
-import { createPresenceHub, send, type Area, type PresenceEntry } from "./area-of-interest";
+import { createPresenceHub, send, type Area, type PresenceEntry } from "wego-engine/server/area-of-interest";
+import { attachTransport } from "wego-engine/server/transport";
 import { hashPassword, readCredentials, verifyPassword } from "./auth";
 import { ChatRateLimitError } from "./chat-store";
 import type { Database } from "./database";
@@ -179,21 +180,7 @@ export function attachGameHost<Player, Entry extends HostEntry<Player>, State>(
   };
   runtime = start(host);
 
-  const sockets = new WebSocketServer({ noServer: true, maxPayload: MAX_MESSAGE_BYTES });
-
-  server.on("upgrade", (request, socket, head) => {
-    if (new URL(request.url ?? "/", "http://localhost").pathname !== "/ws") {
-      socket.destroy();
-      return;
-    }
-    sockets.handleUpgrade(request, socket, head, (connection) => sockets.emit("connection", connection, request));
-  });
-  server.on("close", () => {
-    hub.close();
-    sockets.close();
-  });
-
-  sockets.on("connection", (connection: WebSocket, request: IncomingMessage) => {
+  const transport = attachTransport(server, { path: "/ws", maxPayload: MAX_MESSAGE_BYTES }, ({ connection, socket, onDrain }) => {
     let accountId: string | undefined;
     const subscriptions = new Map<string, () => void>();
     let queue = Promise.resolve();
@@ -206,7 +193,7 @@ export function attachGameHost<Player, Entry extends HostEntry<Player>, State>(
       send: (message) => send(connection, message),
     };
 
-    request.socket.on("drain", () => {
+    onDrain(() => {
       const entry = accountId ? loaded.get(accountId) : undefined;
       if (!entry || entry.connection !== connection) return;
       hub.drained(entry);
@@ -279,7 +266,7 @@ export function attachGameHost<Player, Entry extends HostEntry<Player>, State>(
       const entry = await loadAccount(accountId, username, account.playerName);
       const previous = entry.connection;
       entry.connection = connection;
-      entry.transport = request.socket;
+      entry.transport = socket;
       hub.forgetMissed(entry);
       runtime.attached?.(entry);
       if (previous && previous !== connection) {
@@ -341,6 +328,10 @@ export function attachGameHost<Player, Entry extends HostEntry<Player>, State>(
         }
       }
     }
+  });
+  server.on("close", () => {
+    hub.close();
+    transport.close();
   });
 
   async function handleAiRequest(request: IncomingMessage, response: ServerResponse): Promise<void> {
@@ -436,7 +427,7 @@ export function attachGameHost<Player, Entry extends HostEntry<Player>, State>(
    * `server.close()`, which otherwise waits for those connections.
    */
   async function closeConnections(): Promise<void> {
-    await Promise.all([...sockets.clients].map((connection) => new Promise<void>((done) => {
+    await Promise.all([...transport.clients].map((connection) => new Promise<void>((done) => {
       if (connection.readyState === WebSocket.CLOSED) { done(); return; }
       connection.once("close", () => done());
       connection.close(1001, "Server shutting down.");

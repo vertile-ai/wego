@@ -112,6 +112,8 @@ async function closeClients(): Promise<void> {
 }
 
 export interface TestClient {
+  /** The underlying WebSocket, e.g. to pause reading. */
+  socket: WebSocket;
   /** Sends a request and resolves with its reply, which may be an error reply. */
   send(type: string, fields?: Message): Promise<Message>;
   /** Sends a request and fails the test unless the reply is a success. */
@@ -154,6 +156,7 @@ export async function connect(server: TestServer): Promise<TestClient> {
     socket.send(JSON.stringify({ requestId, type, ...fields }));
   });
   const client: TestClient = {
+    socket,
     send,
     async ok(type, fields) {
       const reply = await send(type, fields);

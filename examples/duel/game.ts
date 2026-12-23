@@ -2,14 +2,14 @@ import type { BattleMode } from "../../battle/side";
 import { PlayerError } from "../../player-error";
 import { serverNow, serverRandomInt } from "../../runtime";
 import { ActionDeniedError } from "../../server/action-error";
-import { areaOf } from "../../server/area-of-interest";
+import { areaOf } from "wego-engine/server/area-of-interest";
 import { createChatStore, type ChatPolicy } from "../../server/chat-store";
 import type { GameHost, GameRuntime, HostConnection, HostEntry } from "../../server/game-host";
 import { resolveMcpRequest, type AiTool } from "../../server/mcp";
 import { createReplayFeed } from "../../server/replay-feed";
 import { decodeReplay, getReplay, listReplays } from "../../server/replay-repository";
 import { createSectionWriter, type Section } from "../../server/section-writer";
-import { hasLineOfSight, isValidRoute, type Cell } from "../../world/grid";
+import { hasLineOfSight, isValidRoute, type Cell } from "wego-engine/world/grid";
 import { createDuelBattles, REPLAY_LABEL, verifyDuelReplay, type DuelBattles, type DuelReplay } from "./battle";
 import { SPAWN, YARD, YARD_SECTORS } from "./map";
 

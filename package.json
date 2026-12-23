@@ -6,6 +6,22 @@
   "license": "MIT",
   "type": "module",
   "exports": {
+    "./server/transport": {
+      "wego-rust": "./native/server/transport.ts",
+      "default": "./server/transport.ts"
+    },
+    "./server/area-of-interest": {
+      "wego-rust": "./native/server/area-of-interest.ts",
+      "default": "./server/area-of-interest.ts"
+    },
+    "./world/grid": {
+      "wego-rust": "./native/world/grid.ts",
+      "default": "./world/grid.ts"
+    },
+    "./world/plan-route": {
+      "wego-rust": "./native/world/plan-route.ts",
+      "default": "./world/plan-route.ts"
+    },
     "./server/*": "./server/*.ts",
     "./battle/*": "./battle/*.ts",
     "./world/*": "./world/*.ts",
@@ -17,7 +33,9 @@
   },
   "scripts": {
     "build": "tsc --noEmit",
+    "build:rust": "node rust/build.mjs",
     "test": "vitest run",
+    "test:rust": "WEGO_ENGINE=rust vitest run",
     "example": "tsx examples/duel/server.ts"
   },
   "dependencies": {

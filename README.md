@@ -60,7 +60,7 @@ The tests boot the sample server in-process on a free port and drive it through 
 npm run build
 ```
 
-runs the type check.
+runs the type check. `npm run test:rust` runs the same tests on the optional [Rust engine](#rust-engine-optional). The parity and protocol tests of the native modules run under both commands once the addon is built, and are skipped otherwise.
 
 ## Using the engine in your game
 
@@ -138,6 +138,39 @@ For a separate producer and server, use [createReplayFeed(directory)](server/rep
 
 Use `formatBroadcast(source)` from `wego-engine/server/replay-feed` to get the same `{ replay, summary }` in memory without writing files.
 
+## Rust engine (optional)
+
+The hot paths have a native implementation in Rust, bound through N-API. The TypeScript engine stays complete and is the default; the native one is chosen when the process starts, with the Node export condition `wego-rust`. Both variants export the same names and types, so a game needs no source changes.
+
+What is native:
+
+| Module | Native part |
+| --- | --- |
+| `server/transport` | After the handshake, which is checked in JavaScript as `ws` checks it, the TCP connection moves to one Rust I/O thread: reads, frame decoding, unmasking, UTF-8 checks, the 64 KiB limit, ping/pong, the close handshake, framing and writes. JavaScript sees a small `ws`-compatible connection object (`readyState`, `send`, `close`, `terminate`, `message` and `close` events). |
+| `server/area-of-interest` | The sector table and route batching. Hooks still run in JavaScript and the flush timer is still `serverSchedule`. Every message to a socket goes through one ordered queue, so it arrives in the order the TypeScript engine would send it; gzip, base64 and framing of route batches run on the I/O thread. |
+| `world/grid`, `world/plan-route` | Connected regions (`isReachable`), the main area (`isStandable`, `nearestStandableCell`), the default `hasLineOfSight`, and the breadth-first search of `planRoute`. Routes are identical. |
+
+Build the addon (needs a Rust toolchain; set `CARGO_TARGET_DIR` to build elsewhere) and enable it:
+
+```bash
+npm run build:rust                                  # writes native/wego_engine.node
+node --conditions=wego-rust --import tsx server.ts  # or NODE_OPTIONS=--conditions=wego-rust
+npm run test:rust                                   # the test suite on the native engine
+```
+
+With the condition set and no built addon, importing the engine fails with a message saying to run `npm run build:rust`; it never falls back to TypeScript silently. Files that import an overridden module must use its package path (`wego-engine/server/area-of-interest`, not a relative path) for the condition to apply.
+
+Limits of the native engine:
+
+- macOS and Linux only, plain TCP only (no TLS on the Node server; terminate TLS in a proxy).
+- When incoming messages keep the JavaScript thread busy for more than 5 ms in one event-loop turn, the rest are delivered one per turn, connections taking turns, so timers, database replies and other players are not held up. A connection with 32 undelivered messages is not read until JavaScript catches up.
+- Battle randomness stays in TypeScript: one roll costs less than a call into Rust.
+- Cells passed to the native grid functions must be integers.
+- The native hub reads `entry.connection` when an entry is passed to it, and caches each entry's `playerLeft` message, so an entry's account id must not change. Hooks must not call back into the hub.
+- `entry.transport` is undefined and the hub keeps the missed-batch marker on the I/O thread instead of in `entry.missedRouteBatch`.
+- `server.close()` does not wait for WebSocket connections, because they no longer belong to the HTTP server; close them first (the host's `closeConnections` does).
+- gzipped route batches decode to the same rows, but the compressed bytes can differ from Node's zlib.
+
 ## Layout
 
 | Path | Contents |
@@ -147,6 +180,7 @@ Use `formatBroadcast(source)` from `wego-engine/server/replay-feed` to get the s
 | `world/` | Grid functions, route planner, dynamic blocks, the chat message type |
 | `runtime.ts` | Clock, randomness, ids and timers, in real and agent mode |
 | `player-error.ts` | The error type whose message is shown to the player |
+| `native/`, `rust/` | The optional Rust engine and its TypeScript bindings |
 | `examples/duel/` | The sample game |
 | `tests/` | End-to-end tests against the sample |
 
