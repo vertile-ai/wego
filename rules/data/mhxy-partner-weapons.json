@@ -1,0 +1,85 @@
+{
+  "slots": {
+    "1": [
+      "sword",
+      "fan"
+    ],
+    "2": [
+      "dao",
+      "sword"
+    ],
+    "3": [
+      "rings",
+      "sword"
+    ],
+    "4": [
+      "whip",
+      "sword"
+    ],
+    "5": [
+      "dao",
+      "axe"
+    ],
+    "6": [
+      "hammer",
+      "axe"
+    ],
+    "7": [
+      "whip",
+      "claw"
+    ],
+    "8": [
+      "staff",
+      "claw"
+    ],
+    "9": [
+      "hammer",
+      "spear"
+    ],
+    "10": [
+      "spear",
+      "fan"
+    ],
+    "11": [
+      "rings",
+      "ribbon"
+    ],
+    "12": [
+      "staff",
+      "ribbon"
+    ],
+    "201": [
+      "sword",
+      "sword"
+    ],
+    "203": [
+      "staff",
+      "orb"
+    ],
+    "205": [
+      "orb",
+      "bow"
+    ],
+    "207": [
+      "claw",
+      "umbrella"
+    ],
+    "208": [
+      "staff",
+      "claw",
+      "axe"
+    ],
+    "209": [
+      "staff",
+      "bow"
+    ],
+    "211": [
+      "ribbon",
+      null
+    ],
+    "212": [
+      "staff",
+      "staff"
+    ]
+  }
+}

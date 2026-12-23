@@ -1,0 +1,1185 @@
+# Hero dungeon config
+
+# Tier range
+firstStageTier: 48
+stageCount: 10
+bossSeatIds:
+  - judge
+  - king
+  - ledger
+  - commander
+  - warden
+  - monk
+  - swordsman
+
+# AI policy parameters
+policyParams:
+  commanderInactiveStage: 9  # The commander does not act on stage 9
+  controllerInactiveStage: 10  # The controller does not act on stage 10
+  controllerInactivePhase: 1
+  underworldPoisonModulo: 2  # Round modulo for underworld units
+  underworldPoisonPhase: 1  # Underworld units poison when round % modulo === phase
+  king:
+    hpThreshold: 0.6  # Above this HP ratio use the group sweep, otherwise the single-target burst
+  healer:
+    healThreshold: 0.7  # Heal first when a teammate's HP is below this ratio
+  controller:
+    randomAbilities:  # Skills the controller uses at random
+      - dungeon_erosion
+      - dungeon_fate_storm
+      - dungeon_book_swipe
+
+# Ability definitions
+abilities:
+  dungeon_soul_strike:
+    id: dungeon_soul_strike
+    label: 魂刃
+    tags: [physical]
+    mpCost: 0
+    targetSide: enemy
+    maximumTargets: 1
+    effect:
+      kind: damage
+      damageKind: physical
+      basePower: 160
+  
+  dungeon_soul_spell:
+    id: dungeon_soul_spell
+    label: 魂火
+    tags: [spell]
+    mpCost: 0
+    targetSide: enemy
+    maximumTargets: 3
+    effect:
+      kind: damage
+      damageKind: magic
+      basePower: 160
+  
+  dungeon_soul_sweep:
+    id: dungeon_soul_sweep
+    label: 卷潮
+    tags: [physical]
+    mpCost: 0
+    targetSide: enemy
+    maximumTargets: 3
+    effect:
+      kind: damage
+      damageKind: physical
+      basePower: 170
+  
+  dungeon_king_burst:
+    id: dungeon_king_burst
+    label: 裂潮
+    tags: [physical]
+    mpCost: 0
+    targetSide: enemy
+    maximumTargets: 1
+    effect:
+      kind: damage
+      damageKind: physical
+      basePower: 310
+  
+  dungeon_pet_breaker:
+    id: dungeon_pet_breaker
+    label: 破甲猎兽
+    tags: [physical]
+    mpCost: 0
+    targetSide: enemy
+    maximumTargets: 1
+    effect:
+      kind: damage
+      damageKind: physical
+      basePower: 270
+  
+  dungeon_sword_double:
+    id: dungeon_sword_double
+    label: 破血斩
+    tags: [physical]
+    mpCost: 0
+    targetSide: enemy
+    maximumTargets: 1
+    effect:
+      kind: multiDamage
+      accuracyCheck: per-hit
+      damageKind: physical
+      basePower: 180
+      hits: 2
+  
+  dungeon_flower_rain:
+    id: dungeon_flower_rain
+    label: 飞花
+    tags: [physical]
+    mpCost: 0
+    targetSide: enemy
+    maximumTargets: 1
+    effect:
+      kind: damage
+      damageKind: physical
+      basePower: 150
+  
+  dungeon_fate_storm:
+    id: dungeon_fate_storm
+    label: 断缘洪流
+    tags: [spell]
+    mpCost: 0
+    targetSide: enemy
+    maximumTargets: 13
+    effect:
+      kind: damage
+      damageKind: magic
+      basePower: 310
+  
+  dungeon_book_swipe:
+    id: dungeon_book_swipe
+    label: 契书横扫
+    tags: [physical]
+    mpCost: 0
+    targetSide: enemy
+    maximumTargets: 5
+    effect:
+      kind: damage
+      damageKind: physical
+      basePower: 270
+  
+  dungeon_erosion:
+    id: dungeon_erosion
+    label: 冥蚀
+    tags: [spell]
+    mpCost: 0
+    targetSide: enemy
+    maximumTargets: 3
+    effect:
+      kind: sequence
+      effects:
+        - kind: status
+          statusId: reviveBlocked
+          remainingRounds: 3
+        - kind: damage
+          damageKind: magic
+          basePower: 220
+        - kind: status
+          statusId: poison
+          remainingRounds: 3
+          amount: 180
+  
+  dungeon_scripted_defeat:
+    id: dungeon_scripted_defeat
+    label: 契书镇魂
+    tags: [spell]
+    mpCost: 0
+    targetSide: enemy
+    maximumTargets: 5
+    effect:
+      kind: damage
+      damageKind: magic
+      basePower: 1000000000
+  
+  dungeon_mend:
+    id: dungeon_mend
+    label: 魂泉
+    tags: [support]
+    mpCost: 0
+    targetSide: ally
+    maximumTargets: 1
+    effect:
+      kind: heal
+      amount: 700
+  
+  dungeon_party_mend:
+    id: dungeon_party_mend
+    label: 四方回春
+    tags: [support]
+    mpCost: 0
+    targetSide: ally
+    maximumTargets: 13
+    targetSelection: selected-plus-lowest-hp-ratio
+    effect:
+      kind: heal
+      amount: 550
+  
+  dungeon_magic_charge:
+    id: dungeon_magic_charge
+    label: 蓄火
+    tags: [support]
+    mpCost: 0
+    targetSide: ally
+    maximumTargets: 1
+    effect:
+      kind: status
+      statusId: attackUp
+      attackScope: magic
+      amount: 200
+      remainingRounds: 99
+  
+  dungeon_seal:
+    id: dungeon_seal
+    label: 锁魂
+    tags: [control]
+    mpCost: 0
+    targetSide: enemy
+    maximumTargets: 1
+    effect:
+      kind: status
+      statusId: sealed
+      restriction: physicalAndSpell
+      remainingRounds: 2
+      chanceBps: 5000
+  
+  dungeon_poison:
+    id: dungeon_poison
+    label: 魂毒
+    tags: [spell]
+    mpCost: 0
+    targetSide: enemy
+    maximumTargets: 2
+    effect:
+      kind: status
+      statusId: poison
+      remainingRounds: 3
+      amount: 120
+  
+  dungeon_cleanse:
+    id: dungeon_cleanse
+    label: 净魂
+    tags: [support]
+    mpCost: 0
+    targetSide: ally
+    maximumTargets: 1
+    effect:
+      kind: cleanse
+      mode: negative
+      maximumStatuses: 99
+
+# Stage definitions
+stages:
+  - stage: 1
+    id: threshold-wardens
+    name: 幽门双使
+    referenceName: 黑白无常
+    penQuota: 2
+    penHpScale: 0.08
+    waves:
+      - - id: warden
+          name: 守门冥使
+          referenceName: 黑无常或白无常（地府）
+          policy: underworld
+          role: physical
+          bands:
+            maxHp: 2
+          certainty: reference-role-project-seat
+        - id: rewrite-pen
+          name: 改命灵笔
+          referenceName: 判官笔
+          policy: inert
+          role: physical
+          fragileHpScale: 0.08
+          bands:
+            speed: 1
+          certainty: reference-role-project-seat
+        - id: bull-1
+          name: 蛮牛魂1
+          referenceName: 牛妖
+          policy: basic-physical
+          role: physical
+          rewrite: escape
+          certainty: reference-role-project-seat
+        - id: bull-2
+          name: 蛮牛魂2
+          referenceName: 牛妖
+          policy: basic-physical
+          role: physical
+          rewrite: escape
+          certainty: reference-role-project-seat
+        - id: bull-3
+          name: 蛮牛魂3
+          referenceName: 牛妖
+          policy: basic-physical
+          role: physical
+          certainty: reference-role-project-seat
+        - id: skeleton-1
+          name: 冥骨魂1
+          referenceName: 骷髅怪（地府）
+          policy: underworld
+          role: physical
+          certainty: reference-role-project-seat
+        - id: skeleton-2
+          name: 冥骨魂2
+          referenceName: 骷髅怪（地府）
+          policy: underworld
+          role: physical
+          certainty: reference-role-project-seat
+        - id: skeleton-3
+          name: 冥骨魂3
+          referenceName: 骷髅怪（地府）
+          policy: underworld
+          role: physical
+          certainty: reference-role-project-seat
+        - id: monk-1
+          name: 回春僧魂一
+          referenceName: 僧人魂魄（化生寺）
+          policy: healer
+          role: support
+          certainty: reference-role-project-seat
+        - id: monk-2
+          name: 回春僧魂二
+          referenceName: 僧人魂魄（化生寺）
+          policy: healer
+          role: support
+          certainty: reference-role-project-seat
+
+  - stage: 2
+    id: fragile-soul-script
+    name: 九魂易命
+    referenceName: 第一场孤魂野鬼
+    penQuota: 9
+    penHpScale: 0.012
+    waves:
+      - - id: rewrite-pen
+          name: 改命灵笔
+          referenceName: 判官笔
+          policy: inert
+          role: physical
+          fragileHpScale: 0.012
+          bands:
+            speed: 1
+          certainty: reference-role-project-seat
+        - id: flame-1
+          name: 焰魔魂1
+          referenceName: 炎魔神
+          policy: charged-spell
+          role: spell
+          rewrite: escape
+          certainty: reference-role-project-seat
+        - id: flame-2
+          name: 焰魔魂2
+          referenceName: 炎魔神
+          policy: charged-spell
+          role: spell
+          rewrite: escape
+          certainty: reference-role-project-seat
+        - id: bull-1
+          name: 蛮牛魂1
+          referenceName: 牛妖
+          policy: basic-physical
+          role: physical
+          rewrite: escape
+          certainty: reference-role-project-seat
+        - id: bull-2
+          name: 蛮牛魂2
+          referenceName: 牛妖
+          policy: basic-physical
+          role: physical
+          rewrite: escape
+          certainty: reference-role-project-seat
+        - id: bull-3
+          name: 蛮牛魂3
+          referenceName: 牛妖
+          policy: basic-physical
+          role: physical
+          rewrite: escape
+          certainty: reference-role-project-seat
+        - id: skeleton-1
+          name: 冥骨魂1
+          referenceName: 骷髅怪（地府）
+          policy: underworld
+          role: physical
+          rewrite: escape
+          certainty: reference-role-project-seat
+        - id: skeleton-2
+          name: 冥骨魂2
+          referenceName: 骷髅怪（地府）
+          policy: underworld
+          role: physical
+          rewrite: escape
+          certainty: reference-role-project-seat
+        - id: beast-1
+          name: 伏兽魂一
+          referenceName: 兽魂
+          policy: basic-physical
+          role: physical
+          rewrite: escape
+          certainty: project-role-project-seat
+        - id: beast-2
+          name: 伏兽魂二
+          referenceName: 兽魂
+          policy: basic-physical
+          role: physical
+          rewrite: escape
+          certainty: project-role-project-seat
+
+  - stage: 3
+    id: last-soul-script
+    name: 残魂断命
+    referenceName: 第二场孤魂野鬼
+    penQuota: 1
+    penHpScale: 0.08
+    waves:
+      - - id: rewrite-pen
+          name: 改命灵笔
+          referenceName: 判官笔
+          policy: inert
+          role: physical
+          fragileHpScale: 0.08
+          bands:
+            speed: 1
+          certainty: reference-role-project-seat
+        - id: vampire-1
+          name: 猎魂獠1
+          referenceName: 变异吸血鬼
+          policy: pet-breaker
+          role: physical
+          rewrite: escape
+          bands:
+            speed: slow
+          certainty: reference-role-project-seat
+        - id: vampire-2
+          name: 猎魂獠2
+          referenceName: 变异吸血鬼
+          policy: pet-breaker
+          role: physical
+          bands:
+            speed: slow
+          certainty: reference-role-project-seat
+        - id: vampire-3
+          name: 猎魂獠3
+          referenceName: 变异吸血鬼
+          policy: pet-breaker
+          role: physical
+          bands:
+            speed: slow
+          certainty: reference-role-project-seat
+        - id: bull-1
+          name: 蛮牛魂1
+          referenceName: 牛妖
+          policy: basic-physical
+          role: physical
+          certainty: reference-role-project-seat
+        - id: bull-2
+          name: 蛮牛魂2
+          referenceName: 牛妖
+          policy: basic-physical
+          role: physical
+          certainty: reference-role-project-seat
+        - id: skeleton-1
+          name: 冥骨魂1
+          referenceName: 骷髅怪（地府）
+          policy: underworld
+          role: physical
+          certainty: reference-role-project-seat
+        - id: skeleton-2
+          name: 冥骨魂2
+          referenceName: 骷髅怪（地府）
+          policy: underworld
+          role: physical
+          certainty: reference-role-project-seat
+        - id: flame-1
+          name: 焰魔魂1
+          referenceName: 炎魔神
+          policy: charged-spell
+          role: spell
+          certainty: reference-role-project-seat
+        - id: flame-2
+          name: 焰魔魂2
+          referenceName: 炎魔神
+          policy: charged-spell
+          role: spell
+          certainty: reference-role-project-seat
+
+  - stage: 4
+    id: monastic-soul
+    name: 僧魂迷阵
+    referenceName: 僧人魂魄
+    penQuota: 1
+    penHpScale: 0.8
+    waves:
+      - - id: monk
+          name: 迷途僧魂
+          referenceName: 僧人魂魄
+          policy: healer
+          role: support
+          bands:
+            maxHp: 2
+          certainty: reference-role-project-seat
+        - id: rewrite-pen
+          name: 改命灵笔
+          referenceName: 判官笔
+          policy: inert
+          role: physical
+          fragileHpScale: 0.8
+          bands:
+            speed: 1
+          certainty: reference-role-project-seat
+        - id: bandit-1
+          name: 劫魂1
+          referenceName: 土匪魂魄
+          policy: basic-physical
+          role: physical
+          fragileHpScale: 0.12
+          bandit: true
+          rewrite: escape
+          certainty: reference-role-project-seat
+        - id: bandit-2
+          name: 劫魂2
+          referenceName: 土匪魂魄
+          policy: basic-physical
+          role: physical
+          fragileHpScale: 0.12
+          bandit: true
+          rewrite: escape
+          certainty: reference-role-project-seat
+        - id: bandit-3
+          name: 劫魂3
+          referenceName: 土匪魂魄
+          policy: basic-physical
+          role: physical
+          fragileHpScale: 0.12
+          bandit: true
+          rewrite: escape
+          certainty: reference-role-project-seat
+        - id: soldier-1
+          name: 刀兵魂1
+          referenceName: 刀兵
+          policy: basic-physical
+          role: physical
+          certainty: reference-role-project-seat
+        - id: soldier-2
+          name: 刀兵魂2
+          referenceName: 刀兵
+          policy: basic-physical
+          role: physical
+          certainty: reference-role-project-seat
+        - id: vampire-1
+          name: 猎魂獠1
+          referenceName: 变异吸血鬼
+          policy: pet-breaker
+          role: physical
+          bands:
+            speed: slow
+          certainty: reference-role-project-seat
+        - id: skeleton-1
+          name: 冥骨魂1
+          referenceName: 骷髅怪（地府）
+          policy: underworld
+          role: physical
+          certainty: reference-role-project-seat
+        - id: skeleton-2
+          name: 冥骨魂2
+          referenceName: 骷髅怪（地府）
+          policy: underworld
+          role: physical
+          certainty: reference-role-project-seat
+
+  - stage: 5
+    id: sword-soul
+    name: 剑魂破阵
+    referenceName: 剑客魂魄
+    penQuota: 1
+    penHpScale: 0.8
+    waves:
+      - - id: swordsman
+          name: 断刃剑魂
+          referenceName: 剑客魂魄
+          policy: swordsman
+          role: physical
+          bands:
+            maxHp: 2
+          certainty: reference-role-project-seat
+        - id: rewrite-pen
+          name: 改命灵笔
+          referenceName: 判官笔
+          policy: inert
+          role: physical
+          fragileHpScale: 0.8
+          bands:
+            speed: 1
+          certainty: reference-role-project-seat
+        - id: bandit-1
+          name: 劫魂1
+          referenceName: 土匪魂魄
+          policy: basic-physical
+          role: physical
+          fragileHpScale: 0.12
+          bandit: true
+          rewrite: escape
+          certainty: reference-role-project-seat
+        - id: bandit-2
+          name: 劫魂2
+          referenceName: 土匪魂魄
+          policy: basic-physical
+          role: physical
+          fragileHpScale: 0.12
+          bandit: true
+          rewrite: escape
+          certainty: reference-role-project-seat
+        - id: bandit-3
+          name: 劫魂3
+          referenceName: 土匪魂魄
+          policy: basic-physical
+          role: physical
+          fragileHpScale: 0.12
+          bandit: true
+          rewrite: escape
+          certainty: reference-role-project-seat
+        - id: soldier-1
+          name: 刀兵魂1
+          referenceName: 刀兵
+          policy: basic-physical
+          role: physical
+          certainty: reference-role-project-seat
+        - id: soldier-2
+          name: 刀兵魂2
+          referenceName: 刀兵
+          policy: basic-physical
+          role: physical
+          certainty: reference-role-project-seat
+        - id: vampire-1
+          name: 猎魂獠1
+          referenceName: 变异吸血鬼
+          policy: pet-breaker
+          role: physical
+          bands:
+            speed: slow
+          certainty: reference-role-project-seat
+        - id: skeleton-1
+          name: 冥骨魂1
+          referenceName: 骷髅怪（地府）
+          policy: underworld
+          role: physical
+          certainty: reference-role-project-seat
+        - id: skeleton-2
+          name: 冥骨魂2
+          referenceName: 骷髅怪（地府）
+          policy: underworld
+          role: physical
+          certainty: reference-role-project-seat
+
+  - stage: 6
+    id: soul-magistrate
+    name: 判魂官
+    referenceName: 崔判官
+    penQuota: 4
+    penHpScale: 0.08
+    exposureDamageBps: 2000
+    waves:
+      - - id: judge
+          name: 判魂官
+          referenceName: 崔判官
+          policy: spell
+          role: spell
+          bands:
+            maxHp: 1
+          certainty: reference-role-project-seat
+        - id: scribe
+          name: 星咒方士
+          referenceName: 方士
+          policy: spell
+          role: spell
+          rewrite: convert-caster
+          certainty: reference-role-project-seat
+        - id: flame-priest
+          name: 祈火巫祝
+          referenceName: 祝融或巫祝
+          policy: spell
+          role: spell
+          rewrite: convert-blessing
+          certainty: reference-role-project-seat
+        - id: monk-1
+          name: 离尘僧魂一
+          referenceName: 僧人魂魄
+          policy: healer
+          role: support
+          rewrite: escape
+          certainty: reference-role-project-seat
+        - id: monk-2
+          name: 离尘僧魂二
+          referenceName: 僧人魂魄
+          policy: healer
+          role: support
+          rewrite: escape
+          certainty: reference-role-project-seat
+        - id: specter-1
+          name: 游魂1
+          referenceName: 孤魂野鬼
+          policy: physical
+          role: physical
+          certainty: project-role-project-seat
+        - id: specter-2
+          name: 游魂2
+          referenceName: 孤魂野鬼
+          policy: spell
+          role: spell
+          certainty: project-role-project-seat
+        - id: specter-3
+          name: 游魂3
+          referenceName: 孤魂野鬼
+          policy: physical
+          role: physical
+          certainty: project-role-project-seat
+        - id: specter-4
+          name: 游魂4
+          referenceName: 孤魂野鬼
+          policy: spell
+          role: spell
+          certainty: project-role-project-seat
+
+  - stage: 7
+    id: ten-soul-court
+    name: 十魂冥庭
+    referenceName: 十殿阎罗
+    penQuota: 0
+    penHpScale: 0
+    waves:
+      - - id: king
+          name: 冥庭统领
+          referenceName: 十殿阎罗主怪
+          policy: king
+          role: physical
+          ghost: true
+          bands:
+            maxHp: 1
+          certainty: reference-role-project-seat
+        - id: court-1
+          name: 冥庭守卫1
+          referenceName: 十殿阎罗鬼魂系小怪
+          policy: physical
+          role: physical
+          ghost: true
+          certainty: project-role-project-seat
+        - id: court-2
+          name: 冥庭守卫2
+          referenceName: 十殿阎罗鬼魂系小怪
+          policy: spell
+          role: spell
+          ghost: true
+          certainty: project-role-project-seat
+        - id: court-3
+          name: 冥庭守卫3
+          referenceName: 十殿阎罗鬼魂系小怪
+          policy: seal
+          role: control
+          ghost: true
+          certainty: project-role-project-seat
+        - id: court-4
+          name: 冥庭守卫4
+          referenceName: 十殿阎罗鬼魂系小怪
+          policy: physical
+          role: physical
+          ghost: true
+          certainty: project-role-project-seat
+        - id: court-5
+          name: 冥庭守卫5
+          referenceName: 十殿阎罗鬼魂系小怪
+          policy: spell
+          role: spell
+          ghost: true
+          certainty: project-role-project-seat
+        - id: court-6
+          name: 冥庭守卫6
+          referenceName: 十殿阎罗鬼魂系小怪
+          policy: seal
+          role: control
+          ghost: true
+          certainty: project-role-project-seat
+        - id: court-7
+          name: 冥庭守卫7
+          referenceName: 十殿阎罗鬼魂系小怪
+          policy: physical
+          role: physical
+          ghost: true
+          certainty: project-role-project-seat
+        - id: court-8
+          name: 冥庭守卫8
+          referenceName: 十殿阎罗鬼魂系小怪
+          policy: spell
+          role: spell
+          ghost: true
+          certainty: project-role-project-seat
+        - id: court-9
+          name: 冥庭守卫9
+          referenceName: 十殿阎罗鬼魂系小怪
+          policy: seal
+          role: control
+          ghost: true
+          certainty: project-role-project-seat
+
+  - stage: 8
+    id: tainted-soul-court
+    name: 浊魂冥庭
+    referenceName: 浊念十殿阎罗
+    penQuota: 0
+    penHpScale: 0
+    waves:
+      - - id: king
+          name: 浊魂统领
+          referenceName: 十殿阎罗主怪
+          policy: king
+          role: physical
+          ghost: true
+          bands:
+            maxHp: 1
+          certainty: reference-role-project-seat
+        - id: lock-1
+          name: 幽锁一
+          referenceName: 幽灵（女儿村）
+          policy: output-lock
+          role: control
+          ghost: true
+          bands:
+            speed: 1
+          certainty: reference-role-project-seat
+        - id: lock-2
+          name: 幽锁二
+          referenceName: 幽灵（女儿村）
+          policy: output-lock
+          role: control
+          ghost: true
+          bands:
+            speed: 1
+          certainty: reference-role-project-seat
+        - id: hunter-1
+          name: 猎兽魂1
+          referenceName: 变异吸血鬼
+          policy: pet-breaker
+          role: physical
+          ghost: true
+          bands:
+            speed: slow
+          certainty: reference-role-project-seat
+        - id: hunter-2
+          name: 猎兽魂2
+          referenceName: 变异吸血鬼
+          policy: pet-breaker
+          role: physical
+          ghost: true
+          bands:
+            speed: slow
+          certainty: reference-role-project-seat
+        - id: hunter-3
+          name: 猎兽魂3
+          referenceName: 变异吸血鬼
+          policy: pet-breaker
+          role: physical
+          ghost: true
+          bands:
+            speed: slow
+          certainty: reference-role-project-seat
+        - id: fire-1
+          name: 焰魄一
+          referenceName: 炎魔神
+          policy: charged-spell
+          role: spell
+          ghost: true
+          certainty: reference-role-project-seat
+        - id: fire-2
+          name: 焰魄二
+          referenceName: 炎魔神
+          policy: charged-spell
+          role: spell
+          ghost: true
+          certainty: reference-role-project-seat
+        - id: specter-1
+          name: 游魂1
+          referenceName: 孤魂野鬼
+          policy: physical
+          role: physical
+          ghost: true
+          certainty: project-role-project-seat
+        - id: specter-2
+          name: 游魂2
+          referenceName: 孤魂野鬼
+          policy: spell
+          role: spell
+          ghost: true
+          certainty: project-role-project-seat
+
+  - stage: 9
+    id: restless-legion
+    name: 亡魂大军
+    referenceName: 亡灵大军
+    penQuota: 1
+    penHpScale: 0.08
+    controller: commander
+    waves:
+      - - id: commander
+          name: 亡魂军令
+          referenceName: 亡灵大军主怪
+          policy: controller
+          role: control
+          bands:
+            maxHp: 1
+          certainty: reference-role-project-seat
+        - id: rewrite-pen
+          name: 改命灵笔
+          referenceName: 判官笔
+          policy: inert
+          role: physical
+          fragileHpScale: 0.08
+          bands:
+            speed: 1
+          certainty: reference-role-project-seat
+        - id: healer
+          name: 回春魂医1
+          referenceName: 药师魂魄
+          policy: healer
+          role: support
+          rewrite: convert-healer
+          bands:
+            speed: 1
+          certainty: reference-role-project-seat
+        - id: guard-1
+          name: 军魂1
+          referenceName: 亡灵大军小怪
+          policy: physical
+          role: physical
+          certainty: project-role-project-seat
+        - id: guard-2
+          name: 军魂2
+          referenceName: 亡灵大军小怪
+          policy: spell
+          role: spell
+          certainty: project-role-project-seat
+        - id: guard-3
+          name: 军魂3
+          referenceName: 亡灵大军小怪
+          policy: physical
+          role: physical
+          certainty: project-role-project-seat
+        - id: guard-4
+          name: 军魂4
+          referenceName: 亡灵大军小怪
+          policy: spell
+          role: spell
+          certainty: project-role-project-seat
+        - id: guard-5
+          name: 军魂5
+          referenceName: 亡灵大军小怪
+          policy: physical
+          role: physical
+          certainty: project-role-project-seat
+        - id: guard-6
+          name: 军魂6
+          referenceName: 亡灵大军小怪
+          policy: spell
+          role: spell
+          certainty: project-role-project-seat
+        - id: guard-7
+          name: 军魂7
+          referenceName: 亡灵大军小怪
+          policy: physical
+          role: physical
+          certainty: project-role-project-seat
+      - - id: commander
+          name: 亡魂军令
+          referenceName: 亡灵大军主怪
+          policy: controller
+          role: control
+          bands:
+            maxHp: 1
+          certainty: reference-role-project-seat
+        - id: rewrite-pen
+          name: 改命灵笔
+          referenceName: 判官笔
+          policy: inert
+          role: physical
+          fragileHpScale: 0.08
+          bands:
+            speed: 1
+          certainty: reference-role-project-seat
+        - id: healer
+          name: 回春魂医2
+          referenceName: 药师魂魄
+          policy: healer
+          role: support
+          rewrite: convert-healer
+          bands:
+            speed: 1
+          certainty: reference-role-project-seat
+        - id: guard-1
+          name: 军魂1
+          referenceName: 亡灵大军小怪
+          policy: physical
+          role: physical
+          certainty: project-role-project-seat
+        - id: guard-2
+          name: 军魂2
+          referenceName: 亡灵大军小怪
+          policy: spell
+          role: spell
+          certainty: project-role-project-seat
+        - id: guard-3
+          name: 军魂3
+          referenceName: 亡灵大军小怪
+          policy: physical
+          role: physical
+          certainty: project-role-project-seat
+        - id: guard-4
+          name: 军魂4
+          referenceName: 亡灵大军小怪
+          policy: spell
+          role: spell
+          certainty: project-role-project-seat
+        - id: guard-5
+          name: 军魂5
+          referenceName: 亡灵大军小怪
+          policy: physical
+          role: physical
+          certainty: project-role-project-seat
+        - id: guard-6
+          name: 军魂6
+          referenceName: 亡灵大军小怪
+          policy: spell
+          role: spell
+          certainty: project-role-project-seat
+        - id: guard-7
+          name: 军魂7
+          referenceName: 亡灵大军小怪
+          policy: physical
+          role: physical
+          certainty: project-role-project-seat
+      - - id: commander
+          name: 亡魂军令
+          referenceName: 亡灵大军主怪
+          policy: controller
+          role: control
+          bands:
+            maxHp: 1
+          certainty: reference-role-project-seat
+        - id: guard-1
+          name: 脆弱军魂1
+          referenceName: 亡灵大军第三波鬼魂小怪
+          policy: physical
+          role: physical
+          ghost: true
+          certainty: project-role-project-seat
+        - id: guard-2
+          name: 脆弱军魂2
+          referenceName: 亡灵大军第三波鬼魂小怪
+          policy: spell
+          role: spell
+          ghost: true
+          certainty: project-role-project-seat
+        - id: guard-3
+          name: 脆弱军魂3
+          referenceName: 亡灵大军第三波鬼魂小怪
+          policy: physical
+          role: physical
+          ghost: true
+          certainty: project-role-project-seat
+        - id: guard-4
+          name: 脆弱军魂4
+          referenceName: 亡灵大军第三波鬼魂小怪
+          policy: spell
+          role: spell
+          ghost: true
+          certainty: project-role-project-seat
+        - id: guard-5
+          name: 脆弱军魂5
+          referenceName: 亡灵大军第三波鬼魂小怪
+          policy: physical
+          role: physical
+          ghost: true
+          certainty: project-role-project-seat
+        - id: guard-6
+          name: 脆弱军魂6
+          referenceName: 亡灵大军第三波鬼魂小怪
+          policy: spell
+          role: spell
+          ghost: true
+          certainty: project-role-project-seat
+        - id: guard-7
+          name: 脆弱军魂7
+          referenceName: 亡灵大军第三波鬼魂小怪
+          policy: physical
+          role: physical
+          ghost: true
+          certainty: project-role-project-seat
+        - id: guard-8
+          name: 脆弱军魂8
+          referenceName: 亡灵大军第三波鬼魂小怪
+          policy: spell
+          role: spell
+          ghost: true
+          certainty: project-role-project-seat
+        - id: guard-9
+          name: 脆弱军魂9
+          referenceName: 亡灵大军第三波鬼魂小怪
+          policy: physical
+          role: physical
+          ghost: true
+          certainty: project-role-project-seat
+
+  - stage: 10
+    id: animated-soul-ledger
+    name: 活化魂契
+    referenceName: 活化生死簿
+    penQuota: 1
+    penHpScale: 0.08
+    exposureDamageBps: 2000
+    controller: ledger
+    waves:
+      - - id: ledger
+          name: 活化魂契
+          referenceName: 活化生死簿
+          policy: controller
+          role: control
+          bands:
+            maxHp: 1
+          certainty: reference-role-project-seat
+        - id: guard-1
+          name: 契书守卫1
+          referenceName: 生死簿小怪
+          policy: healer
+          role: support
+          ghost: true
+          rewrite: escape
+          certainty: project-role-project-seat
+        - id: guard-2
+          name: 契书守卫2
+          referenceName: 生死簿小怪
+          policy: seal
+          role: control
+          ghost: true
+          rewrite: escape
+          certainty: project-role-project-seat
+        - id: guard-3
+          name: 契书守卫3
+          referenceName: 生死簿小怪
+          policy: physical
+          role: physical
+          ghost: true
+          certainty: project-role-project-seat
+        - id: guard-4
+          name: 契书守卫4
+          referenceName: 生死簿小怪
+          policy: spell
+          role: spell
+          ghost: true
+          certainty: project-role-project-seat
+        - id: guard-5
+          name: 契书守卫5
+          referenceName: 生死簿小怪
+          policy: healer
+          role: support
+          ghost: true
+          certainty: project-role-project-seat
+        - id: guard-6
+          name: 契书守卫6
+          referenceName: 生死簿小怪
+          policy: seal
+          role: control
+          ghost: true
+          certainty: project-role-project-seat
+        - id: guard-7
+          name: 契书守卫7
+          referenceName: 生死簿小怪
+          policy: physical
+          role: physical
+          ghost: true
+          certainty: project-role-project-seat
+        - id: guard-8
+          name: 契书守卫8
+          referenceName: 生死簿小怪
+          policy: spell
+          role: spell
+          ghost: true
+          certainty: project-role-project-seat

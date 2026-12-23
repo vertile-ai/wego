@@ -2,7 +2,7 @@
   "name": "wego-engine",
   "version": "0.1.0",
   "private": true,
-  "description": "Turn-based multiplayer game-server engine (WebSocket + Postgres) with a small sample game.",
+  "description": "Turn-based multiplayer game-server engine (WebSocket + Postgres) with a complete set of combat and progression rules.",
   "license": "MIT",
   "type": "module",
   "exports": {
@@ -25,6 +25,7 @@
     "./server/*": "./server/*.ts",
     "./battle/*": "./battle/*.ts",
     "./world/*": "./world/*.ts",
+    "./rules/*.json": "./rules/*.json",
     "./rules/*": "./rules/*.ts",
     "./runtime": "./runtime.ts",
     "./player-error": "./player-error.ts"
@@ -41,7 +42,8 @@
   },
   "dependencies": {
     "pg": "^8.23.0",
-    "ws": "^8.21.3"
+    "ws": "^8.21.3",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

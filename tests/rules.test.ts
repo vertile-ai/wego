@@ -1,5 +1,9 @@
 import { expect, test } from "vitest";
+import { createBattleRandom } from "wego-engine/battle/battle-random";
 import { createSeededUint32Source } from "wego-engine/battle/probability";
+import { determineBattleOutcome, resolveRound } from "wego-engine/rules/resolve-round";
+import { tacticalOrders } from "wego-engine/rules/round-sim";
+import { createFiveVFiveScenario } from "wego-engine/rules/scenario";
 import { breedSummons, calculateSummonBreedingPreview, type SummonBreedingParent } from "wego-engine/rules/summon-breeding";
 import { summonGrowthTiers } from "wego-engine/rules/summon-growth";
 import { feedSummonYuanxiao, washSummon } from "wego-engine/rules/summon-progression";
@@ -41,4 +45,22 @@ test("washing keeps innate skills and picks a tier; feeding stops at its cap", (
   expect(growthTiers).toContain(washed.growth);
   expect(feedSummonYuanxiao({ aptitude: "attack", currentAptitude: 1549, usedCount: 0 }, source).nextAptitude).toBe(1550);
   expect(() => feedSummonYuanxiao({ aptitude: "attack", currentAptitude: 1550, usedCount: 0 }, source)).toThrow();
+});
+
+test("a five-on-five battle plays to its end, and the same seed gives the same events", () => {
+  const play = (seed: string) => {
+    let state = createFiveVFiveScenario("balanced", "pve").initialState;
+    const events = [];
+    while (!determineBattleOutcome(state) && state.round <= 60) {
+      const orders = [...tacticalOrders(state, "ours"), ...tacticalOrders(state, "enemy")];
+      const result = resolveRound(state, orders, { random: createBattleRandom(`${seed}:${state.round}`) });
+      events.push(...result.events);
+      state = result.nextState;
+    }
+    return { events, outcome: determineBattleOutcome(state), rounds: state.round };
+  };
+  const first = play("readme");
+  expect(first.outcome).not.toBeNull();
+  expect(play("readme")).toEqual(first);
+  expect(play("another").events).not.toEqual(first.events);
 });

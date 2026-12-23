@@ -1,0 +1,164 @@
+# Yijie Taoxing config
+# Five heavenly star heroes + five earthly star summons
+
+tianNames:
+  - 天魁
+  - 天罡
+  - 天机
+  - 天闲
+  - 天勇
+  - 天雄
+  - 天猛
+  - 天威
+  - 天英
+  - 天贵
+  - 天富
+  - 天满
+  - 天孤
+  - 天伤
+  - 天立
+  - 天捷
+  - 天暗
+  - 天佑
+  - 天空
+  - 天速
+  - 天异
+  - 天杀
+  - 天微
+  - 天究
+  - 天退
+  - 天寿
+  - 天剑
+  - 天平
+  - 天罪
+  - 天损
+  - 天败
+  - 天牢
+  - 天慧
+  - 天暴
+  - 天哭
+  - 天巧
+
+diNames:
+  - 地魁
+  - 地煞
+  - 地勇
+  - 地杰
+  - 地雄
+  - 地威
+  - 地英
+  - 地奇
+  - 地猛
+  - 地文
+  - 地正
+  - 地阔
+  - 地阖
+  - 地强
+  - 地暗
+  - 地辅
+  - 地会
+  - 地佐
+  - 地佑
+  - 地灵
+  - 地兽
+  - 地微
+  - 地慧
+  - 地暴
+  - 地默
+  - 地猖
+  - 地狂
+  - 地飞
+  - 地走
+  - 地巧
+  - 地明
+  - 地进
+  - 地退
+  - 地满
+  - 地遂
+  - 地周
+  - 地隐
+  - 地异
+  - 地理
+  - 地俊
+  - 地乐
+  - 地捷
+  - 地速
+  - 地镇
+  - 地羁
+  - 地魔
+  - 地妖
+  - 地幽
+  - 地伏
+  - 地僻
+  - 地空
+  - 地孤
+  - 地全
+  - 地短
+  - 地角
+  - 地囚
+  - 地藏
+  - 地平
+  - 地损
+  - 地奴
+  - 地察
+  - 地恶
+  - 地丑
+  - 地数
+  - 地阴
+  - 地刑
+  - 地壮
+  - 地劣
+  - 地健
+  - 地耗
+  - 地贼
+  - 地狗
+
+petModels:
+  - CinderHound
+  - GraveSpider
+  - CarrionBat
+  - HollowWraith
+  - BoneThrall
+
+petArchetypes:
+  - role: physical
+    traits:
+      - summon.entryStrike
+    abilityIds:
+      - summon_desperate_strike
+      - summon_sword_qi_burst
+    skillIds:
+      - counterattack
+  - role: spell
+    traits:
+      - summon.entrySpell
+    abilityIds:
+      - summon_thunder_strike
+      - summon_thunder_nine_heavens
+    skillIds: []
+  - role: spell
+    traits:
+      - summon.entrySpell
+    abilityIds:
+      - summon_earth_attack
+      - summon_red_lotus_fire
+      - summon_surging_waves
+    skillIds: []
+
+# Reserve earthly star count config
+reservePerHero:
+  1: 1
+  2: 1
+  3: 2
+  4: 2
+  5: 2
+  6: 2
+  7: 2
+  8: 2
+  9: 2
+
+# Leader suffix config
+leaderSuffix:
+  default: ""
+  magic: "·魔"  # Stars 4-5
+  god: "·神"    # Stars 6+

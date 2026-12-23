@@ -1,0 +1,653 @@
+[
+  {
+    "id": "normal",
+    "label": "普通阵",
+    "type": "基本型",
+    "source": "幻唐志原件",
+    "positions": [
+      {
+        "text": "无特别效果",
+        "effect": {}
+      },
+      {
+        "text": "无特别效果",
+        "effect": {}
+      },
+      {
+        "text": "无特别效果",
+        "effect": {}
+      },
+      {
+        "text": "无特别效果",
+        "effect": {}
+      },
+      {
+        "text": "无特别效果",
+        "effect": {}
+      }
+    ],
+    "pet": {
+      "text": "无",
+      "effect": {}
+    },
+    "restrains": {
+      "wind": 500,
+      "cloud": 500,
+      "bird": 500,
+      "snake": 500,
+      "thunder": 500
+    }
+  },
+  {
+    "id": "heaven",
+    "label": "天覆阵",
+    "type": "攻击型",
+    "source": "幻唐志原件",
+    "positions": [
+      {
+        "text": "物法伤害提高14%+35；速度波动上下限-10%",
+        "effect": {
+          "physicalMagicDamageBps": 1400,
+          "physicalMagicFlatDamage": 35,
+          "speedRollShiftBps": -1000
+        }
+      },
+      {
+        "text": "物法伤害提高14%+35；速度波动上下限-10%",
+        "effect": {
+          "physicalMagicDamageBps": 1400,
+          "physicalMagicFlatDamage": 35,
+          "speedRollShiftBps": -1000
+        }
+      },
+      {
+        "text": "物法伤害提高14%+35；速度波动上下限-10%",
+        "effect": {
+          "physicalMagicDamageBps": 1400,
+          "physicalMagicFlatDamage": 35,
+          "speedRollShiftBps": -1000
+        }
+      },
+      {
+        "text": "伤害+10~20%；速度波动上下限-10%",
+        "effect": {
+          "damageDealtRangeBps": [
+            1000,
+            2000
+          ],
+          "speedRollShiftBps": -1000
+        }
+      },
+      {
+        "text": "伤害+10~20%；速度波动上下限-10%",
+        "effect": {
+          "damageDealtRangeBps": [
+            1000,
+            2000
+          ],
+          "speedRollShiftBps": -1000
+        }
+      }
+    ],
+    "pet": {
+      "text": "对敌伤害+15%；速度-10%",
+      "effect": {
+        "damageDealtBps": 1500,
+        "speedBps": -1000
+      }
+    },
+    "skill": {
+      "id": 610,
+      "name": "天翻地覆",
+      "nativeDescription": "1、令敌方全体一定回合内陷入“识破”状态（暂时失去变身效果，可用乾坤丹解除）\n2、同时为己方全体附加“天翻地覆”状态1回合（造成的伤害提高）\n3、该状态附加当回合解除目标的异常状态"
+    },
+    "restrains": {
+      "normal": 500,
+      "wind": 500,
+      "tiger": 500,
+      "earth": 1000,
+      "eagle": 500
+    }
+  },
+  {
+    "id": "earth",
+    "label": "地载阵",
+    "type": "防御型",
+    "source": "幻唐志原件",
+    "positions": [
+      {
+        "text": "受到的伤害结果减少15%~25%",
+        "effect": {
+          "damageTakenRangeBps": [
+            -2500,
+            -1500
+          ]
+        }
+      },
+      {
+        "text": "受到的伤害结果减少10%~20%",
+        "effect": {
+          "damageTakenRangeBps": [
+            -2000,
+            -1000
+          ]
+        }
+      },
+      {
+        "text": "受到的伤害结果减少10%~20%",
+        "effect": {
+          "damageTakenRangeBps": [
+            -2000,
+            -1000
+          ]
+        }
+      },
+      {
+        "text": "受暴击、狂暴伤害-25%",
+        "effect": {
+          "criticalDamageTakenReductionBps": 2500
+        }
+      },
+      {
+        "text": "受暴击、狂暴伤害-25%",
+        "effect": {
+          "criticalDamageTakenReductionBps": 2500
+        }
+      }
+    ],
+    "pet": {
+      "text": "所受伤害-10%",
+      "effect": {
+        "damageTakenBps": -1000
+      }
+    },
+    "skill": {
+      "id": 611,
+      "name": "以逸待劳",
+      "nativeDescription": "当回合对速度更快的敌人提高伤害、减少承伤，效果随速度差增加。回合中入场的宠物同样生效。"
+    },
+    "restrains": {
+      "normal": 500,
+      "cloud": 500,
+      "wind": 500,
+      "bird": 1000,
+      "thunder": 1000
+    }
+  },
+  {
+    "id": "wind",
+    "label": "风扬阵",
+    "type": "攻速型",
+    "source": "幻唐志原件",
+    "positions": [
+      {
+        "text": "物法伤害提高20%+50",
+        "effect": {
+          "physicalMagicDamageBps": 2000,
+          "physicalMagicFlatDamage": 50
+        }
+      },
+      {
+        "text": "伤害+5%~10%",
+        "effect": {
+          "damageDealtRangeBps": [
+            500,
+            1000
+          ]
+        }
+      },
+      {
+        "text": "伤害+5%~10%",
+        "effect": {
+          "damageDealtRangeBps": [
+            500,
+            1000
+          ]
+        }
+      },
+      {
+        "text": "速度波动上下限+10%",
+        "effect": {
+          "speedRollShiftBps": 1000
+        }
+      },
+      {
+        "text": "速度波动上下限+10%",
+        "effect": {
+          "speedRollShiftBps": 1000
+        }
+      }
+    ],
+    "pet": {
+      "text": "对敌伤害+10%",
+      "effect": {
+        "damageDealtBps": 1000
+      }
+    },
+    "skill": {
+      "id": 612,
+      "name": "寒风袭营",
+      "nativeDescription": "驱散敌方增益并封锁新增益1回合，乾坤丹可解。己方风魂增伤1回合。对方至多4个单位可能冰冻，可用灵心丸解除。"
+    },
+    "restrains": {
+      "tiger": 500,
+      "dragon": 500,
+      "snake": 500,
+      "cloud": 1000,
+      "eagle": 1000
+    }
+  },
+  {
+    "id": "cloud",
+    "label": "云垂阵",
+    "type": "防速型",
+    "source": "幻唐志原件",
+    "positions": [
+      {
+        "text": "受到的伤害结果减少20%~30%",
+        "effect": {
+          "damageTakenRangeBps": [
+            -3000,
+            -2000
+          ]
+        }
+      },
+      {
+        "text": "受技能治疗效果+10%",
+        "effect": {
+          "healingReceivedBps": 1000
+        }
+      },
+      {
+        "text": "受技能治疗效果+10%",
+        "effect": {
+          "healingReceivedBps": 1000
+        }
+      },
+      {
+        "text": "速度波动上下限+10%",
+        "effect": {
+          "speedRollShiftBps": 1000
+        }
+      },
+      {
+        "text": "速度波动上下限+10%",
+        "effect": {
+          "speedRollShiftBps": 1000
+        }
+      }
+    ],
+    "pet": {
+      "text": "所受伤害-10%",
+      "effect": {
+        "damageTakenBps": -1000
+      }
+    },
+    "skill": {
+      "id": 613,
+      "name": "遮天蔽日",
+      "nativeDescription": "本回合敌方首次治疗改扣一半治疗量，之后治疗无效，可用乾坤丹解除。己方获得战魂增伤1回合。"
+    },
+    "restrains": {
+      "heaven": 500,
+      "dragon": 500,
+      "snake": 500,
+      "tiger": 1000,
+      "eagle": 1000
+    }
+  },
+  {
+    "id": "dragon",
+    "label": "龙飞阵",
+    "type": "全能型",
+    "source": "幻唐志原件",
+    "positions": [
+      {
+        "text": "受暴击、狂暴伤害-20%",
+        "effect": {
+          "criticalDamageTakenReductionBps": 2000
+        }
+      },
+      {
+        "text": "受暴击、狂暴伤害-20%",
+        "effect": {
+          "criticalDamageTakenReductionBps": 2000
+        }
+      },
+      {
+        "text": "法伤波动+15~35%；受物法伤害提高10%+25",
+        "effect": {
+          "magicDamageRangeBps": [
+            1500,
+            3500
+          ],
+          "physicalMagicDamageTakenBps": 1000,
+          "physicalMagicFlatDamageTaken": 25
+        }
+      },
+      {
+        "text": "速度波动上下限+10%",
+        "effect": {
+          "speedRollShiftBps": 1000
+        }
+      },
+      {
+        "text": "物法伤害提高20%+50",
+        "effect": {
+          "physicalMagicDamageBps": 2000,
+          "physicalMagicFlatDamage": 50
+        }
+      }
+    ],
+    "pet": {
+      "text": "对敌伤害+10%",
+      "effect": {
+        "damageDealtBps": 1000
+      }
+    },
+    "skill": {
+      "id": 614,
+      "name": "潜龙勿用",
+      "nativeDescription": "己方减伤1回合，同时每个单位获得自身等级5倍的特殊护盾，持续2回合。"
+    },
+    "restrains": {
+      "normal": 500,
+      "earth": 500,
+      "tiger": 500,
+      "heaven": 1000,
+      "thunder": 1000
+    }
+  },
+  {
+    "id": "tiger",
+    "label": "虎翼阵",
+    "type": "攻防型",
+    "source": "幻唐志原件",
+    "positions": [
+      {
+        "text": "物法伤害提高22%+60",
+        "effect": {
+          "physicalMagicDamageBps": 2200,
+          "physicalMagicFlatDamage": 60
+        }
+      },
+      {
+        "text": "受暴击、狂暴伤害-25%",
+        "effect": {
+          "criticalDamageTakenReductionBps": 2500
+        }
+      },
+      {
+        "text": "受暴击、狂暴伤害-25%",
+        "effect": {
+          "criticalDamageTakenReductionBps": 2500
+        }
+      },
+      {
+        "text": "伤害+5~15%",
+        "effect": {
+          "damageDealtRangeBps": [
+            500,
+            1500
+          ]
+        }
+      },
+      {
+        "text": "伤害+5~15%",
+        "effect": {
+          "damageDealtRangeBps": [
+            500,
+            1500
+          ]
+        }
+      }
+    ],
+    "pet": {
+      "text": "所受伤害-10%",
+      "effect": {
+        "damageTakenBps": -1000
+      }
+    },
+    "skill": {
+      "id": 615,
+      "name": "猛虎添翼",
+      "nativeDescription": "1、为己方全体附加“虎翼”状态1回合（对敌人的伤害结果增加）\n2、该状态附加当回合，将当回合每次行动造成伤害值的35%一次性转化为气血为己方气血最低的目标恢复气血和伤势"
+    },
+    "restrains": {
+      "normal": 500,
+      "earth": 500,
+      "bird": 500,
+      "snake": 1000,
+      "thunder": 500
+    }
+  },
+  {
+    "id": "bird",
+    "label": "鸟翔阵",
+    "type": "速度型",
+    "source": "幻唐志原件",
+    "positions": [
+      {
+        "text": "速度波动上下限+20%",
+        "effect": {
+          "speedRollShiftBps": 2000
+        }
+      },
+      {
+        "text": "速度波动上下限+15%",
+        "effect": {
+          "speedRollShiftBps": 1500
+        }
+      },
+      {
+        "text": "速度波动上下限+15%",
+        "effect": {
+          "speedRollShiftBps": 1500
+        }
+      },
+      {
+        "text": "物法伤害提高10%+25",
+        "effect": {
+          "physicalMagicDamageBps": 1000,
+          "physicalMagicFlatDamage": 25
+        }
+      },
+      {
+        "text": "物法伤害提高10%+25",
+        "effect": {
+          "physicalMagicDamageBps": 1000,
+          "physicalMagicFlatDamage": 25
+        }
+      }
+    ],
+    "pet": {
+      "text": "速度+15%",
+      "effect": {
+        "speedBps": 1500
+      }
+    },
+    "skill": {
+      "id": 616,
+      "name": "鸷鸟翱翔",
+      "nativeDescription": "1、为己方全体附加“翱翔”状态1回合（伤害结果提高）\n2、该状态附加当回合，目标的出手速率提高为150%"
+    },
+    "restrains": {
+      "heaven": 500,
+      "cloud": 500,
+      "dragon": 500,
+      "wind": 1000,
+      "eagle": 500
+    }
+  },
+  {
+    "id": "snake",
+    "label": "蛇蟠阵",
+    "type": "法防型",
+    "source": "幻唐志原件",
+    "positions": [
+      {
+        "text": "物法躲避率+10%",
+        "effect": {
+          "physicalDodgeRateBps": 1000,
+          "magicDodgeRateBps": 1000
+        }
+      },
+      {
+        "text": "物法躲避率+10%",
+        "effect": {
+          "physicalDodgeRateBps": 1000,
+          "magicDodgeRateBps": 1000
+        }
+      },
+      {
+        "text": "物法躲避率+10%",
+        "effect": {
+          "physicalDodgeRateBps": 1000,
+          "magicDodgeRateBps": 1000
+        }
+      },
+      {
+        "text": "速度波动上下限+10%；法术躲避+10%",
+        "effect": {
+          "speedRollShiftBps": 1000,
+          "magicDodgeRateBps": 1000
+        }
+      },
+      {
+        "text": "速度波动上下限+15%；法术躲避+15%",
+        "effect": {
+          "speedRollShiftBps": 1500,
+          "magicDodgeRateBps": 1500
+        }
+      }
+    ],
+    "pet": {
+      "text": "技能躲避率+10%",
+      "effect": {
+        "skillDodgeRateBps": 1000
+      }
+    },
+    "skill": {
+      "id": 617,
+      "name": "灵蛇出洞",
+      "nativeDescription": "当回合免疫异常与第一次致命伤。第一次受伤时回复最大气血的10%及等量伤势。"
+    },
+    "restrains": {
+      "heaven": 500,
+      "earth": 500,
+      "bird": 500,
+      "dragon": 1000,
+      "thunder": 500
+    }
+  },
+  {
+    "id": "eagle",
+    "label": "鹰啸阵",
+    "type": "均衡型",
+    "source": "梦幻西游电脑版（阵技为本项目设计）",
+    "positions": [
+      {
+        "text": "受到的物理伤害-5%",
+        "effect": {
+          "physicalDamageTakenBps": -500
+        }
+      },
+      {
+        "text": "速度+15%",
+        "effect": {
+          "speedBps": 1500
+        }
+      },
+      {
+        "text": "速度+15%",
+        "effect": {
+          "speedBps": 1500
+        }
+      },
+      {
+        "text": "物理伤害+20%",
+        "effect": {
+          "physicalDamageBps": 2000
+        }
+      },
+      {
+        "text": "法术伤害+15%",
+        "effect": {
+          "magicDamageBps": 1500
+        }
+      }
+    ],
+    "pet": {
+      "text": "无",
+      "effect": {}
+    },
+    "skill": {
+      "id": 618,
+      "name": "鹰击长空"
+    },
+    "restrains": {
+      "normal": 500,
+      "tiger": 500,
+      "snake": 500,
+      "earth": 1000,
+      "dragon": 1000
+    }
+  },
+  {
+    "id": "thunder",
+    "label": "雷绝阵",
+    "type": "均衡型",
+    "source": "梦幻西游电脑版（阵技为本项目设计）",
+    "positions": [
+      {
+        "text": "固定伤害+15%",
+        "effect": {
+          "fixedDamageBps": 1500
+        }
+      },
+      {
+        "text": "速度+5%",
+        "effect": {
+          "speedBps": 500
+        }
+      },
+      {
+        "text": "速度+5%",
+        "effect": {
+          "speedBps": 500
+        }
+      },
+      {
+        "text": "受到的物法伤害-10%，物理伤害+15%",
+        "effect": {
+          "physicalMagicDamageTakenBps": -1000,
+          "physicalDamageBps": 1500
+        }
+      },
+      {
+        "text": "受到的物法伤害-10%，法术伤害+15%",
+        "effect": {
+          "physicalMagicDamageTakenBps": -1000,
+          "magicDamageBps": 1500
+        }
+      }
+    ],
+    "pet": {
+      "text": "物法伤害+10%",
+      "effect": {
+        "physicalMagicDamageBps": 1000
+      }
+    },
+    "skill": {
+      "id": 619,
+      "name": "雷霆万钧"
+    },
+    "restrains": {
+      "heaven": 500,
+      "bird": 500,
+      "eagle": 500,
+      "wind": 1000,
+      "cloud": 1000
+    }
+  }
+]

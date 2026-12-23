@@ -4,7 +4,7 @@ A server engine for turn-based multiplayer games, written in TypeScript on Node.
 
 The engine owns the parts every such game needs and no game wants to write twice: accounts and sessions, the request protocol, nearby-player sync, chat, the battle lifecycle, replays and persistence. Your game supplies the rules and the content through two interfaces.
 
-It also contains the game rules worked out for WEGO, starting with how summons grow: aptitudes, growth, stat panels, washing and breeding. See [Game rules](#game-rules). WEGO's other rules, such as combat and skills, are not here yet. Its story, art, sound and player data are not part of this repository. A small sample game, `examples/duel`, shows the whole server API in about 600 lines.
+It also contains WEGO's complete game rules: round resolution, damage and status effects, sects and their skills, star talents, summons, nascent spirits, equipment, monsters and dungeons, and the AI that plays them. See [Game rules](#game-rules). WEGO itself runs on this copy. Its story, art, sound, maps and player data are not part of this repository. A small sample game, `examples/duel`, shows the whole server API in about 600 lines.
 
 ## What the engine does
 
@@ -173,14 +173,27 @@ Limits of the native engine:
 
 ## Game rules
 
-`rules/` holds the rules as plain functions. They need no server or database, and every random draw comes from a source you pass in, so results can be reproduced.
+`rules/` holds the rules as plain functions over plain data. They need no server or database. Battles and rolls take their random source as an argument, so a result can be reproduced from its seed.
 
-| Module | Contents |
-| --- | --- |
-| `rules/summon-rules` | Attribute points per level, the aptitude curve, and the panel formula for HP, MP, attack, defence, spirit, speed, hit and dodge |
-| `rules/summon-growth` | The five growth tiers of each battle-level band, grades and rolls |
-| `rules/summon-progression` | Raising aptitudes by feeding, washing, and the skills of a captured summon |
-| `rules/summon-breeding` | Species choice, skill inheritance and conflicts, offspring aptitudes and growth, and the exact skill-count distribution |
+This plays a five-on-five battle to its end, with the built-in AI on both sides:
+
+```ts
+import { createBattleRandom } from "wego-engine/battle/battle-random";
+import { determineBattleOutcome, resolveRound } from "wego-engine/rules/resolve-round";
+import { tacticalOrders } from "wego-engine/rules/round-sim";
+import { createFiveVFiveScenario } from "wego-engine/rules/scenario";
+
+let state = createFiveVFiveScenario("balanced", "pve").initialState;
+while (!determineBattleOutcome(state)) {
+  const orders = [...tacticalOrders(state, "ours"), ...tacticalOrders(state, "enemy")];
+  const result = resolveRound(state, orders, { random: createBattleRandom(`my-seed:${state.round}`) });
+  console.log(state.round, result.events.length, "events");
+  state = result.nextState;
+}
+console.log(determineBattleOutcome(state));
+```
+
+And this computes the stat panel of a summon:
 
 ```ts
 import { calculateSummonPanel, summonAttributesAtLevel } from "wego-engine/rules/summon-rules";
@@ -194,14 +207,54 @@ const panel = calculateSummonPanel({
 // { hp: 1969, mp: 2556, attack: 583, defense: 434, spirit: 773, speed: 223, ... }
 ```
 
-These rules come from WEGO. They are not a verified copy of any other game. The values have different origins:
+### Where to find a rule
 
-| Origin | Values |
+`rules/index` re-exports the most used functions and types. Import anything else from its own module.
+
+| Topic | Modules in `rules/` |
 | --- | --- |
-| Observed in the reference games, or taken from public material about them | Growth tiers from band 65 up (the complete table is not confirmed), several attribute weights in the panel formula, the feeding bands up to 1400 |
-| Read from the reference game's summon catalog | The lowest aptitude, 700 |
-| Set for WEGO | The aptitude curve, the HP coefficient, hit and dodge per level, washing and breeding odds, skill conflicts between survival skills, the +5 feeding threshold of 1500 |
-| Placeholder, not calibrated | Growth tiers below band 65 |
+| Resolving a round: action order, triggers, round end, outcome | `resolve-round`, `round/*`, `order-validation`, `battle`, `unit`, `types` |
+| Damage, hit, dodge, critical hits, seals, cultivation in battle | `rules`, `round/damage`, `round/healing`, `round/status`, `status-classes` |
+| Formations, counters, time of day, team modifiers | `formations`, `formation-skills`, `time`, `team-modifiers` |
+| Hero panels: attribute points, equipment, sect passives | `build`, `sect-passives`, `fortune`, `level-curve` |
+| Equipment: crafting, gems, affixes, passives, sets, rage skills | `equipment-*`, `forge`, `sets`, `guaxiang`, `character-runes`, `rage-abilities`, `native-*-set-skills` |
+| Sects, skill trees, soul formulas, star talents | `sects`, `sect-skill-tree`, `soul-formulas`, `star-talents`, `star-talent-*`, `star-burst` |
+| Character skills and traits | `character-skills`, `native-character-traits`, `leader-traits` |
+| Summons: growth, panel, washing, breeding, skills, gear, rating | `summon-*`, `summons`, `dragon-tripod`, `soul-skills`, `divine-beasts`, `special-summons` |
+| Nascent spirits | `nascent-spirit*` |
+| Items, medicine, treasures, transformation cards | `inventory`, `round/consumables`, `treasures`, `transformation-cards` |
+| Progress outside battle: experience, cultivation, life skills | `world/experience-curve`, `world/cultivation`, `world/life-skills`, `world/support-skills` |
+| Wild encounters, monsters, dungeons, bosses | `npc-units`, `monster-*`, `wild-encounters`, `world/wild-encounters`, `tower`, `panlong`, `zhenmo`, `hero-dungeon`, `world-boss`, `star-boss-scripts` |
+| AI: players, monsters, evaluating a skill | `tactical-ai`, `player-ai`, `monster-ai`, `ai-core`, `ability-insight`, `round-sim` |
+| PvP scoring | `pvp-scoring` |
+| Ready-made line-ups and a five-on-five test battle | `compositions`, `scenario`, `test-harness` |
+| Optional second summon set | `mhxy-*` |
+
+Monster squads and dungeon floors are configured in `config/units/*.yaml` and read when the module that uses them is imported.
+
+Two things are left to the game:
+
+- **Monster looks.** Units carry a model ID and nothing else. Call `setMonsterAppearance` from `rules/npc-units` once at startup to add dyes, weapons or adornments of your own.
+- **Treasure map targets.** `addInventoryItem` takes a function that picks the target cell, because maps are not part of the engine. It throws if a treasure map is added without one.
+
+### Where the numbers come from
+
+These rules come from WEGO. They are not a verified copy of any other game. They were worked out by watching the reference games, measuring results, reading public material and client data, and filling the gaps. Comments next to the values say which it was:
+
+| Wording in the comments | Meaning |
+| --- | --- |
+| observed | Measured or seen in a reference game |
+| reference client data | Read from the reference game's client tables; numbers such as 01343 are table IDs |
+| public material | Official announcements, guides or bestiaries |
+| derived | Calculated from other known values |
+| WEGO setting | Chosen for WEGO |
+| unconfirmed | A best guess that nobody has checked against the reference game |
+
+A value without such a note has no recorded origin; treat it as unconfirmed. For summon growth in particular: the growth tiers from band 65 up were observed or taken from public material, but the full table is not confirmed, and the tiers below band 65 are placeholders. The aptitude curve, the HP coefficient, hit and dodge per level, and the washing and breeding odds are WEGO settings.
+
+Skill, item and unit names and their descriptions are in Chinese. Comments use the code's identifiers, or pinyin where no identifier exists.
+
+`WEGO_MHXY_SUMMON_SKILLS=1`, read when the process starts, switches on an optional second set of summons and summon skills.
 
 ## Layout
 
@@ -209,7 +262,8 @@ These rules come from WEGO. They are not a verified copy of any other game. The 
 | --- | --- |
 | `server/` | Host, HTTP, accounts, database, section writer, area of interest, chat, battle kernel, replays, battle history, Model Context Protocol adapter |
 | `battle/` | Seeded randomness, roll helpers, probability helpers, event collector |
-| `rules/` | WEGO's game rules as pure functions |
+| `rules/` | WEGO's game rules and their data tables |
+| `config/units/` | Monster squads, dungeon floors and bosses, as YAML |
 | `world/` | Grid functions, route planner, dynamic blocks, the chat message type |
 | `runtime.ts` | Clock, randomness, ids and timers, in real and agent mode |
 | `player-error.ts` | The error type whose message is shown to the player |
@@ -240,3 +294,5 @@ These are true of version 0.1.0 and are stated so you can decide before you buil
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
+
+The licence covers the code and data in this repository as Vertile AI's work. Names of games, characters, skills and items that belong to other companies remain theirs. This project is not affiliated with or endorsed by them.

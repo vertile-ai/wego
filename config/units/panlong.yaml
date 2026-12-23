@@ -1,0 +1,275 @@
+# Panlong Zhenzhu config
+# 10 chapters x 10 floors = 99 floors (chapter 10 has only 9)
+
+displayName: 盘龙镇柱
+floorCount: 99
+minLevel: 60
+maxStar: 9
+
+# Reward multiplier by star level (stars 0-8)
+starRewardMultipliers: [1, 1.25, 1.5, 1.8, 2.1, 2.5, 3, 3.6, 4.5]
+
+# Boss soul pack drop count (stars 0-8)
+bossSoulPacks: [1, 2, 3, 4, 5, 6, 8, 11, 15]
+
+# Star level tier parameters
+firstStarTopTier: 16  # Top tier at star 1
+topTierStar: 6        # Star level that reaches the top tier
+chapterFirstFloorShare: 0.6  # Share of the chapter tier taken by the chapter's first floor
+
+# Floor definitions
+# 10 floors per chapter, each: [boss name, sect id, mechanic list]
+chapterFloors:
+  # Chapter 1 (spells)
+  - - [鲛人歌姬, donghai_longgong, []]
+    - [蚌仙, donghai_longgong, [自愈]]
+    - [夜叉术士, mowang_shan, [高级法术暴击（塔专用）]]
+    - [鼍龙, donghai_longgong, [蓄锐]]
+    - [青鸾, lingxiao_tiangong, [好战]]
+    - [九头虫, mowang_shan, []]
+    - [巨鳌, donghai_longgong, [物理免疫]]
+    - [龟丞相, donghai_longgong, [更夫持续解封]]
+    - [鲛皇, donghai_longgong, [虔诚神佑]]
+    - [泾河龙王, donghai_longgong, [高级法术暴击（塔专用）, 自愈, 蓄锐, 物理免疫, 虔诚神佑]]
+  
+  # Chapter 2 (physical)
+  - - [血海修罗, tiance, []]
+    - [罗刹女, wanshou_ling, [好战]]
+    - [刑天, tiance, [军卒遗志]]
+    - [旱魃, wanshou_ling, [血汗]]
+    - [计都魔将, tiance, [流血打击]]
+    - [罗睺魔将, wanshou_ling, [蓄锐]]
+    - [夜罗刹, tianmo_li, [捕快标记]]
+    - [蚩尤战魂, tiance, [法术免疫]]
+    - [魔礼青, tiance, [高级必杀]]
+    - [阿修罗王, tiance, [血汗, 流血打击, 军卒遗志, 蓄锐, 法术免疫, 高级必杀]]
+  
+  # Chapter 3 (seals)
+  - - [白狐妖姬, pansi_ling, []]
+    - [花妖, tianmo_li, [更夫沉睡]]
+    - [蜘蛛精, pansi_ling, [更夫持续解封]]
+    - [黄风怪, qixing_fangcun, [凝神]]
+    - [树精老祖, zhenyuan_wuzhuang, [自愈]]
+    - [白骨夫人, tianmo_li, [刺客隐身]]
+    - [玉面狐, pansi_ling, [富豪反间]]
+    - [金角, qixing_fangcun, [酒鬼沉睡]]
+    - [银角, qixing_fangcun, [高级神迹（塔专用）]]
+    - [九尾天狐, pansi_ling, [更夫持续解封, 凝神, 刺客隐身, 富豪反间, 高级神迹（塔专用）]]
+  
+  # Chapter 4 (dodge)
+  - - [守岛仙鹤, lingxiao_tiangong, []]
+    - [白鹿仙童, wuliang, [刺客隐身]]
+    - [麻姑, nanhai_putuo, [自愈]]
+    - [嫦娥, pansi_ling, [飞贼报复]]
+    - [玉兔, zhenyuan_wuzhuang, [好战]]
+    - [福星, nanhai_putuo, [捕快标记]]
+    - [禄星, qixing_fangcun, [蓄锐]]
+    - [寿星, zhenyuan_wuzhuang, [虔诚神佑]]
+    - [东华帝君, lingxiao_tiangong, [高级必杀]]
+    - [南极仙翁, wuliang, [刺客隐身, 飞贼报复, 虔诚神佑, 自愈, 高级必杀]]
+  
+  # Chapter 5 (sustain)
+  - - [赤脚大仙, zhenyuan_wuzhuang, []]
+    - [铁拐李, wuliang, [酒鬼沉睡, 酒鬼增伤]]
+    - [汉钟离, wuliang, [更夫持续解封]]
+    - [张果老, qixing_fangcun, [自愈（全体随从）]]
+    - [何仙姑, nanhai_putuo, [虔诚神佑]]
+    - [蓝采和, pansi_ling, [高级神迹（塔专用）]]
+    - [韩湘子, donghai_longgong, [护卫挡刀]]
+    - [曹国舅, zhenyuan_wuzhuang, [物理免疫]]
+    - [镇元大仙, zhenyuan_wuzhuang, [高级神佑复生]]
+    - [吕洞宾, qixing_fangcun, [自愈, 虔诚神佑, 高级神迹（塔专用）, 更夫持续解封, 护卫挡刀]]
+  
+  # Chapter 6 (numbers)
+  - - [勾魂使者, youming_difu, []]
+    - [白无常, youming_difu, [傀儡主人, 傀儡]]
+    - [黑无常, youming_difu, [死士自爆]]
+    - [牛头, wanshou_ling, [军卒遗志]]
+    - [马面, tiance, [护卫挡刀]]
+    - [孟婆, wuliang, [更夫持续解封]]
+    - [判官, qixing_fangcun, [捕快标记]]
+    - [钟馗, qixing_fangcun, [驱兽铃]]
+    - [九幽魔祖, youming_difu, [虔诚神佑]]
+    - [森罗鬼王, youming_difu, [傀儡主人, 傀儡, 死士自爆, 军卒遗志, 虔诚神佑]]
+  
+  # Chapter 7 (protection)
+  - - [巨灵神, tiance, []]
+    - [千里眼, lingxiao_tiangong, [物理免疫]]
+    - [顺风耳, lingxiao_tiangong, [法术免疫]]
+    - [增长天王, tiance, [飞贼报复]]
+    - [广目天王, qixing_fangcun, [自愈]]
+    - [多闻天王, lingxiao_tiangong, [虔诚神佑]]
+    - [持国天王, donghai_longgong, [更夫持续解封]]
+    - [哪吒, lingxiao_tiangong, [好战]]
+    - [托塔天王, tiance, [军卒遗志]]
+    - [二郎显圣真君, tiance, [护卫挡刀, 物理免疫, 法术免疫, 飞贼报复, 虔诚神佑]]
+  
+  # Chapter 8 (first-strike burst)
+  - - [角木蛟, donghai_longgong, []]
+    - [亢金龙, tiance, [捕快标记]]
+    - [奎木狼, wanshou_ling, [蓄锐]]
+    - [昴日星官, lingxiao_tiangong, [死士自爆]]
+    - [雷公, lingxiao_tiangong, [高级法术暴击（塔专用）]]
+    - [电母, lingxiao_tiangong, [高级必杀]]
+    - [风伯, mowang_shan, [刺客隐身]]
+    - [雨师, donghai_longgong, [好战]]
+    - [北斗星君, qixing_fangcun, [血汗]]
+    - [紫微大帝, lingxiao_tiangong, [捕快标记, 蓄锐, 死士自爆, 高级必杀, 高级法术暴击（塔专用）]]
+  
+  # Chapter 9 (anti-summon)
+  - - [穷奇, wanshou_ling, []]
+    - [梼杌, tiance, [富豪反间]]
+    - [饕餮, wanshou_ling, [自愈]]
+    - [混沌, mowang_shan, [法术免疫]]
+    - [九婴, donghai_longgong, []]
+    - [相柳, pansi_ling, [流血打击]]
+    - [毕方, mowang_shan, [高级法术暴击（塔专用）]]
+    - [夔牛, lingxiao_tiangong, [护卫挡刀]]
+    - [鲲鹏, wanshou_ling, [好战]]
+    - [应龙, donghai_longgong, [驱兽铃, 富豪反间, 自愈, 虔诚神佑]]
+
+# Chapter 10 floor definitions (replaying earlier chapter bosses)
+finalChapterFloors:
+  - [赵公明, donghai_longgong]
+  - [魔家四将, tiance]
+  - [申公豹, pansi_ling]
+  - [云霄娘娘, qixing_fangcun]
+  - [无当圣母, wuliang]
+  - [金灵圣母, youming_difu]
+  - [多宝道人, tiance]
+  - [龟灵圣母, lingxiao_tiangong]
+  - [盘龙, tiance]
+
+# Theme definitions of the 10 chapters
+chapters:
+  - index: 1
+    theme: 法术为主
+    scene: 妖·水府龙渊
+    preferredRole: spell
+    minionLabel: 龙渊水卒
+    summonLabel: 水府妖灵
+    minions:
+      - [donghai_longgong, spell]
+      - [mowang_shan, spell]
+      - [donghai_longgong, spell]
+      - [mowang_shan, spell]
+    themeMechanics: []
+
+  - index: 2
+    theme: 物理为主
+    scene: 魔·修罗血海
+    preferredRole: physical
+    minionLabel: 修罗血卒
+    summonLabel: 血海凶灵
+    minions:
+      - [tiance, physical]
+      - [wanshou_ling, physical]
+      - [lingxiao_tiangong, physical]
+      - [tiance, physical]
+    themeMechanics: []
+
+  - index: 3
+    theme: 封印为主
+    scene: 妖·青丘妖域
+    preferredRole: control
+    minionLabel: 青丘狐卫
+    summonLabel: 青丘狐灵
+    minions:
+      - [pansi_ling, control]
+      - [tianmo_li, physical]
+      - [qixing_fangcun, control]
+      - [tiance, physical]
+    themeMechanics: []
+
+  - index: 4
+    theme: 躲避为主
+    scene: 仙·蓬莱仙岛
+    preferredRole: physical
+    minionLabel: 蓬莱仙童
+    summonLabel: 蓬莱灵禽
+    minions:
+      - [lingxiao_tiangong, physical]
+      - [zhenyuan_wuzhuang, physical]
+      - [donghai_longgong, spell]
+      - [nanhai_putuo, support]
+    themeMechanics: []
+    dodgeBps: 2000
+
+  - index: 5
+    theme: 续航为主
+    scene: 仙·散仙洞府
+    preferredRole: support
+    minionLabel: 散仙道童
+    summonLabel: 洞府灵兽
+    minions:
+      - [wuliang, support]
+      - [nanhai_putuo, support]
+      - [tiance, physical]
+      - [mowang_shan, spell]
+    themeMechanics: [自愈]
+
+  - index: 6
+    theme: 人海为主
+    scene: 魔·幽冥鬼门
+    preferredRole: support
+    minionLabel: 幽冥鬼卒
+    summonLabel: 鬼门游魂
+    minions:
+      - [youming_difu, support]
+      - [tiance, physical]
+      - [mowang_shan, spell]
+      - [pansi_ling, control]
+    themeMechanics: []
+
+  - index: 7
+    theme: 守护为主
+    scene: 神·天庭神将
+    preferredRole: physical
+    minionLabel: 天庭神兵
+    summonLabel: 天庭神兽
+    minions:
+      - [nanhai_putuo, support]
+      - [tiance, physical]
+      - [lingxiao_tiangong, spell]
+      - [qixing_fangcun, control]
+    themeMechanics: [护卫挡刀]
+
+  - index: 8
+    theme: 先手爆发
+    scene: 神·星宿列宫
+    preferredRole: spell
+    minionLabel: 星宿使者
+    summonLabel: 星宿灵兽
+    minions:
+      - [tiance, physical]
+      - [wanshou_ling, physical]
+      - [lingxiao_tiangong, spell]
+      - [donghai_longgong, spell]
+    themeMechanics: []
+    speedBand: 1
+
+  - index: 9
+    theme: 针对召唤兽
+    scene: 妖·上古凶兽
+    preferredRole: physical
+    minionLabel: 凶兽爪牙
+    summonLabel: 上古凶兽
+    minions:
+      - [wanshou_ling, physical]
+      - [tiance, physical]
+      - [mowang_shan, spell]
+      - [pansi_ling, control]
+    themeMechanics: [驱兽铃]
+
+  - index: 10
+    theme: 神魔仙妖混合
+    scene: 截教旧部与盘龙
+    preferredRole: physical
+    minionLabel: 截教门人
+    summonLabel: 镇柱灵兽
+    minions:
+      - [tiance, physical]
+      - [mowang_shan, spell]
+      - [pansi_ling, control]
+      - [wuliang, support]
+    themeMechanics: []

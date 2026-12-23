@@ -1,0 +1,9 @@
+# World boss Luohou config
+# Borrows the star-6 lineup of Panlong Zhenzhu floor 16 (Luohou Mojiang)
+displayName: 罗睺
+panlongFloor: 16
+panlongStar: 6
+damageScale:
+  lowBandMaxLevel: 54
+  lowBandScaleBps: 13600
+  defaultScaleBps: 10000

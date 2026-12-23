@@ -1,0 +1,735 @@
+# Shenmo tower config
+
+# Base constants
+displayName: 神魔之塔
+floorCount: 150
+minFloor: 1
+bossFloorInterval: 5
+tierInterval: 10
+dailyAttempts: 20
+
+# Definitions of the 15 ten-floor segments
+tiers:
+  - maxFloor: 10
+    name: 残灯层
+    bossLabel: 守灯鬼卒
+    minionLabel: 游魂
+    boss: [youming_difu, dominion]
+    minions:
+      - [pansi_ling, silk_bind]
+      - [tianmo_li, shadow_strike]
+      - [wuliang, recovery]
+      - [youming_difu, spirit_link]
+  
+  - maxFloor: 20
+    name: 湿骨层
+    bossLabel: 溺水狱吏
+    minionLabel: 水鬼
+    boss: [donghai_longgong, deep_current]
+    minions:
+      - [donghai_longgong, tidal_wave]
+      - [nanhai_putuo, spring_rain]
+      - [pansi_ling, mourning_song]
+      - [wuming_gu, soul_harvest]
+  
+  - maxFloor: 30
+    name: 刀山层
+    bossLabel: 断刃校尉
+    minionLabel: 刀奴
+    boss: [tiance, breakthrough]
+    minions:
+      - [tiance, hidden_edge]
+      - [wanshou_ling, cleave]
+      - [zhenyuan_wuzhuang, sword_intent]
+      - [wuming_gu, soul_harvest]
+  
+  - maxFloor: 40
+    name: 焚风层
+    bossLabel: 赤焰行者
+    minionLabel: 火魈
+    boss: [mowang_shan, red_flame]
+    minions:
+      - [mowang_shan, eruption]
+      - [lingxiao_tiangong, wind_lightning]
+      - [donghai_longgong, deep_current]
+      - [tianmo_li, swift_seal]
+  
+  - maxFloor: 50
+    name: 寒潭层
+    bossLabel: 冰锁狱吏
+    minionLabel: 霜魅
+    boss: [qixing_fangcun, curse_script]
+    minions:
+      - [qixing_fangcun, talisman_guard]
+      - [donghai_longgong, tidal_wave]
+      - [pansi_ling, silk_bind]
+      - [nanhai_putuo, compassion]
+  
+  - maxFloor: 60
+    name: 雷牢层
+    bossLabel: 镇雷天将
+    minionLabel: 雷卒
+    boss: [lingxiao_tiangong, thunder_guard]
+    minions:
+      - [lingxiao_tiangong, exorcist_seal]
+      - [lingxiao_tiangong, wind_lightning]
+      - [tiance, breakthrough]
+      - [wuliang, benediction]
+  
+  - maxFloor: 70
+    name: 蛛丝层
+    bossLabel: 织命蛛母
+    minionLabel: 丝奴
+    boss: [pansi_ling, mourning_song]
+    minions:
+      - [pansi_ling, silk_bind]
+      - [tianmo_li, shadow_strike]
+      - [tianmo_li, swift_seal]
+      - [qixing_fangcun, curse_script]
+  
+  - maxFloor: 80
+    name: 兽窟层
+    bossLabel: 裂岩兽王
+    minionLabel: 岩兽
+    boss: [wanshou_ling, rampage]
+    minions:
+      - [wanshou_ling, cleave]
+      - [tiance, hidden_edge]
+      - [wuliang, recovery]
+      - [mowang_shan, eruption]
+  
+  - maxFloor: 90
+    name: 星陨层
+    bossLabel: 观星司命
+    minionLabel: 星使
+    boss: [qixing_fangcun, talisman_guard]
+    minions:
+      - [mowang_shan, eruption]
+      - [qixing_fangcun, curse_script]
+      - [donghai_longgong, deep_current]
+      - [nanhai_putuo, spring_rain]
+  
+  - maxFloor: 100
+    name: 百层关
+    bossLabel: 冥塔判官
+    minionLabel: 判官从吏
+    boss: [youming_difu, dominion]
+    minions:
+      - [youming_difu, spirit_link]
+      - [qixing_fangcun, talisman_guard]
+      - [zhenyuan_wuzhuang, heavenly_seal]
+      - [wuliang, recovery]
+  
+  - maxFloor: 110
+    name: 剑冢层
+    bossLabel: 无名剑冢主
+    minionLabel: 残剑灵
+    boss: [zhenyuan_wuzhuang, sword_intent]
+    minions:
+      - [tiance, breakthrough]
+      - [wuming_gu, soul_harvest]
+      - [tianmo_li, shadow_strike]
+      - [wanshou_ling, rampage]
+  
+  - maxFloor: 120
+    name: 梵音层
+    bossLabel: 伪梵音僧
+    minionLabel: 诵经傀
+    boss: [wuliang, benediction]
+    minions:
+      - [wuliang, recovery]
+      - [nanhai_putuo, compassion]
+      - [qixing_fangcun, talisman_guard]
+      - [zhenyuan_wuzhuang, heavenly_seal]
+  
+  - maxFloor: 130
+    name: 熔心层
+    bossLabel: 熔心魔王
+    minionLabel: 熔铁卫
+    boss: [mowang_shan, eruption]
+    minions:
+      - [mowang_shan, red_flame]
+      - [lingxiao_tiangong, thunder_guard]
+      - [wanshou_ling, cleave]
+      - [donghai_longgong, tidal_wave]
+  
+  - maxFloor: 140
+    name: 夜行层
+    bossLabel: 夜行刺首
+    minionLabel: 影卫
+    boss: [tianmo_li, shadow_strike]
+    minions:
+      - [tianmo_li, swift_seal]
+      - [wuming_gu, soul_harvest]
+      - [pansi_ling, mourning_song]
+      - [tiance, hidden_edge]
+  
+  - maxFloor: 150
+    name: 塔顶层
+    bossLabel: 镇塔冥王
+    minionLabel: 冥王近侍
+    boss: [youming_difu, dominion]
+    minions:
+      - [lingxiao_tiangong, exorcist_seal]
+      - [zhenyuan_wuzhuang, heavenly_seal]
+      - [mowang_shan, eruption]
+      - [wuliang, recovery]
+
+# Ten lineup variants (used in rotation)
+lineupVariants:
+  - boss: [youming_difu, dominion]
+    minions:
+      - [pansi_ling, silk_bind]
+      - [tianmo_li, shadow_strike]
+      - [wuliang, recovery]
+      - [youming_difu, spirit_link]
+  
+  - boss: [donghai_longgong, deep_current]
+    minions:
+      - [donghai_longgong, tidal_wave]
+      - [nanhai_putuo, spring_rain]
+      - [pansi_ling, mourning_song]
+      - [wuming_gu, soul_harvest]
+  
+  - boss: [tiance, breakthrough]
+    minions:
+      - [tiance, hidden_edge]
+      - [wanshou_ling, cleave]
+      - [zhenyuan_wuzhuang, sword_intent]
+      - [wuming_gu, soul_harvest]
+  
+  - boss: [mowang_shan, red_flame]
+    minions:
+      - [mowang_shan, eruption]
+      - [lingxiao_tiangong, wind_lightning]
+      - [donghai_longgong, deep_current]
+      - [tianmo_li, swift_seal]
+  
+  - boss: [qixing_fangcun, curse_script]
+    minions:
+      - [qixing_fangcun, talisman_guard]
+      - [donghai_longgong, tidal_wave]
+      - [pansi_ling, silk_bind]
+      - [nanhai_putuo, compassion]
+  
+  - boss: [lingxiao_tiangong, thunder_guard]
+    minions:
+      - [lingxiao_tiangong, exorcist_seal]
+      - [lingxiao_tiangong, wind_lightning]
+      - [tiance, breakthrough]
+      - [wuliang, benediction]
+  
+  - boss: [pansi_ling, mourning_song]
+    minions:
+      - [pansi_ling, silk_bind]
+      - [tianmo_li, shadow_strike]
+      - [tianmo_li, swift_seal]
+      - [qixing_fangcun, curse_script]
+  
+  - boss: [wanshou_ling, rampage]
+    minions:
+      - [wanshou_ling, cleave]
+      - [tiance, hidden_edge]
+      - [wuliang, recovery]
+      - [mowang_shan, eruption]
+  
+  - boss: [qixing_fangcun, talisman_guard]
+    minions:
+      - [mowang_shan, eruption]
+      - [qixing_fangcun, curse_script]
+      - [donghai_longgong, deep_current]
+      - [nanhai_putuo, spring_rain]
+  
+  - boss: [zhenyuan_wuzhuang, heavenly_seal]
+    minions:
+      - [tiance, breakthrough]
+      - [wuming_gu, soul_harvest]
+      - [tianmo_li, shadow_strike]
+      - [wanshou_ling, rampage]
+
+# Mechanic sequence of five-floor groups (10 entries, cycled 3 times to cover 30 groups)
+groupMechanicSequences:
+  - [assassin-stealth, blood-sweat, warlike, dead-man]
+  - [devout-revive, self-heal, commoner-clone, puppet-owner]
+  - [drunk-sleep, drunk-ramp, even-round-burst, soldier-ramp]
+  - [guard-protect, catcher-mark, physical-immune, magic-immune]
+  - [watchman-sleep, watchman-cleanse, thief-reprisal, bell-summon-flee]
+  - [blood-sweat, self-heal, warlike, soldier-ramp]
+  - [assassin-stealth, even-round-burst, catcher-mark, guard-protect]
+  - [devout-revive, watchman-sleep, watchman-cleanse, physical-immune]
+  - [commoner-clone, puppet-owner, puppet, dead-man]
+  - [drunk-sleep, drunk-ramp, self-heal, devout-revive]
+
+# Summon curriculum (by ten-group phase)
+summonCurriculum:
+  - skillIds: [poison, bravery, spirit-resonance, night-combat]
+    abilityIds: [summon_thunder_flash, summon_desperate_strike, summon_river_upheaval, summon_red_lotus_fire]
+    traits: []
+  
+  - skillIds: [advanced-critical, advanced-spell-fluctuation, advanced-perception, advanced-shield-qi]
+    abilityIds: [summon_thunder_flash, summon_desperate_strike, summon_river_upheaval, summon_red_lotus_fire]
+    traits: []
+  
+  - skillIds: [advanced-critical, advanced-spell-fluctuation, advanced-perception, advanced-shield-qi, divine-blessing]
+    abilityIds: [summon_thunder_flash, summon_serpent_shadow_assault, summon_thunder_nine_heavens, summon_dragon_spear, summon_river_upheaval]
+    traits: [summon.divineBlessing]
+
+# Monster first appearance records
+firstAppearances:
+  - floor: 1
+    familyId: white-bear
+    familyLabel: 白熊
+    affixIds: []
+    mechanicTags: [physical-frontline]
+  
+  - floor: 3
+    familyId: heavenly-soldier
+    familyLabel: 天兵
+    affixIds: []
+    mechanicTags: [physical-frontline]
+  
+  - floor: 4
+    familyId: healing-marten
+    familyLabel: 治疗貂
+    affixIds: []
+    mechanicTags: [healer]
+  
+  - floor: 5
+    affixIds: [bare-clothed]
+    mechanicTags: [defense-down]
+  
+  - floor: 7
+    familyId: rain-master
+    familyLabel: 雨师
+    affixIds: []
+    mechanicTags: [seal-support]
+  
+  - floor: 8
+    affixIds: [resilient]
+    mechanicTags: [defense-up]
+  
+  - floor: 10
+    affixIds: [sturdy]
+    mechanicTags: [damage-up]
+  
+  - floor: 12
+    familyId: clam-spirit
+    familyLabel: 蚌精
+    affixIds: []
+    mechanicTags: [magic-support]
+  
+  - floor: 13
+    affixIds: [agile]
+    mechanicTags: [speed-up]
+  
+  - floor: 17
+    affixIds: [clever]
+    mechanicTags: [magic-up]
+  
+  - floor: 18
+    familyId: leopard
+    familyLabel: 狂豹
+    affixIds: []
+    mechanicTags: [physical-output]
+  
+  - floor: 22
+    familyId: thunderbird
+    familyLabel: 雷鸟
+    affixIds: []
+    mechanicTags: [summon-magic]
+  
+  - floor: 23
+    affixIds: [devout]
+    mechanicTags: [revive]
+  
+  - floor: 27
+    affixIds: [blood-sweat]
+    mechanicTags: [round-damage]
+  
+  - floor: 28
+    familyId: giant-ape
+    familyLabel: 巨力神猿
+    affixIds: []
+    mechanicTags: [armor-break]
+  
+  - floor: 30
+    affixIds: [assassin]
+    mechanicTags: [stealth-output]
+  
+  - floor: 32
+    familyId: ghost-doll
+    familyLabel: 幽莹娃娃
+    affixIds: []
+    mechanicTags: [lowest-magic-defense]
+  
+  - floor: 33
+    affixIds: [obese]
+    mechanicTags: [health-up]
+  
+  - floor: 37
+    affixIds: [fearless]
+    mechanicTags: [control-resist]
+  
+  - floor: 38
+    familyId: painting-soul
+    familyLabel: 画魂
+    affixIds: []
+    mechanicTags: [fixed-damage]
+  
+  - floor: 40
+    affixIds: [dead-man]
+    mechanicTags: [death-blast]
+  
+  - floor: 42
+    familyId: chaos-beast
+    familyLabel: 混沌兽
+    affixIds: []
+    mechanicTags: [area-magic]
+  
+  - floor: 43
+    affixIds: [mad]
+    mechanicTags: [unstable]
+  
+  - floor: 47
+    affixIds: [cunning]
+    mechanicTags: [evasion]
+  
+  - floor: 48
+    familyId: night-rakshasa
+    familyLabel: 夜罗刹
+    affixIds: []
+    mechanicTags: [area-physical]
+  
+  - floor: 50
+    affixIds: [tycoon]
+    mechanicTags: [counter-control]
+  
+  - floor: 52
+    familyId: gourd-baby
+    familyLabel: 葫芦宝贝
+    affixIds: []
+    mechanicTags: [summon-seal]
+  
+  - floor: 53
+    affixIds: [warlike]
+    mechanicTags: [aggressive]
+  
+  - floor: 57
+    affixIds: [gambler]
+    mechanicTags: [risk-reward]
+  
+  - floor: 58
+    familyId: snake
+    familyLabel: 巴蛇
+    affixIds: []
+    mechanicTags: [lowest-defense]
+  
+  - floor: 60
+    affixIds: [actor]
+    mechanicTags: [one-round-seal]
+  
+  - floor: 61
+    affixIds: [clumsy]
+    mechanicTags: [speed-down]
+  
+  - floor: 62
+    familyId: mandala-flower
+    familyLabel: 曼珠
+    affixIds: []
+    mechanicTags: [poison]
+  
+  - floor: 63
+    affixIds: [bloodthirsty, self-heal]
+    mechanicTags: [sustain]
+  
+  - floor: 65
+    affixIds: [commoner]
+    mechanicTags: [clone]
+  
+  - floor: 67
+    affixIds: [enduring]
+    mechanicTags: [odd-round-rest, even-round-double-damage]
+  
+  - floor: 68
+    familyId: devouring-tiger
+    familyLabel: 噬天虎
+    affixIds: []
+    mechanicTags: [physical-output]
+  
+  - floor: 70
+    affixIds: [soldier]
+    mechanicTags: [death-ramp]
+  
+  - floor: 72
+    familyId: ghost-general
+    familyLabel: 鬼将
+    affixIds: []
+    mechanicTags: [physical-output]
+  
+  - floor: 73
+    affixIds: [paranoid]
+    mechanicTags: [target-focus]
+  
+  - floor: 75
+    affixIds: [elite]
+    mechanicTags: [all-stats-up]
+  
+  - floor: 77
+    affixIds: [all-rounder]
+    mechanicTags: [all-roles]
+  
+  - floor: 78
+    familyId: demon-flower
+    familyLabel: 妖花
+    affixIds: []
+    mechanicTags: [control]
+  
+  - floor: 80
+    affixIds: [puppet]
+    mechanicTags: [boss-linked]
+  
+  - floor: 82
+    familyId: law-woman
+    familyLabel: 律法女娲
+    affixIds: []
+    mechanicTags: [high-crit]
+  
+  - floor: 83
+    affixIds: [nimble]
+    mechanicTags: [speed-up]
+  
+  - floor: 85
+    affixIds: [guard]
+    mechanicTags: [protect]
+  
+  - floor: 87
+    affixIds: [demonic]
+    mechanicTags: [damage-up]
+  
+  - floor: 88
+    familyId: golden-arhat
+    familyLabel: 金身罗汉
+    affixIds: []
+    mechanicTags: [healer-protector]
+  
+  - floor: 90
+    affixIds: [flower-queen]
+    mechanicTags: [seal-output]
+
+# Special floor definitions
+specialFloors:
+  101:
+    name: 坚韧龙龟·巴蛇阵
+    monsterFamilies: [dragon-turtle, snake]
+    monsterFamilyLabel: 坚韧龙龟
+    mechanicTags: [death-call]
+    referenceFacts: [公开资料为龙龟、五条巴蛇；龙龟每回合大死亡人物，命中率很高]
+    unitLabels: [坚韧龙龟·死亡召唤, 巴蛇·1, 巴蛇·2, 巴蛇·3, 巴蛇·4, 巴蛇·5]
+    source: reference-adapted
+    lineupIndex: 0
+  
+  102:
+    name: 狡猾龙龟·入魔蚌精阵
+    monsterFamilies: [dragon-turtle, clam-spirit]
+    monsterFamilyLabel: 狡猾龙龟
+    mechanicTags: [evasion, magic-defense]
+    referenceFacts: [公开资料为狡猾龙龟、五只入魔蚌精；龙龟物理闪避高，入魔蚌精法术伤害高但较脆]
+    unitLabels: [狡猾龙龟·首领, 入魔蚌精·1, 入魔蚌精·2, 入魔蚌精·3, 入魔蚌精·4, 入魔蚌精·5]
+    source: reference-adapted
+    lineupIndex: 1
+  
+  105:
+    name: 轻灵龙龟·百姓
+    monsterFamilies: [dragon-turtle, commoner, leopard, gourd-baby, demon-flower, thunderbird, golden-arhat]
+    monsterFamilyLabel: 轻灵龙龟
+    mechanicTags: [clone, protect]
+    referenceFacts: [公开九席为轻灵龙龟百姓、两裸衣狂豹莽夫、两暴怒狂豹捕快、葫芦护卫、妖花护卫、疯癫雷鸟人傀儡、虔诚金身罗汉富豪]
+    unitLabels: [轻灵龙龟·百姓, 裸衣狂豹·莽夫1, 裸衣狂豹·莽夫2, 暴怒狂豹·捕快1, 暴怒狂豹·捕快2, 葫芦·护卫, 妖花·护卫, 疯癫雷鸟人·傀儡, 虔诚金身罗汉·富豪]
+    source: reference-adapted
+    lineupIndex: 4
+  
+  110:
+    name: 五将乱斗
+    monsterFamilies: [chaos-beast, leopard, law-woman, gourd-baby, golden-arhat]
+    monsterFamilyLabel: 五将
+    mechanicTags: [area-magic, counter-control, self-cleanse, magic-immune]
+    referenceFacts: [公开资料确认两只暴怒混沌兽精英、两只强壮狂豹富豪、龙龟死士、律法女娲刺客、葫芦宝贝俳优、和尚谋士、妖花更夫]
+    unitLabels: [暴怒混沌兽·精英1, 暴怒混沌兽·精英2, 强壮狂豹·富豪1, 强壮狂豹·富豪2, 龙龟·死士, 律法女娲·刺客, 葫芦宝贝·俳优, 和尚·策士·法免, 妖花·更夫]
+    source: reference-adapted
+    lineupIndex: 9
+  
+  115:
+    name: 护卫自愈阵
+    monsterFamilies: [protector, night-watch, chaos-beast]
+    monsterFamilyLabel: 护卫
+    mechanicTags: [self-heal, protect, cleanse]
+    referenceFacts: [公开资料标签为激进妖花谋士、虔诚野猪更夫、两只暴怒狂豹酒鬼、两只自愈雨师护卫、好战神猿莽夫、无畏蚌精谋士]
+    unitLabels: [激进妖花·谋士, 虔诚野猪·更夫, 暴怒狂豹·酒鬼1, 暴怒狂豹·酒鬼2, 好战神猿·莽夫, 自愈雨师·护卫1, 自愈雨师·护卫2, 无畏蚌精·谋士]
+    source: reference-adapted
+    lineupIndex: 4
+  
+  120:
+    name: 沉眠净秽阵
+    monsterFamilies: [boar, night-watch, monkey, thunderbird]
+    monsterFamilyLabel: 沉眠守卫
+    mechanicTags: [sleep, cleanse-round-3, self-heal]
+    referenceFacts: [公开阵容标签为野猪更夫、妖花更夫、蚌精莽夫、巨力神猿莽夫、雷鸟百姓、四只狂豹酒鬼、巨力神猿富豪]
+    unitLabels: [野猪·更夫, 妖花·更夫, 蚌精·莽夫, 巨力神猿·莽夫, 雷鸟·百姓, 狂豹·酒鬼1, 狂豹·酒鬼2, 狂豹·酒鬼3, 狂豹·酒鬼4, 巨力神猿·富豪]
+    source: verified-reference
+    lineupIndex: 9
+  
+  121:
+    name: 幽魂定伤
+    monsterFamilies: [ghost, night-watch]
+    monsterFamilyLabel: 幽魂
+    mechanicTags: [fixed-damage, 200-or-3900]
+    referenceFacts: [幽魂固定伤害 200 或 3900]
+    unitLabels: [幽魂·定伤, 看守·1, 看守·2, 幽魂·3, 幽魂·4, 幽魂之兽·1, 幽魂之兽·2, 看守之兽·1, 看守之兽·2, 幽魂之兽·3]
+    source: verified-reference
+    lineupIndex: 0
+  
+  130:
+    name: 炼罪刑场
+    monsterFamilies: [frontline-ball, monkey, ghost-thief, demon-flower, vine-strategist]
+    monsterFamilyLabel: 前锋
+    mechanicTags: [physical-immune, attacker-only-hit, catcher]
+    referenceFacts: [固定十席：前排五球（3 好赌捕快、2 暴怒捕快）、笨重猴子更夫、笨重猴子护卫、虔诚幽灵飞贼、激进妖花武士、妖花谋士]
+    unitLabels: [好赌前锋球·捕快1, 好赌前锋球·捕快2, 好赌前锋球·捕快3, 暴怒前锋球·捕快1, 暴怒前锋球·捕快2, 笨重猴子·更夫, 笨重猴子·护卫, 虔诚幽灵·飞贼, 激进妖花·武士, 妖花·谋士]
+    source: verified-reference
+    lineupIndex: 9
+  
+  142:
+    name: 花影终局
+    monsterFamilies: [chaos-beast, leopard, golden-arhat]
+    monsterFamilyLabel: 花影
+    mechanicTags: [area-magic, counter-control, protect]
+    referenceFacts: [四只暴怒混沌兽捕快、一只坚韧混沌兽捕快、四只暴怒狂豹捕快、一只和尚更夫]
+    unitLabels: [暴怒混沌兽·捕快1, 暴怒混沌兽·捕快2, 暴怒混沌兽·捕快3, 暴怒混沌兽·捕快4, 坚韧混沌兽·捕快, 暴怒狂豹·捕快1, 暴怒狂豹·捕快2, 暴怒狂豹·捕快3, 暴怒狂豹·捕快4, 和尚·更夫]
+    source: verified-reference
+    lineupIndex: 1
+  
+  149:
+    name: 塔门九死
+    monsterFamilies: [thousand-year-snake, raging-leopard, chaos-beast]
+    monsterFamilyLabel: 塔门
+    mechanicTags: [revive, summon-flee, project-tuning]
+    referenceFacts: [公开资料仅能确认封系较多，完整逐只名单未证实]
+    unitLabels: [塔门·封系1, 塔门·封系2, 塔门·封系3, 塔门·封系4, 塔门·封系5, 塔门之兽·1, 塔门之兽·2, 塔门之兽·3, 塔门之兽·4, 塔门之兽·5]
+    source: project-authored
+    lineupIndex: 8
+  
+  150:
+    name: 千年蛇王·神魔之塔终战
+    monsterFamilies: [thousand-year-snake, rain-master, golden-arhat, raging-leopard, raging-chaos-beast, drunk-leopard]
+    monsterFamilyLabel: 千年蛇王
+    mechanicTags: [two-bells, four-summon-flee, revive-30-percent, clone, self-heal, high-anti-seal]
+    referenceFacts: [固定十席：2 自愈雨师百姓、2 虔诚千年蛇魅更夫、2 暴怒混沌兽捕快、3 狂豹（酒鬼/富豪/捕快）、1 自愈护卫]
+    unitLabels: [自愈雨师·百姓1, 自愈雨师·百姓2, 虔诚千年蛇魅·更夫1, 虔诚千年蛇魅·更夫2, 暴怒混沌兽·捕快1, 暴怒混沌兽·捕快2, 狂豹·酒鬼, 狂豹·富豪, 狂豹·捕快, 自愈金身罗汉·护卫]
+    source: verified-reference
+    lineupIndex: 9
+
+# Mechanic assignment (by floor and seat)
+mechanicAssignments:
+  27:
+    0: [blood-sweat]
+  
+  30:
+    0: [assassin-stealth]
+  
+  40:
+    0: [dead-man]
+  
+  53:
+    0: [warlike]
+    1: [drunk-ramp, drunk-sleep]
+  
+  63:
+    0: [self-heal]
+  
+  65:
+    0: [commoner-clone]
+  
+  67:
+    0: [even-round-burst]
+  
+  70:
+    0: [soldier-ramp]
+  
+  80:
+    0: [puppet-owner]
+    5: [puppet]
+  
+  85:
+    0: [guard-protect]
+  
+  105:
+    0: [commoner-clone, puppet-owner]
+    3: [catcher-mark]
+    4: [catcher-mark]
+    5: [guard-protect]
+    6: [guard-protect]
+    7: [puppet]
+    8: [devout-revive, rich-counterplot]
+  
+  110:
+    0: [spell-critical]
+    1: [spell-critical]
+    2: [rich-counterplot]
+    3: [rich-counterplot]
+    4: [dead-man]
+    5: [assassin-stealth]
+    7: [magic-immune]
+    8: [watchman-sleep, watchman-cleanse]
+  
+  115:
+    1: [devout-revive, watchman-sleep, watchman-cleanse]
+    2: [drunk-sleep, drunk-ramp]
+    3: [drunk-sleep, drunk-ramp]
+    4: [warlike]
+    5: [self-heal, guard-protect]
+    6: [self-heal, guard-protect]
+  
+  120:
+    0: [watchman-sleep, watchman-cleanse]
+    1: [watchman-sleep, watchman-cleanse]
+    4: [commoner-clone]
+    5: [drunk-sleep, drunk-ramp]
+    6: [drunk-sleep, drunk-ramp]
+    7: [drunk-sleep, drunk-ramp]
+    8: [drunk-sleep, drunk-ramp]
+    9: [rich-counterplot]
+  
+  130:
+    0: [catcher-mark]
+    1: [catcher-mark]
+    2: [catcher-mark]
+    3: [catcher-mark]
+    4: [catcher-mark]
+    5: [watchman-sleep, watchman-cleanse]
+    6: [guard-protect]
+    7: [devout-revive, thief-reprisal]
+    8: [physical-immune]
+  
+  142:
+    0: [catcher-mark]
+    1: [catcher-mark]
+    2: [catcher-mark]
+    3: [catcher-mark]
+    4: [catcher-mark]
+    5: [catcher-mark]
+    6: [catcher-mark]
+    7: [catcher-mark]
+    8: [catcher-mark]
+    9: [watchman-sleep, watchman-cleanse]
+  
+  150:
+    0: [self-heal, commoner-clone]
+    1: [self-heal, commoner-clone]
+    2: [devout-revive, bell-summon-flee, watchman-sleep, watchman-cleanse]
+    3: [devout-revive, bell-summon-flee, watchman-sleep, watchman-cleanse]
+    4: [catcher-mark, spell-critical]
+    5: [catcher-mark, spell-critical]
+    6: [drunk-sleep, drunk-ramp]
+    7: [rich-counterplot]
+    8: [catcher-mark]
+    9: [self-heal, guard-protect]

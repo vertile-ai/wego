@@ -1,0 +1,429 @@
+# Zhenmo Weidao config
+
+# Tier range
+minTier: 1
+maxTier: 99
+hiddenStageTier: 81
+extraMinionTier: 32
+
+# Public stage count (excluding the hidden stage)
+visibleStages: 6
+
+# Reward tier growth coefficient
+rewardTierStep: 0.05
+
+# Stage stat bonus (per stage deeper)
+stageHpStep: 0.02
+stageStatStep: 0.02
+
+# Monster skill level
+monsterSkillLevel: 130
+
+# Boss skill power
+bossSpellPower: 240
+bossSinglePower: 320
+
+# Number of front-row battlefield positions
+frontRow: 5
+
+# Boss AI round timeline config
+bossAI:
+  # Stage 1 (Frost Demon): Xikan Bingjie on even rounds, Jifeng Zhouyu on odd rounds
+  stage1:
+    oddRoundAbility: "疾风骤雨"  # Matched by label
+    evenRoundAbilityId: "zhenmo_xikan_bingjie"
+  
+  # Stage 2 (Wind God): Xunfeng Mozhen on entry, Fengjuan Canyun on rounds 2 and 3, then Feihua Zhuyue
+  stage2:
+    turn1AbilityId: "zhenmo_xunfeng_mozhen"
+    turn2to3AbilityId: "zhenmo_fengjuan_canyun"
+    turn2to3Threshold: 3
+    turn2to3TargetCount: 3
+    laterAbilityId: "zhenmo_feihua_zhuyue"
+  
+  # Stage 3 (Flame Demon): Tianhuo Qiyue every 3 rounds, Honglian Yehuo on other rounds
+  stage3:
+    specialTurnModulo: 3
+    specialTurnRemainder: 1
+    specialAbilityId: "zhenmo_tianhuo_qiyue"
+    normalAbilityId: "zhenmo_honglian_yehuo"
+    normalTargetCount: 3
+  
+  # Stage 4 (Earth God): Houtu Zhenjie on the lowest-HP target on odd rounds, Shanbeng Diqing on even rounds
+  stage4:
+    oddRoundAbilityId: "zhenmo_houtu_zhenjie"
+    evenRoundAbilityId: "zhenmo_shanbeng_diqing"
+    evenTargetCount: 3
+  
+  # Stage 5 (Thunder God): Jiuxiao Leidong on odd rounds, Suoshen Jue on even rounds
+  stage5:
+    oddRoundAbilityId: "zhenmo_jiuxiao_leidong"
+    evenRoundAbilityId: "zhenmo_suoshen_jue"
+  
+  # Stage 6 (Tianpeng): Tianhe Jingshui on odd rounds, Fanjiang Daohai or Nupo Jiuxiao with equal odds on even rounds
+  stage6:
+    oddRoundAbilityId: "zhenmo_tianhe_jingshui"
+    evenChoice1AbilityId: "zhenmo_fanjiang_daohai"
+    evenChoice1TargetCount: 3
+    evenChoice2AbilityId: "zhenmo_nupo_jiuxiao"
+    evenChoiceProbability: 0.5
+
+# Stage definitions
+stages:
+  - index: 1
+    name: 冰雪初劫
+    subtitle: 主怪九黎霜魔 · 双数回合习坎冰结，随机冰结1～3人
+    hidden: false
+    reward:
+      silver: 12000
+      experience: 60
+    boss:
+      key: jiuli-shuangmo
+      label: 九黎霜魔
+      sect: donghai_longgong
+      path: tidal_wave
+      model: "1321"
+    minions:
+      - key: wannian-xuanbing
+        label: 万年玄冰
+        sect: donghai_longgong
+        path: deep_current
+        preset: spellDamage
+        model: "3007"
+        skills: { 寒樱似雪: 84, 波涛奔腾: 16 }
+      - key: sixue-shenji
+        label: 似雪神迹
+        sect: donghai_longgong
+        path: deep_current
+        preset: spellDamage
+        model: "1290"
+        skills: { 寒樱似雪: 81, 波涛奔腾: 19 }
+      - key: hanying-ningbo
+        label: 寒影凝波
+        sect: donghai_longgong
+        path: deep_current
+        preset: spellDamage
+        model: "1510"
+        skills: { 波涛奔腾: 82, 洪流: 18 }
+      - key: bingxue-furong
+        label: 冰雪芙蓉
+        count: 2
+        sect: donghai_longgong
+        path: deep_current
+        preset: spellDamage
+        model: "1310"
+        skills: { 波涛奔腾: 89, 洪流: 11 }
+      - key: jidi-mingzhu
+        label: 极地明珠
+        sect: nanhai_putuo
+        path: spring_rain
+        preset: support
+        model: "1120"
+        skills: { 莲华度世: 30, 水灵诀: 30, 波涛奔腾: 27, 天降甘霖: 12 }
+    extraMinion:
+      key: bingxue-furong-3
+      label: 冰雪芙蓉
+      sect: donghai_longgong
+      path: deep_current
+      preset: spellDamage
+      model: "1310"
+      skills: { 波涛奔腾: 89, 洪流: 11 }
+
+  - index: 2
+    name: 巽风乱阵
+    subtitle: 主怪九黎风神 · 入场展开巽风魔阵，全场速度随机
+    hidden: false
+    reward:
+      silver: 18000
+      experience: 90
+    boss:
+      key: jiuli-fengshen
+      label: 九黎风神
+      sect: tianmo_li
+      path: swift_seal
+      model: "1570"
+    minions:
+      - key: qiankun-shoufengzhe
+        label: 乾坤守风者
+        sect: youming_difu
+        path: dominion
+        preset: support
+        model: "1370"
+        skills: { 无常索命: 25, 修罗追魂: 25, 黑暗光环: 25, 天降甘霖: 11, 剑气四射: 11, 净心术: 4 }
+      - key: xinying-huling
+        label: 心影狐灵
+        sect: pansi_ling
+        path: silk_bind
+        preset: seal
+        model: "1520"
+        skills: { 红颜薄命: 65, 剑气四射: 19, 柔情蜜意: 15 }
+      - key: yiguzuoji
+        label: 一鼓作叽
+        sect: tiance
+        path: breakthrough
+        preset: physicalDamage
+        model: "3018"
+        skills: { 一鼓作气: 67, 以守为攻: 33 }
+      - key: zhijian-shinv
+        label: 执剑侍女
+        count: 2
+        sect: zhenyuan_wuzhuang
+        path: sword_intent
+        preset: physicalDamage
+        model: "1445"
+        skills: { 穿云斩: 92, 逆转阴阳: 8 }
+      - key: huofeng-zhiling
+        label: 火凤之灵
+        count: 2
+        sect: lingxiao_tiangong
+        path: thunder_guard
+        preset: physicalDamage
+        model: "1330"
+        skills: { 雷霆斩: 56, 追魂斩: 44 }
+    extraMinion:
+      key: zhijian-shinv-3
+      label: 执剑侍女
+      sect: zhenyuan_wuzhuang
+      path: sword_intent
+      preset: physicalDamage
+      model: "1445"
+      skills: { 穿云斩: 92, 逆转阴阳: 8 }
+
+  - index: 3
+    name: 神火燃天
+    subtitle: 主怪九黎炎魔 · 每3回合天火契约，两轮随机火法并灼烧
+    hidden: false
+    reward:
+      silver: 26000
+      experience: 130
+    boss:
+      key: jiuli-yanmo
+      label: 九黎炎魔
+      sect: mowang_shan
+      path: red_flame
+      model: "1420"
+    minions:
+      - key: liehuo-dulong
+        label: 烈火毒龙
+        sect: donghai_longgong
+        path: deep_current
+        preset: spellDamage
+        model: "1225"
+        skills: { 双龙戏珠: 100 }
+      - key: zhihuo-jianwei
+        label: 执火剑卫
+        sect: tianmo_li
+        path: shadow_strike
+        preset: physicalDamage
+        model: "1430"
+        skills: { 火雷斩: 70, 诱毒之术: 20, 镰鼬斩: 10 }
+      - key: zhouyuan-tahun
+        label: 咒怨塔魂
+        sect: pansi_ling
+        path: mourning_song
+        preset: seal
+        model: "1285"
+        skills: { 情意绵绵: 69, 千蛛手: 31 }
+      - key: niepan-zhixin
+        label: 涅槃之心
+        count: 3
+        sect: mowang_shan
+        path: red_flame
+        preset: spellDamage
+        model: "1220"
+        skills: { 红莲业火: 85, 焚焰: 15 }
+
+  - index: 4
+    name: 后土撕天
+    subtitle: 主怪九黎土神 · 单数回合后土箴诫连锁击倒，瘠土妖兽倒地后复活
+    hidden: false
+    reward:
+      silver: 36000
+      experience: 180
+    boss:
+      key: jiuli-tushen
+      label: 九黎土神
+      sect: wanshou_ling
+      path: rampage
+      model: "1380"
+    minions:
+      - key: houtu-sitian
+        label: 后土撕天
+        sect: tianmo_li
+        path: swift_seal
+        preset: seal
+        model: "3019"
+        skills: { 水土斩: 68, 乱心术: 32 }
+      - key: xiumo-shishi
+        label: 修魔石师
+        sect: youming_difu
+        path: dominion
+        preset: support
+        model: "1325"
+        skills: { 生死判: 41, 无常索命: 27, 黑暗光环: 18, 净心术: 9, 山崩地倾: 5 }
+      - key: jitu-yaoshou
+        label: 瘠土妖兽
+        count: 2
+        sect: mowang_shan
+        path: eruption
+        preset: spellDamage
+        model: "1175"
+        traits: [summon.delayedRevive]
+        skills: { 漫天狂沙: 100 }
+      - key: juyan-kuilei
+        label: 巨岩傀儡
+        count: 3
+        sect: null
+        preset: tank
+        model: "1320"
+        skills: {}
+    extraMinion:
+      key: jitu-yaoshou-3
+      label: 瘠土妖兽
+      sect: mowang_shan
+      path: eruption
+      preset: spellDamage
+      model: "1175"
+      traits: [summon.delayedRevive]
+      skills: { 漫天狂沙: 100 }
+
+  - index: 5
+    name: 九霄雷动
+    subtitle: 主怪九黎雷神 · 单数回合九霄雷动四轮随机雷法，双数回合锁神诀
+    hidden: false
+    reward:
+      silver: 48000
+      experience: 240
+    boss:
+      key: jiuli-leishen
+      label: 九黎雷神
+      sect: lingxiao_tiangong
+      path: wind_lightning
+      model: "1415"
+    minions:
+      - key: zhenyao-xianzi
+        label: 镇妖仙子
+        sect: lingxiao_tiangong
+        path: exorcist_seal
+        preset: support
+        model: "1370"
+        skills: { 降魔塔: 50, 雷劫天降: 33, 天降甘霖: 12, 群体净心: 4 }
+      - key: lingshen-panguan
+        label: 灵神判官
+        count: 2
+        sect: lingxiao_tiangong
+        path: wind_lightning
+        preset: spellDamage
+        model: "1180"
+        skills: { 雷神之锤: 74, 雷动九天: 18, 惊雷: 8 }
+      - key: pohun-zhuiming
+        label: 破魂追命
+        count: 2
+        sect: lingxiao_tiangong
+        path: thunder_guard
+        preset: physicalDamage
+        model: "1160"
+        skills: { 怒雷: 100 }
+      - key: leiting-jianhun
+        label: 雷霆剑魂
+        count: 2
+        sect: lingxiao_tiangong
+        path: thunder_guard
+        preset: physicalDamage
+        model: "1450"
+        skills: { 雷霆斩: 100 }
+
+  - index: 6
+    name: 天蓬镇魔
+    subtitle: 主怪魔神天蓬 · 单数回合天河净水，清除休息并全体水法
+    hidden: false
+    reward:
+      silver: 75000
+      experience: 400
+    boss:
+      key: tianpeng
+      label: 魔神天蓬
+      sect: donghai_longgong
+      path: tidal_wave
+      model: "1580"
+    minions:
+      - key: anshui-tongling
+        label: 暗水统领
+        sect: tiance
+        path: breakthrough
+        preset: physicalDamage
+        model: "1530"
+        skills: { 一鼓作气: 60, 先发制人: 40 }
+      - key: longxia-xianfeng
+        label: 龙虾先锋
+        count: 2
+        sect: tiance
+        path: hidden_edge
+        preset: physicalDamage
+        model: "1350"
+        skills: { 横扫天下: 94, 以守为攻: 6 }
+      - key: feihai-diren
+        label: 飞海氐人
+        count: 3
+        sect: wanshou_ling
+        path: cleave
+        preset: physicalDamage
+        model: "1125"
+        skills: { 兽神附体: 56, 飞击: 44 }
+      - key: dinghai-moxin
+        label: 定海魔心
+        sect: nanhai_putuo
+        path: spring_rain
+        preset: support
+        model: "1565"
+        skills: { 水灵诀: 59, 莲华度世: 18, 波涛奔腾: 18, 净心术: 6 }
+      - key: shoumo-shuiling
+        label: 守末水灵
+        sect: donghai_longgong
+        path: deep_current
+        preset: slowSpellDamage
+        model: "1355"
+        skills: { 疾风骤雨: 100 }
+
+  - index: 7
+    name: 九幽魔将
+    subtitle: 隐藏关 · 九幽魔将自魔渊现身
+    hidden: true
+    reward:
+      silver: 150000
+      experience: 900
+    boss:
+      key: jiuyou-mojiang
+      label: 九幽魔将
+      sect: mowang_shan
+      path: red_flame
+      model: "1784"
+    minions:
+      - key: yingwei
+        label: 影卫
+        sect: tianmo_li
+        path: shadow_strike
+        preset: physicalDamage
+        model: "1535"
+      - key: siwang-qishi
+        label: 死亡骑士
+        sect: youming_difu
+        path: dominion
+        preset: spellDamage
+        model: "1205"
+      - key: wuchang
+        label: 无常
+        sect: pansi_ling
+        path: silk_bind
+        preset: seal
+        model: "1190"
+      - key: jiuxian-xiaoxiongmao
+        label: 酒仙小熊猫
+        sect: nanhai_putuo
+        path: compassion
+        preset: support
+        model: "1600"
+
+# Boss abilities are defined in zhenmo-boss-abilities.ts
+# Stat presets are defined in pve-tier-curves.ts
+# Monster AI and round timelines are in monster-ai.ts

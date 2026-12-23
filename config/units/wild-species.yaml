@@ -1,0 +1,7733 @@
+# Wild monster species config
+
+nativeSpecies:
+  frost-wolf:
+    id: frost-wolf
+    name: 霜狼
+    modelId: "1025"
+    carryLevel: 15
+    skillIds:
+      - sneak-attack
+      - combo
+      - sturdiness
+      - bravery
+      - advanced-pursuit
+    guaranteedSkillIds:
+      - sneak-attack
+      - combo
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1150
+          - 1460
+        defense:
+          - 800
+          - 1016
+        health:
+          - 1150
+          - 1460
+        magic:
+          - 700
+          - 889
+        speed:
+          - 1250
+          - 1587
+      variant:
+        attack:
+          - 1265
+          - 1495
+        defense:
+          - 880
+          - 1040
+        health:
+          - 1265
+          - 1495
+        magic:
+          - 770
+          - 910
+        speed:
+          - 1375
+          - 1625
+  brute-bear:
+    id: brute-bear
+    name: 蛮熊
+    modelId: "1030"
+    carryLevel: 25
+    skillIds:
+      - sluggish
+      - reflection
+      - advanced-critical
+      - combo
+    guaranteedSkillIds:
+      - sluggish
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1100
+          - 1397
+        defense:
+          - 1150
+          - 1460
+        health:
+          - 1200
+          - 1524
+        magic:
+          - 850
+          - 1079
+        speed:
+          - 900
+          - 1143
+      variant:
+        attack:
+          - 1210
+          - 1430
+        defense:
+          - 1265
+          - 1495
+        health:
+          - 1320
+          - 1560
+        magic:
+          - 935
+          - 1105
+        speed:
+          - 990
+          - 1170
+  flower-spider:
+    id: flower-spider
+    name: 花蜘蛛
+    modelId: "1035"
+    carryLevel: 15
+    skillIds:
+      - poison
+      - composure
+      - night-combat
+      - thunder-weakness
+    guaranteedSkillIds:
+      - poison
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1100
+          - 1397
+        defense:
+          - 1000
+          - 1270
+        health:
+          - 1150
+          - 1460
+        magic:
+          - 800
+          - 1016
+        speed:
+          - 1150
+          - 1460
+      variant:
+        attack:
+          - 1210
+          - 1430
+        defense:
+          - 1100
+          - 1300
+        health:
+          - 1265
+          - 1495
+        magic:
+          - 880
+          - 1040
+        speed:
+          - 1265
+          - 1495
+  bandit:
+    id: bandit
+    name: 强盗
+    modelId: "1040"
+    carryLevel: 5
+    skillIds:
+      - reflection
+      - critical
+      - bravery
+      - sturdiness
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1050
+          - 1333
+        defense:
+          - 1000
+          - 1270
+        health:
+          - 1100
+          - 1397
+        magic:
+          - 1000
+          - 1270
+        speed:
+          - 1100
+          - 1397
+      variant:
+        attack:
+          - 1155
+          - 1365
+        defense:
+          - 1100
+          - 1300
+        health:
+          - 1210
+          - 1430
+        magic:
+          - 1100
+          - 1300
+        speed:
+          - 1210
+          - 1430
+  golden-eagle:
+    id: golden-eagle
+    name: 金鹰
+    modelId: "1065"
+    carryLevel: 25
+    skillIds:
+      - flight
+      - exorcism
+      - thunder-nine-heavens
+      - eternity
+    guaranteedSkillIds:
+      - flight
+    aptitudeRanges:
+      normal:
+        attack:
+          - 900
+          - 1143
+        defense:
+          - 1100
+          - 1397
+        health:
+          - 1100
+          - 1397
+        magic:
+          - 1100
+          - 1397
+        speed:
+          - 1100
+          - 1397
+      variant:
+        attack:
+          - 990
+          - 1170
+        defense:
+          - 1210
+          - 1430
+        health:
+          - 1210
+          - 1430
+        magic:
+          - 1210
+          - 1430
+        speed:
+          - 1210
+          - 1430
+  winged-fairy:
+    id: winged-fairy
+    name: 飞翼仙子
+    modelId: "1075"
+    carryLevel: 65
+    skillIds:
+      - thunder-strike
+      - landslide
+      - thunder-nine-heavens
+      - flight
+    guaranteedSkillIds:
+      - thunder-strike
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1000
+          - 1270
+        defense:
+          - 1180
+          - 1498
+        health:
+          - 1100
+          - 1397
+        magic:
+          - 1150
+          - 1460
+        speed:
+          - 1250
+          - 1587
+      variant:
+        attack:
+          - 1060
+          - 1300
+        defense:
+          - 1250
+          - 1534
+        health:
+          - 1166
+          - 1430
+        magic:
+          - 1219
+          - 1495
+        speed:
+          - 1325
+          - 1625
+    role: spell
+  spirit-ape:
+    id: spirit-ape
+    name: 灵猿
+    modelId: "1085"
+    carryLevel: 35
+    skillIds:
+      - sneak-attack
+      - advanced-composure
+      - pursuit
+      - precision
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1100
+          - 1397
+        defense:
+          - 950
+          - 1206
+        health:
+          - 1150
+          - 1460
+        magic:
+          - 1100
+          - 1397
+        speed:
+          - 1100
+          - 1397
+      variant:
+        attack:
+          - 1210
+          - 1430
+        defense:
+          - 1045
+          - 1235
+        health:
+          - 1265
+          - 1495
+        magic:
+          - 1210
+          - 1430
+        speed:
+          - 1210
+          - 1430
+  crab-general:
+    id: crab-general
+    name: 蟹将
+    modelId: "1105"
+    carryLevel: 45
+    skillIds:
+      - sturdiness
+      - advanced-combo
+      - miracle
+      - nimble
+    guaranteedSkillIds:
+      - sturdiness
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1100
+          - 1397
+        defense:
+          - 1200
+          - 1524
+        health:
+          - 1050
+          - 1333
+        magic:
+          - 900
+          - 1143
+        speed:
+          - 1000
+          - 1270
+      variant:
+        attack:
+          - 1210
+          - 1430
+        defense:
+          - 1320
+          - 1560
+        health:
+          - 1155
+          - 1365
+        magic:
+          - 990
+          - 1170
+        speed:
+          - 1100
+          - 1300
+  turtle-minister:
+    id: turtle-minister
+    name: 龟丞相
+    modelId: "1115"
+    carryLevel: 45
+    skillIds:
+      - advanced-water-absorption
+      - surging-waves
+      - advanced-defense
+      - meditation
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1000
+          - 1270
+        defense:
+          - 1150
+          - 1460
+        health:
+          - 1150
+          - 1460
+        magic:
+          - 1200
+          - 1524
+        speed:
+          - 1000
+          - 1270
+      variant:
+        attack:
+          - 1100
+          - 1300
+        defense:
+          - 1265
+          - 1495
+        health:
+          - 1265
+          - 1495
+        magic:
+          - 1320
+          - 1560
+        speed:
+          - 1100
+          - 1300
+  snake-demon:
+    id: snake-demon
+    name: 蛇妖
+    modelId: "1135"
+    carryLevel: 35
+    skillIds:
+      - fire-weakness
+      - reflection
+      - advanced-combo
+      - advanced-poison
+    guaranteedSkillIds:
+      - fire-weakness
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1150
+          - 1460
+        defense:
+          - 1050
+          - 1333
+        health:
+          - 1180
+          - 1498
+        magic:
+          - 850
+          - 1079
+        speed:
+          - 1100
+          - 1397
+      variant:
+        attack:
+          - 1265
+          - 1495
+        defense:
+          - 1155
+          - 1365
+        health:
+          - 1298
+          - 1534
+        magic:
+          - 935
+          - 1105
+        speed:
+          - 1210
+          - 1430
+  woodland-fox:
+    id: woodland-fox
+    name: 狐精
+    modelId: "1145"
+    carryLevel: 45
+    skillIds:
+      - thunder-weakness
+      - advanced-wit
+      - advanced-perception
+      - nimble
+      - night-combat
+    guaranteedSkillIds:
+      - thunder-weakness
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1150
+          - 1460
+        defense:
+          - 1050
+          - 1333
+        health:
+          - 1100
+          - 1397
+        magic:
+          - 850
+          - 1079
+        speed:
+          - 1200
+          - 1524
+      variant:
+        attack:
+          - 1265
+          - 1495
+        defense:
+          - 1155
+          - 1365
+        health:
+          - 1210
+          - 1430
+        magic:
+          - 935
+          - 1105
+        speed:
+          - 1320
+          - 1560
+  wandering-soul:
+    id: wandering-soul
+    name: 幽魂
+    modelId: "1160"
+    carryLevel: 55
+    skillIds:
+      - ghost
+      - night-combat
+      - thunder-weakness
+      - terror
+    guaranteedSkillIds:
+      - night-combat
+      - ghost
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1250
+          - 1587
+        defense:
+          - 1000
+          - 1270
+        health:
+          - 1000
+          - 1270
+        magic:
+          - 950
+          - 1206
+        speed:
+          - 1000
+          - 1270
+      variant:
+        attack:
+          - 1325
+          - 1625
+        defense:
+          - 1060
+          - 1300
+        health:
+          - 1060
+          - 1300
+        magic:
+          - 1007
+          - 1235
+        speed:
+          - 1060
+          - 1300
+  native-heavenly-soldier:
+    id: native-heavenly-soldier
+    name: 天庭卫士
+    modelId: "1185"
+    carryLevel: 65
+    skillIds:
+      - advanced-defense
+      - advanced-judgment
+      - advanced-wit
+      - strength
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1150
+          - 1460
+        defense:
+          - 1250
+          - 1587
+        health:
+          - 1250
+          - 1587
+        magic:
+          - 900
+          - 1143
+        speed:
+          - 1100
+          - 1397
+      variant:
+        attack:
+          - 1219
+          - 1495
+        defense:
+          - 1325
+          - 1625
+        health:
+          - 1325
+          - 1625
+        magic:
+          - 954
+          - 1170
+        speed:
+          - 1166
+          - 1430
+  impermanence:
+    id: impermanence
+    name: 无常
+    modelId: "1190"
+    carryLevel: 55
+    skillIds:
+      - ghost
+      - night-combat
+      - advanced-combo
+      - advanced-exorcism
+      - eternity
+    guaranteedSkillIds:
+      - ghost
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1524
+        defense:
+          - 1100
+          - 1397
+        health:
+          - 1000
+          - 1270
+        magic:
+          - 900
+          - 1143
+        speed:
+          - 1200
+          - 1524
+      variant:
+        attack:
+          - 1272
+          - 1560
+        defense:
+          - 1166
+          - 1430
+        health:
+          - 1060
+          - 1300
+        magic:
+          - 954
+          - 1170
+        speed:
+          - 1272
+          - 1560
+  ox-head:
+    id: ox-head
+    name: 牛头
+    modelId: "1195"
+    carryLevel: 55
+    skillIds:
+      - advanced-ghost
+      - night-combat
+      - pursuit
+      - advanced-combo
+    guaranteedSkillIds:
+      - advanced-ghost
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1524
+        defense:
+          - 1100
+          - 1397
+        health:
+          - 1000
+          - 1270
+        magic:
+          - 900
+          - 1143
+        speed:
+          - 1150
+          - 1460
+      variant:
+        attack:
+          - 1272
+          - 1560
+        defense:
+          - 1166
+          - 1430
+        health:
+          - 1060
+          - 1300
+        magic:
+          - 954
+          - 1170
+        speed:
+          - 1219
+          - 1495
+  horse-face:
+    id: horse-face
+    name: 马面
+    modelId: "1200"
+    carryLevel: 55
+    skillIds:
+      - advanced-ghost
+      - advanced-night-combat
+      - critical
+      - momentum
+    guaranteedSkillIds:
+      - advanced-ghost
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1150
+          - 1460
+        defense:
+          - 1200
+          - 1524
+        health:
+          - 1000
+          - 1270
+        magic:
+          - 900
+          - 1143
+        speed:
+          - 1150
+          - 1460
+      variant:
+        attack:
+          - 1219
+          - 1495
+        defense:
+          - 1272
+          - 1560
+        health:
+          - 1060
+          - 1300
+        magic:
+          - 954
+          - 1170
+        speed:
+          - 1219
+          - 1495
+  death-knight:
+    id: death-knight
+    name: 死亡骑士
+    modelId: "1205"
+    carryLevel: 95
+    skillIds:
+      - ghost
+      - desperate-strike
+      - advanced-counterattack
+      - meditation
+    guaranteedSkillIds:
+      - ghost
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1250
+          - 1587
+        defense:
+          - 1150
+          - 1460
+        health:
+          - 1200
+          - 1524
+        magic:
+          - 1000
+          - 1270
+        speed:
+          - 1200
+          - 1524
+      variant:
+        attack:
+          - 1325
+          - 1625
+        defense:
+          - 1219
+          - 1495
+        health:
+          - 1272
+          - 1560
+        magic:
+          - 1060
+          - 1300
+        speed:
+          - 1272
+          - 1560
+  wild-phoenix:
+    id: wild-phoenix
+    name: 凤凰
+    modelId: "1220"
+    carryLevel: 55
+    skillIds:
+      - advanced-flight
+      - red-lotus-fire
+      - divine-blessing
+      - wisdom-root
+    guaranteedSkillIds:
+      - advanced-flight
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1000
+          - 1270
+        defense:
+          - 1200
+          - 1524
+        health:
+          - 1050
+          - 1333
+        magic:
+          - 1100
+          - 1397
+        speed:
+          - 1300
+          - 1651
+      variant:
+        attack:
+          - 1060
+          - 1300
+        defense:
+          - 1272
+          - 1560
+        health:
+          - 1113
+          - 1365
+        magic:
+          - 1166
+          - 1430
+        speed:
+          - 1378
+          - 1690
+    role: spell
+  native-flood-dragon:
+    id: native-flood-dragon
+    name: 蛟龙
+    modelId: "1225"
+    carryLevel: 65
+    skillIds:
+      - miracle
+      - surging-waves
+      - advanced-intimidation
+      - magic-counterattack
+    guaranteedSkillIds:
+      - miracle
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1524
+        defense:
+          - 1200
+          - 1524
+        health:
+          - 1050
+          - 1333
+        magic:
+          - 1200
+          - 1524
+        speed:
+          - 1000
+          - 1270
+      variant:
+        attack:
+          - 1272
+          - 1560
+        defense:
+          - 1272
+          - 1560
+        health:
+          - 1113
+          - 1365
+        magic:
+          - 1272
+          - 1560
+        speed:
+          - 1060
+          - 1300
+  diamond-wolf:
+    id: diamond-wolf
+    name: 金刚狼
+    modelId: "1235"
+    carryLevel: 85
+    skillIds:
+      - advanced-combo
+      - advanced-night-combat
+      - sneak-attack
+      - sturdiness
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1524
+        defense:
+          - 1150
+          - 1460
+        health:
+          - 1200
+          - 1524
+        magic:
+          - 1000
+          - 1270
+        speed:
+          - 1250
+          - 1587
+      variant:
+        attack:
+          - 1272
+          - 1560
+        defense:
+          - 1219
+          - 1495
+        health:
+          - 1272
+          - 1560
+        magic:
+          - 1060
+          - 1300
+        speed:
+          - 1325
+          - 1625
+  blazing-warrior:
+    id: blazing-warrior
+    name: 烈焰战神
+    modelId: "1320"
+    carryLevel: 95
+    skillIds:
+      - advanced-fire-absorption
+      - flame-slash
+      - advanced-critical
+      - spirit-resonance
+    guaranteedSkillIds:
+      - advanced-fire-absorption
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1524
+        defense:
+          - 1150
+          - 1460
+        health:
+          - 1150
+          - 1460
+        magic:
+          - 1150
+          - 1460
+        speed:
+          - 1200
+          - 1524
+      variant:
+        attack:
+          - 1272
+          - 1560
+        defense:
+          - 1219
+          - 1495
+        health:
+          - 1219
+          - 1495
+        magic:
+          - 1219
+          - 1495
+        speed:
+          - 1272
+          - 1560
+  snow-dancer:
+    id: snow-dancer
+    name: 雪舞
+    modelId: "1321"
+    carryLevel: 95
+    skillIds:
+      - spirit-resonance
+      - luck
+      - advanced-frost
+      - river-upheaval
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1100
+          - 1397
+        defense:
+          - 1200
+          - 1524
+        health:
+          - 1100
+          - 1397
+        magic:
+          - 1280
+          - 1625
+        speed:
+          - 1230
+          - 1562
+      variant:
+        attack:
+          - 1166
+          - 1430
+        defense:
+          - 1272
+          - 1560
+        health:
+          - 1166
+          - 1430
+        magic:
+          - 1356
+          - 1664
+        speed:
+          - 1303
+          - 1599
+  fire-phoenix-spirit:
+    id: fire-phoenix-spirit
+    name: 火凤灵
+    modelId: "1330"
+    carryLevel: 105
+    skillIds:
+      - advanced-agility
+      - flight
+      - advanced-combo
+      - counterstrike
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1250
+          - 1587
+        defense:
+          - 1150
+          - 1460
+        health:
+          - 1100
+          - 1397
+        magic:
+          - 1100
+          - 1397
+        speed:
+          - 1220
+          - 1549
+      variant:
+        attack:
+          - 1325
+          - 1625
+        defense:
+          - 1219
+          - 1495
+        health:
+          - 1166
+          - 1430
+        magic:
+          - 1166
+          - 1430
+        speed:
+          - 1293
+          - 1586
+  pangolin:
+    id: pangolin
+    name: 穿山甲
+    modelId: "1385"
+    carryLevel: 75
+    skillIds:
+      - advanced-reflection
+      - earth-absorption
+      - critical
+      - advanced-defense
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1150
+          - 1460
+        defense:
+          - 1250
+          - 1587
+        health:
+          - 1150
+          - 1460
+        magic:
+          - 1000
+          - 1270
+        speed:
+          - 1200
+          - 1524
+      variant:
+        attack:
+          - 1219
+          - 1495
+        defense:
+          - 1325
+          - 1625
+        health:
+          - 1219
+          - 1495
+        magic:
+          - 1060
+          - 1300
+        speed:
+          - 1272
+          - 1560
+  walrus:
+    id: walrus
+    name: 海象
+    modelId: "1395"
+    carryLevel: 75
+    skillIds:
+      - focus-qi
+      - surging-waves
+      - advanced-frost
+      - advanced-sturdiness
+    guaranteedSkillIds:
+      - focus-qi
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1150
+          - 1460
+        defense:
+          - 1200
+          - 1524
+        health:
+          - 1200
+          - 1524
+        magic:
+          - 1220
+          - 1549
+        speed:
+          - 1000
+          - 1270
+      variant:
+        attack:
+          - 1219
+          - 1495
+        defense:
+          - 1272
+          - 1560
+        health:
+          - 1272
+          - 1560
+        magic:
+          - 1293
+          - 1586
+        speed:
+          - 1060
+          - 1300
+  big-beak-bird:
+    id: big-beak-bird
+    name: 大嘴鸟
+    modelId: "1405"
+    carryLevel: 75
+    skillIds:
+      - double-star-flash
+      - advanced-impact
+      - agility
+      - strength
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1524
+        defense:
+          - 1100
+          - 1397
+        health:
+          - 1100
+          - 1397
+        magic:
+          - 1000
+          - 1270
+        speed:
+          - 1300
+          - 1651
+      variant:
+        attack:
+          - 1272
+          - 1560
+        defense:
+          - 1166
+          - 1430
+        health:
+          - 1166
+          - 1430
+        magic:
+          - 1060
+          - 1300
+        speed:
+          - 1378
+          - 1690
+  sea-patrol-octopus:
+    id: sea-patrol-octopus
+    name: 巡海章鱼
+    modelId: "1360"
+    carryLevel: 105
+    skillIds:
+      - frightening-sword
+      - advanced-sneak-attack
+      - night-combat
+      - regeneration
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1220
+          - 1549
+        defense:
+          - 1200
+          - 1524
+        health:
+          - 1200
+          - 1524
+        magic:
+          - 1000
+          - 1270
+        speed:
+          - 1200
+          - 1524
+      variant:
+        attack:
+          - 1293
+          - 1586
+        defense:
+          - 1272
+          - 1560
+        health:
+          - 1272
+          - 1560
+        magic:
+          - 1060
+          - 1300
+        speed:
+          - 1272
+          - 1560
+  shadow-guard:
+    id: shadow-guard
+    name: 影卫
+    modelId: "1535"
+    carryLevel: 115
+    skillIds:
+      - shadow-raid
+      - advanced-sneak-attack
+      - advanced-nimble
+      - night-combat
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1250
+          - 1587
+        defense:
+          - 1150
+          - 1460
+        health:
+          - 1100
+          - 1397
+        magic:
+          - 1000
+          - 1270
+        speed:
+          - 1300
+          - 1651
+      variant:
+        attack:
+          - 1325
+          - 1625
+        defense:
+          - 1219
+          - 1495
+        health:
+          - 1166
+          - 1430
+        magic:
+          - 1060
+          - 1300
+        speed:
+          - 1378
+          - 1690
+  greedy-wolf:
+    id: greedy-wolf
+    name: 贪狼
+    modelId: "1530"
+    carryLevel: 125
+    requiredRealm: ascended
+    skillIds:
+      - wind-devour
+      - advanced-sturdiness
+      - sneak-attack
+      - judgment
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1250
+          - 1587
+        defense:
+          - 1150
+          - 1460
+        health:
+          - 1250
+          - 1587
+        magic:
+          - 1100
+          - 1397
+        speed:
+          - 1200
+          - 1524
+      variant:
+        attack:
+          - 1325
+          - 1625
+        defense:
+          - 1219
+          - 1495
+        health:
+          - 1325
+          - 1625
+        magic:
+          - 1166
+          - 1430
+        speed:
+          - 1272
+          - 1560
+  abyss-seahorse:
+    id: abyss-seahorse
+    name: 深渊海马
+    modelId: "1345"
+    carryLevel: 115
+    skillIds:
+      - war-horn
+      - advanced-critical
+      - defense
+      - bravery
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1230
+          - 1562
+        defense:
+          - 1200
+          - 1524
+        health:
+          - 1000
+          - 1270
+        magic:
+          - 1150
+          - 1460
+        speed:
+          - 1200
+          - 1524
+      variant:
+        attack:
+          - 1303
+          - 1599
+        defense:
+          - 1272
+          - 1560
+        health:
+          - 1060
+          - 1300
+        magic:
+          - 1219
+          - 1495
+        speed:
+          - 1272
+          - 1560
+  lobster-knight:
+    id: lobster-knight
+    name: 龙虾骑士
+    modelId: "1350"
+    carryLevel: 115
+    skillIds:
+      - defense
+      - advanced-bravery
+      - advanced-perception
+      - combo
+      - reprisal
+    guaranteedSkillIds:
+      - defense
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1220
+          - 1549
+        defense:
+          - 1230
+          - 1562
+        health:
+          - 1100
+          - 1397
+        magic:
+          - 1000
+          - 1270
+        speed:
+          - 1150
+          - 1460
+      variant:
+        attack:
+          - 1293
+          - 1586
+        defense:
+          - 1303
+          - 1599
+        health:
+          - 1166
+          - 1430
+        magic:
+          - 1060
+          - 1300
+        speed:
+          - 1219
+          - 1495
+  moon-shadow-rabbit:
+    id: moon-shadow-rabbit
+    name: 月影兔
+    modelId: "1375"
+    carryLevel: 115
+    skillIds:
+      - shattering-hammer
+      - advanced-agility
+      - wisdom-root
+      - meditation
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1250
+          - 1587
+        defense:
+          - 1150
+          - 1460
+        health:
+          - 1100
+          - 1397
+        magic:
+          - 1000
+          - 1270
+        speed:
+          - 1300
+          - 1651
+      variant:
+        attack:
+          - 1325
+          - 1625
+        defense:
+          - 1219
+          - 1495
+        health:
+          - 1166
+          - 1430
+        magic:
+          - 1060
+          - 1300
+        speed:
+          - 1378
+          - 1690
+  purple-gold-furnace:
+    id: purple-gold-furnace
+    name: 紫金炉
+    modelId: "4004"
+    carryLevel: 65
+    skillIds:
+      - reflection
+      - miracle
+      - advanced-sturdiness
+      - furnace-mastery
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1116
+          - 1417
+        defense:
+          - 1166
+          - 1480
+        health:
+          - 1216
+          - 1544
+        magic:
+          - 947
+          - 1202
+        speed:
+          - 872
+          - 1107
+      variant:
+        attack:
+          - 1182
+          - 1450
+        defense:
+          - 1235
+          - 1515
+        health:
+          - 1288
+          - 1580
+        magic:
+          - 1003
+          - 1231
+        speed:
+          - 924
+          - 1133
+  wenlong:
+    id: wenlong
+    name: 文龙
+    modelId: "1685"
+    carryLevel: 105
+    role: spell
+    skillIds:
+      - eternity
+      - magic-combo
+      - advanced-sturdiness
+      - advanced-frost
+      - earth-attack
+    guaranteedSkillIds:
+      - eternity
+    aptitudeRanges:
+      normal:
+        attack:
+          - 925
+          - 1174
+        defense:
+          - 1150
+          - 1460
+        health:
+          - 1214
+          - 1541
+        magic:
+          - 1216
+          - 1544
+        speed:
+          - 1077
+          - 1367
+      variant:
+        attack:
+          - 980
+          - 1202
+        defense:
+          - 1219
+          - 1495
+        health:
+          - 1286
+          - 1578
+        magic:
+          - 1288
+          - 1580
+        speed:
+          - 1141
+          - 1400
+  changqin:
+    id: changqin
+    name: 长琴
+    modelId: "1675"
+    carryLevel: 115
+    role: spell
+    skillIds:
+      - spirit-resonance
+      - precision
+      - advanced-magic-counterattack
+      - advanced-judgment
+      - surging-waves
+    guaranteedSkillIds:
+      - spirit-resonance
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1150
+          - 1460
+        defense:
+          - 1100
+          - 1397
+        health:
+          - 1150
+          - 1460
+        magic:
+          - 1200
+          - 1524
+        speed:
+          - 1100
+          - 1397
+      variant:
+        attack:
+          - 1219
+          - 1495
+        defense:
+          - 1166
+          - 1430
+        health:
+          - 1219
+          - 1495
+        magic:
+          - 1272
+          - 1560
+        speed:
+          - 1166
+          - 1430
+  yaoguang:
+    id: yaoguang
+    name: 瑶光
+    modelId: "1791"
+    carryLevel: 95
+    role: spell
+    skillIds:
+      - focus-qi
+      - exorcism
+      - advanced-magic-critical
+      - thunder-nine-heavens
+      - yaoguang-chase
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1100
+          - 1397
+        defense:
+          - 1120
+          - 1422
+        health:
+          - 1216
+          - 1544
+        magic:
+          - 1254
+          - 1592
+        speed:
+          - 1077
+          - 1367
+      variant:
+        attack:
+          - 1166
+          - 1430
+        defense:
+          - 1187
+          - 1456
+        health:
+          - 1288
+          - 1580
+        magic:
+          - 1329
+          - 1630
+        speed:
+          - 1141
+          - 1400
+  mohu:
+    id: mohu
+    name: 墨虎
+    modelId: "1789"
+    carryLevel: 125
+    requiredRealm: ascended
+    skillIds:
+      - night-combat
+      - momentum
+      - advanced-reprisal
+      - advanced-strength
+      - roaring-wind-break
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1258
+          - 1597
+        defense:
+          - 1110
+          - 1409
+        health:
+          - 1216
+          - 1544
+        magic:
+          - 984
+          - 1249
+        speed:
+          - 1216
+          - 1544
+      variant:
+        attack:
+          - 1333
+          - 1635
+        defense:
+          - 1176
+          - 1443
+        health:
+          - 1288
+          - 1580
+        magic:
+          - 1043
+          - 1279
+        speed:
+          - 1288
+          - 1580
+  hanshan:
+    id: hanshan
+    name: 撼山
+    modelId: "1788"
+    carryLevel: 145
+    requiredRealm: ascended
+    skillIds:
+      - precision
+      - counterstrike
+      - advanced-sturdiness
+      - advanced-momentum
+      - mountain-shaker
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1257
+          - 1596
+        defense:
+          - 1199
+          - 1522
+        health:
+          - 1230
+          - 1562
+        magic:
+          - 1100
+          - 1397
+        speed:
+          - 1170
+          - 1485
+      variant:
+        attack:
+          - 1332
+          - 1634
+        defense:
+          - 1270
+          - 1558
+        health:
+          - 1303
+          - 1599
+        magic:
+          - 1166
+          - 1430
+        speed:
+          - 1240
+          - 1521
+  jiutouniao:
+    id: jiutouniao
+    name: 九头鸟
+    modelId: "1335"
+    carryLevel: 105
+    role: spell
+    skillIds:
+      - flight
+      - thunder-swift
+      - advanced-spell-fluctuation
+      - perception
+    guaranteedSkillIds:
+      - flight
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1150
+          - 1460
+        defense:
+          - 1200
+          - 1524
+        health:
+          - 1100
+          - 1397
+        magic:
+          - 1300
+          - 1651
+        speed:
+          - 1250
+          - 1587
+      variant:
+        attack:
+          - 1219
+          - 1495
+        defense:
+          - 1272
+          - 1560
+        health:
+          - 1166
+          - 1430
+        magic:
+          - 1378
+          - 1690
+        speed:
+          - 1325
+          - 1625
+  hudaoke:
+    id: hudaoke
+    name: 虎刀客
+    modelId: "1782"
+    carryLevel: 95
+    skillIds:
+      - advanced-momentum
+      - sword-qi-burst
+      - advanced-bravery
+      - sturdiness
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1297
+          - 1647
+        defense:
+          - 1139
+          - 1446
+        health:
+          - 1216
+          - 1544
+        magic:
+          - 970
+          - 1231
+        speed:
+          - 1193
+          - 1515
+      variant:
+        attack:
+          - 1374
+          - 1686
+        defense:
+          - 1207
+          - 1480
+        health:
+          - 1288
+          - 1580
+        magic:
+          - 1028
+          - 1261
+        speed:
+          - 1264
+          - 1550
+  tianpeng:
+    id: tianpeng
+    name: 天蓬
+    modelId: "1580"
+    carryLevel: 105
+    skillIds:
+      - nupo-jiuxiao
+      - advanced-sturdiness
+      - bravery
+      - counterstrike
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1450
+          - 1450
+        defense:
+          - 1340
+          - 1340
+        health:
+          - 1340
+          - 1340
+        magic:
+          - 1000
+          - 1000
+        speed:
+          - 1350
+          - 1350
+      variant:
+        attack:
+          - 1550
+          - 1550
+        defense:
+          - 1450
+          - 1450
+        health:
+          - 1450
+          - 1450
+        magic:
+          - 1150
+          - 1150
+        speed:
+          - 1530
+          - 1530
+  jianmuxian:
+    id: jianmuxian
+    name: 建木仙
+    modelId: "1710"
+    carryLevel: 95
+    skillIds:
+      - sturdiness
+      - counterstrike
+      - advanced-self-healing
+      - sacred-tree-descent
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1297
+          - 1647
+        defense:
+          - 1139
+          - 1446
+        health:
+          - 1216
+          - 1544
+        magic:
+          - 970
+          - 1231
+        speed:
+          - 1193
+          - 1515
+      variant:
+        attack:
+          - 1374
+          - 1686
+        defense:
+          - 1207
+          - 1480
+        health:
+          - 1288
+          - 1580
+        magic:
+          - 1028
+          - 1261
+        speed:
+          - 1264
+          - 1550
+  puppet-master:
+    id: puppet-master
+    name: 偃师
+    modelId: "1610"
+    carryLevel: 125
+    requiredRealm: ascended
+    skillIds:
+      - puppet-chase
+      - advanced-magic-critical
+      - advanced-spell-fluctuation
+      - judgment
+      - miracle
+    guaranteedSkillIds:
+      - miracle
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1524
+        defense:
+          - 1120
+          - 1422
+        health:
+          - 1120
+          - 1422
+        magic:
+          - 1200
+          - 1524
+        speed:
+          - 1150
+          - 1460
+      variant:
+        attack:
+          - 1272
+          - 1560
+        defense:
+          - 1187
+          - 1456
+        health:
+          - 1187
+          - 1456
+        magic:
+          - 1272
+          - 1560
+        speed:
+          - 1219
+          - 1495
+  tiger-strength-immortal:
+    id: tiger-strength-immortal
+    name: 虎力
+    modelId: "1625"
+    carryLevel: 145
+    requiredRealm: ascended
+    skillIds:
+      - advanced-strength
+      - advanced-night-combat
+      - sturdiness
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1258
+          - 1597
+        defense:
+          - 1220
+          - 1549
+        health:
+          - 1225
+          - 1555
+        magic:
+          - 1169
+          - 1484
+        speed:
+          - 1230
+          - 1562
+      variant:
+        attack:
+          - 1333
+          - 1635
+        defense:
+          - 1293
+          - 1586
+        health:
+          - 1298
+          - 1592
+        magic:
+          - 1239
+          - 1519
+        speed:
+          - 1303
+          - 1599
+  hua-hun:
+    id: hua-hun
+    name: 花魂
+    modelId: "1015"
+    carryLevel: 15
+    role: spell
+    skillIds:
+      - fire-weakness
+      - earth-absorption
+      - wisdom-root
+      - water-attack
+    guaranteedSkillIds:
+      - fire-weakness
+    aptitudeRanges:
+      normal:
+        attack:
+          - 800
+          - 1016
+        defense:
+          - 1050
+          - 1333
+        health:
+          - 1050
+          - 1333
+        magic:
+          - 1100
+          - 1397
+        speed:
+          - 1100
+          - 1397
+      variant:
+        attack:
+          - 880
+          - 1040
+        defense:
+          - 1155
+          - 1365
+        health:
+          - 1155
+          - 1365
+        magic:
+          - 1210
+          - 1430
+        speed:
+          - 1210
+          - 1430
+  odd-serpent:
+    id: odd-serpent
+    name: 异蛇
+    modelId: "1020"
+    carryLevel: 0
+    skillIds:
+      - regeneration
+      - sneak-attack
+      - agility
+      - poison
+      - advanced-counterattack
+    guaranteedSkillIds:
+      - regeneration
+      - sneak-attack
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1524
+        defense:
+          - 750
+          - 952
+        health:
+          - 900
+          - 1143
+        magic:
+          - 900
+          - 1143
+        speed:
+          - 1100
+          - 1397
+      variant:
+        attack:
+          - 1320
+          - 1560
+        defense:
+          - 825
+          - 975
+        health:
+          - 990
+          - 1170
+        magic:
+          - 990
+          - 1170
+        speed:
+          - 1210
+          - 1430
+  mischief-ghost:
+    id: mischief-ghost
+    name: 调皮鬼
+    modelId: "1050"
+    carryLevel: 5
+    role: spell
+    skillIds:
+      - night-combat
+      - thunder-weakness
+      - magic-counterattack
+      - ghost
+      - earth-attack
+    guaranteedSkillIds:
+      - night-combat
+    aptitudeRanges:
+      normal:
+        attack:
+          - 850
+          - 1079
+        defense:
+          - 1100
+          - 1397
+        health:
+          - 1100
+          - 1397
+        magic:
+          - 1050
+          - 1333
+        speed:
+          - 900
+          - 1143
+      variant:
+        attack:
+          - 935
+          - 1105
+        defense:
+          - 1210
+          - 1430
+        health:
+          - 1210
+          - 1430
+        magic:
+          - 1155
+          - 1365
+        speed:
+          - 990
+          - 1170
+  miser-ghost:
+    id: miser-ghost
+    name: 财迷鬼
+    modelId: "1055"
+    carryLevel: 55
+    skillIds:
+      - advanced-critical
+      - red-lotus-fire
+      - advanced-spirit-resonance
+      - miracle
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1180
+          - 1498
+        defense:
+          - 1050
+          - 1333
+        health:
+          - 1050
+          - 1333
+        magic:
+          - 1100
+          - 1397
+        speed:
+          - 1100
+          - 1397
+      variant:
+        attack:
+          - 1250
+          - 1534
+        defense:
+          - 1113
+          - 1365
+        health:
+          - 1113
+          - 1365
+        magic:
+          - 1166
+          - 1430
+        speed:
+          - 1166
+          - 1430
+  dragon-whisker-leopard:
+    id: dragon-whisker-leopard
+    name: 龙须豹
+    modelId: "1060"
+    carryLevel: 45
+    skillIds:
+      - agility
+      - impact
+      - advanced-critical
+      - advanced-strength
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1160
+          - 1473
+        defense:
+          - 1150
+          - 1460
+        health:
+          - 1050
+          - 1333
+        magic:
+          - 850
+          - 1079
+        speed:
+          - 1200
+          - 1524
+      variant:
+        attack:
+          - 1276
+          - 1508
+        defense:
+          - 1265
+          - 1495
+        health:
+          - 1155
+          - 1365
+        magic:
+          - 935
+          - 1105
+        speed:
+          - 1320
+          - 1560
+  monkey:
+    id: monkey
+    name: 猴子
+    modelId: "1080"
+    carryLevel: 15
+    skillIds:
+      - water-weakness
+      - wisdom-root
+      - nimble
+      - combo
+      - exorcism
+    guaranteedSkillIds:
+      - water-weakness
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1150
+          - 1460
+        defense:
+          - 1000
+          - 1270
+        health:
+          - 1150
+          - 1460
+        magic:
+          - 700
+          - 889
+        speed:
+          - 1100
+          - 1397
+      variant:
+        attack:
+          - 1265
+          - 1495
+        defense:
+          - 1100
+          - 1300
+        health:
+          - 1265
+          - 1495
+        magic:
+          - 770
+          - 910
+        speed:
+          - 1210
+          - 1430
+  fish-soldier:
+    id: fish-soldier
+    name: 鱼兵
+    modelId: "1100"
+    carryLevel: 35
+    skillIds:
+      - momentum
+      - advanced-critical
+      - bravery
+      - water-attack
+    guaranteedSkillIds:
+      - momentum
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1100
+          - 1397
+        defense:
+          - 1050
+          - 1333
+        health:
+          - 1100
+          - 1397
+        magic:
+          - 1000
+          - 1270
+        speed:
+          - 1100
+          - 1397
+      variant:
+        attack:
+          - 1210
+          - 1430
+        defense:
+          - 1155
+          - 1365
+        health:
+          - 1210
+          - 1430
+        magic:
+          - 1100
+          - 1300
+        speed:
+          - 1210
+          - 1430
+  dragon-girl:
+    id: dragon-girl
+    name: 龙女
+    modelId: "1110"
+    carryLevel: 65
+    role: spell
+    skillIds:
+      - regeneration
+      - intimidation
+      - advanced-spell-fluctuation
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1524
+        defense:
+          - 1200
+          - 1524
+        health:
+          - 1150
+          - 1460
+        magic:
+          - 1216
+          - 1544
+        speed:
+          - 1200
+          - 1524
+      variant:
+        attack:
+          - 1272
+          - 1560
+        defense:
+          - 1272
+          - 1560
+        health:
+          - 1219
+          - 1495
+        magic:
+          - 1288
+          - 1580
+        speed:
+          - 1272
+          - 1560
+  clam-maiden:
+    id: clam-maiden
+    name: 蚌女
+    modelId: "1120"
+    carryLevel: 35
+    role: spell
+    skillIds:
+      - eternity
+      - earth-absorption
+      - surging-waves
+      - water-attack
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 900
+          - 1143
+        defense:
+          - 1150
+          - 1460
+        health:
+          - 1150
+          - 1460
+        magic:
+          - 1150
+          - 1460
+        speed:
+          - 1000
+          - 1270
+      variant:
+        attack:
+          - 990
+          - 1170
+        defense:
+          - 1265
+          - 1495
+        health:
+          - 1265
+          - 1495
+        magic:
+          - 1265
+          - 1495
+        speed:
+          - 1100
+          - 1300
+  mountain-fluff:
+    id: mountain-fluff
+    name: 山绒
+    modelId: "1700"
+    carryLevel: 45
+    skillIds:
+      - karmic-cycle
+      - strength
+      - lifesteal
+      - reprisal
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1160
+          - 1473
+        defense:
+          - 1100
+          - 1397
+        health:
+          - 1180
+          - 1498
+        magic:
+          - 800
+          - 1016
+        speed:
+          - 1130
+          - 1435
+      variant:
+        attack:
+          - 1276
+          - 1508
+        defense:
+          - 1210
+          - 1430
+        health:
+          - 1298
+          - 1534
+        magic:
+          - 880
+          - 1040
+        speed:
+          - 1243
+          - 1469
+  skeleton:
+    id: skeleton
+    name: 骷髅
+    modelId: "1150"
+    carryLevel: 5
+    skillIds:
+      - night-combat
+      - ghost
+      - combo
+      - counterattack
+    guaranteedSkillIds:
+      - night-combat
+      - ghost
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1050
+          - 1333
+        defense:
+          - 1050
+          - 1333
+        health:
+          - 1100
+          - 1397
+        magic:
+          - 750
+          - 952
+        speed:
+          - 1000
+          - 1270
+      variant:
+        attack:
+          - 1155
+          - 1365
+        defense:
+          - 1155
+          - 1365
+        health:
+          - 1210
+          - 1430
+        magic:
+          - 825
+          - 975
+        speed:
+          - 1100
+          - 1300
+  demon-ghost:
+    id: demon-ghost
+    name: 妖鬼
+    modelId: "1165"
+    carryLevel: 55
+    role: spell
+    skillIds:
+      - ghost
+      - night-combat
+      - landslide
+      - advanced-meditation
+    guaranteedSkillIds:
+      - night-combat
+      - ghost
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1050
+          - 1333
+        defense:
+          - 1200
+          - 1524
+        health:
+          - 1000
+          - 1270
+        magic:
+          - 1150
+          - 1460
+        speed:
+          - 1050
+          - 1333
+      variant:
+        attack:
+          - 1113
+          - 1365
+        defense:
+          - 1272
+          - 1560
+        health:
+          - 1060
+          - 1300
+        magic:
+          - 1219
+          - 1495
+        speed:
+          - 1113
+          - 1365
+  nine-color-deer:
+    id: nine-color-deer
+    name: 九色鹿
+    modelId: "1230"
+    carryLevel: 85
+    skillIds:
+      - advanced-perception
+      - thunder-strike
+      - advanced-self-healing
+      - miracle
+      - agility
+    guaranteedSkillIds:
+      - advanced-perception
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1150
+          - 1460
+        defense:
+          - 1100
+          - 1397
+        health:
+          - 950
+          - 1206
+        magic:
+          - 1100
+          - 1397
+        speed:
+          - 1100
+          - 1397
+      variant:
+        attack:
+          - 1219
+          - 1495
+        defense:
+          - 1166
+          - 1430
+        health:
+          - 1007
+          - 1235
+        magic:
+          - 1166
+          - 1430
+        speed:
+          - 1166
+          - 1430
+  frost-fox:
+    id: frost-fox
+    name: 九尾灵狐
+    modelId: "1270"
+    carryLevel: 85
+    skillIds:
+      - karmic-cycle
+      - advanced-perception
+      - wisdom-root
+      - regeneration
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1524
+        defense:
+          - 1300
+          - 1651
+        health:
+          - 1100
+          - 1397
+        magic:
+          - 1000
+          - 1270
+        speed:
+          - 1150
+          - 1460
+      variant:
+        attack:
+          - 1272
+          - 1560
+        defense:
+          - 1378
+          - 1690
+        health:
+          - 1166
+          - 1430
+        magic:
+          - 1060
+          - 1300
+        speed:
+          - 1219
+          - 1495
+  millennium-white-ape:
+    id: millennium-white-ape
+    name: 千年白猿
+    modelId: "1315"
+    carryLevel: 95
+    skillIds:
+      - sturdiness
+      - advanced-strength
+      - advanced-pursuit
+      - wisdom-root
+    guaranteedSkillIds:
+      - sturdiness
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1524
+        defense:
+          - 1200
+          - 1524
+        health:
+          - 1200
+          - 1524
+        magic:
+          - 1000
+          - 1270
+        speed:
+          - 1200
+          - 1524
+      variant:
+        attack:
+          - 1272
+          - 1560
+        defense:
+          - 1272
+          - 1560
+        health:
+          - 1272
+          - 1560
+        magic:
+          - 1060
+          - 1300
+        speed:
+          - 1272
+          - 1560
+  raccoon-master:
+    id: raccoon-master
+    name: 浣熊大师
+    modelId: "1325"
+    carryLevel: 105
+    skillIds:
+      - advanced-precision
+      - perception
+      - nimble
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1524
+        defense:
+          - 1300
+          - 1651
+        health:
+          - 1150
+          - 1460
+        magic:
+          - 1000
+          - 1270
+        speed:
+          - 1150
+          - 1460
+      variant:
+        attack:
+          - 1272
+          - 1560
+        defense:
+          - 1378
+          - 1690
+        health:
+          - 1219
+          - 1495
+        magic:
+          - 1060
+          - 1300
+        speed:
+          - 1219
+          - 1495
+  ghost-tiger:
+    id: ghost-tiger
+    name: 幽灵虎
+    modelId: "1340"
+    carryLevel: 105
+    skillIds:
+      - advanced-impact
+      - advanced-counterattack
+      - exorcism
+      - bravery
+      - agility
+    guaranteedSkillIds:
+      - agility
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1524
+        defense:
+          - 1150
+          - 1460
+        health:
+          - 1100
+          - 1397
+        magic:
+          - 900
+          - 1143
+        speed:
+          - 1220
+          - 1549
+      variant:
+        attack:
+          - 1272
+          - 1560
+        defense:
+          - 1219
+          - 1495
+        health:
+          - 1166
+          - 1430
+        magic:
+          - 954
+          - 1170
+        speed:
+          - 1293
+          - 1586
+  osmanthus-spirit:
+    id: osmanthus-spirit
+    name: 桂花精灵
+    modelId: "1365"
+    carryLevel: 115
+    skillIds:
+      - life-shelter
+      - advanced-eternity
+      - basic-divine-blessing
+      - luck
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1250
+          - 1587
+        defense:
+          - 1200
+          - 1524
+        health:
+          - 1200
+          - 1524
+        magic:
+          - 1100
+          - 1397
+        speed:
+          - 1250
+          - 1587
+      variant:
+        attack:
+          - 1325
+          - 1625
+        defense:
+          - 1272
+          - 1560
+        health:
+          - 1272
+          - 1560
+        magic:
+          - 1166
+          - 1430
+        speed:
+          - 1325
+          - 1625
+  jade-pool-maiden:
+    id: jade-pool-maiden
+    name: 瑶池天女
+    modelId: "1370"
+    carryLevel: 105
+    role: spell
+    skillIds:
+      - advanced-flight
+      - thunder-nine-heavens
+      - judgment
+    guaranteedSkillIds:
+      - advanced-flight
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1150
+          - 1460
+        defense:
+          - 1250
+          - 1587
+        health:
+          - 1150
+          - 1460
+        magic:
+          - 1250
+          - 1587
+        speed:
+          - 1200
+          - 1524
+      variant:
+        attack:
+          - 1219
+          - 1495
+        defense:
+          - 1325
+          - 1625
+        health:
+          - 1219
+          - 1495
+        magic:
+          - 1325
+          - 1625
+        speed:
+          - 1272
+          - 1560
+  ehua-fairy:
+    id: ehua-fairy
+    name: 萼华仙子
+    modelId: "1455"
+    carryLevel: 115
+    role: spell
+    skillIds:
+      - advanced-flight
+      - advanced-composure
+      - spirit-resonance
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1524
+        defense:
+          - 1200
+          - 1524
+        health:
+          - 1150
+          - 1460
+        magic:
+          - 1250
+          - 1587
+        speed:
+          - 1230
+          - 1562
+      variant:
+        attack:
+          - 1272
+          - 1560
+        defense:
+          - 1272
+          - 1560
+        health:
+          - 1219
+          - 1495
+        magic:
+          - 1325
+          - 1625
+        speed:
+          - 1303
+          - 1599
+  bibo-fairy:
+    id: bibo-fairy
+    name: 碧波仙子
+    modelId: "1510"
+    carryLevel: 75
+    skillIds:
+      - divine-blessing
+      - advanced-critical
+      - luck
+      - water-attack
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1524
+        defense:
+          - 1200
+          - 1524
+        health:
+          - 1050
+          - 1333
+        magic:
+          - 1200
+          - 1524
+        speed:
+          - 1200
+          - 1524
+      variant:
+        attack:
+          - 1272
+          - 1560
+        defense:
+          - 1272
+          - 1560
+        health:
+          - 1113
+          - 1365
+        magic:
+          - 1272
+          - 1560
+        speed:
+          - 1272
+          - 1560
+  xuanwu:
+    id: xuanwu
+    name: 玄武
+    modelId: "1515"
+    carryLevel: 115
+    role: spell
+    skillIds:
+      - shield-qi
+      - advanced-intimidation
+      - river-upheaval
+      - advanced-defense
+    guaranteedSkillIds:
+      - shield-qi
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1150
+          - 1460
+        defense:
+          - 1250
+          - 1587
+        health:
+          - 1250
+          - 1587
+        magic:
+          - 1200
+          - 1524
+        speed:
+          - 1240
+          - 1574
+      variant:
+        attack:
+          - 1219
+          - 1495
+        defense:
+          - 1325
+          - 1625
+        health:
+          - 1325
+          - 1625
+        magic:
+          - 1272
+          - 1560
+        speed:
+          - 1314
+          - 1612
+  tiger-maiden:
+    id: tiger-maiden
+    name: 虎女
+    modelId: "1555"
+    carryLevel: 105
+    skillIds:
+      - advanced-combo
+      - advanced-bravery
+      - agility
+      - impact
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1230
+          - 1562
+        defense:
+          - 1150
+          - 1460
+        health:
+          - 1200
+          - 1524
+        magic:
+          - 1050
+          - 1333
+        speed:
+          - 1200
+          - 1524
+      variant:
+        attack:
+          - 1303
+          - 1599
+        defense:
+          - 1219
+          - 1495
+        health:
+          - 1272
+          - 1560
+        magic:
+          - 1113
+          - 1365
+        speed:
+          - 1272
+          - 1560
+  drunken-panda:
+    id: drunken-panda
+    name: 酒仙小熊猫
+    modelId: "1600"
+    carryLevel: 95
+    skillIds:
+      - advanced-meditation
+      - advanced-bravery
+      - spirit-resonance
+      - sluggish
+      - water-attack
+    guaranteedSkillIds:
+      - sluggish
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1170
+          - 1485
+        defense:
+          - 1100
+          - 1397
+        health:
+          - 1100
+          - 1397
+        magic:
+          - 1170
+          - 1485
+        speed:
+          - 1100
+          - 1397
+      variant:
+        attack:
+          - 1240
+          - 1521
+        defense:
+          - 1166
+          - 1430
+        health:
+          - 1166
+          - 1430
+        magic:
+          - 1240
+          - 1521
+        speed:
+          - 1166
+          - 1430
+  dumb-owl:
+    id: dumb-owl
+    name: 呆枭
+    modelId: "1605"
+    carryLevel: 105
+    skillIds:
+      - feather-raid
+      - advanced-agility
+      - advanced-precision
+      - perception
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1250
+          - 1587
+        defense:
+          - 1120
+          - 1422
+        health:
+          - 1120
+          - 1422
+        magic:
+          - 1000
+          - 1270
+        speed:
+          - 1220
+          - 1549
+      variant:
+        attack:
+          - 1325
+          - 1625
+        defense:
+          - 1187
+          - 1456
+        health:
+          - 1187
+          - 1456
+        magic:
+          - 1060
+          - 1300
+        speed:
+          - 1293
+          - 1586
+  seated-lion:
+    id: seated-lion
+    name: 坐狮
+    modelId: "1665"
+    carryLevel: 105
+    skillIds:
+      - counterstrike
+      - momentum
+      - advanced-sturdiness
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1220
+          - 1549
+        defense:
+          - 1100
+          - 1397
+        health:
+          - 1250
+          - 1587
+        magic:
+          - 1000
+          - 1270
+        speed:
+          - 1150
+          - 1460
+      variant:
+        attack:
+          - 1293
+          - 1586
+        defense:
+          - 1166
+          - 1430
+        health:
+          - 1325
+          - 1625
+        magic:
+          - 1060
+          - 1300
+        speed:
+          - 1219
+          - 1495
+  thunder-chant-drake:
+    id: thunder-chant-drake
+    name: 蒲牢
+    modelId: "1670"
+    carryLevel: 95
+    role: spell
+    skillIds:
+      - poison
+      - focus-qi
+      - advanced-misfortune
+      - thunder-flash
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1100
+          - 1397
+        defense:
+          - 1100
+          - 1397
+        health:
+          - 1150
+          - 1460
+        magic:
+          - 1300
+          - 1651
+        speed:
+          - 1200
+          - 1524
+      variant:
+        attack:
+          - 1166
+          - 1430
+        defense:
+          - 1166
+          - 1430
+        health:
+          - 1219
+          - 1495
+        magic:
+          - 1378
+          - 1690
+        speed:
+          - 1272
+          - 1560
+  lizhu:
+    id: lizhu
+    name: 璃珠
+    modelId: "1680"
+    carryLevel: 95
+    role: spell
+    skillIds:
+      - advanced-regeneration
+      - defense
+      - wit
+      - rain-ward
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1108
+          - 1407
+        defense:
+          - 1116
+          - 1417
+        health:
+          - 1216
+          - 1544
+        magic:
+          - 1280
+          - 1625
+        speed:
+          - 1193
+          - 1515
+      variant:
+        attack:
+          - 1174
+          - 1440
+        defense:
+          - 1182
+          - 1450
+        health:
+          - 1288
+          - 1580
+        magic:
+          - 1356
+          - 1664
+        speed:
+          - 1264
+          - 1550
+  fire-boar-rider:
+    id: fire-boar-rider
+    name: 火猪骑士
+    modelId: "1705"
+    carryLevel: 75
+    skillIds:
+      - strength
+      - sturdiness
+      - advanced-bravery
+      - charging-assault
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1220
+          - 1549
+        defense:
+          - 1154
+          - 1465
+        health:
+          - 1250
+          - 1587
+        magic:
+          - 1000
+          - 1270
+        speed:
+          - 1154
+          - 1465
+      variant:
+        attack:
+          - 1293
+          - 1586
+        defense:
+          - 1223
+          - 1500
+        health:
+          - 1325
+          - 1625
+        magic:
+          - 1060
+          - 1300
+        speed:
+          - 1223
+          - 1500
+  plume-gale-spirit:
+    id: plume-gale-spirit
+    name: 飞羽
+    modelId: "1783"
+    carryLevel: 105
+    skillIds:
+      - bravery
+      - counterstrike
+      - momentum
+      - advanced-flight
+      - first-strike
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1237
+          - 1570
+        defense:
+          - 1131
+          - 1436
+        health:
+          - 1154
+          - 1465
+        magic:
+          - 862
+          - 1094
+        speed:
+          - 1245
+          - 1581
+      variant:
+        attack:
+          - 1311
+          - 1608
+        defense:
+          - 1198
+          - 1470
+        health:
+          - 1223
+          - 1500
+        magic:
+          - 913
+          - 1120
+        speed:
+          - 1319
+          - 1618
+  ember-fox:
+    id: ember-fox
+    name: 赤炎童子
+    modelId: "4005"
+    carryLevel: 85
+    skillIds:
+      - nimble
+      - agility
+      - advanced-fire-absorption
+      - gourd-immortal-art
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1158
+          - 1470
+        defense:
+          - 1093
+          - 1388
+        health:
+          - 1204
+          - 1529
+        magic:
+          - 1020
+          - 1295
+        speed:
+          - 1312
+          - 1666
+      variant:
+        attack:
+          - 1227
+          - 1505
+        defense:
+          - 1158
+          - 1420
+        health:
+          - 1276
+          - 1565
+        magic:
+          - 1081
+          - 1326
+        speed:
+          - 1390
+          - 1705
+  spirit-stone-guard:
+    id: spirit-stone-guard
+    name: 灵石护卫
+    modelId: "4010"
+    carryLevel: 65
+    role: spell
+    skillIds:
+      - spirit-resonance
+      - stone-skin
+      - advanced-spell-fluctuation
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1100
+          - 1397
+        defense:
+          - 1200
+          - 1524
+        health:
+          - 1100
+          - 1397
+        magic:
+          - 1220
+          - 1549
+        speed:
+          - 1150
+          - 1460
+      variant:
+        attack:
+          - 1166
+          - 1430
+        defense:
+          - 1272
+          - 1560
+        health:
+          - 1166
+          - 1430
+        magic:
+          - 1293
+          - 1586
+        speed:
+          - 1219
+          - 1495
+  jade-qilin:
+    id: jade-qilin
+    name: 镇岳龙蜥
+    modelId: "4008"
+    carryLevel: 85
+    skillIds:
+      - momentum
+      - bravery
+      - sturdiness
+      - advanced-poison
+      - advanced-shield-qi
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1216
+          - 1544
+        defense:
+          - 1100
+          - 1397
+        health:
+          - 1116
+          - 1417
+        magic:
+          - 924
+          - 1172
+        speed:
+          - 1200
+          - 1524
+      variant:
+        attack:
+          - 1288
+          - 1580
+        defense:
+          - 1166
+          - 1430
+        health:
+          - 1182
+          - 1450
+        magic:
+          - 979
+          - 1199
+        speed:
+          - 1272
+          - 1560
+  shuiling:
+    id: shuiling
+    name: 水灵
+    modelId: "1355"
+    carryLevel: 125
+    role: spell
+    skillIds:
+      - river-upheaval
+      - advanced-regeneration
+      - advanced-water-absorption
+      - magic-critical
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1524
+        defense:
+          - 1200
+          - 1524
+        health:
+          - 1150
+          - 1460
+        magic:
+          - 1250
+          - 1587
+        speed:
+          - 1250
+          - 1587
+      variant:
+        attack:
+          - 1272
+          - 1560
+        defense:
+          - 1272
+          - 1560
+        health:
+          - 1219
+          - 1495
+        magic:
+          - 1325
+          - 1625
+        speed:
+          - 1325
+          - 1625
+  yueguang:
+    id: yueguang
+    name: 月光
+    modelId: "1380"
+    carryLevel: 125
+    skillIds:
+      - moonlight-judgment
+      - advanced-perception
+      - advanced-miracle
+      - momentum
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1250
+          - 1587
+        defense:
+          - 1220
+          - 1549
+        health:
+          - 1200
+          - 1524
+        magic:
+          - 1100
+          - 1397
+        speed:
+          - 1250
+          - 1587
+      variant:
+        attack:
+          - 1325
+          - 1625
+        defense:
+          - 1293
+          - 1586
+        health:
+          - 1272
+          - 1560
+        magic:
+          - 1166
+          - 1430
+        speed:
+          - 1325
+          - 1625
+  taohua-xianzi:
+    id: taohua-xianzi
+    name: 桃花仙子
+    modelId: "1410"
+    carryLevel: 125
+    skillIds:
+      - flying-blossom
+      - advanced-miracle
+      - spirit-resonance
+      - eternity
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1250
+          - 1587
+        defense:
+          - 1220
+          - 1549
+        health:
+          - 1220
+          - 1549
+        magic:
+          - 1150
+          - 1460
+        speed:
+          - 1250
+          - 1587
+      variant:
+        attack:
+          - 1325
+          - 1625
+        defense:
+          - 1293
+          - 1586
+        health:
+          - 1293
+          - 1586
+        magic:
+          - 1219
+          - 1495
+        speed:
+          - 1325
+          - 1625
+  huoyu:
+    id: huoyu
+    name: 火羽
+    modelId: "1420"
+    carryLevel: 125
+    role: spell
+    skillIds:
+      - blazing-heart
+      - advanced-wisdom-root
+      - advanced-fire-absorption
+      - spell-fluctuation
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1524
+        defense:
+          - 1200
+          - 1524
+        health:
+          - 1200
+          - 1524
+        magic:
+          - 1250
+          - 1587
+        speed:
+          - 1200
+          - 1524
+      variant:
+        attack:
+          - 1272
+          - 1560
+        defense:
+          - 1272
+          - 1560
+        health:
+          - 1272
+          - 1560
+        magic:
+          - 1325
+          - 1625
+        speed:
+          - 1272
+          - 1560
+  lingxi:
+    id: lingxi
+    name: 灵犀
+    modelId: "1435"
+    carryLevel: 125
+    skillIds:
+      - bravery
+      - advanced-reflection
+      - advanced-impact
+      - strength
+      - composure
+    guaranteedSkillIds:
+      - bravery
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1230
+          - 1562
+        defense:
+          - 1220
+          - 1549
+        health:
+          - 1110
+          - 1409
+        magic:
+          - 1000
+          - 1270
+        speed:
+          - 1150
+          - 1460
+      variant:
+        attack:
+          - 1303
+          - 1599
+        defense:
+          - 1293
+          - 1586
+        health:
+          - 1176
+          - 1443
+        magic:
+          - 1060
+          - 1300
+        speed:
+          - 1219
+          - 1495
+  huling:
+    id: huling
+    name: 狐灵
+    modelId: "1520"
+    carryLevel: 125
+    skillIds:
+      - life-saving
+      - advanced-spirit-resonance
+      - binding-curse
+      - nimble
+      - thunder-weakness
+    guaranteedSkillIds:
+      - life-saving
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1524
+        defense:
+          - 1200
+          - 1524
+        health:
+          - 1100
+          - 1397
+        magic:
+          - 1100
+          - 1397
+        speed:
+          - 1150
+          - 1460
+      variant:
+        attack:
+          - 1272
+          - 1560
+        defense:
+          - 1272
+          - 1560
+        health:
+          - 1166
+          - 1430
+        magic:
+          - 1166
+          - 1430
+        speed:
+          - 1219
+          - 1495
+  leishen:
+    id: leishen
+    name: 雷神
+    modelId: "1415"
+    carryLevel: 125
+    requiredRealm: ascended
+    role: spell
+    skillIds:
+      - thunder-swift
+      - advanced-magic-combo
+      - advanced-thunder-absorption
+      - judgment
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1524
+        defense:
+          - 1200
+          - 1524
+        health:
+          - 1100
+          - 1397
+        magic:
+          - 1300
+          - 1651
+        speed:
+          - 1300
+          - 1651
+      variant:
+        attack:
+          - 1272
+          - 1560
+        defense:
+          - 1272
+          - 1560
+        health:
+          - 1166
+          - 1430
+        magic:
+          - 1378
+          - 1690
+        speed:
+          - 1378
+          - 1690
+  luling:
+    id: luling
+    name: 鹿灵
+    modelId: "1430"
+    carryLevel: 125
+    requiredRealm: ascended
+    skillIds:
+      - qingshuang-sword-dance
+      - advanced-nimble
+      - advanced-luck
+      - aid
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1250
+          - 1587
+        defense:
+          - 1220
+          - 1549
+        health:
+          - 1200
+          - 1524
+        magic:
+          - 1150
+          - 1460
+        speed:
+          - 1250
+          - 1587
+      variant:
+        attack:
+          - 1325
+          - 1625
+        defense:
+          - 1293
+          - 1586
+        health:
+          - 1272
+          - 1560
+        magic:
+          - 1219
+          - 1495
+        speed:
+          - 1325
+          - 1625
+  lingjian-xianzi:
+    id: lingjian-xianzi
+    name: 灵剑仙子
+    modelId: "1445"
+    carryLevel: 125
+    requiredRealm: ascended
+    skillIds:
+      - sword-heart
+      - divine-blessing
+      - momentum
+      - agility
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1250
+          - 1587
+        defense:
+          - 1230
+          - 1562
+        health:
+          - 1220
+          - 1549
+        magic:
+          - 1150
+          - 1460
+        speed:
+          - 1250
+          - 1587
+      variant:
+        attack:
+          - 1325
+          - 1625
+        defense:
+          - 1303
+          - 1599
+        health:
+          - 1293
+          - 1586
+        magic:
+          - 1219
+          - 1495
+        speed:
+          - 1325
+          - 1625
+  lingyu:
+    id: lingyu
+    name: 翎羽
+    modelId: "1525"
+    carryLevel: 125
+    requiredRealm: ascended
+    skillIds:
+      - meteor-arrows
+      - advanced-precision
+      - advanced-misfortune
+      - agility
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1250
+          - 1587
+        defense:
+          - 1175
+          - 1492
+        health:
+          - 1240
+          - 1574
+        magic:
+          - 1150
+          - 1460
+        speed:
+          - 1275
+          - 1619
+      variant:
+        attack:
+          - 1325
+          - 1625
+        defense:
+          - 1245
+          - 1527
+        health:
+          - 1314
+          - 1612
+        magic:
+          - 1219
+          - 1495
+        speed:
+          - 1351
+          - 1657
+  dianhu:
+    id: dianhu
+    name: 典虎
+    modelId: "1690"
+    carryLevel: 125
+    requiredRealm: ascended
+    role: spell
+    skillIds:
+      - intimidation
+      - advanced-spirit-resonance
+      - advanced-shield-qi
+      - fallen-heaven
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1154
+          - 1465
+        defense:
+          - 1131
+          - 1436
+        health:
+          - 1216
+          - 1544
+        magic:
+          - 1307
+          - 1659
+        speed:
+          - 1300
+          - 1651
+      variant:
+        attack:
+          - 1223
+          - 1500
+        defense:
+          - 1198
+          - 1470
+        health:
+          - 1288
+          - 1580
+        magic:
+          - 1385
+          - 1699
+        speed:
+          - 1378
+          - 1690
+  shenshi-guard:
+    id: shenshi-guard
+    name: 神石护卫
+    modelId: "1745"
+    carryLevel: 125
+    requiredRealm: ascended
+    skillIds:
+      - critical
+      - advanced-defense
+      - advanced-counterstrike
+      - stone-shatter
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1312
+          - 1666
+        defense:
+          - 1235
+          - 1568
+        health:
+          - 1189
+          - 1510
+        magic:
+          - 1024
+          - 1300
+        speed:
+          - 1154
+          - 1465
+      variant:
+        attack:
+          - 1390
+          - 1705
+        defense:
+          - 1309
+          - 1605
+        health:
+          - 1260
+          - 1545
+        magic:
+          - 1085
+          - 1331
+        speed:
+          - 1223
+          - 1500
+  jiuyou-mojiang:
+    id: jiuyou-mojiang
+    name: 九幽魔将
+    modelId: "1784"
+    carryLevel: 125
+    requiredRealm: ascended
+    role: spell
+    skillIds:
+      - defense
+      - advanced-magic-critical
+      - advanced-spell-fluctuation
+      - double-thunder
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1085
+          - 1377
+        defense:
+          - 1300
+          - 1651
+        health:
+          - 1139
+          - 1446
+        magic:
+          - 1331
+          - 1690
+        speed:
+          - 1208
+          - 1534
+      variant:
+        attack:
+          - 1150
+          - 1410
+        defense:
+          - 1378
+          - 1690
+        health:
+          - 1207
+          - 1480
+        magic:
+          - 1410
+          - 1730
+        speed:
+          - 1280
+          - 1570
+  chiyou-wuhun:
+    id: chiyou-wuhun
+    name: 蚩尤武魂
+    modelId: "1560"
+    carryLevel: 135
+    requiredRealm: ascended
+    skillIds:
+      - primal-break
+      - advanced-strength
+      - advanced-ghost
+      - counterattack
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1260
+          - 1600
+        defense:
+          - 1190
+          - 1511
+        health:
+          - 1250
+          - 1587
+        magic:
+          - 1150
+          - 1460
+        speed:
+          - 1240
+          - 1574
+      variant:
+        attack:
+          - 1335
+          - 1638
+        defense:
+          - 1261
+          - 1547
+        health:
+          - 1325
+          - 1625
+        magic:
+          - 1219
+          - 1495
+        speed:
+          - 1314
+          - 1612
+  yushen:
+    id: yushen
+    name: 雨神
+    modelId: "1565"
+    carryLevel: 135
+    requiredRealm: ascended
+    skillIds:
+      - composure
+      - surging-waves
+      - advanced-frost
+      - advanced-eternity
+      - basic-divine-blessing
+    guaranteedSkillIds:
+      - composure
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1210
+          - 1536
+        defense:
+          - 1150
+          - 1460
+        health:
+          - 1150
+          - 1460
+        magic:
+          - 1100
+          - 1397
+        speed:
+          - 1180
+          - 1498
+      variant:
+        attack:
+          - 1282
+          - 1573
+        defense:
+          - 1219
+          - 1495
+        health:
+          - 1219
+          - 1495
+        magic:
+          - 1166
+          - 1430
+        speed:
+          - 1250
+          - 1534
+  fengshen:
+    id: fengshen
+    name: 风神
+    modelId: "1570"
+    carryLevel: 135
+    requiredRealm: ascended
+    role: spell
+    skillIds:
+      - wind-sweeps-clouds
+      - advanced-flight
+      - advanced-spirit-resonance
+      - life-saving
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1150
+          - 1460
+        defense:
+          - 1150
+          - 1460
+        health:
+          - 1220
+          - 1549
+        magic:
+          - 1300
+          - 1651
+        speed:
+          - 1250
+          - 1587
+      variant:
+        attack:
+          - 1219
+          - 1495
+        defense:
+          - 1219
+          - 1495
+        health:
+          - 1293
+          - 1586
+        magic:
+          - 1378
+          - 1690
+        speed:
+          - 1325
+          - 1625
+  xuanyuan-jianling:
+    id: xuanyuan-jianling
+    name: 轩辕剑灵
+    modelId: "1575"
+    carryLevel: 135
+    requiredRealm: ascended
+    skillIds:
+      - qingshuang-sword-dance
+      - advanced-miracle
+      - advanced-bravery
+      - exorcism
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1250
+          - 1587
+        defense:
+          - 1220
+          - 1549
+        health:
+          - 1220
+          - 1549
+        magic:
+          - 1170
+          - 1485
+        speed:
+          - 1230
+          - 1562
+      variant:
+        attack:
+          - 1325
+          - 1625
+        defense:
+          - 1293
+          - 1586
+        health:
+          - 1293
+          - 1586
+        magic:
+          - 1240
+          - 1521
+        speed:
+          - 1303
+          - 1599
+  wanggui:
+    id: wanggui
+    name: 望归
+    modelId: "1695"
+    carryLevel: 135
+    requiredRealm: ascended
+    skillIds:
+      - basic-divine-blessing
+      - advanced-flight
+      - advanced-misfortune
+      - cloud-climb
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1266
+          - 1607
+        defense:
+          - 1240
+          - 1574
+        health:
+          - 1204
+          - 1529
+        magic:
+          - 1150
+          - 1460
+        speed:
+          - 1240
+          - 1574
+      variant:
+        attack:
+          - 1341
+          - 1645
+        defense:
+          - 1314
+          - 1612
+        health:
+          - 1276
+          - 1565
+        magic:
+          - 1219
+          - 1495
+        speed:
+          - 1314
+          - 1612
+  jinjiao:
+    id: jinjiao
+    name: 金角
+    modelId: "1615"
+    carryLevel: 145
+    requiredRealm: ascended
+    skillIds:
+      - sword-mountains
+      - advanced-perception
+      - advanced-agility
+      - counterstrike
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1269
+          - 1611
+        defense:
+          - 1190
+          - 1511
+        health:
+          - 1258
+          - 1597
+        magic:
+          - 1150
+          - 1460
+        speed:
+          - 1240
+          - 1574
+      variant:
+        attack:
+          - 1345
+          - 1649
+        defense:
+          - 1261
+          - 1547
+        health:
+          - 1333
+          - 1635
+        magic:
+          - 1219
+          - 1495
+        speed:
+          - 1314
+          - 1612
+  yinjiao:
+    id: yinjiao
+    name: 银角
+    modelId: "1620"
+    carryLevel: 145
+    requiredRealm: ascended
+    skillIds:
+      - advanced-combo
+      - advanced-impact
+      - advanced-luck
+      - nimble
+      - judgment
+    guaranteedSkillIds:
+      - judgment
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1220
+          - 1549
+        defense:
+          - 1160
+          - 1473
+        health:
+          - 1160
+          - 1473
+        magic:
+          - 1200
+          - 1524
+        speed:
+          - 1150
+          - 1460
+      variant:
+        attack:
+          - 1293
+          - 1586
+        defense:
+          - 1229
+          - 1508
+        health:
+          - 1229
+          - 1508
+        magic:
+          - 1272
+          - 1560
+        speed:
+          - 1219
+          - 1495
+  yangli:
+    id: yangli
+    name: 羊力
+    modelId: "1635"
+    carryLevel: 145
+    requiredRealm: ascended
+    role: spell
+    skillIds: [thunder-shadows, advanced-misfortune, advanced-spell-fluctuation, basic-divine-blessing]
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack: [1175, 1492]
+        defense: [1200, 1524]
+        health: [1215, 1543]
+        magic: [1307, 1659]
+        speed: [1200, 1524]
+      variant:
+        attack: [1245, 1527]
+        defense: [1272, 1560]
+        health: [1287, 1579]
+        magic: [1385, 1699]
+        speed: [1272, 1560]
+  nulin:
+    id: nulin
+    name: 怒鳞
+    modelId: "1660"
+    carryLevel: 125
+    skillIds: [eternity, advanced-bravery, advanced-reprisal, war-truce]
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack: [1250, 1587]
+        defense: [1150, 1460]
+        health: [1200, 1524]
+        magic: [1100, 1397]
+        speed: [1250, 1587]
+      variant:
+        attack: [1325, 1625]
+        defense: [1219, 1495]
+        health: [1272, 1560]
+        magic: [1166, 1430]
+        speed: [1325, 1625]
+mhxySpecies:
+  mhxy-2048:
+    id: mhxy-2048
+    name: 护卫
+    modelId: mhxy-2048
+    carryLevel: 0
+    skillIds:
+      - counterattack
+      - critical
+      - strength
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1140
+          - 1231
+        defense:
+          - 1020
+          - 1101
+        health:
+          - 934
+          - 959
+        magic:
+          - 889
+          - 930
+        speed:
+          - 1200
+          - 1296
+      variant:
+        attack:
+          - 1208
+          - 1305
+        defense:
+          - 1081
+          - 1167
+        health:
+          - 990
+          - 1017
+        magic:
+          - 942
+          - 986
+        speed:
+          - 1272
+          - 1374
+  mhxy-2010:
+    id: mhxy-2010
+    name: 树怪
+    modelId: mhxy-2010
+    carryLevel: 0
+    skillIds:
+      - counterattack
+      - perception
+      - exorcism
+      - regeneration
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1320
+          - 1425
+        defense:
+          - 1320
+          - 1425
+        health:
+          - 1003
+          - 1033
+        magic:
+          - 751
+          - 781
+        speed:
+          - 900
+          - 972
+      variant:
+        attack:
+          - 1399
+          - 1510
+        defense:
+          - 1399
+          - 1510
+        health:
+          - 1063
+          - 1095
+        magic:
+          - 796
+          - 828
+        speed:
+          - 954
+          - 1030
+  mhxy-2046:
+    id: mhxy-2046
+    name: 赌徒
+    modelId: mhxy-2046
+    carryLevel: 5
+    skillIds:
+      - counterattack
+      - sneak-attack
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1020
+          - 1101
+        defense:
+          - 1140
+          - 1231
+        health:
+          - 969
+          - 996
+        magic:
+          - 786
+          - 819
+        speed:
+          - 1440
+          - 1555
+      variant:
+        attack:
+          - 1081
+          - 1167
+        defense:
+          - 1208
+          - 1305
+        health:
+          - 1027
+          - 1056
+        magic:
+          - 833
+          - 868
+        speed:
+          - 1526
+          - 1648
+  mhxy-2030:
+    id: mhxy-2030
+    name: 大蝙蝠
+    modelId: mhxy-2030
+    carryLevel: 5
+    skillIds:
+      - lifesteal
+      - advanced-perception
+      - advanced-exorcism
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1080
+          - 1166
+        defense:
+          - 1140
+          - 1231
+        health:
+          - 914
+          - 937
+        magic:
+          - 889
+          - 930
+        speed:
+          - 1500
+          - 1620
+      variant:
+        attack:
+          - 1145
+          - 1236
+        defense:
+          - 1208
+          - 1305
+        health:
+          - 969
+          - 993
+        magic:
+          - 942
+          - 986
+        speed:
+          - 1590
+          - 1717
+  mhxy-2045:
+    id: mhxy-2045
+    name: 山贼
+    modelId: mhxy-2045
+    carryLevel: 5
+    skillIds:
+      - sneak-attack
+      - strength
+      - parry
+      - advanced-faith-denial
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1080
+          - 1166
+        defense:
+          - 1200
+          - 1296
+        health:
+          - 1038
+          - 1070
+        magic:
+          - 717
+          - 745
+        speed:
+          - 1200
+          - 1296
+      variant:
+        attack:
+          - 1145
+          - 1236
+        defense:
+          - 1272
+          - 1374
+        health:
+          - 1100
+          - 1134
+        magic:
+          - 760
+          - 790
+        speed:
+          - 1272
+          - 1374
+  mhxy-2017:
+    id: mhxy-2017
+    name: 骷髅怪
+    modelId: mhxy-2017
+    carryLevel: 15
+    skillIds:
+      - earth-absorption
+      - thunder-weakness
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1296
+        defense:
+          - 1200
+          - 1296
+        health:
+          - 969
+          - 996
+        magic:
+          - 717
+          - 745
+        speed:
+          - 1200
+          - 1296
+      variant:
+        attack:
+          - 1272
+          - 1374
+        defense:
+          - 1272
+          - 1374
+        health:
+          - 1027
+          - 1056
+        magic:
+          - 760
+          - 790
+        speed:
+          - 1272
+          - 1374
+  mhxy-2007:
+    id: mhxy-2007
+    name: 羊头怪
+    modelId: mhxy-2007
+    carryLevel: 15
+    skillIds:
+      - combo
+      - critical
+      - luck
+      - eternity
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1260
+          - 1360
+        defense:
+          - 1380
+          - 1490
+        health:
+          - 1010
+          - 1041
+        magic:
+          - 751
+          - 781
+        speed:
+          - 1200
+          - 1296
+      variant:
+        attack:
+          - 1336
+          - 1442
+        defense:
+          - 1463
+          - 1579
+        health:
+          - 1071
+          - 1103
+        magic:
+          - 796
+          - 828
+        speed:
+          - 1272
+          - 1374
+  mhxy-2022:
+    id: mhxy-2022
+    name: 蛤蟆精
+    modelId: mhxy-2022
+    carryLevel: 15
+    skillIds:
+      - poison
+      - critical
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1380
+          - 1490
+        defense:
+          - 1140
+          - 1231
+        health:
+          - 1003
+          - 1033
+        magic:
+          - 717
+          - 745
+        speed:
+          - 1320
+          - 1425
+      variant:
+        attack:
+          - 1463
+          - 1579
+        defense:
+          - 1208
+          - 1305
+        health:
+          - 1063
+          - 1095
+        magic:
+          - 760
+          - 790
+        speed:
+          - 1399
+          - 1510
+  mhxy-2059:
+    id: mhxy-2059
+    name: 狐狸精
+    modelId: mhxy-2059
+    carryLevel: 15
+    skillIds:
+      - night-combat
+      - advanced-perception
+      - wisdom-root
+      - advanced-wisdom-root
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1320
+          - 1425
+        defense:
+          - 1260
+          - 1360
+        health:
+          - 969
+          - 996
+        magic:
+          - 786
+          - 819
+        speed:
+          - 1320
+          - 1425
+      variant:
+        attack:
+          - 1399
+          - 1510
+        defense:
+          - 1336
+          - 1442
+        health:
+          - 1027
+          - 1056
+        magic:
+          - 833
+          - 868
+        speed:
+          - 1399
+          - 1510
+  mhxy-2029:
+    id: mhxy-2029
+    name: 黑熊
+    modelId: mhxy-2029
+    carryLevel: 15
+    skillIds:
+      - counterattack
+      - critical
+      - strength
+      - defense
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1140
+          - 1231
+        defense:
+          - 1320
+          - 1425
+        health:
+          - 1106
+          - 1145
+        magic:
+          - 751
+          - 781
+        speed:
+          - 1080
+          - 1166
+      variant:
+        attack:
+          - 1208
+          - 1305
+        defense:
+          - 1399
+          - 1510
+        health:
+          - 1172
+          - 1214
+        magic:
+          - 796
+          - 828
+        speed:
+          - 1145
+          - 1236
+  mhxy-2012:
+    id: mhxy-2012
+    name: 花妖
+    modelId: mhxy-2012
+    carryLevel: 15
+    role: spell
+    skillIds:
+      - perception
+      - wisdom-root
+      - earth-attack
+      - defense
+    guaranteedSkillIds:
+      - earth-attack
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1020
+          - 1101
+        defense:
+          - 1440
+          - 1555
+        health:
+          - 1058
+          - 1093
+        magic:
+          - 786
+          - 819
+        speed:
+          - 1140
+          - 1231
+      variant:
+        attack:
+          - 1081
+          - 1167
+        defense:
+          - 1526
+          - 1648
+        health:
+          - 1121
+          - 1159
+        magic:
+          - 833
+          - 868
+        speed:
+          - 1208
+          - 1305
+  mhxy-2028:
+    id: mhxy-2028
+    name: 老虎
+    modelId: mhxy-2028
+    carryLevel: 15
+    skillIds:
+      - combo
+      - exorcism
+      - luck
+      - strength
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1380
+          - 1490
+        defense:
+          - 1080
+          - 1166
+        health:
+          - 1038
+          - 1070
+        magic:
+          - 769
+          - 800
+        speed:
+          - 1200
+          - 1296
+      variant:
+        attack:
+          - 1463
+          - 1579
+        defense:
+          - 1145
+          - 1236
+        health:
+          - 1100
+          - 1134
+        magic:
+          - 815
+          - 848
+        speed:
+          - 1272
+          - 1374
+  mhxy-2066:
+    id: mhxy-2066
+    name: 牛妖
+    modelId: mhxy-2066
+    carryLevel: 25
+    role: spell
+    skillIds:
+      - advanced-counterattack
+      - advanced-wisdom-root
+      - advanced-defense
+      - blaze
+    guaranteedSkillIds:
+      - blaze
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1500
+          - 1620
+        defense:
+          - 1020
+          - 1101
+        health:
+          - 969
+          - 996
+        magic:
+          - 700
+          - 726
+        speed:
+          - 1320
+          - 1425
+      variant:
+        attack:
+          - 1590
+          - 1717
+        defense:
+          - 1081
+          - 1167
+        health:
+          - 1027
+          - 1056
+        magic:
+          - 742
+          - 770
+        speed:
+          - 1399
+          - 1510
+  mhxy-2024:
+    id: mhxy-2024
+    name: 小龙女
+    modelId: mhxy-2024
+    carryLevel: 25
+    role: spell
+    skillIds:
+      - basic-divine-blessing
+      - advanced-exorcism
+      - wisdom-root
+      - water-attack
+    guaranteedSkillIds:
+      - water-attack
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1140
+          - 1231
+        defense:
+          - 1380
+          - 1490
+        health:
+          - 1065
+          - 1100
+        magic:
+          - 889
+          - 930
+        speed:
+          - 1440
+          - 1555
+      variant:
+        attack:
+          - 1208
+          - 1305
+        defense:
+          - 1463
+          - 1579
+        health:
+          - 1129
+          - 1166
+        magic:
+          - 942
+          - 986
+        speed:
+          - 1526
+          - 1648
+  mhxy-2034:
+    id: mhxy-2034
+    name: 狼
+    modelId: mhxy-2034
+    carryLevel: 25
+    skillIds:
+      - advanced-combo
+      - exorcism
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1440
+          - 1555
+        defense:
+          - 960
+          - 1036
+        health:
+          - 1038
+          - 1070
+        magic:
+          - 717
+          - 745
+        speed:
+          - 1500
+          - 1620
+      variant:
+        attack:
+          - 1526
+          - 1648
+        defense:
+          - 1018
+          - 1098
+        health:
+          - 1100
+          - 1134
+        magic:
+          - 760
+          - 790
+        speed:
+          - 1590
+          - 1717
+  mhxy-2062:
+    id: mhxy-2062
+    name: 虾兵
+    modelId: mhxy-2062
+    carryLevel: 25
+    skillIds:
+      - advanced-counterattack
+      - advanced-critical
+      - exorcism
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1296
+        defense:
+          - 1380
+          - 1490
+        health:
+          - 1175
+          - 1219
+        magic:
+          - 1060
+          - 1115
+        speed:
+          - 1080
+          - 1166
+      variant:
+        attack:
+          - 1272
+          - 1374
+        defense:
+          - 1463
+          - 1579
+        health:
+          - 1246
+          - 1292
+        magic:
+          - 1124
+          - 1182
+        speed:
+          - 1145
+          - 1236
+  mhxy-2001:
+    id: mhxy-2001
+    name: 兔子怪
+    modelId: mhxy-2001
+    carryLevel: 35
+    skillIds:
+      - advanced-perception
+      - advanced-meditation
+      - advanced-exorcism
+      - advanced-luck
+      - advanced-eternity
+      - advanced-agility
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1320
+          - 1425
+        defense:
+          - 1140
+          - 1231
+        health:
+          - 1106
+          - 1145
+        magic:
+          - 1060
+          - 1115
+        speed:
+          - 1440
+          - 1555
+      variant:
+        attack:
+          - 1399
+          - 1510
+        defense:
+          - 1208
+          - 1305
+        health:
+          - 1172
+          - 1214
+        magic:
+          - 1124
+          - 1182
+        speed:
+          - 1526
+          - 1648
+  mhxy-2065:
+    id: mhxy-2065
+    name: 蜘蛛精
+    modelId: mhxy-2065
+    carryLevel: 35
+    skillIds:
+      - lifesteal
+      - advanced-perception
+      - advanced-poison
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1140
+          - 1231
+        defense:
+          - 1356
+          - 1464
+        health:
+          - 1196
+          - 1241
+        magic:
+          - 1111
+          - 1170
+        speed:
+          - 1080
+          - 1166
+      variant:
+        attack:
+          - 1208
+          - 1305
+        defense:
+          - 1437
+          - 1552
+        health:
+          - 1268
+          - 1315
+        magic:
+          - 1178
+          - 1240
+        speed:
+          - 1145
+          - 1236
+  mhxy-2006:
+    id: mhxy-2006
+    name: 黑熊精
+    modelId: mhxy-2006
+    carryLevel: 35
+    skillIds:
+      - reflection
+      - critical
+      - luck
+      - advanced-strength
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1380
+          - 1490
+        defense:
+          - 1260
+          - 1360
+        health:
+          - 1202
+          - 1249
+        magic:
+          - 991
+          - 1041
+        speed:
+          - 1020
+          - 1101
+      variant:
+        attack:
+          - 1463
+          - 1579
+        defense:
+          - 1336
+          - 1442
+        health:
+          - 1274
+          - 1324
+        magic:
+          - 1050
+          - 1103
+        speed:
+          - 1081
+          - 1167
+  mhxy-2054:
+    id: mhxy-2054
+    name: 僵尸
+    modelId: mhxy-2054
+    carryLevel: 35
+    skillIds:
+      - earth-absorption
+      - defense
+      - thunder-weakness
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1440
+          - 1555
+        defense:
+          - 1080
+          - 1166
+        health:
+          - 1120
+          - 1160
+        magic:
+          - 1060
+          - 1115
+        speed:
+          - 1200
+          - 1296
+      variant:
+        attack:
+          - 1526
+          - 1648
+        defense:
+          - 1145
+          - 1236
+        health:
+          - 1187
+          - 1230
+        magic:
+          - 1124
+          - 1182
+        speed:
+          - 1272
+          - 1374
+  mhxy-2023:
+    id: mhxy-2023
+    name: 雷鸟人
+    modelId: mhxy-2023
+    carryLevel: 45
+    role: spell
+    skillIds:
+      - advanced-thunder-absorption
+      - thunder-nine-heavens
+    guaranteedSkillIds:
+      - thunder-nine-heavens
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1296
+        defense:
+          - 1200
+          - 1296
+        health:
+          - 1106
+          - 1145
+        magic:
+          - 923
+          - 967
+        speed:
+          - 1440
+          - 1555
+      variant:
+        attack:
+          - 1272
+          - 1374
+        defense:
+          - 1272
+          - 1374
+        health:
+          - 1172
+          - 1214
+        magic:
+          - 978
+          - 1025
+        speed:
+          - 1526
+          - 1648
+  mhxy-2011:
+    id: mhxy-2011
+    name: 蝴蝶仙子
+    modelId: mhxy-2011
+    carryLevel: 45
+    skillIds:
+      - miracle
+      - advanced-spirit-resonance
+      - advanced-agility
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1320
+          - 1425
+        defense:
+          - 1140
+          - 1231
+        health:
+          - 969
+          - 996
+        magic:
+          - 1231
+          - 1300
+        speed:
+          - 1440
+          - 1555
+      variant:
+        attack:
+          - 1399
+          - 1510
+        defense:
+          - 1208
+          - 1305
+        health:
+          - 1027
+          - 1056
+        magic:
+          - 1305
+          - 1378
+        speed:
+          - 1526
+          - 1648
+  mhxy-2041:
+    id: mhxy-2041
+    name: 古代瑞兽
+    modelId: mhxy-2041
+    carryLevel: 45
+    role: spell
+    skillIds:
+      - advanced-reflection
+      - advanced-exorcism
+      - advanced-miracle
+      - landslide
+    guaranteedSkillIds:
+      - landslide
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1140
+          - 1231
+        defense:
+          - 1260
+          - 1360
+        health:
+          - 1038
+          - 1070
+        magic:
+          - 1060
+          - 1115
+        speed:
+          - 1380
+          - 1490
+      variant:
+        attack:
+          - 1208
+          - 1305
+        defense:
+          - 1336
+          - 1442
+        health:
+          - 1100
+          - 1134
+        magic:
+          - 1124
+          - 1182
+        speed:
+          - 1463
+          - 1579
+  mhxy-2073:
+    id: mhxy-2073
+    name: 黑山老妖
+    modelId: mhxy-2073
+    carryLevel: 45
+    skillIds:
+      - advanced-lifesteal
+      - advanced-sneak-attack
+      - advanced-spirit-focus
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1140
+          - 1231
+        defense:
+          - 1440
+          - 1555
+        health:
+          - 1312
+          - 1368
+        magic:
+          - 1060
+          - 1115
+        speed:
+          - 960
+          - 1036
+      variant:
+        attack:
+          - 1208
+          - 1305
+        defense:
+          - 1526
+          - 1648
+        health:
+          - 1391
+          - 1450
+        magic:
+          - 1124
+          - 1182
+        speed:
+          - 1018
+          - 1098
+  mhxy-2061:
+    id: mhxy-2061
+    name: 天兵
+    modelId: mhxy-2061
+    carryLevel: 55
+    skillIds:
+      - advanced-defense
+      - advanced-perception
+      - advanced-exorcism
+      - critical
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1320
+          - 1425
+        defense:
+          - 1500
+          - 1620
+        health:
+          - 1209
+          - 1256
+        magic:
+          - 1009
+          - 1059
+        speed:
+          - 1320
+          - 1425
+      variant:
+        attack:
+          - 1399
+          - 1510
+        defense:
+          - 1590
+          - 1717
+        health:
+          - 1282
+          - 1331
+        magic:
+          - 1070
+          - 1123
+        speed:
+          - 1399
+          - 1510
+  mhxy-2074:
+    id: mhxy-2074
+    name: 地狱战神
+    modelId: mhxy-2074
+    carryLevel: 55
+    role: spell
+    skillIds:
+      - landslide
+      - advanced-spirit-resonance
+      - advanced-reflection
+      - advanced-combo
+    guaranteedSkillIds:
+      - landslide
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1500
+          - 1620
+        defense:
+          - 1440
+          - 1555
+        health:
+          - 1141
+          - 1182
+        magic:
+          - 889
+          - 930
+        speed:
+          - 1080
+          - 1166
+      variant:
+        attack:
+          - 1590
+          - 1717
+        defense:
+          - 1526
+          - 1648
+        health:
+          - 1209
+          - 1253
+        magic:
+          - 942
+          - 986
+        speed:
+          - 1145
+          - 1236
+  mhxy-2068:
+    id: mhxy-2068
+    name: 风伯
+    modelId: mhxy-2068
+    carryLevel: 55
+    role: spell
+    skillIds:
+      - thunder-nine-heavens
+      - advanced-flight
+      - advanced-thunder-absorption
+      - advanced-agility
+    guaranteedSkillIds:
+      - thunder-nine-heavens
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1380
+          - 1490
+        defense:
+          - 1392
+          - 1503
+        health:
+          - 1106
+          - 1145
+        magic:
+          - 1009
+          - 1059
+        speed:
+          - 1500
+          - 1620
+      variant:
+        attack:
+          - 1463
+          - 1579
+        defense:
+          - 1476
+          - 1593
+        health:
+          - 1172
+          - 1214
+        magic:
+          - 1070
+          - 1123
+        speed:
+          - 1590
+          - 1717
+  mhxy-2283:
+    id: mhxy-2283
+    name: 雨师
+    modelId: mhxy-2283
+    carryLevel: 65
+    skillIds:
+      - advanced-thunder-absorption
+      - advanced-earth-absorption
+      - advanced-water-absorption
+      - advanced-fire-absorption
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1296
+        defense:
+          - 1380
+          - 1490
+        health:
+          - 1106
+          - 1145
+        magic:
+          - 1231
+          - 1300
+        speed:
+          - 1440
+          - 1555
+      variant:
+        attack:
+          - 1272
+          - 1374
+        defense:
+          - 1463
+          - 1579
+        health:
+          - 1172
+          - 1214
+        magic:
+          - 1305
+          - 1378
+        speed:
+          - 1526
+          - 1648
+  mhxy-2119:
+    id: mhxy-2119
+    name: 蚌精
+    modelId: mhxy-2119
+    carryLevel: 65
+    role: spell
+    skillIds:
+      - water-attack
+      - wisdom-root
+      - advanced-water-absorption
+      - miracle
+    guaranteedSkillIds:
+      - water-attack
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1296
+        defense:
+          - 1500
+          - 1620
+        health:
+          - 1065
+          - 1100
+        magic:
+          - 1197
+          - 1263
+        speed:
+          - 1200
+          - 1296
+      variant:
+        attack:
+          - 1272
+          - 1374
+        defense:
+          - 1590
+          - 1717
+        health:
+          - 1129
+          - 1166
+        magic:
+          - 1269
+          - 1339
+        speed:
+          - 1272
+          - 1374
+  mhxy-2121:
+    id: mhxy-2121
+    name: 鲛人
+    modelId: mhxy-2121
+    carryLevel: 65
+    skillIds:
+      - combo
+      - advanced-water-absorption
+      - flower-graft
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1440
+          - 1555
+        defense:
+          - 1440
+          - 1555
+        health:
+          - 1148
+          - 1189
+        magic:
+          - 923
+          - 967
+        speed:
+          - 1380
+          - 1490
+      variant:
+        attack:
+          - 1526
+          - 1648
+        defense:
+          - 1526
+          - 1648
+        health:
+          - 1217
+          - 1260
+        magic:
+          - 978
+          - 1025
+        speed:
+          - 1463
+          - 1579
+  mhxy-2123:
+    id: mhxy-2123
+    name: 碧水夜叉
+    modelId: mhxy-2123
+    carryLevel: 65
+    role: spell
+    skillIds:
+      - advanced-reflection
+      - thunder-nine-heavens
+      - strength
+      - barrier-break
+    guaranteedSkillIds:
+      - thunder-nine-heavens
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1380
+          - 1490
+        defense:
+          - 1320
+          - 1425
+        health:
+          - 1106
+          - 1145
+        magic:
+          - 1163
+          - 1226
+        speed:
+          - 1440
+          - 1555
+      variant:
+        attack:
+          - 1463
+          - 1579
+        defense:
+          - 1399
+          - 1510
+        health:
+          - 1172
+          - 1214
+        magic:
+          - 1233
+          - 1300
+        speed:
+          - 1526
+          - 1648
+  mhxy-2120:
+    id: mhxy-2120
+    name: 锦毛貂精
+    modelId: mhxy-2120
+    carryLevel: 75
+    role: spell
+    skillIds:
+      - meditation
+      - landslide
+      - magic-combo
+    guaranteedSkillIds:
+      - landslide
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1296
+        defense:
+          - 1260
+          - 1360
+        health:
+          - 1106
+          - 1145
+        magic:
+          - 1149
+          - 1211
+        speed:
+          - 1560
+          - 1684
+      variant:
+        attack:
+          - 1272
+          - 1374
+        defense:
+          - 1336
+          - 1442
+        health:
+          - 1172
+          - 1214
+        magic:
+          - 1218
+          - 1284
+        speed:
+          - 1654
+          - 1785
+  mhxy-2122:
+    id: mhxy-2122
+    name: 千年蛇魅
+    modelId: mhxy-2122
+    carryLevel: 75
+    skillIds:
+      - agility
+      - poison
+      - sneak-attack
+      - advanced-lifesteal
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1380
+          - 1490
+        defense:
+          - 1320
+          - 1425
+        health:
+          - 1127
+          - 1167
+        magic:
+          - 1129
+          - 1189
+        speed:
+          - 1440
+          - 1555
+      variant:
+        attack:
+          - 1463
+          - 1579
+        defense:
+          - 1399
+          - 1510
+        health:
+          - 1195
+          - 1237
+        magic:
+          - 1197
+          - 1260
+        speed:
+          - 1526
+          - 1648
+  mhxy-2117:
+    id: mhxy-2117
+    name: 犀牛将军（人形）
+    modelId: mhxy-2117
+    carryLevel: 75
+    skillIds:
+      - advanced-strength
+      - advanced-luck
+      - sword-sweep
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1440
+          - 1555
+        defense:
+          - 1464
+          - 1581
+        health:
+          - 1175
+          - 1219
+        magic:
+          - 1094
+          - 1152
+        speed:
+          - 1200
+          - 1296
+      variant:
+        attack:
+          - 1526
+          - 1648
+        defense:
+          - 1552
+          - 1676
+        health:
+          - 1246
+          - 1292
+        magic:
+          - 1160
+          - 1221
+        speed:
+          - 1272
+          - 1374
+  mhxy-2118:
+    id: mhxy-2118
+    name: 犀牛将军（兽形）
+    modelId: mhxy-2118
+    carryLevel: 75
+    skillIds:
+      - magic-critical
+      - earth-absorption
+      - spell-fluctuation
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1440
+          - 1555
+        defense:
+          - 1464
+          - 1581
+        health:
+          - 1175
+          - 1219
+        magic:
+          - 1094
+          - 1152
+        speed:
+          - 1200
+          - 1296
+      variant:
+        attack:
+          - 1526
+          - 1648
+        defense:
+          - 1552
+          - 1676
+        health:
+          - 1246
+          - 1292
+        magic:
+          - 1160
+          - 1221
+        speed:
+          - 1272
+          - 1374
+  mhxy-2015:
+    id: mhxy-2015
+    name: 如意仙子
+    modelId: mhxy-2015
+    carryLevel: 75
+    role: spell
+    skillIds:
+      - thunder-nine-heavens
+      - landslide
+      - red-lotus-fire
+      - water-weakness
+    guaranteedSkillIds:
+      - thunder-nine-heavens
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1296
+        defense:
+          - 1416
+          - 1529
+        health:
+          - 1127
+          - 1167
+        magic:
+          - 1146
+          - 1207
+        speed:
+          - 1440
+          - 1555
+      variant:
+        attack:
+          - 1272
+          - 1374
+        defense:
+          - 1501
+          - 1621
+        health:
+          - 1195
+          - 1237
+        magic:
+          - 1215
+          - 1279
+        speed:
+          - 1526
+          - 1648
+  mhxy-2009:
+    id: mhxy-2009
+    name: 芙蓉仙子
+    modelId: mhxy-2009
+    carryLevel: 75
+    skillIds:
+      - advanced-regeneration
+      - advanced-flight
+      - advanced-luck
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1440
+          - 1555
+        defense:
+          - 1440
+          - 1555
+        health:
+          - 1148
+          - 1189
+        magic:
+          - 1060
+          - 1115
+        speed:
+          - 1380
+          - 1490
+      variant:
+        attack:
+          - 1526
+          - 1648
+        defense:
+          - 1526
+          - 1648
+        health:
+          - 1217
+          - 1260
+        magic:
+          - 1124
+          - 1182
+        speed:
+          - 1463
+          - 1579
+  mhxy-2067:
+    id: mhxy-2067
+    name: 星灵仙子
+    modelId: mhxy-2067
+    carryLevel: 75
+    role: spell
+    skillIds:
+      - advanced-wisdom-root
+      - thunder-nine-heavens
+      - surging-waves
+    guaranteedSkillIds:
+      - thunder-nine-heavens
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1296
+        defense:
+          - 1416
+          - 1529
+        health:
+          - 1127
+          - 1167
+        magic:
+          - 1146
+          - 1207
+        speed:
+          - 1440
+          - 1555
+      variant:
+        attack:
+          - 1272
+          - 1374
+        defense:
+          - 1501
+          - 1621
+        health:
+          - 1195
+          - 1237
+        magic:
+          - 1215
+          - 1279
+        speed:
+          - 1526
+          - 1648
+  mhxy-2072:
+    id: mhxy-2072
+    name: 巡游天神
+    modelId: mhxy-2072
+    carryLevel: 75
+    role: spell
+    skillIds:
+      - landslide
+      - red-lotus-fire
+      - advanced-critical
+      - advanced-parry
+    guaranteedSkillIds:
+      - landslide
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1380
+          - 1490
+        defense:
+          - 1380
+          - 1490
+        health:
+          - 1244
+          - 1293
+        magic:
+          - 1129
+          - 1189
+        speed:
+          - 1200
+          - 1296
+      variant:
+        attack:
+          - 1463
+          - 1579
+        defense:
+          - 1463
+          - 1579
+        health:
+          - 1319
+          - 1371
+        magic:
+          - 1197
+          - 1260
+        speed:
+          - 1272
+          - 1374
+  mhxy-2102:
+    id: mhxy-2102
+    name: 野猪精
+    modelId: mhxy-2102
+    carryLevel: 85
+    skillIds:
+      - counterattack
+      - perception
+      - water-weakness
+      - advanced-strength
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1464
+          - 1581
+        defense:
+          - 1560
+          - 1684
+        health:
+          - 1175
+          - 1219
+        magic:
+          - 1060
+          - 1115
+        speed:
+          - 1200
+          - 1296
+      variant:
+        attack:
+          - 1552
+          - 1676
+        defense:
+          - 1654
+          - 1785
+        health:
+          - 1246
+          - 1292
+        magic:
+          - 1124
+          - 1182
+        speed:
+          - 1272
+          - 1374
+  mhxy-2103:
+    id: mhxy-2103
+    name: 百足将军
+    modelId: mhxy-2103
+    carryLevel: 85
+    role: spell
+    skillIds:
+      - poison
+      - earth-attack
+      - advanced-night-combat
+    guaranteedSkillIds:
+      - earth-attack
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1440
+          - 1555
+        defense:
+          - 1320
+          - 1425
+        health:
+          - 1148
+          - 1189
+        magic:
+          - 1129
+          - 1189
+        speed:
+          - 1560
+          - 1684
+      variant:
+        attack:
+          - 1526
+          - 1648
+        defense:
+          - 1399
+          - 1510
+        health:
+          - 1217
+          - 1260
+        magic:
+          - 1197
+          - 1260
+        speed:
+          - 1654
+          - 1785
+  mhxy-2104:
+    id: mhxy-2104
+    name: 鼠先锋
+    modelId: mhxy-2104
+    carryLevel: 85
+    role: spell
+    skillIds:
+      - night-combat
+      - meditation
+      - landslide
+    guaranteedSkillIds:
+      - landslide
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1200
+          - 1296
+        defense:
+          - 1440
+          - 1555
+        health:
+          - 1134
+          - 1174
+        magic:
+          - 1197
+          - 1263
+        speed:
+          - 1560
+          - 1684
+      variant:
+        attack:
+          - 1272
+          - 1374
+        defense:
+          - 1526
+          - 1648
+        health:
+          - 1202
+          - 1244
+        magic:
+          - 1269
+          - 1339
+        speed:
+          - 1654
+          - 1785
+  mhxy-2099:
+    id: mhxy-2099
+    name: 阴阳伞
+    modelId: mhxy-2099
+    carryLevel: 95
+    role: spell
+    skillIds:
+      - exorcism
+      - ancient-charm
+      - sword-sweep
+    guaranteedSkillIds:
+      - ancient-charm
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1440
+          - 1555
+        defense:
+          - 1440
+          - 1555
+        health:
+          - 1175
+          - 1219
+        magic:
+          - 1231
+          - 1300
+        speed:
+          - 1500
+          - 1620
+      variant:
+        attack:
+          - 1526
+          - 1648
+        defense:
+          - 1526
+          - 1648
+        health:
+          - 1246
+          - 1292
+        magic:
+          - 1305
+          - 1378
+        speed:
+          - 1590
+          - 1717
+  mhxy-2078:
+    id: mhxy-2078
+    name: 幽灵
+    modelId: mhxy-2078
+    carryLevel: 95
+    skillIds:
+      - advanced-counterattack
+      - advanced-flight
+      - death-summon
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1476
+          - 1594
+        defense:
+          - 1440
+          - 1555
+        health:
+          - 1106
+          - 1145
+        magic:
+          - 1129
+          - 1189
+        speed:
+          - 1320
+          - 1425
+      variant:
+        attack:
+          - 1565
+          - 1690
+        defense:
+          - 1526
+          - 1648
+        health:
+          - 1172
+          - 1214
+        magic:
+          - 1197
+          - 1260
+        speed:
+          - 1399
+          - 1510
+  mhxy-2085:
+    id: mhxy-2085
+    name: 灵符女娲
+    modelId: mhxy-2085
+    carryLevel: 95
+    role: spell
+    skillIds:
+      - advanced-meditation
+      - red-lotus-fire
+      - ancient-charm
+    guaranteedSkillIds:
+      - red-lotus-fire
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1320
+          - 1425
+        defense:
+          - 1560
+          - 1684
+        health:
+          - 1175
+          - 1219
+        magic:
+          - 1231
+          - 1300
+        speed:
+          - 1440
+          - 1555
+      variant:
+        attack:
+          - 1399
+          - 1510
+        defense:
+          - 1654
+          - 1785
+        health:
+          - 1246
+          - 1292
+        magic:
+          - 1305
+          - 1378
+        speed:
+          - 1526
+          - 1648
+  mhxy-2086:
+    id: mhxy-2086
+    name: 律法女娲
+    modelId: mhxy-2086
+    carryLevel: 95
+    skillIds:
+      - karmic-cycle
+      - agility
+      - regeneration
+      - advanced-counterattack
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1440
+          - 1555
+        defense:
+          - 1560
+          - 1684
+        health:
+          - 1134
+          - 1174
+        magic:
+          - 1060
+          - 1115
+        speed:
+          - 1440
+          - 1555
+      variant:
+        attack:
+          - 1526
+          - 1648
+        defense:
+          - 1654
+          - 1785
+        health:
+          - 1202
+          - 1244
+        magic:
+          - 1124
+          - 1182
+        speed:
+          - 1526
+          - 1648
+  mhxy-2076:
+    id: mhxy-2076
+    name: 鬼将
+    modelId: mhxy-2076
+    carryLevel: 105
+    skillIds:
+      - frightening-sword
+      - advanced-critical
+      - meditation
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1524
+          - 1645
+        defense:
+          - 1380
+          - 1490
+        health:
+          - 1202
+          - 1249
+        magic:
+          - 786
+          - 819
+        speed:
+          - 1320
+          - 1425
+      variant:
+        attack:
+          - 1615
+          - 1744
+        defense:
+          - 1463
+          - 1579
+        health:
+          - 1274
+          - 1324
+        magic:
+          - 833
+          - 868
+        speed:
+          - 1399
+          - 1510
+  mhxy-2087:
+    id: mhxy-2087
+    name: 净瓶女娲
+    modelId: mhxy-2087
+    carryLevel: 105
+    role: spell
+    skillIds:
+      - thunder-nine-heavens
+      - advanced-wisdom-root
+      - perception
+      - ancient-charm
+    guaranteedSkillIds:
+      - thunder-nine-heavens
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1464
+          - 1581
+        defense:
+          - 1440
+          - 1555
+        health:
+          - 1175
+          - 1219
+        magic:
+          - 1180
+          - 1244
+        speed:
+          - 1560
+          - 1684
+      variant:
+        attack:
+          - 1552
+          - 1676
+        defense:
+          - 1526
+          - 1648
+        health:
+          - 1246
+          - 1292
+        magic:
+          - 1251
+          - 1319
+        speed:
+          - 1654
+          - 1785
+  mhxy-2150:
+    id: mhxy-2150
+    name: 幽萤娃娃
+    modelId: mhxy-2150
+    carryLevel: 105
+    skillIds:
+      - advanced-defense
+      - agility
+      - advanced-magic-resistance
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1440
+          - 1555
+        defense:
+          - 1440
+          - 1555
+        health:
+          - 1106
+          - 1145
+        magic:
+          - 1129
+          - 1189
+        speed:
+          - 1536
+          - 1658
+      variant:
+        attack:
+          - 1526
+          - 1648
+        defense:
+          - 1526
+          - 1648
+        health:
+          - 1172
+          - 1214
+        magic:
+          - 1197
+          - 1260
+        speed:
+          - 1628
+          - 1757
+  mhxy-2151:
+    id: mhxy-2151
+    name: 画魂
+    modelId: mhxy-2151
+    carryLevel: 105
+    skillIds:
+      - luck
+      - advanced-spirit-resonance
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1380
+          - 1490
+        defense:
+          - 1440
+          - 1555
+        health:
+          - 1120
+          - 1160
+        magic:
+          - 1197
+          - 1263
+        speed:
+          - 1320
+          - 1425
+      variant:
+        attack:
+          - 1463
+          - 1579
+        defense:
+          - 1526
+          - 1648
+        health:
+          - 1187
+          - 1230
+        magic:
+          - 1269
+          - 1339
+        speed:
+          - 1399
+          - 1510
+  mhxy-2094:
+    id: mhxy-2094
+    name: 雾中仙
+    modelId: mhxy-2094
+    carryLevel: 125
+    skillIds:
+      - divine-blessing
+      - advanced-perception
+      - magic-combo
+      - agility
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1440
+          - 1555
+        defense:
+          - 1500
+          - 1620
+        health:
+          - 1244
+          - 1293
+        magic:
+          - 1231
+          - 1300
+        speed:
+          - 1320
+          - 1425
+      variant:
+        attack:
+          - 1526
+          - 1648
+        defense:
+          - 1590
+          - 1717
+        health:
+          - 1319
+          - 1371
+        magic:
+          - 1305
+          - 1378
+        speed:
+          - 1399
+          - 1510
+  mhxy-2095:
+    id: mhxy-2095
+    name: 灵鹤
+    modelId: mhxy-2095
+    carryLevel: 125
+    skillIds:
+      - advanced-eternity
+      - advanced-exorcism
+      - advanced-regeneration
+      - advanced-wisdom-root
+      - flight
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1440
+          - 1555
+        defense:
+          - 1440
+          - 1555
+        health:
+          - 1148
+          - 1189
+        magic:
+          - 1163
+          - 1226
+        speed:
+          - 1560
+          - 1684
+      variant:
+        attack:
+          - 1526
+          - 1648
+        defense:
+          - 1526
+          - 1648
+        health:
+          - 1217
+          - 1260
+        magic:
+          - 1233
+          - 1300
+        speed:
+          - 1654
+          - 1785
+  mhxy-2097:
+    id: mhxy-2097
+    name: 炎魔神
+    modelId: mhxy-2097
+    carryLevel: 125
+    role: spell
+    skillIds:
+      - advanced-critical
+      - advanced-fire-absorption
+      - blaze
+    guaranteedSkillIds:
+      - blaze
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1500
+          - 1620
+        defense:
+          - 1440
+          - 1555
+        health:
+          - 1175
+          - 1219
+        magic:
+          - 1231
+          - 1300
+        speed:
+          - 1440
+          - 1555
+      variant:
+        attack:
+          - 1590
+          - 1717
+        defense:
+          - 1526
+          - 1648
+        health:
+          - 1246
+          - 1292
+        magic:
+          - 1305
+          - 1378
+        speed:
+          - 1526
+          - 1648
+  mhxy-2098:
+    id: mhxy-2098
+    name: 噬天虎
+    modelId: mhxy-2098
+    carryLevel: 125
+    skillIds:
+      - advanced-combo
+      - exorcism
+      - luck
+      - advanced-strength
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1500
+          - 1620
+        defense:
+          - 1440
+          - 1555
+        health:
+          - 1175
+          - 1219
+        magic:
+          - 1060
+          - 1115
+        speed:
+          - 1500
+          - 1620
+      variant:
+        attack:
+          - 1590
+          - 1717
+        defense:
+          - 1526
+          - 1648
+        health:
+          - 1246
+          - 1292
+        magic:
+          - 1124
+          - 1182
+        speed:
+          - 1590
+          - 1717
+  mhxy-2105:
+    id: mhxy-2105
+    name: 踏云兽
+    modelId: mhxy-2105
+    carryLevel: 135
+    skillIds:
+      - advanced-parry
+      - advanced-critical
+      - advanced-strength
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1524
+          - 1645
+        defense:
+          - 1440
+          - 1555
+        health:
+          - 1244
+          - 1293
+        magic:
+          - 889
+          - 930
+        speed:
+          - 1440
+          - 1555
+      variant:
+        attack:
+          - 1615
+          - 1744
+        defense:
+          - 1526
+          - 1648
+        health:
+          - 1319
+          - 1371
+        magic:
+          - 942
+          - 986
+        speed:
+          - 1526
+          - 1648
+  mhxy-2106:
+    id: mhxy-2106
+    name: 红萼仙子
+    modelId: mhxy-2106
+    carryLevel: 135
+    role: spell
+    skillIds:
+      - ancient-charm
+      - advanced-flight
+      - advanced-meditation
+      - thunder-nine-heavens
+    guaranteedSkillIds:
+      - thunder-nine-heavens
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1500
+          - 1620
+        defense:
+          - 1500
+          - 1620
+        health:
+          - 1244
+          - 1293
+        magic:
+          - 1231
+          - 1300
+        speed:
+          - 960
+          - 1036
+      variant:
+        attack:
+          - 1590
+          - 1717
+        defense:
+          - 1590
+          - 1717
+        health:
+          - 1319
+          - 1371
+        magic:
+          - 1305
+          - 1378
+        speed:
+          - 1018
+          - 1098
+  mhxy-2124:
+    id: mhxy-2124
+    name: 葫芦宝贝
+    modelId: mhxy-2124
+    carryLevel: 135
+    skillIds:
+      - advanced-meditation
+      - ancient-charm
+      - reflection
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1440
+          - 1555
+        defense:
+          - 1500
+          - 1620
+        health:
+          - 1175
+          - 1219
+        magic:
+          - 1163
+          - 1226
+        speed:
+          - 1320
+          - 1425
+      variant:
+        attack:
+          - 1526
+          - 1648
+        defense:
+          - 1590
+          - 1717
+        health:
+          - 1246
+          - 1292
+        magic:
+          - 1233
+          - 1300
+        speed:
+          - 1399
+          - 1510
+  mhxy-2129:
+    id: mhxy-2129
+    name: 蝎子精
+    modelId: mhxy-2129
+    carryLevel: 135
+    skillIds:
+      - advanced-reflection
+      - parry
+      - advanced-regeneration
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1464
+          - 1581
+        defense:
+          - 1464
+          - 1581
+        health:
+          - 1340
+          - 1397
+        magic:
+          - 1197
+          - 1263
+        speed:
+          - 1320
+          - 1425
+      variant:
+        attack:
+          - 1552
+          - 1676
+        defense:
+          - 1552
+          - 1676
+        health:
+          - 1420
+          - 1481
+        magic:
+          - 1269
+          - 1339
+        speed:
+          - 1399
+          - 1510
+  mhxy-2112:
+    id: mhxy-2112
+    name: 机关兽
+    modelId: mhxy-2112
+    carryLevel: 145
+    skillIds:
+      - spirit-resonance
+      - advanced-magic-combo
+      - earth-absorption
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1440
+          - 1555
+        defense:
+          - 1500
+          - 1620
+        health:
+          - 1230
+          - 1278
+        magic:
+          - 1197
+          - 1263
+        speed:
+          - 1440
+          - 1555
+      variant:
+        attack:
+          - 1526
+          - 1648
+        defense:
+          - 1590
+          - 1717
+        health:
+          - 1304
+          - 1355
+        magic:
+          - 1269
+          - 1339
+        speed:
+          - 1526
+          - 1648
+  mhxy-2113:
+    id: mhxy-2113
+    name: 机关鸟
+    modelId: mhxy-2113
+    carryLevel: 145
+    skillIds:
+      - advanced-sneak-attack
+      - night-combat
+      - advanced-regeneration
+      - faith-denial
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1500
+          - 1620
+        defense:
+          - 1344
+          - 1451
+        health:
+          - 1175
+          - 1219
+        magic:
+          - 1094
+          - 1152
+        speed:
+          - 1560
+          - 1684
+      variant:
+        attack:
+          - 1590
+          - 1717
+        defense:
+          - 1425
+          - 1538
+        health:
+          - 1246
+          - 1292
+        magic:
+          - 1160
+          - 1221
+        speed:
+          - 1654
+          - 1785
+  mhxy-2096:
+    id: mhxy-2096
+    name: 夜罗刹
+    modelId: mhxy-2096
+    carryLevel: 120
+    requiredRealm: ascended
+    skillIds:
+      - critical
+      - advanced-agility
+      - advanced-spirit-resonance
+      - night-dance
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1500
+          - 1620
+        defense:
+          - 1440
+          - 1555
+        health:
+          - 1285
+          - 1338
+        magic:
+          - 1197
+          - 1263
+        speed:
+          - 1440
+          - 1555
+      variant:
+        attack:
+          - 1590
+          - 1717
+        defense:
+          - 1526
+          - 1648
+        health:
+          - 1362
+          - 1418
+        magic:
+          - 1269
+          - 1339
+        speed:
+          - 1526
+          - 1648
+  mhxy-2093:
+    id: mhxy-2093
+    name: 大力金刚
+    modelId: mhxy-2093
+    carryLevel: 120
+    requiredRealm: ascended
+    role: spell
+    skillIds:
+      - advanced-strength
+      - landslide
+      - mountain-cleave
+      - advanced-eternity
+    guaranteedSkillIds:
+      - landslide
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1548
+          - 1671
+        defense:
+          - 1344
+          - 1451
+        health:
+          - 1312
+          - 1368
+        magic:
+          - 1129
+          - 1189
+        speed:
+          - 1200
+          - 1296
+      variant:
+        attack:
+          - 1641
+          - 1771
+        defense:
+          - 1425
+          - 1538
+        health:
+          - 1391
+          - 1450
+        magic:
+          - 1197
+          - 1260
+        speed:
+          - 1272
+          - 1374
+  mhxy-2107:
+    id: mhxy-2107
+    name: 龙龟
+    modelId: mhxy-2107
+    carryLevel: 135
+    requiredRealm: ascended
+    skillIds:
+      - water-absorption
+      - reflection
+      - advanced-defense
+      - spell-ward
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1440
+          - 1555
+        defense:
+          - 1560
+          - 1684
+        health:
+          - 1285
+          - 1338
+        magic:
+          - 1231
+          - 1300
+        speed:
+          - 1200
+          - 1296
+      variant:
+        attack:
+          - 1526
+          - 1648
+        defense:
+          - 1654
+          - 1785
+        health:
+          - 1362
+          - 1418
+        magic:
+          - 1305
+          - 1378
+        speed:
+          - 1272
+          - 1374
+  mhxy-2111:
+    id: mhxy-2111
+    name: 机关人
+    modelId: mhxy-2111
+    carryLevel: 135
+    requiredRealm: ascended
+    skillIds:
+      - barrier-break
+      - fire-weakness
+      - critical
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1500
+          - 1620
+        defense:
+          - 1500
+          - 1620
+        health:
+          - 1244
+          - 1293
+        magic:
+          - 854
+          - 893
+        speed:
+          - 1320
+          - 1425
+      variant:
+        attack:
+          - 1590
+          - 1717
+        defense:
+          - 1590
+          - 1717
+        health:
+          - 1319
+          - 1371
+        magic:
+          - 905
+          - 947
+        speed:
+          - 1399
+          - 1510
+  mhxy-2114:
+    id: mhxy-2114
+    name: 连弩车
+    modelId: mhxy-2114
+    carryLevel: 145
+    requiredRealm: ascended
+    skillIds:
+      - advanced-strength
+      - defense
+      - combo
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1500
+          - 1620
+        defense:
+          - 1560
+          - 1684
+        health:
+          - 1244
+          - 1293
+        magic:
+          - 1060
+          - 1115
+        speed:
+          - 1200
+          - 1296
+      variant:
+        attack:
+          - 1590
+          - 1717
+        defense:
+          - 1654
+          - 1785
+        health:
+          - 1319
+          - 1371
+        magic:
+          - 1124
+          - 1182
+        speed:
+          - 1272
+          - 1374
+  mhxy-2115:
+    id: mhxy-2115
+    name: 巴蛇
+    modelId: mhxy-2115
+    carryLevel: 145
+    requiredRealm: ascended
+    skillIds:
+      - agility
+      - advanced-pursuit
+      - perception
+      - poison
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1524
+          - 1645
+        defense:
+          - 1440
+          - 1555
+        health:
+          - 1175
+          - 1219
+        magic:
+          - 820
+          - 855
+        speed:
+          - 1560
+          - 1684
+      variant:
+        attack:
+          - 1615
+          - 1744
+        defense:
+          - 1526
+          - 1648
+        health:
+          - 1246
+          - 1292
+        magic:
+          - 869
+          - 906
+        speed:
+          - 1654
+          - 1785
+  mhxy-2125:
+    id: mhxy-2125
+    name: 猫灵（兽形）
+    modelId: mhxy-2125
+    carryLevel: 135
+    requiredRealm: ascended
+    skillIds:
+      - critical
+      - agility
+      - advanced-sneak-attack
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1464
+          - 1581
+        defense:
+          - 1464
+          - 1581
+        health:
+          - 1092
+          - 1130
+        magic:
+          - 1060
+          - 1115
+        speed:
+          - 1560
+          - 1684
+      variant:
+        attack:
+          - 1552
+          - 1676
+        defense:
+          - 1552
+          - 1676
+        health:
+          - 1158
+          - 1198
+        magic:
+          - 1124
+          - 1182
+        speed:
+          - 1654
+          - 1785
+  mhxy-2127:
+    id: mhxy-2127
+    name: 狂豹（兽形）
+    modelId: mhxy-2127
+    carryLevel: 135
+    requiredRealm: ascended
+    skillIds:
+      - advanced-strength
+      - night-combat
+      - advanced-flight
+      - sneak-attack
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1500
+          - 1620
+        defense:
+          - 1440
+          - 1555
+        health:
+          - 1148
+          - 1189
+        magic:
+          - 991
+          - 1041
+        speed:
+          - 1320
+          - 1425
+      variant:
+        attack:
+          - 1590
+          - 1717
+        defense:
+          - 1526
+          - 1648
+        health:
+          - 1217
+          - 1260
+        magic:
+          - 1050
+          - 1103
+        speed:
+          - 1399
+          - 1510
+  mhxy-2152:
+    id: mhxy-2152
+    name: 长眉灵猴
+    modelId: mhxy-2152
+    carryLevel: 155
+    skillIds:
+      - advanced-magic-critical
+      - meditation
+      - advanced-regeneration
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1440
+          - 1555
+        defense:
+          - 1500
+          - 1620
+        health:
+          - 1271
+          - 1323
+        magic:
+          - 1300
+          - 1374
+        speed:
+          - 1200
+          - 1296
+      variant:
+        attack:
+          - 1526
+          - 1648
+        defense:
+          - 1590
+          - 1717
+        health:
+          - 1347
+          - 1402
+        magic:
+          - 1378
+          - 1456
+        speed:
+          - 1272
+          - 1374
+  mhxy-2153:
+    id: mhxy-2153
+    name: 巨力神猿
+    modelId: mhxy-2153
+    carryLevel: 155
+    skillIds:
+      - advanced-shield-qi
+      - advanced-combo
+      - strength
+      - advanced-exorcism
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1500
+          - 1620
+        defense:
+          - 1440
+          - 1555
+        health:
+          - 1148
+          - 1189
+        magic:
+          - 1129
+          - 1189
+        speed:
+          - 1500
+          - 1620
+      variant:
+        attack:
+          - 1590
+          - 1717
+        defense:
+          - 1526
+          - 1648
+        health:
+          - 1217
+          - 1260
+        magic:
+          - 1197
+          - 1260
+        speed:
+          - 1590
+          - 1717
+  mhxy-2126:
+    id: mhxy-2126
+    name: 猫灵（人形）
+    modelId: mhxy-2126
+    carryLevel: 155
+    requiredRealm: tribulated
+    skillIds:
+      - critical
+      - advanced-luck
+      - advanced-sneak-attack
+      - counterattack
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1524
+          - 1645
+        defense:
+          - 1464
+          - 1581
+        health:
+          - 1148
+          - 1189
+        magic:
+          - 1129
+          - 1189
+        speed:
+          - 1500
+          - 1620
+      variant:
+        attack:
+          - 1615
+          - 1744
+        defense:
+          - 1552
+          - 1676
+        health:
+          - 1217
+          - 1260
+        magic:
+          - 1197
+          - 1260
+        speed:
+          - 1590
+          - 1717
+  mhxy-2128:
+    id: mhxy-2128
+    name: 狂豹（人形）
+    modelId: mhxy-2128
+    carryLevel: 155
+    requiredRealm: tribulated
+    skillIds:
+      - night-combat
+      - advanced-flight
+      - advanced-strength
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1536
+          - 1658
+        defense:
+          - 1440
+          - 1555
+        health:
+          - 1175
+          - 1219
+        magic:
+          - 1026
+          - 1078
+        speed:
+          - 1440
+          - 1555
+      variant:
+        attack:
+          - 1628
+          - 1757
+        defense:
+          - 1526
+          - 1648
+        health:
+          - 1246
+          - 1292
+        magic:
+          - 1088
+          - 1143
+        speed:
+          - 1526
+          - 1648
+  mhxy-2130:
+    id: mhxy-2130
+    name: 混沌兽
+    modelId: mhxy-2130
+    carryLevel: 155
+    requiredRealm: tribulated
+    skillIds:
+      - regeneration
+      - advanced-wisdom-root
+      - advanced-eternity
+      - advanced-spirit-resonance
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1440
+          - 1555
+        defense:
+          - 1476
+          - 1594
+        health:
+          - 1244
+          - 1293
+        magic:
+          - 1300
+          - 1374
+        speed:
+          - 1320
+          - 1425
+      variant:
+        attack:
+          - 1526
+          - 1648
+        defense:
+          - 1565
+          - 1690
+        health:
+          - 1319
+          - 1371
+        magic:
+          - 1378
+          - 1456
+        speed:
+          - 1399
+          - 1510
+  mhxy-2242:
+    id: mhxy-2242
+    name: 持国巡守
+    modelId: mhxy-2242
+    carryLevel: 159
+    requiredRealm: tribulated
+    role: spell
+    skillIds:
+      - sumeru-mantra
+      - regeneration
+      - thunder-nine-heavens
+      - basic-divine-blessing
+    guaranteedSkillIds:
+      - thunder-nine-heavens
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1440
+          - 1555
+        defense:
+          - 1380
+          - 1490
+        health:
+          - 1312
+          - 1368
+        magic:
+          - 1231
+          - 1300
+        speed:
+          - 1200
+          - 1296
+      variant:
+        attack:
+          - 1526
+          - 1648
+        defense:
+          - 1463
+          - 1579
+        health:
+          - 1391
+          - 1450
+        magic:
+          - 1305
+          - 1378
+        speed:
+          - 1272
+          - 1374
+  mhxy-2319:
+    id: mhxy-2319
+    name: 增长巡守
+    modelId: mhxy-2319
+    carryLevel: 159
+    requiredRealm: tribulated
+    skillIds:
+      - lingshan-chant
+      - advanced-parry
+      - exorcism
+      - basic-divine-blessing
+    guaranteedSkillIds: []
+    aptitudeRanges:
+      normal:
+        attack:
+          - 1500
+          - 1620
+        defense:
+          - 1380
+          - 1490
+        health:
+          - 1312
+          - 1368
+        magic:
+          - 1163
+          - 1226
+        speed:
+          - 1200
+          - 1296
+      variant:
+        attack:
+          - 1590
+          - 1717
+        defense:
+          - 1463
+          - 1579
+        health:
+          - 1391
+          - 1450
+        magic:
+          - 1233
+          - 1300
+        speed:
+          - 1272
+          - 1374

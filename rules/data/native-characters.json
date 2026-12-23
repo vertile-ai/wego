@@ -1,0 +1,587 @@
+[
+  {
+    "id": "htz-0121",
+    "gameName": "楚云天",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-0122",
+    "gameName": "龙啸云",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-0111",
+    "gameName": "叶青峰",
+    "race": "human"
+  },
+  {
+    "id": "htz-0112",
+    "gameName": "慕子白",
+    "race": "human"
+  },
+  {
+    "id": "htz-0113",
+    "gameName": "云飞扬",
+    "race": "human"
+  },
+  {
+    "id": "htz-0114",
+    "gameName": "燕归行",
+    "race": "human"
+  },
+  {
+    "id": "htz-0123",
+    "gameName": "慕凌风",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-0124",
+    "gameName": "温知尘",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-0131",
+    "gameName": "殷九幽",
+    "race": "demon"
+  },
+  {
+    "id": "htz-0132",
+    "gameName": "厉问天",
+    "race": "demon"
+  },
+  {
+    "id": "htz-0133",
+    "gameName": "白无忧",
+    "race": "demon"
+  },
+  {
+    "id": "htz-0134",
+    "gameName": "苏轻涂",
+    "race": "demon"
+  },
+  {
+    "id": "htz-0135",
+    "gameName": "乌夜侯",
+    "race": "demon"
+  },
+  {
+    "id": "htz-0211",
+    "gameName": "晓飞燕",
+    "race": "human"
+  },
+  {
+    "id": "htz-0212",
+    "gameName": "楚碧秋",
+    "race": "human"
+  },
+  {
+    "id": "htz-0213",
+    "gameName": "子烟然",
+    "race": "human"
+  },
+  {
+    "id": "htz-0217",
+    "gameName": "拓拔御景",
+    "race": "human"
+  },
+  {
+    "id": "htz-0221",
+    "gameName": "玉临香",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-0222",
+    "gameName": "凌霜月",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-0223",
+    "gameName": "花解语",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-0224",
+    "gameName": "寒江雪",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-0231",
+    "gameName": "雪千寻",
+    "race": "demon"
+  },
+  {
+    "id": "htz-0232",
+    "gameName": "沈星遥",
+    "race": "demon"
+  },
+  {
+    "id": "htz-0233",
+    "gameName": "顾云舒",
+    "race": "demon"
+  },
+  {
+    "id": "htz-0234",
+    "gameName": "羽无殇",
+    "race": "demon"
+  },
+  {
+    "id": "htz-0235",
+    "gameName": "洛清晚",
+    "race": "demon"
+  },
+  {
+    "id": "htz-1580",
+    "gameName": "天蓬",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-1615",
+    "gameName": "金角",
+    "race": "demon"
+  },
+  {
+    "id": "htz-1685",
+    "gameName": "影龙王",
+    "race": "demon"
+  },
+  {
+    "id": "htz-1710",
+    "gameName": "灵芷",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-1745",
+    "gameName": "神石护卫",
+    "race": "demon"
+  },
+  {
+    "id": "htz-2066",
+    "gameName": "鬼谷子",
+    "race": "human"
+  },
+  {
+    "id": "htz-2074",
+    "gameName": "程将军",
+    "race": "human"
+  },
+  {
+    "id": "htz-2076",
+    "gameName": "袁飞",
+    "race": "human"
+  },
+  {
+    "id": "htz-2077",
+    "gameName": "大觉金仙",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-2078",
+    "gameName": "杨戬",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-2079",
+    "gameName": "镇元子",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-2080",
+    "gameName": "敖广",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-2081",
+    "gameName": "观音菩萨",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-2082",
+    "gameName": "万兽之王",
+    "race": "demon"
+  },
+  {
+    "id": "htz-2083",
+    "gameName": "平天大圣",
+    "race": "demon"
+  },
+  {
+    "id": "htz-2084",
+    "gameName": "地藏菩萨",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-2085",
+    "gameName": "盘丝大仙",
+    "race": "demon"
+  },
+  {
+    "id": "htz-2086",
+    "gameName": "巫后",
+    "race": "human"
+  },
+  {
+    "id": "htz-2060",
+    "gameName": "姬长歌",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-1",
+    "gameName": "逍遥生",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-2",
+    "gameName": "剑侠客",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-3",
+    "gameName": "飞燕女",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-4",
+    "gameName": "英女侠",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-5",
+    "gameName": "巨魔王",
+    "race": "demon"
+  },
+  {
+    "id": "htz-mhxy-6",
+    "gameName": "虎头怪",
+    "race": "demon"
+  },
+  {
+    "id": "htz-mhxy-7",
+    "gameName": "狐美人",
+    "race": "demon"
+  },
+  {
+    "id": "htz-mhxy-8",
+    "gameName": "骨精灵",
+    "race": "demon"
+  },
+  {
+    "id": "htz-mhxy-9",
+    "gameName": "神天兵",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-10",
+    "gameName": "龙太子",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-11",
+    "gameName": "舞天姬",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-12",
+    "gameName": "玄彩娥",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-201",
+    "gameName": "偃无师",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-203",
+    "gameName": "巫蛮儿",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-205",
+    "gameName": "杀破狼",
+    "race": "demon"
+  },
+  {
+    "id": "htz-mhxy-207",
+    "gameName": "鬼潇潇",
+    "race": "demon"
+  },
+  {
+    "id": "htz-mhxy-208",
+    "gameName": "影精灵",
+    "race": "demon"
+  },
+  {
+    "id": "htz-mhxy-209",
+    "gameName": "羽灵神",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-211",
+    "gameName": "桃夭夭",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-212",
+    "gameName": "孙小圣",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-3011",
+    "gameName": "绿林好汉",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-3012",
+    "gameName": "铁匠",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-3013",
+    "gameName": "货郎",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-3015",
+    "gameName": "郑镖头",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-3021",
+    "gameName": "店小二",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-3027",
+    "gameName": "大唐总管",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-3031",
+    "gameName": "空度禅师",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-3032",
+    "gameName": "长枪卫士",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-3038",
+    "gameName": "马副将",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-3039",
+    "gameName": "钟馗",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-3040",
+    "gameName": "巫医",
+    "race": "demon"
+  },
+  {
+    "id": "htz-mhxy-3043",
+    "gameName": "菩提祖师",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-3044",
+    "gameName": "小厮",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-3045",
+    "gameName": "教书先生",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-3048",
+    "gameName": "西梁女王",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-3049",
+    "gameName": "笑面和尚",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-3050",
+    "gameName": "嫦娥",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-3052",
+    "gameName": "大大王",
+    "race": "demon"
+  },
+  {
+    "id": "htz-mhxy-3053",
+    "gameName": "白象王",
+    "race": "demon"
+  },
+  {
+    "id": "htz-mhxy-3057",
+    "gameName": "三大王",
+    "race": "demon"
+  },
+  {
+    "id": "htz-mhxy-3059",
+    "gameName": "观音姐姐",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-3060",
+    "gameName": "村姑",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-3062",
+    "gameName": "镇元大仙",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-3066",
+    "gameName": "灯神",
+    "race": "demon"
+  },
+  {
+    "id": "htz-mhxy-3069",
+    "gameName": "孙婆婆",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-3074",
+    "gameName": "东海龙王",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-3126",
+    "gameName": "巫奎虎",
+    "race": "demon"
+  },
+  {
+    "id": "htz-mhxy-3127",
+    "gameName": "地涌夫人",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-3128",
+    "gameName": "二郎神",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-3140",
+    "gameName": "天女魃",
+    "race": "demon"
+  },
+  {
+    "id": "htz-mhxy-3141",
+    "gameName": "小夫子",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-3142",
+    "gameName": "齐天大圣",
+    "race": "demon"
+  },
+  {
+    "id": "htz-mhxy-3185",
+    "gameName": "金袍帝君",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-3186",
+    "gameName": "力士金刚",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-3187",
+    "gameName": "小白龙",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-3188",
+    "gameName": "八戒",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-3189",
+    "gameName": "斗战行者",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-3216",
+    "gameName": "少年剑客",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-3217",
+    "gameName": "白发剑仙",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-3218",
+    "gameName": "白衣童子",
+    "race": "immortal"
+  },
+  {
+    "id": "htz-mhxy-3226",
+    "gameName": "夜叉力士",
+    "race": "demon"
+  },
+  {
+    "id": "htz-mhxy-3238",
+    "gameName": "蓝衣剑客",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-3258",
+    "gameName": "虎爪武士",
+    "race": "demon"
+  },
+  {
+    "id": "htz-mhxy-3259",
+    "gameName": "白衣女侠",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-3306",
+    "gameName": "师爷",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-3318",
+    "gameName": "夜行刺客",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-4114",
+    "gameName": "猫耳少年",
+    "race": "demon"
+  },
+  {
+    "id": "htz-mhxy-4125",
+    "gameName": "山野童子",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-5225",
+    "gameName": "黑衣少侠",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-5256",
+    "gameName": "苗疆女将",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-5642",
+    "gameName": "机甲武士",
+    "race": "human"
+  },
+  {
+    "id": "htz-mhxy-5797",
+    "gameName": "白衣公子",
+    "race": "human"
+  }
+]

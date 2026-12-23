@@ -1,0 +1,13 @@
+# NPC unit config
+
+# NPC max cultivation level
+npcCultivationAtMaxLevel: 20
+
+# Monster base rage
+monsterRage: 150
+
+# Adversity skill id (group Qingxin Jue)
+adversityAbilityId: rage_group_calm_mind
+
+# Support unseal skill id (single-target Qingxin Jue)
+supportUnsealAbilityId: rage_calm_mind

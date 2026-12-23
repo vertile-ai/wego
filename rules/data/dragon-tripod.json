@@ -1,0 +1,1609 @@
+{
+ "runes": [
+  {
+   "id": 1101,
+   "name": "一级赤炎龙纹",
+   "color": "chiyan",
+   "level": 1,
+   "attributeType": 1,
+   "value": 4,
+   "icon": 101
+  },
+  {
+   "id": 1102,
+   "name": "一级赤炎龙纹",
+   "color": "chiyan",
+   "level": 1,
+   "attributeType": 101,
+   "value": 1,
+   "icon": 101
+  },
+  {
+   "id": 1103,
+   "name": "一级赤炎龙纹",
+   "color": "chiyan",
+   "level": 1,
+   "attributeType": 3,
+   "value": 1,
+   "icon": 101
+  },
+  {
+   "id": 1104,
+   "name": "一级赤炎龙纹",
+   "color": "chiyan",
+   "level": 1,
+   "attributeType": 4,
+   "value": 55,
+   "icon": 101
+  },
+  {
+   "id": 1105,
+   "name": "一级赤炎龙纹",
+   "color": "chiyan",
+   "level": 1,
+   "attributeType": 133,
+   "value": 2,
+   "icon": 101
+  },
+  {
+   "id": 1106,
+   "name": "一级赤炎龙纹",
+   "color": "chiyan",
+   "level": 1,
+   "attributeType": 103,
+   "value": 1,
+   "icon": 101
+  },
+  {
+   "id": 1107,
+   "name": "一级赤炎龙纹",
+   "color": "chiyan",
+   "level": 1,
+   "attributeType": 104,
+   "value": 0.7,
+   "icon": 101
+  },
+  {
+   "id": 1108,
+   "name": "一级赤炎龙纹",
+   "color": "chiyan",
+   "level": 1,
+   "attributeType": 105,
+   "value": 1,
+   "icon": 101
+  },
+  {
+   "id": 1109,
+   "name": "一级赤炎龙纹",
+   "color": "chiyan",
+   "level": 1,
+   "attributeType": 106,
+   "value": 1,
+   "icon": 101
+  },
+  {
+   "id": 1201,
+   "name": "二级赤炎龙纹",
+   "color": "chiyan",
+   "level": 2,
+   "attributeType": 1,
+   "value": 7,
+   "icon": 102
+  },
+  {
+   "id": 1202,
+   "name": "二级赤炎龙纹",
+   "color": "chiyan",
+   "level": 2,
+   "attributeType": 101,
+   "value": 2,
+   "icon": 102
+  },
+  {
+   "id": 1203,
+   "name": "二级赤炎龙纹",
+   "color": "chiyan",
+   "level": 2,
+   "attributeType": 3,
+   "value": 2,
+   "icon": 102
+  },
+  {
+   "id": 1204,
+   "name": "二级赤炎龙纹",
+   "color": "chiyan",
+   "level": 2,
+   "attributeType": 4,
+   "value": 72,
+   "icon": 102
+  },
+  {
+   "id": 1205,
+   "name": "二级赤炎龙纹",
+   "color": "chiyan",
+   "level": 2,
+   "attributeType": 133,
+   "value": 3,
+   "icon": 102
+  },
+  {
+   "id": 1206,
+   "name": "二级赤炎龙纹",
+   "color": "chiyan",
+   "level": 2,
+   "attributeType": 103,
+   "value": 1.5,
+   "icon": 102
+  },
+  {
+   "id": 1207,
+   "name": "二级赤炎龙纹",
+   "color": "chiyan",
+   "level": 2,
+   "attributeType": 104,
+   "value": 1,
+   "icon": 102
+  },
+  {
+   "id": 1208,
+   "name": "二级赤炎龙纹",
+   "color": "chiyan",
+   "level": 2,
+   "attributeType": 105,
+   "value": 1.5,
+   "icon": 102
+  },
+  {
+   "id": 1209,
+   "name": "二级赤炎龙纹",
+   "color": "chiyan",
+   "level": 2,
+   "attributeType": 106,
+   "value": 1.5,
+   "icon": 102
+  },
+  {
+   "id": 1301,
+   "name": "三级赤炎龙纹",
+   "color": "chiyan",
+   "level": 3,
+   "attributeType": 1,
+   "value": 11,
+   "icon": 103
+  },
+  {
+   "id": 1302,
+   "name": "三级赤炎龙纹",
+   "color": "chiyan",
+   "level": 3,
+   "attributeType": 101,
+   "value": 5,
+   "icon": 103
+  },
+  {
+   "id": 1303,
+   "name": "三级赤炎龙纹",
+   "color": "chiyan",
+   "level": 3,
+   "attributeType": 3,
+   "value": 5,
+   "icon": 103
+  },
+  {
+   "id": 1304,
+   "name": "三级赤炎龙纹",
+   "color": "chiyan",
+   "level": 3,
+   "attributeType": 4,
+   "value": 93,
+   "icon": 103
+  },
+  {
+   "id": 1305,
+   "name": "三级赤炎龙纹",
+   "color": "chiyan",
+   "level": 3,
+   "attributeType": 133,
+   "value": 5,
+   "icon": 103
+  },
+  {
+   "id": 1306,
+   "name": "三级赤炎龙纹",
+   "color": "chiyan",
+   "level": 3,
+   "attributeType": 103,
+   "value": 2,
+   "icon": 103
+  },
+  {
+   "id": 1307,
+   "name": "三级赤炎龙纹",
+   "color": "chiyan",
+   "level": 3,
+   "attributeType": 104,
+   "value": 1.6,
+   "icon": 103
+  },
+  {
+   "id": 1308,
+   "name": "三级赤炎龙纹",
+   "color": "chiyan",
+   "level": 3,
+   "attributeType": 105,
+   "value": 2,
+   "icon": 103
+  },
+  {
+   "id": 1309,
+   "name": "三级赤炎龙纹",
+   "color": "chiyan",
+   "level": 3,
+   "attributeType": 106,
+   "value": 2,
+   "icon": 103
+  },
+  {
+   "id": 1401,
+   "name": "四级赤炎龙纹",
+   "color": "chiyan",
+   "level": 4,
+   "attributeType": 1,
+   "value": 14,
+   "icon": 104
+  },
+  {
+   "id": 1402,
+   "name": "四级赤炎龙纹",
+   "color": "chiyan",
+   "level": 4,
+   "attributeType": 101,
+   "value": 7,
+   "icon": 104
+  },
+  {
+   "id": 1403,
+   "name": "四级赤炎龙纹",
+   "color": "chiyan",
+   "level": 4,
+   "attributeType": 3,
+   "value": 7,
+   "icon": 104
+  },
+  {
+   "id": 1404,
+   "name": "四级赤炎龙纹",
+   "color": "chiyan",
+   "level": 4,
+   "attributeType": 4,
+   "value": 116,
+   "icon": 104
+  },
+  {
+   "id": 1405,
+   "name": "四级赤炎龙纹",
+   "color": "chiyan",
+   "level": 4,
+   "attributeType": 133,
+   "value": 8,
+   "icon": 104
+  },
+  {
+   "id": 1406,
+   "name": "四级赤炎龙纹",
+   "color": "chiyan",
+   "level": 4,
+   "attributeType": 103,
+   "value": 2.6,
+   "icon": 104
+  },
+  {
+   "id": 1407,
+   "name": "四级赤炎龙纹",
+   "color": "chiyan",
+   "level": 4,
+   "attributeType": 104,
+   "value": 2,
+   "icon": 104
+  },
+  {
+   "id": 1408,
+   "name": "四级赤炎龙纹",
+   "color": "chiyan",
+   "level": 4,
+   "attributeType": 105,
+   "value": 2.6,
+   "icon": 104
+  },
+  {
+   "id": 1409,
+   "name": "四级赤炎龙纹",
+   "color": "chiyan",
+   "level": 4,
+   "attributeType": 106,
+   "value": 2.6,
+   "icon": 104
+  },
+  {
+   "id": 2101,
+   "name": "一级厚土龙纹",
+   "color": "houtu",
+   "level": 1,
+   "attributeType": 5,
+   "value": 2,
+   "icon": 201
+  },
+  {
+   "id": 2102,
+   "name": "一级厚土龙纹",
+   "color": "houtu",
+   "level": 1,
+   "attributeType": 107,
+   "value": 2,
+   "icon": 201
+  },
+  {
+   "id": 2103,
+   "name": "一级厚土龙纹",
+   "color": "houtu",
+   "level": 1,
+   "attributeType": 2,
+   "value": 21,
+   "icon": 201
+  },
+  {
+   "id": 2104,
+   "name": "一级厚土龙纹",
+   "color": "houtu",
+   "level": 1,
+   "attributeType": 108,
+   "value": 2,
+   "icon": 201
+  },
+  {
+   "id": 2105,
+   "name": "一级厚土龙纹",
+   "color": "houtu",
+   "level": 1,
+   "attributeType": 109,
+   "value": 1,
+   "icon": 201
+  },
+  {
+   "id": 2106,
+   "name": "一级厚土龙纹",
+   "color": "houtu",
+   "level": 1,
+   "attributeType": 110,
+   "value": 0.3,
+   "icon": 201
+  },
+  {
+   "id": 2107,
+   "name": "一级厚土龙纹",
+   "color": "houtu",
+   "level": 1,
+   "attributeType": 111,
+   "value": 0.3,
+   "icon": 201
+  },
+  {
+   "id": 2108,
+   "name": "一级厚土龙纹",
+   "color": "houtu",
+   "level": 1,
+   "attributeType": 134,
+   "value": 0.5,
+   "icon": 201
+  },
+  {
+   "id": 2109,
+   "name": "一级厚土龙纹",
+   "color": "houtu",
+   "level": 1,
+   "attributeType": 113,
+   "value": 0.5,
+   "icon": 201
+  },
+  {
+   "id": 2201,
+   "name": "二级厚土龙纹",
+   "color": "houtu",
+   "level": 2,
+   "attributeType": 5,
+   "value": 4,
+   "icon": 202
+  },
+  {
+   "id": 2202,
+   "name": "二级厚土龙纹",
+   "color": "houtu",
+   "level": 2,
+   "attributeType": 107,
+   "value": 5,
+   "icon": 202
+  },
+  {
+   "id": 2203,
+   "name": "二级厚土龙纹",
+   "color": "houtu",
+   "level": 2,
+   "attributeType": 2,
+   "value": 28,
+   "icon": 202
+  },
+  {
+   "id": 2204,
+   "name": "二级厚土龙纹",
+   "color": "houtu",
+   "level": 2,
+   "attributeType": 108,
+   "value": 3,
+   "icon": 202
+  },
+  {
+   "id": 2205,
+   "name": "二级厚土龙纹",
+   "color": "houtu",
+   "level": 2,
+   "attributeType": 109,
+   "value": 2,
+   "icon": 202
+  },
+  {
+   "id": 2206,
+   "name": "二级厚土龙纹",
+   "color": "houtu",
+   "level": 2,
+   "attributeType": 110,
+   "value": 0.5,
+   "icon": 202
+  },
+  {
+   "id": 2207,
+   "name": "二级厚土龙纹",
+   "color": "houtu",
+   "level": 2,
+   "attributeType": 111,
+   "value": 0.5,
+   "icon": 202
+  },
+  {
+   "id": 2208,
+   "name": "二级厚土龙纹",
+   "color": "houtu",
+   "level": 2,
+   "attributeType": 134,
+   "value": 0.8,
+   "icon": 202
+  },
+  {
+   "id": 2209,
+   "name": "二级厚土龙纹",
+   "color": "houtu",
+   "level": 2,
+   "attributeType": 113,
+   "value": 0.8,
+   "icon": 202
+  },
+  {
+   "id": 2301,
+   "name": "三级厚土龙纹",
+   "color": "houtu",
+   "level": 3,
+   "attributeType": 5,
+   "value": 7,
+   "icon": 203
+  },
+  {
+   "id": 2302,
+   "name": "三级厚土龙纹",
+   "color": "houtu",
+   "level": 3,
+   "attributeType": 107,
+   "value": 8,
+   "icon": 203
+  },
+  {
+   "id": 2303,
+   "name": "三级厚土龙纹",
+   "color": "houtu",
+   "level": 3,
+   "attributeType": 2,
+   "value": 43,
+   "icon": 203
+  },
+  {
+   "id": 2304,
+   "name": "三级厚土龙纹",
+   "color": "houtu",
+   "level": 3,
+   "attributeType": 108,
+   "value": 5,
+   "icon": 203
+  },
+  {
+   "id": 2305,
+   "name": "三级厚土龙纹",
+   "color": "houtu",
+   "level": 3,
+   "attributeType": 109,
+   "value": 4,
+   "icon": 203
+  },
+  {
+   "id": 2306,
+   "name": "三级厚土龙纹",
+   "color": "houtu",
+   "level": 3,
+   "attributeType": 110,
+   "value": 1,
+   "icon": 203
+  },
+  {
+   "id": 2307,
+   "name": "三级厚土龙纹",
+   "color": "houtu",
+   "level": 3,
+   "attributeType": 111,
+   "value": 1,
+   "icon": 203
+  },
+  {
+   "id": 2308,
+   "name": "三级厚土龙纹",
+   "color": "houtu",
+   "level": 3,
+   "attributeType": 134,
+   "value": 1.5,
+   "icon": 203
+  },
+  {
+   "id": 2309,
+   "name": "三级厚土龙纹",
+   "color": "houtu",
+   "level": 3,
+   "attributeType": 113,
+   "value": 1.5,
+   "icon": 203
+  },
+  {
+   "id": 2401,
+   "name": "四级厚土龙纹",
+   "color": "houtu",
+   "level": 4,
+   "attributeType": 5,
+   "value": 10,
+   "icon": 204
+  },
+  {
+   "id": 2402,
+   "name": "四级厚土龙纹",
+   "color": "houtu",
+   "level": 4,
+   "attributeType": 107,
+   "value": 11,
+   "icon": 204
+  },
+  {
+   "id": 2403,
+   "name": "四级厚土龙纹",
+   "color": "houtu",
+   "level": 4,
+   "attributeType": 2,
+   "value": 56,
+   "icon": 204
+  },
+  {
+   "id": 2404,
+   "name": "四级厚土龙纹",
+   "color": "houtu",
+   "level": 4,
+   "attributeType": 108,
+   "value": 8,
+   "icon": 204
+  },
+  {
+   "id": 2405,
+   "name": "四级厚土龙纹",
+   "color": "houtu",
+   "level": 4,
+   "attributeType": 109,
+   "value": 6,
+   "icon": 204
+  },
+  {
+   "id": 2406,
+   "name": "四级厚土龙纹",
+   "color": "houtu",
+   "level": 4,
+   "attributeType": 110,
+   "value": 1.4,
+   "icon": 204
+  },
+  {
+   "id": 2407,
+   "name": "四级厚土龙纹",
+   "color": "houtu",
+   "level": 4,
+   "attributeType": 111,
+   "value": 1.4,
+   "icon": 204
+  },
+  {
+   "id": 2408,
+   "name": "四级厚土龙纹",
+   "color": "houtu",
+   "level": 4,
+   "attributeType": 134,
+   "value": 2,
+   "icon": 204
+  },
+  {
+   "id": 2409,
+   "name": "四级厚土龙纹",
+   "color": "houtu",
+   "level": 4,
+   "attributeType": 113,
+   "value": 2,
+   "icon": 204
+  },
+  {
+   "id": 3101,
+   "name": "一级沧海龙纹",
+   "color": "canghai",
+   "level": 1,
+   "attributeType": 129,
+   "value": 0.5,
+   "icon": 301
+  },
+  {
+   "id": 3102,
+   "name": "一级沧海龙纹",
+   "color": "canghai",
+   "level": 1,
+   "attributeType": 130,
+   "value": 0.5,
+   "icon": 301
+  },
+  {
+   "id": 3103,
+   "name": "一级沧海龙纹",
+   "color": "canghai",
+   "level": 1,
+   "attributeType": 131,
+   "value": 0.5,
+   "icon": 301
+  },
+  {
+   "id": 3104,
+   "name": "一级沧海龙纹",
+   "color": "canghai",
+   "level": 1,
+   "attributeType": 132,
+   "value": 0.5,
+   "icon": 301
+  },
+  {
+   "id": 3105,
+   "name": "一级沧海龙纹",
+   "color": "canghai",
+   "level": 1,
+   "attributeType": 114,
+   "value": 0.5,
+   "icon": 301
+  },
+  {
+   "id": 3106,
+   "name": "一级沧海龙纹",
+   "color": "canghai",
+   "level": 1,
+   "attributeType": 115,
+   "value": 0.3,
+   "icon": 301
+  },
+  {
+   "id": 3107,
+   "name": "一级沧海龙纹",
+   "color": "canghai",
+   "level": 1,
+   "attributeType": 117,
+   "value": 0.3,
+   "icon": 301
+  },
+  {
+   "id": 3108,
+   "name": "一级沧海龙纹",
+   "color": "canghai",
+   "level": 1,
+   "attributeType": 118,
+   "value": 0.5,
+   "icon": 301
+  },
+  {
+   "id": 3109,
+   "name": "一级沧海龙纹",
+   "color": "canghai",
+   "level": 1,
+   "attributeType": 119,
+   "value": 0.5,
+   "icon": 301
+  },
+  {
+   "id": 3201,
+   "name": "二级沧海龙纹",
+   "color": "canghai",
+   "level": 2,
+   "attributeType": 129,
+   "value": 0.8,
+   "icon": 302
+  },
+  {
+   "id": 3202,
+   "name": "二级沧海龙纹",
+   "color": "canghai",
+   "level": 2,
+   "attributeType": 130,
+   "value": 0.8,
+   "icon": 302
+  },
+  {
+   "id": 3203,
+   "name": "二级沧海龙纹",
+   "color": "canghai",
+   "level": 2,
+   "attributeType": 131,
+   "value": 0.8,
+   "icon": 302
+  },
+  {
+   "id": 3204,
+   "name": "二级沧海龙纹",
+   "color": "canghai",
+   "level": 2,
+   "attributeType": 132,
+   "value": 0.8,
+   "icon": 302
+  },
+  {
+   "id": 3205,
+   "name": "二级沧海龙纹",
+   "color": "canghai",
+   "level": 2,
+   "attributeType": 114,
+   "value": 0.8,
+   "icon": 302
+  },
+  {
+   "id": 3206,
+   "name": "二级沧海龙纹",
+   "color": "canghai",
+   "level": 2,
+   "attributeType": 115,
+   "value": 0.5,
+   "icon": 302
+  },
+  {
+   "id": 3207,
+   "name": "二级沧海龙纹",
+   "color": "canghai",
+   "level": 2,
+   "attributeType": 117,
+   "value": 0.5,
+   "icon": 302
+  },
+  {
+   "id": 3208,
+   "name": "二级沧海龙纹",
+   "color": "canghai",
+   "level": 2,
+   "attributeType": 118,
+   "value": 0.8,
+   "icon": 302
+  },
+  {
+   "id": 3209,
+   "name": "二级沧海龙纹",
+   "color": "canghai",
+   "level": 2,
+   "attributeType": 119,
+   "value": 0.8,
+   "icon": 302
+  },
+  {
+   "id": 3301,
+   "name": "三级沧海龙纹",
+   "color": "canghai",
+   "level": 3,
+   "attributeType": 129,
+   "value": 1.5,
+   "icon": 303
+  },
+  {
+   "id": 3302,
+   "name": "三级沧海龙纹",
+   "color": "canghai",
+   "level": 3,
+   "attributeType": 130,
+   "value": 1.5,
+   "icon": 303
+  },
+  {
+   "id": 3303,
+   "name": "三级沧海龙纹",
+   "color": "canghai",
+   "level": 3,
+   "attributeType": 131,
+   "value": 1.5,
+   "icon": 303
+  },
+  {
+   "id": 3304,
+   "name": "三级沧海龙纹",
+   "color": "canghai",
+   "level": 3,
+   "attributeType": 132,
+   "value": 1.5,
+   "icon": 303
+  },
+  {
+   "id": 3305,
+   "name": "三级沧海龙纹",
+   "color": "canghai",
+   "level": 3,
+   "attributeType": 114,
+   "value": 1.5,
+   "icon": 303
+  },
+  {
+   "id": 3306,
+   "name": "三级沧海龙纹",
+   "color": "canghai",
+   "level": 3,
+   "attributeType": 115,
+   "value": 0.7,
+   "icon": 303
+  },
+  {
+   "id": 3307,
+   "name": "三级沧海龙纹",
+   "color": "canghai",
+   "level": 3,
+   "attributeType": 117,
+   "value": 0.7,
+   "icon": 303
+  },
+  {
+   "id": 3308,
+   "name": "三级沧海龙纹",
+   "color": "canghai",
+   "level": 3,
+   "attributeType": 118,
+   "value": 1.5,
+   "icon": 303
+  },
+  {
+   "id": 3309,
+   "name": "三级沧海龙纹",
+   "color": "canghai",
+   "level": 3,
+   "attributeType": 119,
+   "value": 1.5,
+   "icon": 303
+  },
+  {
+   "id": 3401,
+   "name": "四级沧海龙纹",
+   "color": "canghai",
+   "level": 4,
+   "attributeType": 129,
+   "value": 2,
+   "icon": 304
+  },
+  {
+   "id": 3402,
+   "name": "四级沧海龙纹",
+   "color": "canghai",
+   "level": 4,
+   "attributeType": 130,
+   "value": 2,
+   "icon": 304
+  },
+  {
+   "id": 3403,
+   "name": "四级沧海龙纹",
+   "color": "canghai",
+   "level": 4,
+   "attributeType": 131,
+   "value": 2,
+   "icon": 304
+  },
+  {
+   "id": 3404,
+   "name": "四级沧海龙纹",
+   "color": "canghai",
+   "level": 4,
+   "attributeType": 132,
+   "value": 2,
+   "icon": 304
+  },
+  {
+   "id": 3405,
+   "name": "四级沧海龙纹",
+   "color": "canghai",
+   "level": 4,
+   "attributeType": 114,
+   "value": 2,
+   "icon": 304
+  },
+  {
+   "id": 3406,
+   "name": "四级沧海龙纹",
+   "color": "canghai",
+   "level": 4,
+   "attributeType": 115,
+   "value": 1,
+   "icon": 304
+  },
+  {
+   "id": 3407,
+   "name": "四级沧海龙纹",
+   "color": "canghai",
+   "level": 4,
+   "attributeType": 117,
+   "value": 1,
+   "icon": 304
+  },
+  {
+   "id": 3408,
+   "name": "四级沧海龙纹",
+   "color": "canghai",
+   "level": 4,
+   "attributeType": 118,
+   "value": 2,
+   "icon": 304
+  },
+  {
+   "id": 3409,
+   "name": "四级沧海龙纹",
+   "color": "canghai",
+   "level": 4,
+   "attributeType": 119,
+   "value": 2,
+   "icon": 304
+  },
+  {
+   "id": 8101,
+   "name": "一级混沌龙纹",
+   "color": "chaos",
+   "level": 1,
+   "attributeType": 100,
+   "value": 1,
+   "icon": 801
+  },
+  {
+   "id": 8102,
+   "name": "一级混沌龙纹",
+   "color": "chaos",
+   "level": 1,
+   "attributeType": 120,
+   "value": 20,
+   "icon": 801
+  },
+  {
+   "id": 8103,
+   "name": "一级混沌龙纹",
+   "color": "chaos",
+   "level": 1,
+   "attributeType": 121,
+   "value": 1.2,
+   "icon": 801
+  },
+  {
+   "id": 8104,
+   "name": "一级混沌龙纹",
+   "color": "chaos",
+   "level": 1,
+   "attributeType": 122,
+   "value": 1.2,
+   "icon": 801
+  },
+  {
+   "id": 8105,
+   "name": "一级混沌龙纹",
+   "color": "chaos",
+   "level": 1,
+   "attributeType": 123,
+   "value": 1.2,
+   "icon": 801
+  },
+  {
+   "id": 8106,
+   "name": "一级混沌龙纹",
+   "color": "chaos",
+   "level": 1,
+   "attributeType": 124,
+   "value": 1,
+   "icon": 801
+  },
+  {
+   "id": 8107,
+   "name": "一级混沌龙纹",
+   "color": "chaos",
+   "level": 1,
+   "attributeType": 116,
+   "value": 3,
+   "icon": 801
+  },
+  {
+   "id": 8108,
+   "name": "一级混沌龙纹",
+   "color": "chaos",
+   "level": 1,
+   "attributeType": 126,
+   "value": 1.2,
+   "icon": 801
+  },
+  {
+   "id": 8109,
+   "name": "一级混沌龙纹",
+   "color": "chaos",
+   "level": 1,
+   "attributeType": 127,
+   "value": 1.2,
+   "icon": 801
+  },
+  {
+   "id": 8110,
+   "name": "一级混沌龙纹",
+   "color": "chaos",
+   "level": 1,
+   "attributeType": 128,
+   "value": 1.2,
+   "icon": 801
+  },
+  {
+   "id": 8111,
+   "name": "一级混沌龙纹",
+   "color": "chaos",
+   "level": 1,
+   "attributeType": 2,
+   "value": 30,
+   "icon": 801
+  },
+  {
+   "id": 8112,
+   "name": "一级混沌龙纹",
+   "color": "chaos",
+   "level": 1,
+   "attributeType": 135,
+   "value": 1,
+   "icon": 801
+  },
+  {
+   "id": 8113,
+   "name": "一级混沌龙纹",
+   "color": "chaos",
+   "level": 1,
+   "attributeType": 136,
+   "value": 1,
+   "icon": 801
+  },
+  {
+   "id": 8114,
+   "name": "一级混沌龙纹",
+   "color": "chaos",
+   "level": 1,
+   "attributeType": 3,
+   "value": 5,
+   "icon": 801
+  },
+  {
+   "id": 8201,
+   "name": "二级混沌龙纹",
+   "color": "chaos",
+   "level": 2,
+   "attributeType": 100,
+   "value": 1.5,
+   "icon": 802
+  },
+  {
+   "id": 8202,
+   "name": "二级混沌龙纹",
+   "color": "chaos",
+   "level": 2,
+   "attributeType": 120,
+   "value": 37,
+   "icon": 802
+  },
+  {
+   "id": 8203,
+   "name": "二级混沌龙纹",
+   "color": "chaos",
+   "level": 2,
+   "attributeType": 121,
+   "value": 2.5,
+   "icon": 802
+  },
+  {
+   "id": 8204,
+   "name": "二级混沌龙纹",
+   "color": "chaos",
+   "level": 2,
+   "attributeType": 122,
+   "value": 2.5,
+   "icon": 802
+  },
+  {
+   "id": 8205,
+   "name": "二级混沌龙纹",
+   "color": "chaos",
+   "level": 2,
+   "attributeType": 123,
+   "value": 2.5,
+   "icon": 802
+  },
+  {
+   "id": 8206,
+   "name": "二级混沌龙纹",
+   "color": "chaos",
+   "level": 2,
+   "attributeType": 124,
+   "value": 1.5,
+   "icon": 802
+  },
+  {
+   "id": 8207,
+   "name": "二级混沌龙纹",
+   "color": "chaos",
+   "level": 2,
+   "attributeType": 116,
+   "value": 5,
+   "icon": 802
+  },
+  {
+   "id": 8208,
+   "name": "二级混沌龙纹",
+   "color": "chaos",
+   "level": 2,
+   "attributeType": 126,
+   "value": 2.5,
+   "icon": 802
+  },
+  {
+   "id": 8209,
+   "name": "二级混沌龙纹",
+   "color": "chaos",
+   "level": 2,
+   "attributeType": 127,
+   "value": 2.5,
+   "icon": 802
+  },
+  {
+   "id": 8210,
+   "name": "二级混沌龙纹",
+   "color": "chaos",
+   "level": 2,
+   "attributeType": 128,
+   "value": 2.5,
+   "icon": 802
+  },
+  {
+   "id": 8211,
+   "name": "二级混沌龙纹",
+   "color": "chaos",
+   "level": 2,
+   "attributeType": 2,
+   "value": 50,
+   "icon": 802
+  },
+  {
+   "id": 8212,
+   "name": "二级混沌龙纹",
+   "color": "chaos",
+   "level": 2,
+   "attributeType": 135,
+   "value": 1.5,
+   "icon": 802
+  },
+  {
+   "id": 8213,
+   "name": "二级混沌龙纹",
+   "color": "chaos",
+   "level": 2,
+   "attributeType": 136,
+   "value": 1.5,
+   "icon": 802
+  },
+  {
+   "id": 8214,
+   "name": "二级混沌龙纹",
+   "color": "chaos",
+   "level": 2,
+   "attributeType": 3,
+   "value": 8,
+   "icon": 802
+  }
+ ],
+ "attributes": [
+  {
+   "type": 1,
+   "name": "攻击力",
+   "percent": false
+  },
+  {
+   "type": 2,
+   "name": "气血",
+   "percent": false
+  },
+  {
+   "type": 3,
+   "name": "速度",
+   "percent": false
+  },
+  {
+   "type": 4,
+   "name": "魔法",
+   "percent": false
+  },
+  {
+   "type": 5,
+   "name": "防御",
+   "percent": false
+  },
+  {
+   "type": 6,
+   "name": "灵力",
+   "percent": false
+  },
+  {
+   "type": 100,
+   "name": "基础攻击力提升",
+   "percent": true
+  },
+  {
+   "type": 101,
+   "name": "法术攻击力",
+   "percent": false
+  },
+  {
+   "type": 102,
+   "name": "伤害结果提升",
+   "percent": true
+  },
+  {
+   "type": 103,
+   "name": "单体物理伤害",
+   "percent": true
+  },
+  {
+   "type": 104,
+   "name": "群体物理伤害",
+   "percent": true
+  },
+  {
+   "type": 105,
+   "name": "单体法术伤害",
+   "percent": true
+  },
+  {
+   "type": 106,
+   "name": "群体法术伤害",
+   "percent": true
+  },
+  {
+   "type": 107,
+   "name": "法术防御",
+   "percent": false
+  },
+  {
+   "type": 108,
+   "name": "受到伤害结果减少",
+   "percent": false
+  },
+  {
+   "type": 109,
+   "name": "暴击狂暴伤害减免",
+   "percent": true
+  },
+  {
+   "type": 110,
+   "name": "物理伤害减免",
+   "percent": true
+  },
+  {
+   "type": 111,
+   "name": "法术伤害减免",
+   "percent": true
+  },
+  {
+   "type": 112,
+   "name": "单体物理伤害减免",
+   "percent": true
+  },
+  {
+   "type": 113,
+   "name": "单体法术伤害减免",
+   "percent": true
+  },
+  {
+   "type": 114,
+   "name": "物理命中率",
+   "percent": true
+  },
+  {
+   "type": 115,
+   "name": "法术命中率",
+   "percent": true
+  },
+  {
+   "type": 116,
+   "name": "受气血治疗加成",
+   "percent": true
+  },
+  {
+   "type": 117,
+   "name": "法术躲避率",
+   "percent": true
+  },
+  {
+   "type": 118,
+   "name": "物理躲避率",
+   "percent": true
+  },
+  {
+   "type": 119,
+   "name": "抗暴击",
+   "percent": true
+  },
+  {
+   "type": 120,
+   "name": "每回合气血恢复",
+   "percent": false
+  },
+  {
+   "type": 121,
+   "name": "受保护几率",
+   "percent": true
+  },
+  {
+   "type": 122,
+   "name": "必杀几率",
+   "percent": true
+  },
+  {
+   "type": 123,
+   "name": "法术暴击几率",
+   "percent": true
+  },
+  {
+   "type": 124,
+   "name": "抗封率",
+   "percent": true
+  },
+  {
+   "type": 125,
+   "name": "忽视法术防御",
+   "percent": true
+  },
+  {
+   "type": 126,
+   "name": "忽视物理防御",
+   "percent": true
+  },
+  {
+   "type": 127,
+   "name": "必杀伤害结果",
+   "percent": true
+  },
+  {
+   "type": 128,
+   "name": "法术暴击伤害结果",
+   "percent": true
+  },
+  {
+   "type": 129,
+   "name": "水系吸收",
+   "percent": true
+  },
+  {
+   "type": 130,
+   "name": "火系吸收",
+   "percent": true
+  },
+  {
+   "type": 131,
+   "name": "雷系吸收",
+   "percent": true
+  },
+  {
+   "type": 132,
+   "name": "土系吸收",
+   "percent": true
+  },
+  {
+   "type": 133,
+   "name": "伤害结果",
+   "percent": false
+  },
+  {
+   "type": 134,
+   "name": "群体物理伤害减免",
+   "percent": true
+  },
+  {
+   "type": 135,
+   "name": "群体伤害减免",
+   "percent": true
+  },
+  {
+   "type": 136,
+   "name": "单体伤害减免",
+   "percent": true
+  }
+ ],
+ "soulSkills": [
+  {
+   "id": 6500,
+   "name": "破法",
+   "unlockPhase": 7,
+   "description": "物理攻击时有35%几率降低选中目标法术防御20%，持续2回合。若自身力量点数过低，则几率会有所下降"
+  },
+  {
+   "id": 6501,
+   "name": "破盾",
+   "unlockPhase": 7,
+   "description": "法术攻击时有35%几率降低选中目标物理防御20%，持续3回合。若自身魔力点数过低，则几率会有所下降"
+  },
+  {
+   "id": 6502,
+   "name": "无畏",
+   "unlockPhase": 1,
+   "description": "每场战斗首次被攻击时，根据力量或魔力较高的属性点比例提供伤害减免，最多提供20%。与护盾同时存在时，最多只能提供15%"
+  },
+  {
+   "id": 6503,
+   "name": "瞬击",
+   "unlockPhase": 1,
+   "description": "被召唤出场时，以80%伤害对敌方进行物理攻击"
+  },
+  {
+   "id": 6504,
+   "name": "瞬法",
+   "unlockPhase": 1,
+   "description": "战斗中被召唤上场时，随机施放自身掌握的一项单体法术，伤害按80%结算。"
+  },
+  {
+   "id": 6505,
+   "name": "鸿羽",
+   "unlockPhase": 7,
+   "description": "根据敏捷点数提供额外的速度加成，但自身造成的伤害降低50%"
+  },
+  {
+   "id": 6506,
+   "name": "天罚",
+   "unlockPhase": 10,
+   "description": "群体法术攻击时，非选中的目标受到伤害有30%几率不增加愤怒（群体物理法术无法触发）"
+  },
+  {
+   "id": 6507,
+   "name": "复仇",
+   "unlockPhase": 10,
+   "description": "己方每有一只其他召唤兽被击飞，物理伤害结果增加10%，最多叠加三次。自身触发神佑、保命或鬼魂时失去复仇效果。"
+  },
+  {
+   "id": 6508,
+   "name": "威压",
+   "unlockPhase": 12,
+   "description": "造成伤害时有固定几率令目标的驭兽技能失效2回合。"
+  },
+  {
+   "id": 6509,
+   "name": "锁魂",
+   "unlockPhase": 12,
+   "description": "造成伤害时有固定几率令目标的魂技失效2回合。"
+  },
+  {
+   "id": 6510,
+   "name": "斩灵",
+   "unlockPhase": 14,
+   "description": "对宠物的伤害大于其灵力的40%，最高35%几率降低其法术攻击3回合（目标已出手则回合+1）。几率受自身力量、魔力属性最大值影响"
+  },
+  {
+   "id": 6511,
+   "name": "力破",
+   "unlockPhase": 14,
+   "description": "对宠物的伤害大于其攻击的15%，最高35%几率降低其攻击3回合（目标已出手则回合+1）。几率受自身力量、魔力属性最大值影响"
+  },
+  {
+   "id": 6512,
+   "name": "燃神",
+   "unlockPhase": 14,
+   "description": "玩家对战中出场时，若己方至少4个存活单位带有异常，消耗70%气血净化己方并休息2回合。自身造成的伤害降低50%。"
+  },
+  {
+   "id": 6513,
+   "name": "逆鳞",
+   "unlockPhase": 7,
+   "description": "物理攻击时，每比目标少1点耐力，物理伤害结果增加0.1%，最高50%。对人物的加成减半。"
+  },
+  {
+   "id": 6514,
+   "name": "瓦割",
+   "unlockPhase": 7,
+   "description": "物理攻击时有35%几率绕过目标减伤效果的30%。"
+  },
+  {
+   "id": 6515,
+   "name": "潜袭",
+   "unlockPhase": 1,
+   "description": "从隐身类状态结束后的下一次物理攻击，额外附加攻击力35%的固定伤害，自身防御力、法术防御力下降10%"
+  },
+  {
+   "id": 6516,
+   "name": "龙怨",
+   "unlockPhase": 12,
+   "description": "自身伤害结果降低50%。若被敌方召唤兽击倒，击倒者下一回合无法使用技能。"
+  },
+  {
+   "id": 6517,
+   "name": "毒寂",
+   "unlockPhase": 7,
+   "description": "攻击处于毒类异常状态下的目标，提高15%伤害结果"
+  },
+  {
+   "id": 6518,
+   "name": "瞬隐",
+   "unlockPhase": 1,
+   "description": "被召唤出场时，进入隐身状态1回合"
+  },
+  {
+   "id": 6519,
+   "name": "回响",
+   "unlockPhase": 7,
+   "description": "单体或群体法术被吸收或躲避时，下一回合法术伤害提高15%。"
+  },
+  {
+   "id": 6520,
+   "name": "龙息",
+   "unlockPhase": 10,
+   "description": "群体法术攻击时，除了选中目标外，有20%几率优先攻击敌方气血最低的目标，每个目标单独计算（群体物理法术无法触发）"
+  },
+  {
+   "id": 6521,
+   "name": "龙护",
+   "unlockPhase": 10,
+   "description": "保护目标时，将承受更多的伤害，被保护目标受到的伤害降低"
+  },
+  {
+   "id": 6522,
+   "name": "寂灵",
+   "unlockPhase": 7,
+   "description": "使用单体法术时有35%几率无视目标的增益，以及一半的伤害减免。"
+  },
+  {
+   "id": 6523,
+   "name": "健魄",
+   "unlockPhase": 7,
+   "description": "气血上限增加召唤兽等级的1.5倍，可与强壮、高级强壮叠加。"
+  },
+  {
+   "id": 6524,
+   "name": "窃灵",
+   "unlockPhase": 7,
+   "description": "法术命中选中的目标时，对其增益分别以10%几率判定，随机夺取一项通过判定的增益。每回合最多触发一次。"
+  },
+  {
+   "id": 6525,
+   "name": "法惩",
+   "unlockPhase": 7,
+   "description": "使用群体法术攻击时，根据魔力点最高有35%几率优先攻击宠物单位"
+  },
+  {
+   "id": 6526,
+   "name": "骁勇",
+   "unlockPhase": 1,
+   "description": "宠物当前气血≥气血上限20%时使用药品不会逃跑，当前气血≥气血上限10%时出手不会逃跑"
+  }
+ ]
+}

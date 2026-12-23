@@ -1,0 +1,3602 @@
+{
+  "weaponKinds": [
+    {
+      "id": "dao",
+      "nativeKind": 1,
+      "label": "朴刀"
+    },
+    {
+      "id": "sword",
+      "nativeKind": 2,
+      "label": "利剑"
+    },
+    {
+      "id": "spear",
+      "nativeKind": 3,
+      "label": "枪戟"
+    },
+    {
+      "id": "fan",
+      "nativeKind": 4,
+      "label": "折扇"
+    },
+    {
+      "id": "whip",
+      "nativeKind": 5,
+      "label": "长鞭"
+    },
+    {
+      "id": "staff",
+      "nativeKind": 6,
+      "label": "短棒"
+    },
+    {
+      "id": "orb",
+      "nativeKind": 7,
+      "label": "法珠"
+    },
+    {
+      "id": "rings",
+      "nativeKind": 8,
+      "label": "双环"
+    },
+    {
+      "id": "dao",
+      "nativeKind": 18,
+      "label": "唐刀"
+    },
+    {
+      "id": "umbrella",
+      "nativeKind": 19,
+      "label": "伞剑"
+    }
+  ],
+  "allowedKinds": {
+    "htz-0111": [
+      "dao",
+      "sword"
+    ],
+    "htz-0112": [
+      "sword",
+      "fan"
+    ],
+    "htz-0113": [
+      "dao",
+      "sword"
+    ],
+    "htz-0114": [
+      "dao"
+    ],
+    "htz-0121": [
+      "sword",
+      "spear"
+    ],
+    "htz-0122": [
+      "spear",
+      "fan"
+    ],
+    "htz-0123": [
+      "sword",
+      "fan"
+    ],
+    "htz-0124": [
+      "dao",
+      "sword"
+    ],
+    "htz-0131": [
+      "dao",
+      "fan"
+    ],
+    "htz-0132": [
+      "dao",
+      "spear"
+    ],
+    "htz-0133": [
+      "dao",
+      "spear"
+    ],
+    "htz-0134": [
+      "fan",
+      "dao"
+    ],
+    "htz-0135": [
+      "fan",
+      "dao"
+    ],
+    "htz-0211": [
+      "staff",
+      "rings"
+    ],
+    "htz-0212": [
+      "whip",
+      "rings"
+    ],
+    "htz-0213": [
+      "whip",
+      "orb"
+    ],
+    "htz-0217": [
+      "sword",
+      "orb"
+    ],
+    "htz-0221": [
+      "staff",
+      "orb"
+    ],
+    "htz-0222": [
+      "orb",
+      "rings"
+    ],
+    "htz-0223": [
+      "staff",
+      "orb"
+    ],
+    "htz-0224": [
+      "sword",
+      "spear"
+    ],
+    "htz-0231": [
+      "whip",
+      "orb"
+    ],
+    "htz-0232": [
+      "whip",
+      "staff"
+    ],
+    "htz-0233": [
+      "whip",
+      "rings"
+    ],
+    "htz-0234": [
+      "dao"
+    ],
+    "htz-0235": [
+      "umbrella"
+    ]
+  },
+  "weapons": [
+    {
+      "nativeSid": 11501,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 0,
+      "name": "玄铁刀",
+      "description": "玄铁打造的大刀，共重九九八十一斤，是初行江湖者必备的防身武器#r【类型】武器：朴刀#r【适用角色】叶青峰、殷九幽、厉问天、白无忧、云飞扬、温知尘#r【等级】0#r#Y【注意事项】可在青河镇、长安城、女儿国武器店购买",
+      "nativeShape": 11501
+    },
+    {
+      "nativeSid": 11502,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 10,
+      "name": "斩马刀",
+      "description": "战阵中砍杀之利器，史书载曰：刀长三尺余，镡长尺余，首为大环，上出以示蔡挺、挺奏，便于操击，战阵之利器也#r【类型】武器：朴刀#r【适用角色】叶青峰、殷九幽、厉问天、白无忧、云飞扬、温知尘#r【等级】10#r#Y【注意事项】可在青河镇武器店购买",
+      "nativeShape": 11502
+    },
+    {
+      "nativeSid": 11503,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 20,
+      "name": "寒犀刀",
+      "description": "灵蛇舞、犬牙错，寒犀刀极具曲线的刀身和犬牙交错的刀刃能轻易撕裂敌人的皮肉#r【类型】武器：朴刀#r【适用角色】叶青峰、殷九幽、厉问天、白无忧、云飞扬、温知尘#r【等级】20#r#Y【注意事项】可在长安城、女儿国武器店购买",
+      "nativeShape": 11503
+    },
+    {
+      "nativeSid": 11504,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 30,
+      "name": "贯心刀",
+      "description": "一直被国王下令禁用的战刀，此刀落处，必毙一命，故名贯心#r【类型】武器：朴刀#r【适用角色】叶青峰、殷九幽、厉问天、白无忧、云飞扬、温知尘#r【等级】30#r#Y【注意事项】可在傲来国武器店购买",
+      "nativeShape": 11504
+    },
+    {
+      "nativeSid": 11505,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 40,
+      "name": "碧水刀",
+      "description": "东海有石，深八千里，取之为刀，破浪万里！用东海碧水石锻造而成的名刀，挥之能逐风、劈之能破浪#r【类型】武器：朴刀#r【适用角色】叶青峰、殷九幽、厉问天、白无忧、云飞扬、温知尘#r【等级】40#r#Y【注意事项】可在临仙镇武器店购买",
+      "nativeShape": 11505
+    },
+    {
+      "nativeSid": 11506,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 50,
+      "name": "龙鳞刀",
+      "description": "取苍龙之鳞、金石之英锻造而成的龙鳞刀，势如苍龙破空，万夫莫当#r【类型】武器：朴刀#r【适用角色】叶青峰、殷九幽、厉问天、白无忧、云飞扬、温知尘#r【等级】50 装备认证：空冥",
+      "nativeShape": 11506
+    },
+    {
+      "nativeSid": 11507,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 60,
+      "name": "炼狱刀",
+      "description": "战国时期最为凶恶的一把战刀，刀身如火炼，地狱般令人颤栗，刀萼上凶残的眼睛见证了炼狱刀见血封喉的历史#r【类型】武器：朴刀#r【适用角色】叶青峰、殷九幽、厉问天、白无忧、云飞扬、温知尘#r【等级】60 装备认证：履霜",
+      "nativeShape": 11507
+    },
+    {
+      "nativeSid": 11508,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 70,
+      "name": "紫宵刀",
+      "description": "心魔铁匠采紫宵山洞中蕴藏万年的紫宵铁，用千只乌鸦祭奠做法，吸取落日洒下之精华铸造了这把血腥之刃#r【类型】武器：朴刀#r【适用角色】叶青峰、殷九幽、厉问天、白无忧、云飞扬、温知尘#r【等级】70 装备认证：渡劫",
+      "nativeShape": 11508
+    },
+    {
+      "nativeSid": 11509,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": null,
+      "name": "斩魄",
+      "description": "鬼斧神工出斩魄，斩魄现兮战神落；斩魄战刀曾让深居蝙蝠谷的不败战神臣服；持刀者必先历尽九九八十一难#r【类型】武器：朴刀#r【适用角色】叶青峰、殷九幽、厉问天、白无忧、云飞扬、温知尘",
+      "nativeShape": 11509,
+      "levelIcons": {
+        "80": "res://assets/equipment/native-weapons/311509_80--01594ba6.png",
+        "90": "res://assets/equipment/native-weapons/311509_90--0159f568.png"
+      }
+    },
+    {
+      "nativeSid": 11510,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": null,
+      "name": "破浪",
+      "description": "海盗王在绝望的浩瀚海洋中把邪恶之眼化入炼金炉点化战刀，凡遇风浪出刀必破浪，后人将此王器称为破浪刀#r【类型】武器：朴刀#r【适用角色】叶青峰、殷九幽、厉问天、白无忧、云飞扬、温知尘",
+      "nativeShape": 11510,
+      "levelIcons": {
+        "80": "res://assets/equipment/native-weapons/311510_80--008f0f53.png",
+        "90": "res://assets/equipment/native-weapons/311510_90--015ab8ae.png"
+      }
+    },
+    {
+      "nativeSid": 11511,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": null,
+      "name": "翻云",
+      "description": "霸者之刀，相传乃是绝世高手流传下来的神兵利刃，不仅能举刀翻云，和覆雨剑合壁后更能呼出惊天地泣鬼神的威力#r【类型】武器：朴刀#r【适用角色】叶青峰、殷九幽、厉问天、白无忧、云飞扬、温知尘",
+      "nativeShape": 11511,
+      "levelIcons": {
+        "100": "res://assets/equipment/native-weapons/311511_100--001b6bba.png",
+        "110": "res://assets/equipment/native-weapons/311511_110--015b059f.png",
+        "120": "res://assets/equipment/native-weapons/311511_120--017e5d10.png",
+        "130": "res://assets/equipment/native-weapons/311511_130--015c71af.png"
+      }
+    },
+    {
+      "nativeSid": 11512,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": null,
+      "name": "弯月",
+      "description": "身如青龙，刃若皎月。挥舞此刃，寒光四射，见者无不惊魂失魄。又携神龙之威，与此刃为敌者，未曾应战，已入败局#r【类型】武器：朴刀#r【适用角色】叶青峰、殷九幽、厉问天、白无忧、云飞扬、温知尘",
+      "nativeShape": 11512,
+      "levelIcons": {
+        "100": "res://assets/equipment/native-weapons/311512_100--015d9472.png",
+        "110": "res://assets/equipment/native-weapons/311512_110--000000ae.png",
+        "120": "res://assets/equipment/native-weapons/311512_120--0089d06b.png",
+        "130": "res://assets/equipment/native-weapons/311512_130--015e4706.png"
+      }
+    },
+    {
+      "nativeSid": 11513,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": null,
+      "name": "囚龙破天",
+      "description": "此器做工并无太多讲究，所有的工艺只为其能拥有更强的杀伤力。龙潜深渊已久，蓄势一跃冲天#r【类型】武器：朴刀#r【适用角色】叶青峰、殷九幽、厉问天、白无忧、云飞扬、温知尘",
+      "nativeShape": 11513
+    },
+    {
+      "nativeSid": 11514,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": null,
+      "name": "八荒寂灭",
+      "description": "相传是由九黎族锻造的魔刀，刀成之时，八荒皆惊寂，有灭世之威能。落入黄帝之手后，用尽诸般方法亦不能摧毁，唯有以麒麟魂魄镇之#r【类型】武器：朴刀#r【适用角色】叶青峰、殷九幽、厉问天、白无忧、云飞扬、温知尘",
+      "nativeShape": 11514
+    },
+    {
+      "nativeSid": 11515,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": null,
+      "name": "鹤韵·破穹",
+      "description": "由无名老者打造的神兵之一，外形毫不出彩，甚至显得有些拙劣。但自刀刃中源源渗出的灵力，却无时无刻不在宣示它的无上神威#r【类型】武器：朴刀#r【适用角色】叶青峰、殷九幽、厉问天、白无忧、云飞扬、温知尘",
+      "nativeShape": 11515
+    },
+    {
+      "nativeSid": 11516,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": null,
+      "name": "镇岳",
+      "description": "刀身大气形如山岳，刃露锋芒宛若河川。器成之日，激荡的灵力逆流而上聚为振翅鸷鸟。鸷鸟凌空，气势无双，山河都为之失色，遂有镇岳之名#r【类型】武器：朴刀#r【适用角色】叶青峰、殷九幽、厉问天、白无忧、云飞扬、温知尘",
+      "nativeShape": 11516
+    },
+    {
+      "nativeSid": 11531,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 0,
+      "name": "青铜剑",
+      "description": "青铜打造的短剑，虽剑身稍短，剑锋略钝，轻剑势下，非死即伤#r【类型】武器：利剑#r【适用角色】叶青峰、慕子白、楚云天、慕凌风、云飞扬、寒江雪、温知尘、墨灵儿#r【等级】0#r#Y【注意事项】可在青河镇、长安城、女儿国武器店购买",
+      "nativeShape": 11531
+    },
+    {
+      "nativeSid": 11532,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 10,
+      "name": "诛雀剑",
+      "description": "白铁铸造的剑，剑锋快如雀飞，相传有“雀起手挥，雀群诛灭”的说法#r【类型】武器：利剑#r【适用角色】叶青峰、慕子白、楚云天、慕凌风、云飞扬、寒江雪、温知尘、墨灵儿#r【等级】10#r#Y【注意事项】可在青河镇武器店购买",
+      "nativeShape": 11532
+    },
+    {
+      "nativeSid": 11533,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 20,
+      "name": "青冥剑",
+      "description": "无名隐士的随身佩剑，剑宽而钝锋，传说此剑背后藏有一段不为人知的隐秘#r【类型】武器：利剑#r【适用角色】叶青峰、慕子白、楚云天、慕凌风、云飞扬、寒江雪、温知尘、墨灵儿#r【等级】20#r#Y【注意事项】可在长安城、女儿国武器店购买",
+      "nativeShape": 11533
+    },
+    {
+      "nativeSid": 11534,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 30,
+      "name": "穿心剑",
+      "description": "上品晶钢锻造而成，是一把优秀的奇兵异器，一剑即出如皓月星辉浑然一体，剑锋带刺，被剑所伤者回天乏力#r【类型】武器：利剑#r【适用角色】叶青峰、慕子白、楚云天、慕凌风、云飞扬、寒江雪、温知尘、墨灵儿#r【等级】30#r#Y【注意事项】可在傲来国武器店购买",
+      "nativeShape": 11534
+    },
+    {
+      "nativeSid": 11535,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 40,
+      "name": "星魂剑",
+      "description": "剑刃锋利异常，亦柔亦刚，以一剑穿心见长，莲花剑柄赤红剑身，犹如红莲出水，一击即中#r【类型】武器：利剑#r【适用角色】叶青峰、慕子白、楚云天、慕凌风、云飞扬、寒江雪、温知尘、墨灵儿#r【等级】40#r#Y【注意事项】可在临仙镇武器店购买",
+      "nativeShape": 11535
+    },
+    {
+      "nativeSid": 11536,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 50,
+      "name": "乾坤剑",
+      "description": "国王铸造师融阴阳之气于剑体之中，铸造时再将剑用纹火煅为乾，暗火炼为坤，乾坤之剑始出；乾坤剑威力无穷，蕴藏扭转乾坤之力#r【类型】武器：利剑#r【适用角色】叶青峰、慕子白、楚云天、慕凌风、云飞扬、寒江雪、温知尘、墨灵儿#r【等级】50 装备认证：空冥",
+      "nativeShape": 11536
+    },
+    {
+      "nativeSid": 11537,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 60,
+      "name": "沉渊剑",
+      "description": "在静谧的极地海湾有一枚沉渊石长久以来摄取海底神秘的灵气，国师将其采来锻造而成沉渊之剑；湛蓝色的剑身，吹毛断发，剑出必诛#r【类型】武器：利剑#r【适用角色】叶青峰、慕子白、楚云天、慕凌风、云飞扬、寒江雪、温知尘、墨灵儿#r【等级】60 装备认证：履霜",
+      "nativeShape": 11537
+    },
+    {
+      "nativeSid": 11538,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 70,
+      "name": "凝月剑",
+      "description": "隐世巧匠耗尽终身精力，凝夜月之阴元，请双头涅磐凤凰护体，炼就这把凝月神剑，执剑者必须心无杂念，与剑相持，必被剑气重创而不愈#r【类型】武器：利剑#r【适用角色】叶青峰、慕子白、楚云天、慕凌风、云飞扬、寒江雪、温知尘、墨灵儿#r【等级】70 装备认证：渡劫",
+      "nativeShape": 11538
+    },
+    {
+      "nativeSid": 11539,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": null,
+      "name": "断魂",
+      "description": "帝国附魔师用诅咒符文将无数沙场死士的灵魂封印在剑中，凶残极恶，怨气漫灌的剑体附满红光，剑柄上的骷髅法宝将每个断魂剑下的亡灵纳入其中#r【类型】武器：利剑#r【适用角色】叶青峰、慕子白、楚云天、慕凌风、云飞扬、寒江雪、温知尘、墨灵儿",
+      "nativeShape": 11539,
+      "levelIcons": {
+        "80": "res://assets/equipment/native-weapons/311539_80--015fa65f.png",
+        "90": "res://assets/equipment/native-weapons/311539_90--01576fb1.png"
+      }
+    },
+    {
+      "nativeSid": 11540,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": null,
+      "name": "焚天",
+      "description": "好一把神兵异器，在万年熔炉中浴火重生，剑身如红焰如火，削铁如泥，劈金如土；剑托镶嵌的夜灵珠灵气非凡，使这柄利剑可以伤人于无形#r【类型】武器：利剑#r【适用角色】叶青峰、慕子白、楚云天、慕凌风、云飞扬、寒江雪、温知尘、墨灵儿",
+      "nativeShape": 11540,
+      "levelIcons": {
+        "80": "res://assets/equipment/native-weapons/311540_80--01618509.png",
+        "90": "res://assets/equipment/native-weapons/311540_90--011fc14e.png"
+      }
+    },
+    {
+      "nativeSid": 11541,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": null,
+      "name": "覆雨",
+      "description": "王者之剑，传闻用天山湖水来淬火，以剑祭天，得到龙王附体，能够呼风唤雨；和翻云刀合壁后能唤出惊天地泣鬼神的威力#r【类型】武器：利剑#r【适用角色】叶青峰、慕子白、楚云天、慕凌风、云飞扬、寒江雪、温知尘、墨灵儿",
+      "nativeShape": 11541,
+      "levelIcons": {
+        "100": "res://assets/equipment/native-weapons/311541_100--010352d1.png",
+        "110": "res://assets/equipment/native-weapons/311541_110--00768e7e.png",
+        "120": "res://assets/equipment/native-weapons/311541_120--0167ed7d.png",
+        "130": "res://assets/equipment/native-weapons/311541_130--01649de5.png"
+      }
+    },
+    {
+      "nativeSid": 11542,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": null,
+      "name": "斩虹",
+      "description": "据传此剑乃是用女娲补天剩下的神石为坯，用天火锻造了整整九九八十一天才得以现世。尽吸艳日之光，华光四射。轻舞竟可斩断彩虹，故而得名斩虹#r【类型】武器：利剑#r【适用角色】叶青峰、慕子白、楚云天、慕凌风、云飞扬、寒江雪、温知尘、墨灵儿",
+      "nativeShape": 11542,
+      "levelIcons": {
+        "100": "res://assets/equipment/native-weapons/311542_100--00daeeea.png",
+        "110": "res://assets/equipment/native-weapons/311542_110--00e2aa23.png",
+        "120": "res://assets/equipment/native-weapons/311542_120--000cbad3.png",
+        "130": "res://assets/equipment/native-weapons/311542_130--00f060ea.png"
+      }
+    },
+    {
+      "nativeSid": 11543,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": null,
+      "name": "斩妖退邪",
+      "description": "蜿蜒的灵气旋绕于布满符文的剑体，一看便知绝非凡物。据传可以平天地万恶，镇世间妖邪#r【类型】武器：利剑#r【适用角色】叶青峰、慕子白、楚云天、慕凌风、云飞扬、寒江雪、温知尘、墨灵儿",
+      "nativeShape": 11543
+    },
+    {
+      "nativeSid": 11544,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": null,
+      "name": "大道雷霆",
+      "description": "传闻此剑为雷罚天尊用以掌控天劫的至宝，剑身缠绕着大道天雷，最为公正，也最为无情。剑格八卦可洞察天机，除魔驱邪#r【类型】武器：利剑#r【适用角色】叶青峰、慕子白、楚云天、慕凌风、云飞扬、寒江雪、温知尘、墨灵儿",
+      "nativeShape": 11544
+    },
+    {
+      "nativeSid": 11545,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": null,
+      "name": "鹤韵·镇霄",
+      "description": "由无名老者打造的神兵之一，浑厚庄重，不怒自威。锋芒既现，天地万物皆为之肃穆，纵有登九霄揽月之能，亦须对此剑俯首称臣#r【类型】武器：利剑#r【适用角色】叶青峰、慕子白、楚云天、慕凌风、云飞扬、寒江雪、温知尘、墨灵儿",
+      "nativeShape": 11545
+    },
+    {
+      "nativeSid": 11546,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": null,
+      "name": "君临",
+      "description": "剑为百器之君，凰为百鸟之首，剑具凤形更显威仪。凤炎覆体亦难掩其中喷薄而出的浩然之气。几度见证兴替的神兵，正翘首以待新的王者出现#r【类型】武器：利剑#r【适用角色】叶青峰、慕子白、楚云天、慕凌风、云飞扬、寒江雪、温知尘、墨灵儿",
+      "nativeShape": 11546
+    },
+    {
+      "nativeSid": 11561,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 0,
+      "name": "红缨枪",
+      "description": "红木的枪杆，生铁的矛头，一丝红缨随枪而舞可以搅乱敌人的视线#r【类型】武器：枪戟#r【适用角色】楚云天、龙啸云、厉问天、白无忧、寒江雪#r【等级】0#r#Y【注意事项】可在青河镇、长安城、女儿国武器店购买",
+      "nativeShape": 11561
+    },
+    {
+      "nativeSid": 11562,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 10,
+      "name": "白杆枪",
+      "description": "历代兵家常用武器，用白蜡木造成枪杆，白铁矛头坚硬如钢逢甲必破#r【类型】武器：枪戟#r【适用角色】楚云天、龙啸云、厉问天、白无忧、寒江雪#r【等级】10#r#Y【注意事项】可在青河镇武器店购买",
+      "nativeShape": 11562
+    },
+    {
+      "nativeSid": 11563,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 20,
+      "name": "破甲枪",
+      "description": "雷霆万钧的枪头凝聚了武将之神力，再厚重的盔甲也会应声而破#r【类型】武器：枪戟#r【适用角色】楚云天、龙啸云、厉问天、白无忧、寒江雪#r【等级】20#r#Y【注意事项】可在长安城、女儿国武器店购买",
+      "nativeShape": 11563
+    },
+    {
+      "nativeSid": 11564,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 30,
+      "name": "岚风枪",
+      "description": "枪出如风，风过无痕。岚风枪顺风而击，所过之处留尸不留痕#r【类型】武器：枪戟#r【适用角色】楚云天、龙啸云、厉问天、白无忧、寒江雪#r【等级】30#r#Y【注意事项】可在傲来国武器店购买",
+      "nativeShape": 11564
+    },
+    {
+      "nativeSid": 11565,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 40,
+      "name": "雷鸣枪",
+      "description": "经过三代名匠呕心沥血改造而成的名枪，枪头型似闪电蕴藏着电闪雷鸣般的力量#r【类型】武器：枪戟#r【适用角色】楚云天、龙啸云、厉问天、白无忧、寒江雪#r【等级】40#r#Y【注意事项】可在临仙镇武器店购买",
+      "nativeShape": 11565
+    },
+    {
+      "nativeSid": 11566,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 50,
+      "name": "青蛇枪",
+      "description": "采天然黄铁矿加上品晶矿熔炼而成枪头，青蛇斑纹的枪杆柔韧度极好，可刺可劈，出枪如毒蛇般迅猛，让人胆颤心惊#r【类型】武器：枪戟#r【适用角色】楚云天、龙啸云、厉问天、白无忧、寒江雪#r【等级】50 装备认证：空冥",
+      "nativeShape": 11566
+    },
+    {
+      "nativeSid": 11567,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 60,
+      "name": "魔月戟",
+      "description": "新月般的枪头原本银光如月，但当其斩下第九百九十九个人头时鲜红的血液再也擦拭不去，至此魔月戟便成了嗜血的代名词#r【类型】武器：枪戟#r【适用角色】楚云天、龙啸云、厉问天、白无忧、寒江雪#r【等级】60 装备认证：履霜",
+      "nativeShape": 11567
+    },
+    {
+      "nativeSid": 11568,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 70,
+      "name": "龙翰枪",
+      "description": "天子御征前夕，号召天下能人异士用黄金万两锻造龙翰之枪，并用南海夜明珠镶嵌倍增灵气，龙翰一出好比黄龙出海，目视则心惊，身近而胆寒#r【类型】武器：枪戟#r【适用角色】楚云天、龙啸云、厉问天、白无忧、寒江雪#r【等级】70 装备认证：渡劫",
+      "nativeShape": 11568
+    },
+    {
+      "nativeSid": 11569,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": null,
+      "name": "追魂",
+      "description": "传说上古时异兽蓝血龙荼毒生灵，有仙人现世，驯服蓝血龙并将其魂依附在枪杆之上。若被此枪所伤，蓝血龙定追其魂，永不得超生。只为天生神力者所用#r【类型】武器：枪戟#r【适用角色】楚云天、龙啸云、厉问天、白无忧、寒江雪",
+      "nativeShape": 11569,
+      "levelIcons": {
+        "80": "res://assets/equipment/native-weapons/311569_80--015348da.png",
+        "90": "res://assets/equipment/native-weapons/311569_90--01685be4.png"
+      }
+    },
+    {
+      "nativeSid": 11570,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": null,
+      "name": "碎骨",
+      "description": "难得的鬼器，矛头细而刚，尖而长，能轻易戳开魔兽钢铁般的头颅，两旁的弯刀细刺更能将骨片捣得粉碎；唐皇御前侍卫梦寐以求的兵器之一#r【类型】武器：枪戟#r【适用角色】楚云天、龙啸云、厉问天、白无忧、寒江雪",
+      "nativeShape": 11570,
+      "levelIcons": {
+        "80": "res://assets/equipment/native-weapons/311570_80--00869b02.png",
+        "90": "res://assets/equipment/native-weapons/311570_90--0006ed93.png"
+      }
+    },
+    {
+      "nativeSid": 11571,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": null,
+      "name": "震狱",
+      "description": "吸血的魔王之戟，戟刃乃是青翼魔王的化身，被击伤则七孔流血，不能救愈；枪杆上围绕的吸血蝙蝠，嗜血好杀，一旦嗅到血腥之气便会引发屠戮#r【类型】武器：枪戟#r【适用角色】楚云天、龙啸云、厉问天、白无忧、寒江雪",
+      "nativeShape": 11571,
+      "levelIcons": {
+        "100": "res://assets/equipment/native-weapons/311571_100--0169500f.png",
+        "110": "res://assets/equipment/native-weapons/311571_110--00670323.png",
+        "120": "res://assets/equipment/native-weapons/311571_120--00722f58.png",
+        "130": "res://assets/equipment/native-weapons/311571_130--00d10624.png"
+      }
+    },
+    {
+      "nativeSid": 11572,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": null,
+      "name": "乱云",
+      "description": "原本为天庭神将之物，不知为何缘故落入凡间。此器灵气非凡，握于手中已然不怒而自威，非一般人能够驾驭#r【类型】武器：枪戟#r【适用角色】楚云天、龙啸云、厉问天、白无忧、寒江雪",
+      "nativeShape": 11572,
+      "levelIcons": {
+        "100": "res://assets/equipment/native-weapons/311572_100--016c1527.png",
+        "110": "res://assets/equipment/native-weapons/311572_110--01471a35.png",
+        "120": "res://assets/equipment/native-weapons/311572_120--016cc800.png",
+        "130": "res://assets/equipment/native-weapons/311572_130--01053f31.png"
+      }
+    },
+    {
+      "nativeSid": 11573,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": null,
+      "name": "九州风雷",
+      "description": "形似二郎神的三尖两刃刀，或出自同一名匠。通体蕴含风雷之力，具撕裂苍穹之能#r【类型】武器：枪戟#r【适用角色】楚云天、龙啸云、厉问天、白无忧、寒江雪",
+      "nativeShape": 11573
+    },
+    {
+      "nativeSid": 11574,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": null,
+      "name": "游龙惊鸿",
+      "description": "烛龙绕神木而息，化为神枪。枪魂龙息骤出，势能洞穿宇内。任何神佛妖魔，莫不镇服，唯有给此枪让道#r【类型】武器：枪戟#r【适用角色】楚云天、龙啸云、厉问天、白无忧、寒江雪",
+      "nativeShape": 11574
+    },
+    {
+      "nativeSid": 11575,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": null,
+      "name": "鹤韵·裂空",
+      "description": "由无名老者打造的神兵之一，寒光闪烁，灵气逼人，枪尖特制的裂隙在挥舞时可以汇聚雷火水土的力量。电石火光之间，仿佛连天空都要被撕裂一般#r【类型】武器：枪戟#r【适用角色】楚云天、龙啸云、厉问天、白无忧、寒江雪",
+      "nativeShape": 11575
+    },
+    {
+      "nativeSid": 11576,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": null,
+      "name": "撼天",
+      "description": "永恒燃烧的凤羽是居于其中的灵魂对世界最后的诉说。凤凰不灭，惟有自愿接受封印才能成就具备撼天之力的绝世神兵。固此器有灵，择主而从#r【类型】武器：枪戟#r【适用角色】楚云天、龙啸云、厉问天、白无忧、寒江雪",
+      "nativeShape": 11576
+    },
+    {
+      "nativeSid": 11591,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 0,
+      "name": "檀木扇",
+      "description": "古香古色的檀木为扇架，因名师墨子在左伯纸的扇面题的警世诗词，广为众人收藏#r【类型】武器：折扇#r【适用角色】慕子白、龙啸云、殷九幽、慕凌风、苏轻涂、乌夜侯#r【等级】0#r#Y【注意事项】可在青河镇、长安城、女儿国武器店购买",
+      "nativeShape": 11591
+    },
+    {
+      "nativeSid": 11592,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 10,
+      "name": "幻蝶扇",
+      "description": "黑与白的世界变化万千，扇缘的黑色镶边波澜起伏犹如黑色幻蝶翩翩起舞#r【类型】武器：折扇#r【适用角色】慕子白、龙啸云、殷九幽、慕凌风、苏轻涂、乌夜侯#r【等级】10#r#Y【注意事项】可在青河镇武器店购买",
+      "nativeShape": 11592
+    },
+    {
+      "nativeSid": 11593,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 20,
+      "name": "雀尾扇",
+      "description": "折扇轻展似孔雀开屏，挥而舞之郁郁飘香#r【类型】武器：折扇#r【适用角色】慕子白、龙啸云、殷九幽、慕凌风、苏轻涂、乌夜侯#r【等级】20#r#Y【注意事项】可在长安城、女儿国武器店购买",
+      "nativeShape": 11593
+    },
+    {
+      "nativeSid": 11594,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 30,
+      "name": "铁鸳鸯",
+      "description": "采九天玄铁锻造的铁扇，十二根发出寒光的铁扇骨架异常锋利，在危机关头拉动扇把衔挂的玉坠，则八箭齐发，至敌于死地#r【类型】武器：折扇#r【适用角色】慕子白、龙啸云、殷九幽、慕凌风、苏轻涂、乌夜侯#r【等级】30#r#Y【注意事项】可在傲来国武器店购买",
+      "nativeShape": 11594
+    },
+    {
+      "nativeSid": 11595,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 40,
+      "name": "象牙红",
+      "description": "高贵典雅的象牙经能工巧匠精心雕琢后做成的雕花象牙扇，赋有灵气的象牙不仅能使人延年益寿，还有辟邪驱魔之功效#r【类型】武器：折扇#r【适用角色】慕子白、龙啸云、殷九幽、慕凌风、苏轻涂、乌夜侯#r【等级】40#r#Y【注意事项】可在临仙镇武器店购买",
+      "nativeShape": 11595
+    },
+    {
+      "nativeSid": 11596,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 50,
+      "name": "碧玉扇",
+      "description": "选西域极品软碧玉雕琢而成的玉扇，积聚玉石之精气；挥手轻扇，青烟弥空，十步之内，百花争鸣，鸟兽起舞#r【类型】武器：折扇#r【适用角色】慕子白、龙啸云、殷九幽、慕凌风、苏轻涂、乌夜侯#r【等级】50 装备认证：空冥",
+      "nativeShape": 11596
+    },
+    {
+      "nativeSid": 11597,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 60,
+      "name": "紫藤扇",
+      "description": "相传瑶宫紫藤花百年一开，紫藤扇就是采千朵紫藤花的花粉合以秘术炼制而成的折扇，扇身轻薄透明郁郁飘香#r【类型】武器：折扇#r【适用角色】慕子白、龙啸云、殷九幽、慕凌风、苏轻涂、乌夜侯#r【等级】60 装备认证：履霜",
+      "nativeShape": 11597
+    },
+    {
+      "nativeSid": 11598,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 70,
+      "name": "游龙扇",
+      "description": "蓝精石做成扇架，蜀丝的扇叶上遍洒金粉，一条游龙游于扇面，握扇者常常能够洞悉战机，被赞为“扇摇战月三分鼎，石黯阴云八阵图”#r【类型】武器：折扇#r【适用角色】慕子白、龙啸云、殷九幽、慕凌风、苏轻涂、乌夜侯#r【等级】70 装备认证：渡劫",
+      "nativeShape": 11598
+    },
+    {
+      "nativeSid": 11599,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": null,
+      "name": "遮云",
+      "description": "看似小巧而玲珑，实为霸道之神器，扇面用无数的琉璃碎片制成，十颗红色猫眼石镶嵌其上，神力能够扇动乌云，遮云蔽日#r【类型】武器：折扇#r【适用角色】慕子白、龙啸云、殷九幽、慕凌风、苏轻涂、乌夜侯",
+      "nativeShape": 11599,
+      "levelIcons": {
+        "80": "res://assets/equipment/native-weapons/311599_80--017395e4.png",
+        "90": "res://assets/equipment/native-weapons/311599_90--00abcf5b.png"
+      }
+    },
+    {
+      "nativeSid": 11600,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": null,
+      "name": "和韵",
+      "description": "吉祥的红光映衬着静如止水的扇面，羽扇轻摇，摇出一缕微波、一丝祥和#r【类型】武器：折扇#r【适用角色】慕子白、龙啸云、殷九幽、慕凌风、苏轻涂、乌夜侯",
+      "nativeShape": 11600,
+      "levelIcons": {
+        "80": "res://assets/equipment/native-weapons/311600_80--0099e448.png",
+        "90": "res://assets/equipment/native-weapons/311600_90--00386c38.png"
+      }
+    },
+    {
+      "nativeSid": 11601,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": null,
+      "name": "天机",
+      "description": "神玉为柄，凤羽为扇，扇中暗藏山水玄机图，据说只有能参透玄机图的高人才能将此扇的威力发挥至无穷#r【类型】武器：折扇#r【适用角色】慕子白、龙啸云、殷九幽、慕凌风、苏轻涂、乌夜侯",
+      "nativeShape": 11601,
+      "levelIcons": {
+        "100": "res://assets/equipment/native-weapons/311601_100--01758215.png",
+        "110": "res://assets/equipment/native-weapons/311601_110--0176bfaf.png",
+        "120": "res://assets/equipment/native-weapons/311601_120--00e4e2c6.png",
+        "130": "res://assets/equipment/native-weapons/311601_130--017907be.png"
+      }
+    },
+    {
+      "nativeSid": 11602,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": null,
+      "name": "雪寒",
+      "description": "取雪山之巅的天外异石精心打造而成，看似华丽，实为阴邪之物。若持此器者修为不足以镇压扇中的邪灵之气，则会被此器反噬，终生沦为傀儡#r【类型】武器：折扇#r【适用角色】慕子白、龙啸云、殷九幽、慕凌风、苏轻涂、乌夜侯",
+      "nativeShape": 11602,
+      "levelIcons": {
+        "100": "res://assets/equipment/native-weapons/311602_100--0168a9ba.png",
+        "110": "res://assets/equipment/native-weapons/311602_110--00d04e18.png",
+        "120": "res://assets/equipment/native-weapons/311602_120--017a8ff6.png",
+        "130": "res://assets/equipment/native-weapons/311602_130--0160859e.png"
+      }
+    },
+    {
+      "nativeSid": 11603,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": null,
+      "name": "青鸾展翅",
+      "description": "造型精致，富贵逼人。扇面由最具灵力的孔雀翎羽制成，每一根都精心挑选，只为突出持有者独特的品味#r【类型】武器：折扇#r【适用角色】慕子白、龙啸云、殷九幽、慕凌风、苏轻涂、乌夜侯",
+      "nativeShape": 11603
+    },
+    {
+      "nativeSid": 11604,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": null,
+      "name": "龙影逆鳞",
+      "description": "相传此扇为衔烛之龙的一片逆鳞所化，在表面幻化出的两条金色龙影栩栩如生，扇动之下似有阵阵龙吟响彻九天#r【类型】武器：折扇#r【适用角色】慕子白、龙啸云、殷九幽、慕凌风、苏轻涂、乌夜侯",
+      "nativeShape": 11604
+    },
+    {
+      "nativeSid": 11605,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": null,
+      "name": "鹤韵·逐云",
+      "description": "由无名老者打造的神兵之一，飘逸轻盈，虽为绝世之器，却儒雅稳重，锐气内敛。谈笑间，看似云淡风轻，实则逐云追日，纵横千里之外#r【类型】武器：折扇#r【适用角色】慕子白、龙啸云、殷九幽、慕凌风、苏轻涂、乌夜侯",
+      "nativeShape": 11605
+    },
+    {
+      "nativeSid": 11606,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": null,
+      "name": "天翔",
+      "description": "凰鸟展翅则云销雨霁，啼鸣则碧空万里。执天翔者，如凰鸟傍身，遮天蔽日不过谈笑间。然天翔之重，非大义之人不能承，固有天翔佑太平一说#r【类型】武器：折扇#r【适用角色】慕子白、龙啸云、殷九幽、慕凌风、苏轻涂、乌夜侯",
+      "nativeShape": 11606
+    },
+    {
+      "nativeSid": 11621,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 0,
+      "name": "粗制藤鞭",
+      "description": "取藤条粗制而成，随手可得#r【类型】武器：长鞭#r【适用角色】楚碧秋、雪千寻、沐雨微、紫嫣然、血玲珑#r【等级】0#r#Y【注意事项】可在青河镇、长安城、女儿国武器店购买",
+      "nativeShape": 11621
+    },
+    {
+      "nativeSid": 11622,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 10,
+      "name": "精制皮鞭",
+      "description": "以上等牛皮精制而成，弹性极佳#r【类型】武器：长鞭#r【适用角色】楚碧秋、雪千寻、沐雨微、紫嫣然、血玲珑#r【等级】10#r#Y【注意事项】可在青河镇武器店购买",
+      "nativeShape": 11622
+    },
+    {
+      "nativeSid": 11623,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 20,
+      "name": "翠竹鞭",
+      "description": "以翠竹之节联结而成，极富撞击力#r【类型】武器：长鞭#r【适用角色】楚碧秋、雪千寻、沐雨微、紫嫣然、血玲珑#r【等级】20#r#Y【注意事项】可在长安城、女儿国武器店购买",
+      "nativeShape": 11623
+    },
+    {
+      "nativeSid": 11624,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 30,
+      "name": "九节钢鞭",
+      "description": "以九节软钢相衔而成，刚柔并济#r【类型】武器：长鞭#r【适用角色】楚碧秋、雪千寻、沐雨微、紫嫣然、血玲珑#r【等级】30#r#Y【注意事项】可在傲来国武器店购买",
+      "nativeShape": 11624
+    },
+    {
+      "nativeSid": 11625,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 40,
+      "name": "蛇形骨鞭",
+      "description": "匠人取异兽之骨木串成蛇形，诡异之极#r【类型】武器：长鞭#r【适用角色】楚碧秋、雪千寻、沐雨微、紫嫣然、血玲珑#r【等级】40#r#Y【注意事项】可在临仙镇武器店购买",
+      "nativeShape": 11625
+    },
+    {
+      "nativeSid": 11626,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 50,
+      "name": "荆刺鞭",
+      "description": "以遍布刺尖的荆条制成，极难控制，见者心惊#r【类型】武器：长鞭#r【适用角色】楚碧秋、雪千寻、沐雨微、紫嫣然、血玲珑#r【等级】50 装备认证：空冥",
+      "nativeShape": 11626
+    },
+    {
+      "nativeSid": 11627,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 60,
+      "name": "百花鞭",
+      "description": "鞭体饰有百花图案，令人眼花缭乱#r【类型】武器：长鞭#r【适用角色】楚碧秋、雪千寻、沐雨微、紫嫣然、血玲珑#r【等级】60 装备认证：履霜",
+      "nativeShape": 11627
+    },
+    {
+      "nativeSid": 11628,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 70,
+      "name": "龙筋鞭",
+      "description": "以深海蛟龙之筋制成，极为罕见#r【类型】武器：长鞭#r【适用角色】楚碧秋、雪千寻、沐雨微、紫嫣然、血玲珑#r【等级】70 装备认证：渡劫",
+      "nativeShape": 11628
+    },
+    {
+      "nativeSid": 11629,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": null,
+      "name": "雷鸣",
+      "description": "管节中空，内含银珠，挥动之时风雷阵阵#r【类型】武器：长鞭#r【适用角色】楚碧秋、雪千寻、沐雨微、紫嫣然、血玲珑",
+      "nativeShape": 11629,
+      "levelIcons": {
+        "80": "res://assets/equipment/native-weapons/311629_80--0180a138.png",
+        "90": "res://assets/equipment/native-weapons/311629_90--01806491.png"
+      }
+    },
+    {
+      "nativeSid": 11630,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": null,
+      "name": "无影",
+      "description": "此鞭颜色漆黑，出鞭极速飞舞，无形无影#r【类型】武器：长鞭#r【适用角色】楚碧秋、雪千寻、沐雨微、紫嫣然、血玲珑",
+      "nativeShape": 11630,
+      "levelIcons": {
+        "80": "res://assets/equipment/native-weapons/311630_80--003d7d6d.png",
+        "90": "res://assets/equipment/native-weapons/311630_90--00bb80ff.png"
+      }
+    },
+    {
+      "nativeSid": 11631,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": null,
+      "name": "银蛇",
+      "description": "相传此鞭为冥府镇殿之物，挥舞时宛如银蛇，上取神元，下摄人魄，银蛇一出，天地为之动容#r【类型】武器：长鞭#r【适用角色】楚碧秋、雪千寻、沐雨微、紫嫣然、血玲珑",
+      "nativeShape": 11631,
+      "levelIcons": {
+        "100": "res://assets/equipment/native-weapons/311631_100--0182132d.png",
+        "110": "res://assets/equipment/native-weapons/311631_110--008b8bbd.png",
+        "120": "res://assets/equipment/native-weapons/311631_120--007c67a2.png",
+        "130": "res://assets/equipment/native-weapons/311631_130--0157f175.png"
+      }
+    },
+    {
+      "nativeSid": 11632,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": null,
+      "name": "断流",
+      "description": "龙腾九天则为应龙，此鞭乃是用九天应龙的龙筋制作而成。气势之盛，竟然可以遇江而分水#r【类型】武器：长鞭#r【适用角色】楚碧秋、雪千寻、沐雨微、紫嫣然、血玲珑",
+      "nativeShape": 11632,
+      "levelIcons": {
+        "100": "res://assets/equipment/native-weapons/311632_100--0183ea53.png",
+        "110": "res://assets/equipment/native-weapons/311632_110--0184d79f.png",
+        "120": "res://assets/equipment/native-weapons/311632_120--00fbb3db.png",
+        "130": "res://assets/equipment/native-weapons/311632_130--00484955.png"
+      }
+    },
+    {
+      "nativeSid": 11633,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": null,
+      "name": "异界魔蔓",
+      "description": "忘川中聚集了万千不愿意放弃前生执念的人的灵魂，吸收执念而成的藤蔓中，蕴含了足以令人胆寒的强大力量#r【类型】武器：长鞭#r【适用角色】楚碧秋、雪千寻、沐雨微、紫嫣然、血玲珑",
+      "nativeShape": 11633
+    },
+    {
+      "nativeSid": 11634,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": null,
+      "name": "彼岸天霜",
+      "description": "据传此宝是由冥界彼岸花所幻化，含有诅咒之力。鞭体寒彻透骨，可冻躯壳，可冻神魂，也可通幽冥之狱#r【类型】武器：长鞭#r【适用角色】楚碧秋、雪千寻、沐雨微、紫嫣然、血玲珑",
+      "nativeShape": 11634
+    },
+    {
+      "nativeSid": 11635,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": null,
+      "name": "晶心·青瑶",
+      "description": "由无名老者打造的神兵之一，冰晶在真气的作用之下彼此吸引又彼此牵制，刚柔并济，刚时无坚不摧，柔时胜却绫罗。寒意袭人，鞭鸣之处，冰结万物#r【类型】武器：长鞭#r【适用角色】楚碧秋、雪千寻、沐雨微、紫嫣然、血玲珑",
+      "nativeShape": 11635
+    },
+    {
+      "nativeSid": 11636,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": null,
+      "name": "栖凰",
+      "description": "由万年桐木制成的长鞭，传说挥舞时会有凰鸟附着其上，故名栖凰。然凰鸟祥瑞之兆，不为邪祟所驱，倘若使用者心术不端，则会引凤炎反噬#r【类型】武器：长鞭#r【适用角色】楚碧秋、雪千寻、沐雨微、紫嫣然、血玲珑",
+      "nativeShape": 11636
+    },
+    {
+      "nativeSid": 11651,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 0,
+      "name": "软木棒",
+      "description": "由质地较软的木料制成，便于携带和防身#r【类型】武器：短棒#r【适用角色】晓飞燕、玉临香、沐雨微、花解语#r【等级】0#r#Y【注意事项】可在青河镇、长安城、女儿国武器店购买",
+      "nativeShape": 11651
+    },
+    {
+      "nativeSid": 11652,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 10,
+      "name": "青藤棒",
+      "description": "缠绕着藤状花纹的青色短棒，让敌人毫无防御之心#r【类型】武器：短棒#r【适用角色】晓飞燕、玉临香、沐雨微、花解语#r【等级】10#r#Y【注意事项】可在青河镇武器店购买",
+      "nativeShape": 11652
+    },
+    {
+      "nativeSid": 11653,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 20,
+      "name": "蛇形棒",
+      "description": "身若蛇般弯曲盘旋，口吐红信#r【类型】武器：短棒#r【适用角色】晓飞燕、玉临香、沐雨微、花解语#r【等级】20#r#Y【注意事项】可在长安城、女儿国武器店购买",
+      "nativeShape": 11653
+    },
+    {
+      "nativeSid": 11654,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 30,
+      "name": "盘龙棒",
+      "description": "棒体状如盘龙，云纹饰之，栩栩如生#r【类型】武器：短棒#r【适用角色】晓飞燕、玉临香、沐雨微、花解语#r【等级】30#r#Y【注意事项】可在傲来国武器店购买",
+      "nativeShape": 11654
+    },
+    {
+      "nativeSid": 11655,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 40,
+      "name": "墨玉棒",
+      "description": "黑色玉石制成，通体暗黑，充满神秘#r【类型】武器：短棒#r【适用角色】晓飞燕、玉临香、沐雨微、花解语#r【等级】40#r#Y【注意事项】可在临仙镇武器店购买",
+      "nativeShape": 11655
+    },
+    {
+      "nativeSid": 11656,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 50,
+      "name": "龙骨棒",
+      "description": "以深林异兽之骨制成，白光森森#r【类型】武器：短棒#r【适用角色】晓飞燕、玉临香、沐雨微、花解语#r【等级】50 装备认证：空冥",
+      "nativeShape": 11656
+    },
+    {
+      "nativeSid": 11657,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 60,
+      "name": "星辰棒",
+      "description": "碧玉雕成，嵌以七色宝石，恍如满天星辰#r【类型】武器：短棒#r【适用角色】晓飞燕、玉临香、沐雨微、花解语#r【等级】60 装备认证：履霜",
+      "nativeShape": 11657
+    },
+    {
+      "nativeSid": 11658,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 70,
+      "name": "如意棒",
+      "description": "墨色玉石精雕而成的如意棒，魔力无穷#r【类型】武器：短棒#r【适用角色】晓飞燕、玉临香、沐雨微、花解语#r【等级】70 装备认证：渡劫",
+      "nativeShape": 11658
+    },
+    {
+      "nativeSid": 11659,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": null,
+      "name": "水晶",
+      "description": "优质水晶所造，灵光闪闪#r【类型】武器：短棒#r【适用角色】晓飞燕、玉临香、沐雨微、花解语",
+      "nativeShape": 11659,
+      "levelIcons": {
+        "80": "res://assets/equipment/native-weapons/311659_80--00ef12a0.png",
+        "90": "res://assets/equipment/native-weapons/311659_90--018a1e21.png"
+      }
+    },
+    {
+      "nativeSid": 11660,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": null,
+      "name": "降魔",
+      "description": "棒体浑圆坚质、刻有仙灵咒符，可降妖魔#r【类型】武器：短棒#r【适用角色】晓飞燕、玉临香、沐雨微、花解语",
+      "nativeShape": 11660,
+      "levelIcons": {
+        "80": "res://assets/equipment/native-weapons/311660_80--002ace10.png",
+        "90": "res://assets/equipment/native-weapons/311660_90--01828394.png"
+      }
+    },
+    {
+      "nativeSid": 11661,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": null,
+      "name": "点金",
+      "description": "外形平淡无奇，却透露出一股富贵之气。传言此棒为财神众多法器中的一个，若得法门，即可点石成金#r【类型】武器：短棒#r【适用角色】晓飞燕、玉临香、沐雨微、花解语",
+      "nativeShape": 11661,
+      "levelIcons": {
+        "100": "res://assets/equipment/native-weapons/311661_100--016a152b.png",
+        "110": "res://assets/equipment/native-weapons/311661_110--018e31fd.png",
+        "120": "res://assets/equipment/native-weapons/311661_120--0190393e.png",
+        "130": "res://assets/equipment/native-weapons/311661_130--0033f9c5.png"
+      }
+    },
+    {
+      "nativeSid": 11662,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": null,
+      "name": "惊雷",
+      "description": "寒星点点，恰似雪莲盛开，观者无不醉心。在这华丽的外表之下，蕴含的却是足以毁天灭地的雷神之力#r【类型】武器：短棒#r【适用角色】晓飞燕、玉临香、沐雨微、花解语",
+      "nativeShape": 11662,
+      "levelIcons": {
+        "100": "res://assets/equipment/native-weapons/311662_100--01049a7b.png",
+        "110": "res://assets/equipment/native-weapons/311662_110--00e268d4.png",
+        "120": "res://assets/equipment/native-weapons/311662_120--010c884b.png",
+        "130": "res://assets/equipment/native-weapons/311662_130--00ba9ad6.png"
+      }
+    },
+    {
+      "nativeSid": 11663,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": null,
+      "name": "凤舞九天",
+      "description": "取形于冲天的火凤，外观惟妙惟肖。灵光四射，绚丽的光华之下，仿佛下一秒便会有一只神鸟破茧而出一般#r【类型】武器：短棒#r【适用角色】晓飞燕、玉临香、沐雨微、花解语",
+      "nativeShape": 11663
+    },
+    {
+      "nativeSid": 11664,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": null,
+      "name": "扶摇万里",
+      "description": "鲲鹏自海中扶摇直上，海中神木化为此器。具鲲鹏之形，亦具其扶摇万里之神威，实乃极难寻得之神品#r【类型】武器：短棒#r【适用角色】晓飞燕、玉临香、沐雨微、花解语",
+      "nativeShape": 11664
+    },
+    {
+      "nativeSid": 11665,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": null,
+      "name": "晶心·玉玑",
+      "description": "由无名老者打造的神兵之一，短棒的核心为极寒之晶萃，外围的佩饰犹如蟠龙戏珠，又仿若振翅欲飞的火凤灵。形态虽简，气势却丝毫不逊，未待出手，早已先声夺人#r【类型】武器：短棒#r【适用角色】晓飞燕、玉临香、沐雨微、花解语",
+      "nativeShape": 11665
+    },
+    {
+      "nativeSid": 11666,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": null,
+      "name": "凰归",
+      "description": "大觉金仙初立山门时，有凰自灵剑峰外掠过，鸣声彻霄。七日后，凰鸟衔建木残枝归还，残枝落处万物生发。大觉金仙遂作凰归，以答凰鸟之恩#r【类型】武器：短棒#r【适用角色】晓飞燕、玉临香、沐雨微、花解语",
+      "nativeShape": 11666
+    },
+    {
+      "nativeSid": 11681,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 0,
+      "name": "玄铁法珠",
+      "description": "玄铁制成的圆珠，散发着淡淡光芒#r【类型】武器：法珠#r【适用角色】凌霜月、玉临香、雪千寻、紫嫣然、花解语、墨灵儿#r【等级】0#r#Y【注意事项】可在青河镇、长安城、女儿国武器店购买",
+      "nativeShape": 11681
+    },
+    {
+      "nativeSid": 11682,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 10,
+      "name": "黄玉法珠",
+      "description": "普通黄玉雕成的法珠，法力一般#r【类型】武器：法珠#r【适用角色】凌霜月、玉临香、雪千寻、紫嫣然、花解语、墨灵儿#r【等级】10#r#Y【注意事项】可在青河镇武器店购买",
+      "nativeShape": 11682
+    },
+    {
+      "nativeSid": 11683,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 20,
+      "name": "赤金法珠",
+      "description": "赤金铸成的圆珠，颇为贵重#r【类型】武器：法珠#r【适用角色】凌霜月、玉临香、雪千寻、紫嫣然、花解语、墨灵儿#r【等级】20#r#Y【注意事项】可在长安城、女儿国武器店购买",
+      "nativeShape": 11683
+    },
+    {
+      "nativeSid": 11684,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 30,
+      "name": "碧波法珠",
+      "description": "水球状的法珠，飞动时形如碧波急进#r【类型】武器：法珠#r【适用角色】凌霜月、玉临香、雪千寻、紫嫣然、花解语、墨灵儿#r【等级】30#r#Y【注意事项】可在傲来国武器店购买",
+      "nativeShape": 11684
+    },
+    {
+      "nativeSid": 11685,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 40,
+      "name": "飞燕法珠",
+      "description": "飞动时酷似展翅之飞燕，极富动感#r【类型】武器：法珠#r【适用角色】凌霜月、玉临香、雪千寻、紫嫣然、花解语、墨灵儿#r【等级】40#r#Y【注意事项】可在临仙镇武器店购买",
+      "nativeShape": 11685
+    },
+    {
+      "nativeSid": 11686,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 50,
+      "name": "青蝠法珠",
+      "description": "舞动时如疾翔之青蝠，煞是惊人#r【类型】武器：法珠#r【适用角色】凌霜月、玉临香、雪千寻、紫嫣然、花解语、墨灵儿#r【等级】50 装备认证：空冥",
+      "nativeShape": 11686
+    },
+    {
+      "nativeSid": 11687,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 60,
+      "name": "凤眼法珠",
+      "description": "形如丹凤之眼，能看透敌人的意图#r【类型】武器：法珠#r【适用角色】凌霜月、玉临香、雪千寻、紫嫣然、花解语、墨灵儿#r【等级】60 装备认证：履霜",
+      "nativeShape": 11687
+    },
+    {
+      "nativeSid": 11688,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 70,
+      "name": "圆月法珠",
+      "description": "圆月状的法珠，法力无边#r【类型】武器：法珠#r【适用角色】凌霜月、玉临香、雪千寻、紫嫣然、花解语、墨灵儿#r【等级】70 装备认证：渡劫",
+      "nativeShape": 11688
+    },
+    {
+      "nativeSid": 11689,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": null,
+      "name": "守护",
+      "description": "传说此法珠能及时感应到危机，自动守护主人，制敌于无形#r【类型】武器：法珠#r【适用角色】凌霜月、玉临香、雪千寻、紫嫣然、花解语、墨灵儿",
+      "nativeShape": 11689,
+      "levelIcons": {
+        "80": "res://assets/equipment/native-weapons/311689_80--0193ea05.png",
+        "90": "res://assets/equipment/native-weapons/311689_90--01967c3d.png"
+      }
+    },
+    {
+      "nativeSid": 11690,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": null,
+      "name": "真理",
+      "description": "此珠乃佛祖舍利化成，至真至纯#r【类型】武器：法珠#r【适用角色】凌霜月、玉临香、雪千寻、紫嫣然、花解语、墨灵儿",
+      "nativeShape": 11690,
+      "levelIcons": {
+        "80": "res://assets/equipment/native-weapons/311690_80--0195f4af.png",
+        "90": "res://assets/equipment/native-weapons/311690_90--0195b144.png"
+      }
+    },
+    {
+      "nativeSid": 11691,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": null,
+      "name": "无常",
+      "description": "兵法有云，知己知彼，百战不殆。故而善变者，往往能出奇制胜。恰如此珠，阴晴不明，让人难以琢磨#r【类型】武器：法珠#r【适用角色】凌霜月、玉临香、雪千寻、紫嫣然、花解语、墨灵儿",
+      "nativeShape": 11691,
+      "levelIcons": {
+        "100": "res://assets/equipment/native-weapons/311691_100--01963fd2.png",
+        "110": "res://assets/equipment/native-weapons/311691_110--00474fac.png",
+        "120": "res://assets/equipment/native-weapons/311691_120--00801ecc.png",
+        "130": "res://assets/equipment/native-weapons/311691_130--019753a3.png"
+      }
+    },
+    {
+      "nativeSid": 11692,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": null,
+      "name": "灵犀",
+      "description": "此珠源自西天极乐世界，佛缘极深，更能知晓主人心中所想。故而携带此灵器者，往往能未卜而先知，逢凶而化吉#r【类型】武器：法珠#r【适用角色】凌霜月、玉临香、雪千寻、紫嫣然、花解语、墨灵儿",
+      "nativeShape": 11692,
+      "levelIcons": {
+        "0": "res://assets/equipment/native-weapons/311692_0--01989644.png",
+        "100": "res://assets/equipment/native-weapons/311692_100--0198f12f.png",
+        "110": "res://assets/equipment/native-weapons/311692_110--019dc90f.png",
+        "120": "res://assets/equipment/native-weapons/311692_120--019a8977.png",
+        "130": "res://assets/equipment/native-weapons/311692_130--00bfce1b.png"
+      }
+    },
+    {
+      "nativeSid": 11693,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": null,
+      "name": "相忘江湖",
+      "description": "相濡以沫，不如相忘于江湖。放弃执着，可以迎接一个新的世界。而那些被弃下的执着，则被封印进了这个法珠之中#r【类型】武器：法珠#r【适用角色】凌霜月、玉临香、雪千寻、紫嫣然、花解语、墨灵儿",
+      "nativeShape": 11693
+    },
+    {
+      "nativeSid": 11694,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": null,
+      "name": "净世红莲",
+      "description": "此宝诞于炼狱，据传为净罪之炎所幻化。红莲一出，广妙无边，诸色诸光放射，能降妖邪魔祟，净美世间#r【类型】武器：法珠#r【适用角色】凌霜月、玉临香、雪千寻、紫嫣然、花解语、墨灵儿",
+      "nativeShape": 11694
+    },
+    {
+      "nativeSid": 11695,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": null,
+      "name": "晶心·灵枢",
+      "description": "由无名老者打造的神兵之一，外围悬浮的三道灵光意寓三界，内中核心则为太始之初。灵光旋绕不息，昭示着三界循环不止，万物生机不灭#r【类型】武器：法珠#r【适用角色】凌霜月、玉临香、雪千寻、紫嫣然、花解语、墨灵儿",
+      "nativeShape": 11695
+    },
+    {
+      "nativeSid": 11696,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": null,
+      "name": "鸾舞",
+      "description": "法珠内的灵力充盈而又无序，旋绕的鸾凤让法珠美轮美奂的同时，也阻止了其中的灵力外泄。当鸾凤停止飞舞，无序的灵力便会撕裂触碰到的一切#r【类型】武器：法珠#r【适用角色】凌霜月、玉临香、雪千寻、紫嫣然、花解语、墨灵儿",
+      "nativeShape": 11696
+    },
+    {
+      "nativeSid": 11711,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 0,
+      "name": "护手双环",
+      "description": "寻常藤条盘成的双环，有护手之功效#r【类型】武器：双环#r【适用角色】晓飞燕、楚碧秋、凌霜月、血玲珑#r【等级】0#r#Y【注意事项】可在青河镇、长安城、女儿国武器店购买",
+      "nativeShape": 11711
+    },
+    {
+      "nativeSid": 11712,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 10,
+      "name": "青铜双环",
+      "description": "青铜铸造的环圈，较为常见#r【类型】武器：双环#r【适用角色】晓飞燕、楚碧秋、凌霜月、血玲珑#r【等级】10#r#Y【注意事项】可在青河镇武器店购买",
+      "nativeShape": 11712
+    },
+    {
+      "nativeSid": 11713,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 20,
+      "name": "尖刺双环",
+      "description": "有多处尖突的精刚环圈，甚是锋利#r【类型】武器：双环#r【适用角色】晓飞燕、楚碧秋、凌霜月、血玲珑#r【等级】20#r#Y【注意事项】可在长安城、女儿国武器店购买",
+      "nativeShape": 11713
+    },
+    {
+      "nativeSid": 11714,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 30,
+      "name": "蝠翼双环",
+      "description": "环的外部似展开的蝠翼，造型奇特#r【类型】武器：双环#r【适用角色】晓飞燕、楚碧秋、凌霜月、血玲珑#r【等级】30#r#Y【注意事项】可在傲来国武器店购买",
+      "nativeShape": 11714
+    },
+    {
+      "nativeSid": 11715,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 40,
+      "name": "狼牙双环",
+      "description": "刃部倒钩状如狼牙，极为尖锐#r【类型】武器：双环#r【适用角色】晓飞燕、楚碧秋、凌霜月、血玲珑#r【等级】40#r#Y【注意事项】可在临仙镇武器店购买",
+      "nativeShape": 11715
+    },
+    {
+      "nativeSid": 11716,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 50,
+      "name": "白玉双环",
+      "description": "上等白玉雕成的双环，光滑透剔，对使用技巧要求极高#r【类型】武器：双环#r【适用角色】晓飞燕、楚碧秋、凌霜月、血玲珑#r【等级】50 装备认证：空冥",
+      "nativeShape": 11716
+    },
+    {
+      "nativeSid": 11717,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 60,
+      "name": "斜月双环",
+      "description": "刃部弯如斜月，可四面制敌#r【类型】武器：双环#r【适用角色】晓飞燕、楚碧秋、凌霜月、血玲珑#r【等级】60 装备认证：履霜",
+      "nativeShape": 11717
+    },
+    {
+      "nativeSid": 11718,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 70,
+      "name": "紫金双环",
+      "description": "珍稀紫金打造而成，无坚不摧#r【类型】武器：双环#r【适用角色】晓飞燕、楚碧秋、凌霜月、血玲珑#r【等级】70 装备认证：渡劫",
+      "nativeShape": 11718
+    },
+    {
+      "nativeSid": 11719,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": null,
+      "name": "皓月",
+      "description": "此环洁白如皓月，华丽之极，高贵无比#r【类型】武器：双环#r【适用角色】晓飞燕、楚碧秋、凌霜月、血玲珑",
+      "nativeShape": 11719,
+      "levelIcons": {
+        "80": "res://assets/equipment/native-weapons/311719_80--00c3249e.png",
+        "90": "res://assets/equipment/native-weapons/311719_90--019b1361.png"
+      }
+    },
+    {
+      "nativeSid": 11720,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": null,
+      "name": "梅花",
+      "description": "环刃宽大而薄，镂成梅花形状#r【类型】武器：双环#r【适用角色】晓飞燕、楚碧秋、凌霜月、血玲珑",
+      "nativeShape": 11720,
+      "levelIcons": {
+        "80": "res://assets/equipment/native-weapons/311720_80--017dea8d.png",
+        "90": "res://assets/equipment/native-weapons/311720_90--01a1900f.png"
+      }
+    },
+    {
+      "nativeSid": 11721,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": null,
+      "name": "无恨",
+      "description": "无人知晓这把武器的由来，但是众所周知，只要拿到这把武器，所有让人生恨的人和事，都将从这个世界中消失，以图无恨#r【类型】武器：双环#r【适用角色】晓飞燕、楚碧秋、凌霜月、血玲珑",
+      "nativeShape": 11721,
+      "levelIcons": {
+        "100": "res://assets/equipment/native-weapons/311721_100--00a48f67.png",
+        "110": "res://assets/equipment/native-weapons/311721_110--01a293e0.png",
+        "120": "res://assets/equipment/native-weapons/311721_120--01a370c7.png",
+        "130": "res://assets/equipment/native-weapons/311721_130--01a3e265.png"
+      }
+    },
+    {
+      "nativeSid": 11722,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": null,
+      "name": "鸳鸯",
+      "description": "相传一对情侣不畏强权，双双殉情，欧冶子感其贞烈，取双人命魂铸造出一对雌雄双环。雄环主攻，雌环重守。持此环者，攻守兼备，始终立于不败之地#r【类型】武器：双环#r【适用角色】晓飞燕、楚碧秋、凌霜月、血玲珑",
+      "nativeShape": 11722,
+      "levelIcons": {
+        "100": "res://assets/equipment/native-weapons/311722_100--01a50487.png",
+        "110": "res://assets/equipment/native-weapons/311722_110--01386521.png",
+        "120": "res://assets/equipment/native-weapons/311722_120--01a62365.png",
+        "130": "res://assets/equipment/native-weapons/311722_130--01a6889c.png"
+      }
+    },
+    {
+      "nativeSid": 11723,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": null,
+      "name": "九曜星痕",
+      "description": "集九曜之力于一身的神器，据传曾为九天玄女所用。天界圣物，凡人难得一见#r【类型】武器：双环#r【适用角色】晓飞燕、楚碧秋、凌霜月、血玲珑",
+      "nativeShape": 11723
+    },
+    {
+      "nativeSid": 11724,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": null,
+      "name": "破碎流年",
+      "description": "此宝孕于太初，成雌雄双环，皆乃超脱轮回之宝。据传双环齐出者，可摆脱时光的禁锢，主宰宿命轮回#r【类型】武器：双环#r【适用角色】晓飞燕、楚碧秋、凌霜月、血玲珑",
+      "nativeShape": 11724
+    },
+    {
+      "nativeSid": 11725,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": null,
+      "name": "晶心·天璇",
+      "description": "由无名老者打造的神兵之一，由一完整冰晶雕琢而成，环刃似白鹤亮翅，又似群星拱月。霜冷之力与生俱来，若要驾驭此刃，必须得能承受住这刺骨的冰寒#r【类型】武器：双环#r【适用角色】晓飞燕、楚碧秋、凌霜月、血玲珑",
+      "nativeShape": 11725
+    },
+    {
+      "nativeSid": 11726,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": null,
+      "name": "凤影",
+      "description": "鬼谷子隐居云梦山期间常以凤鸟为媒获知山外讯息。遂亲铸凤影以谢此情。铭刻其上的符文蕴藏星象神威，灵力自内迸发流转于双环外围，行若游凤#r【类型】武器：双环#r【适用角色】晓飞燕、楚碧秋、凌霜月、血玲珑",
+      "nativeShape": 11726
+    },
+    {
+      "nativeSid": 11741,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 0,
+      "name": "粗制唐刀",
+      "description": "只经过简单的冶炼，却也不失锋利#r【类型】武器：唐刀#r【适用角色】燕归行、羽无殇、苏轻涂、乌夜侯#r【等级】0#r#Y【注意事项】可在青河镇、长安城、女儿国武器店购买",
+      "nativeShape": 11741
+    },
+    {
+      "nativeSid": 11742,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 10,
+      "name": "精炼唐刀",
+      "description": "经过精心炼制，百战而不折#r【类型】武器：唐刀#r【适用角色】燕归行、羽无殇、苏轻涂、乌夜侯#r【等级】10#r#Y【注意事项】可在青河镇武器店购买",
+      "nativeShape": 11742
+    },
+    {
+      "nativeSid": 11743,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 20,
+      "name": "寒铁唐刀",
+      "description": "寒铁打造而成，刀未出鞘就已锋芒逼人#r【类型】武器：唐刀#r【适用角色】燕归行、羽无殇、苏轻涂、乌夜侯#r【等级】20#r#Y【注意事项】可在长安城、女儿国武器店购买",
+      "nativeShape": 11743
+    },
+    {
+      "nativeSid": 11744,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 30,
+      "name": "青铜唐刀",
+      "description": "青铜铸刀的技艺当世罕有，极具收藏价值#r【类型】武器：唐刀#r【适用角色】燕归行、羽无殇、苏轻涂、乌夜侯#r【等级】30#r#Y【注意事项】可在傲来国武器店购买",
+      "nativeShape": 11744
+    },
+    {
+      "nativeSid": 11745,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 40,
+      "name": "银光唐刀",
+      "description": "打磨得极其光亮，挥舞时只见银光乍现，令人目眩神迷#r【类型】武器：唐刀#r【适用角色】燕归行、羽无殇、苏轻涂、乌夜侯#r【等级】40#r#Y【注意事项】可在临仙镇武器店购买",
+      "nativeShape": 11745
+    },
+    {
+      "nativeSid": 11746,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 50,
+      "name": "玄金唐刀",
+      "description": "金色的刀鞘彰显贵气，专为王公贵族订制#r【类型】武器：唐刀#r【适用角色】燕归行、羽无殇、苏轻涂、乌夜侯#r【等级】50 装备认证：空冥",
+      "nativeShape": 11746
+    },
+    {
+      "nativeSid": 11747,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 60,
+      "name": "映霞唐刀",
+      "description": "铸造者将艺术与唐刀结合，添加瑰丽的色彩，漫天朝霞皆似映入刀中#r【类型】武器：唐刀#r【适用角色】燕归行、羽无殇、苏轻涂、乌夜侯#r【等级】60 装备认证：履霜",
+      "nativeShape": 11747
+    },
+    {
+      "nativeSid": 11748,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 70,
+      "name": "倚翠唐刀",
+      "description": "嵌有西域出产的翡翠，给佩刀者增添一丝风流的韵味#r【类型】武器：唐刀#r【适用角色】燕归行、羽无殇、苏轻涂、乌夜侯#r【等级】70 装备认证：渡劫",
+      "nativeShape": 11748
+    },
+    {
+      "nativeSid": 11749,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": null,
+      "name": "残阳",
+      "description": "由旭日到残阳，万物皆会由盛转衰，此刀以此为刀意，象征对手的衰亡#r【类型】武器：唐刀#r【适用角色】燕归行、羽无殇、苏轻涂、乌夜侯",
+      "nativeShape": 11749,
+      "levelIcons": {
+        "80": "res://assets/equipment/native-weapons/311749_80--00159be3.png",
+        "90": "res://assets/equipment/native-weapons/311749_90--0079e07c.png"
+      }
+    },
+    {
+      "nativeSid": 11750,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": null,
+      "name": "陨霜",
+      "description": "由玄冰铸成，刀劲森冷凌厉，一旦被其所伤，血液都将冻结#r【类型】武器：唐刀#r【适用角色】燕归行、羽无殇、苏轻涂、乌夜侯",
+      "nativeShape": 11750,
+      "levelIcons": {
+        "80": "res://assets/equipment/native-weapons/311750_80--015ded42.png",
+        "90": "res://assets/equipment/native-weapons/311750_90--008976bd.png"
+      }
+    },
+    {
+      "nativeSid": 11751,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": null,
+      "name": "赤焰",
+      "description": "在三昧真火和各种神火中锻造而成，刀尖吸收火精后燃烧着不灭的赤焰#r【类型】武器：唐刀#r【适用角色】燕归行、羽无殇、苏轻涂、乌夜侯",
+      "nativeShape": 11751,
+      "levelIcons": {
+        "100": "res://assets/equipment/native-weapons/311751_100--00e2ebeb.png",
+        "110": "res://assets/equipment/native-weapons/311751_110--0106f74d.png",
+        "120": "res://assets/equipment/native-weapons/311751_120--00c0ee82.png",
+        "130": "res://assets/equipment/native-weapons/311751_130--010d4f9b.png"
+      }
+    },
+    {
+      "nativeSid": 11752,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": null,
+      "name": "星芒",
+      "description": "凝聚星辰之力，以陨铁打造而成，成型后星芒不断在刀身闪烁#r【类型】武器：唐刀#r【适用角色】燕归行、羽无殇、苏轻涂、乌夜侯",
+      "nativeShape": 11752,
+      "levelIcons": {
+        "100": "res://assets/equipment/native-weapons/311752_100--0035b802.png",
+        "110": "res://assets/equipment/native-weapons/311752_110--00a0178e.png",
+        "120": "res://assets/equipment/native-weapons/311752_120--01307631.png",
+        "130": "res://assets/equipment/native-weapons/311752_130--01ab309e.png"
+      }
+    },
+    {
+      "nativeSid": 11753,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": null,
+      "name": "冷魄青霜",
+      "description": "极北之地的神兵，在冰雪中埋藏千年而现于世间，吸收的冷魄化作寒蝶围绕刀上#r【类型】武器：唐刀#r【适用角色】燕归行、羽无殇、苏轻涂、乌夜侯",
+      "nativeShape": 11753
+    },
+    {
+      "nativeSid": 11754,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": null,
+      "name": "紫幽肃魂",
+      "description": "传闻冥界中有一深渊，此宝从深渊中流出，一劈一划皆带有令人惊惧的气息#r【类型】武器：唐刀#r【适用角色】燕归行、羽无殇、苏轻涂、乌夜侯",
+      "nativeShape": 11754
+    },
+    {
+      "nativeSid": 11755,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": null,
+      "name": "晶心·鹤韵",
+      "description": "由无名老者打造的神兵之一，其名与其他兵器略有出入，据传只因其主人曾为这批神兵的诞生做出了不可磨灭的贡献。此刀于三界之中销声匿迹多年，直至今日才为有缘人所发现#r【类型】武器：唐刀#r【适用角色】燕归行、羽无殇、苏轻涂、乌夜侯",
+      "nativeShape": 11755
+    },
+    {
+      "nativeSid": 11756,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": null,
+      "name": "凤鸣",
+      "description": "无名谷至宝，为姬长歌继任谷主之位时所佩之物。刀刃轻薄可削雨雪，寒光熠熠似藏无尽相思。刀刃出鞘时回声悠长，恰似凤鸟悲鸣，故得此名#r【类型】武器：唐刀#r【适用角色】燕归行、羽无殇、苏轻涂、乌夜侯",
+      "nativeShape": 11756
+    },
+    {
+      "nativeSid": 11771,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 0,
+      "name": "油纸伞",
+      "description": "传闻由鲁班发明，后因桐油纸的出现，而风靡于唐朝的伞#r【类型】武器：伞剑#r【适用角色】洛清晚#r【等级】0#r#Y【注意事项】可在青河镇、长安城、女儿国武器店购买",
+      "nativeShape": 11771
+    },
+    {
+      "nativeSid": 11772,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 10,
+      "name": "晴云伞",
+      "description": "巧匠曾见快雨时晴，于是制此伞，表达他对于风调雨顺的美好向往#r【类型】武器：伞剑#r【适用角色】洛清晚#r【等级】10#r#Y【注意事项】可在青河镇武器店购买",
+      "nativeShape": 11772
+    },
+    {
+      "nativeSid": 11773,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 20,
+      "name": "惊虹伞",
+      "description": "此伞着色犹如雨后惊虹，乃雨伞中的精品，也是商人们乐于收藏之物#r【类型】武器：伞剑#r【适用角色】洛清晚#r【等级】20#r#Y【注意事项】可在长安城、女儿国武器店购买",
+      "nativeShape": 11773
+    },
+    {
+      "nativeSid": 11774,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 30,
+      "name": "天青伞",
+      "description": "此伞开时，拨云见日，能庇护主人免受水浸之灾#r【类型】武器：伞剑#r【适用角色】洛清晚#r【等级】30#r#Y【注意事项】可在傲来国武器店购买",
+      "nativeShape": 11774
+    },
+    {
+      "nativeSid": 11775,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 40,
+      "name": "风华伞",
+      "description": "此伞年代不详，曾几度从佳人手中易转，记录了绝世风华的一颦一笑#r【类型】武器：伞剑#r【适用角色】洛清晚#r【等级】40#r#Y【注意事项】可在临仙镇武器店购买",
+      "nativeShape": 11775
+    },
+    {
+      "nativeSid": 11776,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 50,
+      "name": "破浪伞",
+      "description": "此伞能破浪而行，辟河而走，实乃不可多得之宝器#r【类型】武器：伞剑#r【适用角色】洛清晚#r【等级】50 装备认证：空冥",
+      "nativeShape": 11776
+    },
+    {
+      "nativeSid": 11777,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 60,
+      "name": "绿萝伞",
+      "description": "此伞取幽冥绿萝而铸，含有凶煞之性，能使敌人堕入梦魇之境#r【类型】武器：伞剑#r【适用角色】洛清晚#r【等级】60 装备认证：履霜",
+      "nativeShape": 11777
+    },
+    {
+      "nativeSid": 11778,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 70,
+      "name": "彼岸伞",
+      "description": "生于幽冥之域，自通灵性，邪性极强，却能庇护主人不受其他邪物侵害#r【类型】武器：伞剑#r【适用角色】洛清晚#r【等级】70 装备认证：渡劫",
+      "nativeShape": 11778
+    },
+    {
+      "nativeSid": 11779,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": null,
+      "name": "千罗",
+      "description": "此伞包罗万象，自成一界，印证了一花一世界之神谕圣言#r【类型】武器：伞剑#r【适用角色】洛清晚",
+      "nativeShape": 11779,
+      "levelIcons": {
+        "80": "res://assets/equipment/native-weapons/311779_80--01b056fc.png",
+        "90": "res://assets/equipment/native-weapons/311779_90--01144eb3.png"
+      }
+    },
+    {
+      "nativeSid": 11780,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": null,
+      "name": "夜雨",
+      "description": "此伞以海底玄铁为芯，融合了夜露精魄与风暴之力。传说中只有在“雨落无声的夜晚”，才能唤醒其全部力量 #r【类型】武器：伞剑#r【适用角色】洛清晚",
+      "nativeShape": 11780,
+      "levelIcons": {
+        "80": "res://assets/equipment/native-weapons/311780_80--0027fcca.png",
+        "90": "res://assets/equipment/native-weapons/311780_90--01b0d095.png"
+      }
+    },
+    {
+      "nativeSid": 11781,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": null,
+      "name": "浴火",
+      "description": "此伞曾遭三昧真火煅烧而不毁，练就了金身和元神，已然通玄#r【类型】武器：伞剑#r【适用角色】洛清晚",
+      "nativeShape": 11781,
+      "levelIcons": {
+        "100": "res://assets/equipment/native-weapons/311781_100--01b1df00.png",
+        "110": "res://assets/equipment/native-weapons/311781_110--01b271ae.png",
+        "120": "res://assets/equipment/native-weapons/311781_120--01b324bc.png",
+        "130": "res://assets/equipment/native-weapons/311781_130--01b9c2df.png"
+      }
+    },
+    {
+      "nativeSid": 11782,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": null,
+      "name": "惊澜",
+      "description": "此伞乃是夺天地造化之宝器，能劈波斩浪，翻江倒海#r【类型】武器：伞剑#r【适用角色】洛清晚",
+      "nativeShape": 11782,
+      "levelIcons": {
+        "100": "res://assets/equipment/native-weapons/311782_100--01b45a95.png",
+        "110": "res://assets/equipment/native-weapons/311782_110--014ad587.png",
+        "120": "res://assets/equipment/native-weapons/311782_120--01b50a34.png",
+        "130": "res://assets/equipment/native-weapons/311782_130--01b59f06.png"
+      }
+    },
+    {
+      "nativeSid": 11783,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": null,
+      "name": "蔽日遮天",
+      "description": "直通古今而不灭，此伞曾伴姬轩辕悟道，能遮天蔽日，纳四海，定八荒#r【类型】武器：伞剑#r【适用角色】洛清晚",
+      "nativeShape": 11783
+    },
+    {
+      "nativeSid": 11784,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": null,
+      "name": "天地无用",
+      "description": "踏歌以登天路，弹指诸天遮蔽，自在无天无地#r【类型】武器：伞剑#r【适用角色】洛清晚",
+      "nativeShape": 11784
+    },
+    {
+      "nativeSid": 11785,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": null,
+      "name": "晶心·绮罗",
+      "description": "由无名老者打造的神兵之一，玄冰制成的伞柄与鹤羽制成的伞面相得益彰，透露出一种卓尔不凡的气质。伞尖隐现鸾鸟衔珠的雕纹，似乎蕴含着某种神秘的力量#r【类型】武器：伞剑#r【适用角色】洛清晚",
+      "nativeShape": 11785
+    },
+    {
+      "nativeSid": 11786,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": null,
+      "name": "凤衍",
+      "description": "千年火梧为骨，鎏金焰纹作裳，展伞若玄鸟蔽日。柄藏七寸软剑，出鞘时凤唳之声直冲霄汉。良禽择木神兵认主，非与之灵犀相通者不能执掌#r【类型】武器：伞剑#r【适用角色】洛清晚",
+      "nativeShape": 11786
+    }
+  ],
+  "spirits": [
+    {
+      "nativeSid": 16000,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 10,
+      "name": "10级朴刀之灵",
+      "nativeName": "1级朴刀之灵",
+      "levelSource": "name-tier-inference",
+      "description": "",
+      "nativeShape": 16000,
+      "icon": "res://assets/equipment/native-weapons/316000--02b3ac71.png"
+    },
+    {
+      "nativeSid": 16001,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 20,
+      "name": "20级朴刀之灵",
+      "nativeName": "2级朴刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥20级的打造符可制作出一件新的20级朴刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16000,
+      "icon": "res://assets/equipment/native-weapons/316000--02b3ac71.png"
+    },
+    {
+      "nativeSid": 16002,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 30,
+      "name": "30级朴刀之灵",
+      "nativeName": "3级朴刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥30级的打造符可制作出一件新的30级朴刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16000,
+      "icon": "res://assets/equipment/native-weapons/316000--02b3ac71.png"
+    },
+    {
+      "nativeSid": 16003,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 40,
+      "name": "40级朴刀之灵",
+      "nativeName": "4级朴刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥40级的打造符可制作出一件新的40级朴刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16000,
+      "icon": "res://assets/equipment/native-weapons/316000--02b3ac71.png"
+    },
+    {
+      "nativeSid": 16004,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 50,
+      "name": "50级朴刀之灵",
+      "nativeName": "5级朴刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥50级的打造符可制作出一件新的50级朴刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16000,
+      "icon": "res://assets/equipment/native-weapons/316000--02b3ac71.png"
+    },
+    {
+      "nativeSid": 16005,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 60,
+      "name": "60级朴刀之灵",
+      "nativeName": "6级朴刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥60级的打造符可制作出一件新的60级朴刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16000,
+      "icon": "res://assets/equipment/native-weapons/316000--02b3ac71.png"
+    },
+    {
+      "nativeSid": 16006,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 70,
+      "name": "70级朴刀之灵",
+      "nativeName": "7级朴刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥70级的打造符可制作出一件新的70级朴刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16000,
+      "icon": "res://assets/equipment/native-weapons/316000--02b3ac71.png"
+    },
+    {
+      "nativeSid": 16007,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 80,
+      "name": "80级朴刀之灵",
+      "nativeName": "8级朴刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥80级的打造符可制作出一件新的80级朴刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16000,
+      "icon": "res://assets/equipment/native-weapons/316000--02b3ac71.png"
+    },
+    {
+      "nativeSid": 16008,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 90,
+      "name": "90级朴刀之灵",
+      "nativeName": "9级朴刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥90级的打造符可制作出一件新的90级朴刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16000,
+      "icon": "res://assets/equipment/native-weapons/316000--02b3ac71.png"
+    },
+    {
+      "nativeSid": 16009,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 100,
+      "name": "100级朴刀之灵",
+      "nativeName": "10级朴刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥100级的打造符可制作出一件新的100级朴刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16000,
+      "icon": "res://assets/equipment/native-weapons/316000--02b3ac71.png"
+    },
+    {
+      "nativeSid": 16010,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 110,
+      "name": "110级朴刀之灵",
+      "nativeName": "11级朴刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥110级的打造符可制作出一件新的110级朴刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16000,
+      "icon": "res://assets/equipment/native-weapons/316000--02b3ac71.png"
+    },
+    {
+      "nativeSid": 16011,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 120,
+      "name": "120级朴刀之灵",
+      "nativeName": "12级朴刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥120级的打造符可制作出一件新的120级朴刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16000,
+      "icon": "res://assets/equipment/native-weapons/316000--02b3ac71.png"
+    },
+    {
+      "nativeSid": 16012,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 130,
+      "name": "130级朴刀之灵",
+      "nativeName": "13级朴刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥130级的打造符可制作出一件新的130级朴刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖#r130级装备需要角色等级达到飞升130级才可以佩戴",
+      "nativeShape": 16000,
+      "icon": "res://assets/equipment/native-weapons/316000--02b3ac71.png"
+    },
+    {
+      "nativeSid": 16013,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 140,
+      "name": "140级朴刀之灵",
+      "nativeName": "14级朴刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、130级副本、银币交易中心#r【作用】使用部分信誉与一张≥140级的打造符可制作出一件新的140级朴刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16000,
+      "icon": "res://assets/equipment/native-weapons/316000--02b3ac71.png"
+    },
+    {
+      "nativeSid": 16014,
+      "weaponKind": "dao",
+      "nativeKind": 1,
+      "requiredLevel": 150,
+      "name": "150级朴刀之灵",
+      "nativeName": "15级朴刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥150级的打造符可制作出一件新的150级朴刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16000,
+      "icon": "res://assets/equipment/native-weapons/316000--02b3ac71.png"
+    },
+    {
+      "nativeSid": 16015,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 10,
+      "name": "10级利剑之灵",
+      "nativeName": "1级利剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥10级的打造符可制作出一件新的10级利剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16015,
+      "icon": "res://assets/equipment/native-weapons/316015--02b34213.png"
+    },
+    {
+      "nativeSid": 16016,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 20,
+      "name": "20级利剑之灵",
+      "nativeName": "2级利剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥20级的打造符可制作出一件新的20级利剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16015,
+      "icon": "res://assets/equipment/native-weapons/316015--02b34213.png"
+    },
+    {
+      "nativeSid": 16017,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 30,
+      "name": "30级利剑之灵",
+      "nativeName": "3级利剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥30级的打造符可制作出一件新的30级利剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16015,
+      "icon": "res://assets/equipment/native-weapons/316015--02b34213.png"
+    },
+    {
+      "nativeSid": 16018,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 40,
+      "name": "40级利剑之灵",
+      "nativeName": "4级利剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥40级的打造符可制作出一件新的40级利剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16015,
+      "icon": "res://assets/equipment/native-weapons/316015--02b34213.png"
+    },
+    {
+      "nativeSid": 16019,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 50,
+      "name": "50级利剑之灵",
+      "nativeName": "5级利剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥50级的打造符可制作出一件新的50级利剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16015,
+      "icon": "res://assets/equipment/native-weapons/316015--02b34213.png"
+    },
+    {
+      "nativeSid": 16020,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 60,
+      "name": "60级利剑之灵",
+      "nativeName": "6级利剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥60级的打造符可制作出一件新的60级利剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16015,
+      "icon": "res://assets/equipment/native-weapons/316015--02b34213.png"
+    },
+    {
+      "nativeSid": 16021,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 70,
+      "name": "70级利剑之灵",
+      "nativeName": "7级利剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥70级的打造符可制作出一件新的70级利剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16015,
+      "icon": "res://assets/equipment/native-weapons/316015--02b34213.png"
+    },
+    {
+      "nativeSid": 16022,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 80,
+      "name": "80级利剑之灵",
+      "nativeName": "8级利剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥80级的打造符可制作出一件新的80级利剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16015,
+      "icon": "res://assets/equipment/native-weapons/316015--02b34213.png"
+    },
+    {
+      "nativeSid": 16023,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 90,
+      "name": "90级利剑之灵",
+      "nativeName": "9级利剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥90级的打造符可制作出一件新的90级利剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16015,
+      "icon": "res://assets/equipment/native-weapons/316015--02b34213.png"
+    },
+    {
+      "nativeSid": 16024,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 100,
+      "name": "100级利剑之灵",
+      "nativeName": "10级利剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥100级的打造符可制作出一件新的100级利剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16015,
+      "icon": "res://assets/equipment/native-weapons/316015--02b34213.png"
+    },
+    {
+      "nativeSid": 16025,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 110,
+      "name": "110级利剑之灵",
+      "nativeName": "11级利剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥110级的打造符可制作出一件新的110级利剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16015,
+      "icon": "res://assets/equipment/native-weapons/316015--02b34213.png"
+    },
+    {
+      "nativeSid": 16026,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 120,
+      "name": "120级利剑之灵",
+      "nativeName": "12级利剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥120级的打造符可制作出一件新的120级利剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16015,
+      "icon": "res://assets/equipment/native-weapons/316015--02b34213.png"
+    },
+    {
+      "nativeSid": 16027,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 130,
+      "name": "130级利剑之灵",
+      "nativeName": "13级利剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥130级的打造符可制作出一件新的130级利剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖#r130级装备需要角色等级达到飞升130级才可以佩戴",
+      "nativeShape": 16015,
+      "icon": "res://assets/equipment/native-weapons/316015--02b34213.png"
+    },
+    {
+      "nativeSid": 16028,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 140,
+      "name": "140级利剑之灵",
+      "nativeName": "14级利剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、130级副本、银币交易中心#r【作用】使用部分信誉与一张≥140级的打造符可制作出一件新的140级利剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16015,
+      "icon": "res://assets/equipment/native-weapons/316015--02b34213.png"
+    },
+    {
+      "nativeSid": 16029,
+      "weaponKind": "sword",
+      "nativeKind": 2,
+      "requiredLevel": 150,
+      "name": "150级利剑之灵",
+      "nativeName": "15级利剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥150级的打造符可制作出一件新的150级利剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16015,
+      "icon": "res://assets/equipment/native-weapons/316015--02b34213.png"
+    },
+    {
+      "nativeSid": 16030,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 10,
+      "name": "10级枪戟之灵",
+      "nativeName": "1级枪戟之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥10级的打造符可制作出一件新的10级枪戟#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16030,
+      "icon": "res://assets/equipment/native-weapons/316030--01a8d1b3.png"
+    },
+    {
+      "nativeSid": 16031,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 20,
+      "name": "20级枪戟之灵",
+      "nativeName": "2级枪戟之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥20级的打造符可制作出一件新的20级枪戟#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16030,
+      "icon": "res://assets/equipment/native-weapons/316030--01a8d1b3.png"
+    },
+    {
+      "nativeSid": 16032,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 30,
+      "name": "30级枪戟之灵",
+      "nativeName": "3级枪戟之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥30级的打造符可制作出一件新的30级枪戟#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16030,
+      "icon": "res://assets/equipment/native-weapons/316030--01a8d1b3.png"
+    },
+    {
+      "nativeSid": 16033,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 40,
+      "name": "40级枪戟之灵",
+      "nativeName": "4级枪戟之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥40级的打造符可制作出一件新的40级枪戟#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16030,
+      "icon": "res://assets/equipment/native-weapons/316030--01a8d1b3.png"
+    },
+    {
+      "nativeSid": 16034,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 50,
+      "name": "50级枪戟之灵",
+      "nativeName": "5级枪戟之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥50级的打造符可制作出一件新的50级枪戟#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16030,
+      "icon": "res://assets/equipment/native-weapons/316030--01a8d1b3.png"
+    },
+    {
+      "nativeSid": 16035,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 60,
+      "name": "60级枪戟之灵",
+      "nativeName": "6级枪戟之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥60级的打造符可制作出一件新的60级枪戟#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16030,
+      "icon": "res://assets/equipment/native-weapons/316030--01a8d1b3.png"
+    },
+    {
+      "nativeSid": 16036,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 70,
+      "name": "70级枪戟之灵",
+      "nativeName": "7级枪戟之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥70级的打造符可制作出一件新的70级枪戟#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16030,
+      "icon": "res://assets/equipment/native-weapons/316030--01a8d1b3.png"
+    },
+    {
+      "nativeSid": 16037,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 80,
+      "name": "80级枪戟之灵",
+      "nativeName": "8级枪戟之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥80级的打造符可制作出一件新的80级枪戟#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16030,
+      "icon": "res://assets/equipment/native-weapons/316030--01a8d1b3.png"
+    },
+    {
+      "nativeSid": 16038,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 90,
+      "name": "90级枪戟之灵",
+      "nativeName": "9级枪戟之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥90级的打造符可制作出一件新的90级枪戟#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16030,
+      "icon": "res://assets/equipment/native-weapons/316030--01a8d1b3.png"
+    },
+    {
+      "nativeSid": 16039,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 100,
+      "name": "100级枪戟之灵",
+      "nativeName": "10级枪戟之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥100级的打造符可制作出一件新的100级枪戟#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16030,
+      "icon": "res://assets/equipment/native-weapons/316030--01a8d1b3.png"
+    },
+    {
+      "nativeSid": 16040,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 110,
+      "name": "110级枪戟之灵",
+      "nativeName": "11级枪戟之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥110级的打造符可制作出一件新的110级枪戟#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16030,
+      "icon": "res://assets/equipment/native-weapons/316030--01a8d1b3.png"
+    },
+    {
+      "nativeSid": 16041,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 120,
+      "name": "120级枪戟之灵",
+      "nativeName": "12级枪戟之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥120级的打造符可制作出一件新的120级枪戟#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16030,
+      "icon": "res://assets/equipment/native-weapons/316030--01a8d1b3.png"
+    },
+    {
+      "nativeSid": 16042,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 130,
+      "name": "130级枪戟之灵",
+      "nativeName": "13级枪戟之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥130级的打造符可制作出一件新的130级枪戟#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖#r130级装备需要角色等级达到飞升130级才可以佩戴",
+      "nativeShape": 16030,
+      "icon": "res://assets/equipment/native-weapons/316030--01a8d1b3.png"
+    },
+    {
+      "nativeSid": 16043,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 140,
+      "name": "140级枪戟之灵",
+      "nativeName": "14级枪戟之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、130级副本、银币交易中心#r【作用】使用部分信誉与一张≥140级的打造符可制作出一件新的140级枪戟#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16030,
+      "icon": "res://assets/equipment/native-weapons/316030--01a8d1b3.png"
+    },
+    {
+      "nativeSid": 16044,
+      "weaponKind": "spear",
+      "nativeKind": 3,
+      "requiredLevel": 150,
+      "name": "150级枪戟之灵",
+      "nativeName": "15级枪戟之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥150级的打造符可制作出一件新的150级枪戟#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16030,
+      "icon": "res://assets/equipment/native-weapons/316030--01a8d1b3.png"
+    },
+    {
+      "nativeSid": 16045,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 10,
+      "name": "10级折扇之灵",
+      "nativeName": "1级折扇之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥10级的打造符可制作出一件新的10级折扇#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16045,
+      "icon": "res://assets/equipment/native-weapons/316045--01223ed6.png"
+    },
+    {
+      "nativeSid": 16046,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 20,
+      "name": "20级折扇之灵",
+      "nativeName": "2级折扇之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥20级的打造符可制作出一件新的20级折扇#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16045,
+      "icon": "res://assets/equipment/native-weapons/316045--01223ed6.png"
+    },
+    {
+      "nativeSid": 16047,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 30,
+      "name": "30级折扇之灵",
+      "nativeName": "3级折扇之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥30级的打造符可制作出一件新的30级折扇#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16045,
+      "icon": "res://assets/equipment/native-weapons/316045--01223ed6.png"
+    },
+    {
+      "nativeSid": 16048,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 40,
+      "name": "40级折扇之灵",
+      "nativeName": "4级折扇之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥40级的打造符可制作出一件新的40级折扇#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16045,
+      "icon": "res://assets/equipment/native-weapons/316045--01223ed6.png"
+    },
+    {
+      "nativeSid": 16049,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 50,
+      "name": "50级折扇之灵",
+      "nativeName": "5级折扇之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥50级的打造符可制作出一件新的50级折扇#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16045,
+      "icon": "res://assets/equipment/native-weapons/316045--01223ed6.png"
+    },
+    {
+      "nativeSid": 16050,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 60,
+      "name": "60级折扇之灵",
+      "nativeName": "6级折扇之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥60级的打造符可制作出一件新的60级折扇#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16045,
+      "icon": "res://assets/equipment/native-weapons/316045--01223ed6.png"
+    },
+    {
+      "nativeSid": 16051,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 70,
+      "name": "70级折扇之灵",
+      "nativeName": "7级折扇之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥70级的打造符可制作出一件新的70级折扇#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16045,
+      "icon": "res://assets/equipment/native-weapons/316045--01223ed6.png"
+    },
+    {
+      "nativeSid": 16052,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 80,
+      "name": "80级折扇之灵",
+      "nativeName": "8级折扇之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥80级的打造符可制作出一件新的80级折扇#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16045,
+      "icon": "res://assets/equipment/native-weapons/316045--01223ed6.png"
+    },
+    {
+      "nativeSid": 16053,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 90,
+      "name": "90级折扇之灵",
+      "nativeName": "9级折扇之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥90级的打造符可制作出一件新的90级折扇#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16045,
+      "icon": "res://assets/equipment/native-weapons/316045--01223ed6.png"
+    },
+    {
+      "nativeSid": 16054,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 100,
+      "name": "100级折扇之灵",
+      "nativeName": "10级折扇之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥100级的打造符可制作出一件新的100级折扇#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16045,
+      "icon": "res://assets/equipment/native-weapons/316045--01223ed6.png"
+    },
+    {
+      "nativeSid": 16055,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 110,
+      "name": "110级折扇之灵",
+      "nativeName": "11级折扇之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥110级的打造符可制作出一件新的110级折扇#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16045,
+      "icon": "res://assets/equipment/native-weapons/316045--01223ed6.png"
+    },
+    {
+      "nativeSid": 16056,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 120,
+      "name": "120级折扇之灵",
+      "nativeName": "12级折扇之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥120级的打造符可制作出一件新的120级折扇#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16045,
+      "icon": "res://assets/equipment/native-weapons/316045--01223ed6.png"
+    },
+    {
+      "nativeSid": 16057,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 130,
+      "name": "130级折扇之灵",
+      "nativeName": "13级折扇之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥130级的打造符可制作出一件新的130级折扇#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖#r130级装备需要角色等级达到飞升130级才可以佩戴",
+      "nativeShape": 16045,
+      "icon": "res://assets/equipment/native-weapons/316045--01223ed6.png"
+    },
+    {
+      "nativeSid": 16058,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 140,
+      "name": "140级折扇之灵",
+      "nativeName": "14级折扇之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、130级副本、银币交易中心#r【作用】使用部分信誉与一张≥140级的打造符可制作出一件新的140级折扇#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16045,
+      "icon": "res://assets/equipment/native-weapons/316045--01223ed6.png"
+    },
+    {
+      "nativeSid": 16059,
+      "weaponKind": "fan",
+      "nativeKind": 4,
+      "requiredLevel": 150,
+      "name": "150级折扇之灵",
+      "nativeName": "15级折扇之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥150级的打造符可制作出一件新的150级折扇#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16045,
+      "icon": "res://assets/equipment/native-weapons/316045--01223ed6.png"
+    },
+    {
+      "nativeSid": 16060,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 10,
+      "name": "10级长鞭之灵",
+      "nativeName": "1级长鞭之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥10级的打造符可制作出一件新的10级长鞭#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16060,
+      "icon": "res://assets/equipment/native-weapons/316060--0113f463.png"
+    },
+    {
+      "nativeSid": 16061,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 20,
+      "name": "20级长鞭之灵",
+      "nativeName": "2级长鞭之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥20级的打造符可制作出一件新的20级长鞭#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16060,
+      "icon": "res://assets/equipment/native-weapons/316060--0113f463.png"
+    },
+    {
+      "nativeSid": 16062,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 30,
+      "name": "30级长鞭之灵",
+      "nativeName": "3级长鞭之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥30级的打造符可制作出一件新的30级长鞭#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16060,
+      "icon": "res://assets/equipment/native-weapons/316060--0113f463.png"
+    },
+    {
+      "nativeSid": 16063,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 40,
+      "name": "40级长鞭之灵",
+      "nativeName": "4级长鞭之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥40级的打造符可制作出一件新的40级长鞭#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16060,
+      "icon": "res://assets/equipment/native-weapons/316060--0113f463.png"
+    },
+    {
+      "nativeSid": 16064,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 50,
+      "name": "50级长鞭之灵",
+      "nativeName": "5级长鞭之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥50级的打造符可制作出一件新的50级长鞭#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16060,
+      "icon": "res://assets/equipment/native-weapons/316060--0113f463.png"
+    },
+    {
+      "nativeSid": 16065,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 60,
+      "name": "60级长鞭之灵",
+      "nativeName": "6级长鞭之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥60级的打造符可制作出一件新的60级长鞭#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16060,
+      "icon": "res://assets/equipment/native-weapons/316060--0113f463.png"
+    },
+    {
+      "nativeSid": 16066,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 70,
+      "name": "70级长鞭之灵",
+      "nativeName": "7级长鞭之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥70级的打造符可制作出一件新的70级长鞭#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16060,
+      "icon": "res://assets/equipment/native-weapons/316060--0113f463.png"
+    },
+    {
+      "nativeSid": 16067,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 80,
+      "name": "80级长鞭之灵",
+      "nativeName": "8级长鞭之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥80级的打造符可制作出一件新的80级长鞭#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16060,
+      "icon": "res://assets/equipment/native-weapons/316060--0113f463.png"
+    },
+    {
+      "nativeSid": 16068,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 90,
+      "name": "90级长鞭之灵",
+      "nativeName": "9级长鞭之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥90级的打造符可制作出一件新的90级长鞭#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16060,
+      "icon": "res://assets/equipment/native-weapons/316060--0113f463.png"
+    },
+    {
+      "nativeSid": 16069,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 100,
+      "name": "100级长鞭之灵",
+      "nativeName": "10级长鞭之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥100级的打造符可制作出一件新的100级长鞭#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16060,
+      "icon": "res://assets/equipment/native-weapons/316060--0113f463.png"
+    },
+    {
+      "nativeSid": 16070,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 110,
+      "name": "110级长鞭之灵",
+      "nativeName": "11级长鞭之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥110级的打造符可制作出一件新的110级长鞭#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16060,
+      "icon": "res://assets/equipment/native-weapons/316060--0113f463.png"
+    },
+    {
+      "nativeSid": 16071,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 120,
+      "name": "120级长鞭之灵",
+      "nativeName": "12级长鞭之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥120级的打造符可制作出一件新的120级长鞭#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16060,
+      "icon": "res://assets/equipment/native-weapons/316060--0113f463.png"
+    },
+    {
+      "nativeSid": 16072,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 130,
+      "name": "130级长鞭之灵",
+      "nativeName": "13级长鞭之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥130级的打造符可制作出一件新的130级长鞭#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖#r130级装备需要角色等级达到飞升130级才可以佩戴",
+      "nativeShape": 16060,
+      "icon": "res://assets/equipment/native-weapons/316060--0113f463.png"
+    },
+    {
+      "nativeSid": 16073,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 140,
+      "name": "140级长鞭之灵",
+      "nativeName": "14级长鞭之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、130级副本、银币交易中心#r【作用】使用部分信誉与一张≥140级的打造符可制作出一件新的140级长鞭#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16060,
+      "icon": "res://assets/equipment/native-weapons/316060--0113f463.png"
+    },
+    {
+      "nativeSid": 16074,
+      "weaponKind": "whip",
+      "nativeKind": 5,
+      "requiredLevel": 150,
+      "name": "150级长鞭之灵",
+      "nativeName": "15级长鞭之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥150级的打造符可制作出一件新的150级长鞭#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16060,
+      "icon": "res://assets/equipment/native-weapons/316060--0113f463.png"
+    },
+    {
+      "nativeSid": 16075,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 10,
+      "name": "10级短棒之灵",
+      "nativeName": "1级短棒之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥10级的打造符可制作出一件新的10级短棒#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16075,
+      "icon": "res://assets/equipment/native-weapons/316075--02b4986a.png"
+    },
+    {
+      "nativeSid": 16076,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 20,
+      "name": "20级短棒之灵",
+      "nativeName": "2级短棒之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥20级的打造符可制作出一件新的20级短棒#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16075,
+      "icon": "res://assets/equipment/native-weapons/316075--02b4986a.png"
+    },
+    {
+      "nativeSid": 16077,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 30,
+      "name": "30级短棒之灵",
+      "nativeName": "3级短棒之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥30级的打造符可制作出一件新的30级短棒#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16075,
+      "icon": "res://assets/equipment/native-weapons/316075--02b4986a.png"
+    },
+    {
+      "nativeSid": 16078,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 40,
+      "name": "40级短棒之灵",
+      "nativeName": "4级短棒之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥40级的打造符可制作出一件新的40级短棒#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16075,
+      "icon": "res://assets/equipment/native-weapons/316075--02b4986a.png"
+    },
+    {
+      "nativeSid": 16079,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 50,
+      "name": "50级短棒之灵",
+      "nativeName": "5级短棒之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥50级的打造符可制作出一件新的50级短棒#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16075,
+      "icon": "res://assets/equipment/native-weapons/316075--02b4986a.png"
+    },
+    {
+      "nativeSid": 16080,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 60,
+      "name": "60级短棒之灵",
+      "nativeName": "6级短棒之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥60级的打造符可制作出一件新的60级短棒#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16075,
+      "icon": "res://assets/equipment/native-weapons/316075--02b4986a.png"
+    },
+    {
+      "nativeSid": 16081,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 70,
+      "name": "70级短棒之灵",
+      "nativeName": "7级短棒之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥70级的打造符可制作出一件新的70级短棒#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16075,
+      "icon": "res://assets/equipment/native-weapons/316075--02b4986a.png"
+    },
+    {
+      "nativeSid": 16082,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 80,
+      "name": "80级短棒之灵",
+      "nativeName": "8级短棒之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥80级的打造符可制作出一件新的80级短棒#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16075,
+      "icon": "res://assets/equipment/native-weapons/316075--02b4986a.png"
+    },
+    {
+      "nativeSid": 16083,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 90,
+      "name": "90级短棒之灵",
+      "nativeName": "9级短棒之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥90级的打造符可制作出一件新的90级短棒#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16075,
+      "icon": "res://assets/equipment/native-weapons/316075--02b4986a.png"
+    },
+    {
+      "nativeSid": 16084,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 100,
+      "name": "100级短棒之灵",
+      "nativeName": "10级短棒之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥100级的打造符可制作出一件新的100级短棒#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16075,
+      "icon": "res://assets/equipment/native-weapons/316075--02b4986a.png"
+    },
+    {
+      "nativeSid": 16085,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 110,
+      "name": "110级短棒之灵",
+      "nativeName": "11级短棒之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥110级的打造符可制作出一件新的110级短棒#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16075,
+      "icon": "res://assets/equipment/native-weapons/316075--02b4986a.png"
+    },
+    {
+      "nativeSid": 16086,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 120,
+      "name": "120级短棒之灵",
+      "nativeName": "12级短棒之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥120级的打造符可制作出一件新的120级短棒#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16075,
+      "icon": "res://assets/equipment/native-weapons/316075--02b4986a.png"
+    },
+    {
+      "nativeSid": 16087,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 130,
+      "name": "130级短棒之灵",
+      "nativeName": "13级短棒之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥130级的打造符可制作出一件新的130级短棒#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖#r130级装备需要角色等级达到飞升130级才可以佩戴",
+      "nativeShape": 16075,
+      "icon": "res://assets/equipment/native-weapons/316075--02b4986a.png"
+    },
+    {
+      "nativeSid": 16088,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 140,
+      "name": "140级短棒之灵",
+      "nativeName": "14级短棒之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、130级副本、银币交易中心#r【作用】使用部分信誉与一张≥140级的打造符可制作出一件新的140级短棒#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16075,
+      "icon": "res://assets/equipment/native-weapons/316075--02b4986a.png"
+    },
+    {
+      "nativeSid": 16089,
+      "weaponKind": "staff",
+      "nativeKind": 6,
+      "requiredLevel": 150,
+      "name": "150级短棒之灵",
+      "nativeName": "15级短棒之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥150级的打造符可制作出一件新的150级短棒#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16075,
+      "icon": "res://assets/equipment/native-weapons/316075--02b4986a.png"
+    },
+    {
+      "nativeSid": 16090,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 10,
+      "name": "10级法珠之灵",
+      "nativeName": "1级法珠之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥10级的打造符可制作出一件新的10级法珠#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16090,
+      "icon": "res://assets/equipment/native-weapons/316090--02b4c1a3.png"
+    },
+    {
+      "nativeSid": 16091,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 20,
+      "name": "20级法珠之灵",
+      "nativeName": "2级法珠之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥20级的打造符可制作出一件新的20级法珠#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16090,
+      "icon": "res://assets/equipment/native-weapons/316090--02b4c1a3.png"
+    },
+    {
+      "nativeSid": 16092,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 30,
+      "name": "30级法珠之灵",
+      "nativeName": "3级法珠之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥30级的打造符可制作出一件新的30级法珠#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16090,
+      "icon": "res://assets/equipment/native-weapons/316090--02b4c1a3.png"
+    },
+    {
+      "nativeSid": 16093,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 40,
+      "name": "40级法珠之灵",
+      "nativeName": "4级法珠之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥40级的打造符可制作出一件新的40级法珠#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16090,
+      "icon": "res://assets/equipment/native-weapons/316090--02b4c1a3.png"
+    },
+    {
+      "nativeSid": 16094,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 50,
+      "name": "50级法珠之灵",
+      "nativeName": "5级法珠之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥50级的打造符可制作出一件新的50级法珠#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16090,
+      "icon": "res://assets/equipment/native-weapons/316090--02b4c1a3.png"
+    },
+    {
+      "nativeSid": 16095,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 60,
+      "name": "60级法珠之灵",
+      "nativeName": "6级法珠之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥60级的打造符可制作出一件新的60级法珠#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16090,
+      "icon": "res://assets/equipment/native-weapons/316090--02b4c1a3.png"
+    },
+    {
+      "nativeSid": 16096,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 70,
+      "name": "70级法珠之灵",
+      "nativeName": "7级法珠之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥70级的打造符可制作出一件新的70级法珠#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16090,
+      "icon": "res://assets/equipment/native-weapons/316090--02b4c1a3.png"
+    },
+    {
+      "nativeSid": 16097,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 80,
+      "name": "80级法珠之灵",
+      "nativeName": "8级法珠之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥80级的打造符可制作出一件新的80级法珠#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16090,
+      "icon": "res://assets/equipment/native-weapons/316090--02b4c1a3.png"
+    },
+    {
+      "nativeSid": 16098,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 90,
+      "name": "90级法珠之灵",
+      "nativeName": "9级法珠之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥90级的打造符可制作出一件新的90级法珠#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16090,
+      "icon": "res://assets/equipment/native-weapons/316090--02b4c1a3.png"
+    },
+    {
+      "nativeSid": 16099,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 100,
+      "name": "100级法珠之灵",
+      "nativeName": "10级法珠之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥100级的打造符可制作出一件新的100级法珠#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16090,
+      "icon": "res://assets/equipment/native-weapons/316090--02b4c1a3.png"
+    },
+    {
+      "nativeSid": 16100,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 110,
+      "name": "110级法珠之灵",
+      "nativeName": "11级法珠之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥110级的打造符可制作出一件新的110级法珠#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16090,
+      "icon": "res://assets/equipment/native-weapons/316090--02b4c1a3.png"
+    },
+    {
+      "nativeSid": 16101,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 120,
+      "name": "120级法珠之灵",
+      "nativeName": "12级法珠之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥120级的打造符可制作出一件新的120级法珠#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16090,
+      "icon": "res://assets/equipment/native-weapons/316090--02b4c1a3.png"
+    },
+    {
+      "nativeSid": 16102,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 130,
+      "name": "130级法珠之灵",
+      "nativeName": "13级法珠之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥130级的打造符可制作出一件新的130级法珠#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖#r130级装备需要角色等级达到飞升130级才可以佩戴",
+      "nativeShape": 16090,
+      "icon": "res://assets/equipment/native-weapons/316090--02b4c1a3.png"
+    },
+    {
+      "nativeSid": 16103,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 140,
+      "name": "140级法珠之灵",
+      "nativeName": "14级法珠之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、130级副本、银币交易中心#r【作用】使用部分信誉与一张≥140级的打造符可制作出一件新的140级法珠#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16090,
+      "icon": "res://assets/equipment/native-weapons/316090--02b4c1a3.png"
+    },
+    {
+      "nativeSid": 16104,
+      "weaponKind": "orb",
+      "nativeKind": 7,
+      "requiredLevel": 150,
+      "name": "150级法珠之灵",
+      "nativeName": "15级法珠之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥150级的打造符可制作出一件新的150级法珠#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16090,
+      "icon": "res://assets/equipment/native-weapons/316090--02b4c1a3.png"
+    },
+    {
+      "nativeSid": 16105,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 10,
+      "name": "10级双环之灵",
+      "nativeName": "1级双环之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥10级的打造符可制作出一件新的10级双环#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16105,
+      "icon": "res://assets/equipment/native-weapons/316105--00f874d1.png"
+    },
+    {
+      "nativeSid": 16106,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 20,
+      "name": "20级双环之灵",
+      "nativeName": "2级双环之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥20级的打造符可制作出一件新的20级双环#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16105,
+      "icon": "res://assets/equipment/native-weapons/316105--00f874d1.png"
+    },
+    {
+      "nativeSid": 16107,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 30,
+      "name": "30级双环之灵",
+      "nativeName": "3级双环之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥30级的打造符可制作出一件新的30级双环#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16105,
+      "icon": "res://assets/equipment/native-weapons/316105--00f874d1.png"
+    },
+    {
+      "nativeSid": 16108,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 40,
+      "name": "40级双环之灵",
+      "nativeName": "4级双环之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥40级的打造符可制作出一件新的40级双环#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16105,
+      "icon": "res://assets/equipment/native-weapons/316105--00f874d1.png"
+    },
+    {
+      "nativeSid": 16109,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 50,
+      "name": "50级双环之灵",
+      "nativeName": "5级双环之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥50级的打造符可制作出一件新的50级双环#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16105,
+      "icon": "res://assets/equipment/native-weapons/316105--00f874d1.png"
+    },
+    {
+      "nativeSid": 16110,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 60,
+      "name": "60级双环之灵",
+      "nativeName": "6级双环之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥60级的打造符可制作出一件新的60级双环#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16105,
+      "icon": "res://assets/equipment/native-weapons/316105--00f874d1.png"
+    },
+    {
+      "nativeSid": 16111,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 70,
+      "name": "70级双环之灵",
+      "nativeName": "7级双环之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥70级的打造符可制作出一件新的70级双环#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16105,
+      "icon": "res://assets/equipment/native-weapons/316105--00f874d1.png"
+    },
+    {
+      "nativeSid": 16112,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 80,
+      "name": "80级双环之灵",
+      "nativeName": "8级双环之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥80级的打造符可制作出一件新的80级双环#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16105,
+      "icon": "res://assets/equipment/native-weapons/316105--00f874d1.png"
+    },
+    {
+      "nativeSid": 16113,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 90,
+      "name": "90级双环之灵",
+      "nativeName": "9级双环之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥90级的打造符可制作出一件新的90级双环#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16105,
+      "icon": "res://assets/equipment/native-weapons/316105--00f874d1.png"
+    },
+    {
+      "nativeSid": 16114,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 100,
+      "name": "100级双环之灵",
+      "nativeName": "10级双环之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥100级的打造符可制作出一件新的100级双环#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16105,
+      "icon": "res://assets/equipment/native-weapons/316105--00f874d1.png"
+    },
+    {
+      "nativeSid": 16115,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 110,
+      "name": "110级双环之灵",
+      "nativeName": "11级双环之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥110级的打造符可制作出一件新的110级双环#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16105,
+      "icon": "res://assets/equipment/native-weapons/316105--00f874d1.png"
+    },
+    {
+      "nativeSid": 16116,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 120,
+      "name": "120级双环之灵",
+      "nativeName": "12级双环之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥120级的打造符可制作出一件新的120级双环#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16105,
+      "icon": "res://assets/equipment/native-weapons/316105--00f874d1.png"
+    },
+    {
+      "nativeSid": 16117,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 130,
+      "name": "130级双环之灵",
+      "nativeName": "13级双环之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥130级的打造符可制作出一件新的130级双环#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖#r130级装备需要角色等级达到飞升130级才可以佩戴",
+      "nativeShape": 16105,
+      "icon": "res://assets/equipment/native-weapons/316105--00f874d1.png"
+    },
+    {
+      "nativeSid": 16118,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 140,
+      "name": "140级双环之灵",
+      "nativeName": "14级双环之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、130级副本、银币交易中心#r【作用】使用部分信誉与一张≥140级的打造符可制作出一件新的140级双环#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16105,
+      "icon": "res://assets/equipment/native-weapons/316105--00f874d1.png"
+    },
+    {
+      "nativeSid": 16119,
+      "weaponKind": "rings",
+      "nativeKind": 8,
+      "requiredLevel": 150,
+      "name": "150级双环之灵",
+      "nativeName": "15级双环之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥150级的打造符可制作出一件新的150级双环#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16105,
+      "icon": "res://assets/equipment/native-weapons/316105--00f874d1.png"
+    },
+    {
+      "nativeSid": 16240,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 10,
+      "name": "10级唐刀之灵",
+      "nativeName": "1级唐刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥10级的打造符可制作出一件新的10级唐刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16240,
+      "icon": "res://assets/equipment/native-weapons/316240--02b5a1bd.png"
+    },
+    {
+      "nativeSid": 16241,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 20,
+      "name": "20级唐刀之灵",
+      "nativeName": "2级唐刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥20级的打造符可制作出一件新的20级唐刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16240,
+      "icon": "res://assets/equipment/native-weapons/316240--02b5a1bd.png"
+    },
+    {
+      "nativeSid": 16242,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 30,
+      "name": "30级唐刀之灵",
+      "nativeName": "3级唐刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥30级的打造符可制作出一件新的30级唐刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16240,
+      "icon": "res://assets/equipment/native-weapons/316240--02b5a1bd.png"
+    },
+    {
+      "nativeSid": 16243,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 40,
+      "name": "40级唐刀之灵",
+      "nativeName": "4级唐刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥40级的打造符可制作出一件新的40级唐刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16240,
+      "icon": "res://assets/equipment/native-weapons/316240--02b5a1bd.png"
+    },
+    {
+      "nativeSid": 16244,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 50,
+      "name": "50级唐刀之灵",
+      "nativeName": "5级唐刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥50级的打造符可制作出一件新的50级唐刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16240,
+      "icon": "res://assets/equipment/native-weapons/316240--02b5a1bd.png"
+    },
+    {
+      "nativeSid": 16245,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 60,
+      "name": "60级唐刀之灵",
+      "nativeName": "6级唐刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥60级的打造符可制作出一件新的60级唐刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16240,
+      "icon": "res://assets/equipment/native-weapons/316240--02b5a1bd.png"
+    },
+    {
+      "nativeSid": 16246,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 70,
+      "name": "70级唐刀之灵",
+      "nativeName": "7级唐刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥70级的打造符可制作出一件新的70级唐刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16240,
+      "icon": "res://assets/equipment/native-weapons/316240--02b5a1bd.png"
+    },
+    {
+      "nativeSid": 16247,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 80,
+      "name": "80级唐刀之灵",
+      "nativeName": "8级唐刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥80级的打造符可制作出一件新的80级唐刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16240,
+      "icon": "res://assets/equipment/native-weapons/316240--02b5a1bd.png"
+    },
+    {
+      "nativeSid": 16248,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 90,
+      "name": "90级唐刀之灵",
+      "nativeName": "9级唐刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥90级的打造符可制作出一件新的90级唐刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16240,
+      "icon": "res://assets/equipment/native-weapons/316240--02b5a1bd.png"
+    },
+    {
+      "nativeSid": 16249,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 100,
+      "name": "100级唐刀之灵",
+      "nativeName": "10级唐刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥100级的打造符可制作出一件新的100级唐刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16240,
+      "icon": "res://assets/equipment/native-weapons/316240--02b5a1bd.png"
+    },
+    {
+      "nativeSid": 16250,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 110,
+      "name": "110级唐刀之灵",
+      "nativeName": "11级唐刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥110级的打造符可制作出一件新的110级唐刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16240,
+      "icon": "res://assets/equipment/native-weapons/316240--02b5a1bd.png"
+    },
+    {
+      "nativeSid": 16251,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 120,
+      "name": "120级唐刀之灵",
+      "nativeName": "12级唐刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥120级的打造符可制作出一件新的120级唐刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16240,
+      "icon": "res://assets/equipment/native-weapons/316240--02b5a1bd.png"
+    },
+    {
+      "nativeSid": 16252,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 130,
+      "name": "130级唐刀之灵",
+      "nativeName": "13级唐刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥130级的打造符可制作出一件新的130级唐刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖#r130级装备需要角色等级达到飞升130级才可以佩戴",
+      "nativeShape": 16240,
+      "icon": "res://assets/equipment/native-weapons/316240--02b5a1bd.png"
+    },
+    {
+      "nativeSid": 16253,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 140,
+      "name": "140级唐刀之灵",
+      "nativeName": "14级唐刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、130级副本、银币交易中心#r【作用】使用部分信誉与一张≥140级的打造符可制作出一件新的140级唐刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16240,
+      "icon": "res://assets/equipment/native-weapons/316240--02b5a1bd.png"
+    },
+    {
+      "nativeSid": 16254,
+      "weaponKind": "dao",
+      "nativeKind": 18,
+      "requiredLevel": 150,
+      "name": "150级唐刀之灵",
+      "nativeName": "15级唐刀之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥150级的打造符可制作出一件新的150级唐刀#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16240,
+      "icon": "res://assets/equipment/native-weapons/316240--02b5a1bd.png"
+    },
+    {
+      "nativeSid": 16255,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 10,
+      "name": "10级伞剑之灵",
+      "nativeName": "1级伞剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥10级的打造符可制作出一件新的10级伞剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16255,
+      "icon": "res://assets/equipment/native-weapons/316255--02b5df93.png"
+    },
+    {
+      "nativeSid": 16256,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 20,
+      "name": "20级伞剑之灵",
+      "nativeName": "2级伞剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥20级的打造符可制作出一件新的20级伞剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16255,
+      "icon": "res://assets/equipment/native-weapons/316255--02b5df93.png"
+    },
+    {
+      "nativeSid": 16257,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 30,
+      "name": "30级伞剑之灵",
+      "nativeName": "3级伞剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥30级的打造符可制作出一件新的30级伞剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16255,
+      "icon": "res://assets/equipment/native-weapons/316255--02b5df93.png"
+    },
+    {
+      "nativeSid": 16258,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 40,
+      "name": "40级伞剑之灵",
+      "nativeName": "4级伞剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥40级的打造符可制作出一件新的40级伞剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16255,
+      "icon": "res://assets/equipment/native-weapons/316255--02b5df93.png"
+    },
+    {
+      "nativeSid": 16259,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 50,
+      "name": "50级伞剑之灵",
+      "nativeName": "5级伞剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥50级的打造符可制作出一件新的50级伞剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16255,
+      "icon": "res://assets/equipment/native-weapons/316255--02b5df93.png"
+    },
+    {
+      "nativeSid": 16260,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 60,
+      "name": "60级伞剑之灵",
+      "nativeName": "6级伞剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥60级的打造符可制作出一件新的60级伞剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16255,
+      "icon": "res://assets/equipment/native-weapons/316255--02b5df93.png"
+    },
+    {
+      "nativeSid": 16261,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 70,
+      "name": "70级伞剑之灵",
+      "nativeName": "7级伞剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥70级的打造符可制作出一件新的70级伞剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16255,
+      "icon": "res://assets/equipment/native-weapons/316255--02b5df93.png"
+    },
+    {
+      "nativeSid": 16262,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 80,
+      "name": "80级伞剑之灵",
+      "nativeName": "8级伞剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥80级的打造符可制作出一件新的80级伞剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16255,
+      "icon": "res://assets/equipment/native-weapons/316255--02b5df93.png"
+    },
+    {
+      "nativeSid": 16263,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 90,
+      "name": "90级伞剑之灵",
+      "nativeName": "9级伞剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥90级的打造符可制作出一件新的90级伞剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16255,
+      "icon": "res://assets/equipment/native-weapons/316255--02b5df93.png"
+    },
+    {
+      "nativeSid": 16264,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 100,
+      "name": "100级伞剑之灵",
+      "nativeName": "10级伞剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】挖宝、银币交易中心#r【作用】使用部分信誉与一张≥100级的打造符可制作出一件新的100级伞剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16255,
+      "icon": "res://assets/equipment/native-weapons/316255--02b5df93.png"
+    },
+    {
+      "nativeSid": 16265,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 110,
+      "name": "110级伞剑之灵",
+      "nativeName": "11级伞剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥110级的打造符可制作出一件新的110级伞剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16255,
+      "icon": "res://assets/equipment/native-weapons/316255--02b5df93.png"
+    },
+    {
+      "nativeSid": 16266,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 120,
+      "name": "120级伞剑之灵",
+      "nativeName": "12级伞剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥120级的打造符可制作出一件新的120级伞剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16255,
+      "icon": "res://assets/equipment/native-weapons/316255--02b5df93.png"
+    },
+    {
+      "nativeSid": 16267,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 130,
+      "name": "130级伞剑之灵",
+      "nativeName": "13级伞剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥130级的打造符可制作出一件新的130级伞剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖#r130级装备需要角色等级达到飞升130级才可以佩戴",
+      "nativeShape": 16255,
+      "icon": "res://assets/equipment/native-weapons/316255--02b5df93.png"
+    },
+    {
+      "nativeSid": 16268,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 140,
+      "name": "140级伞剑之灵",
+      "nativeName": "14级伞剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、130级副本、银币交易中心#r【作用】使用部分信誉与一张≥140级的打造符可制作出一件新的140级伞剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16255,
+      "icon": "res://assets/equipment/native-weapons/316255--02b5df93.png"
+    },
+    {
+      "nativeSid": 16269,
+      "weaponKind": "umbrella",
+      "nativeKind": 19,
+      "requiredLevel": 150,
+      "name": "150级伞剑之灵",
+      "nativeName": "15级伞剑之灵",
+      "levelSource": "description",
+      "description": "装备之灵，是制造装备的必备材料#r【主要来源】三十六天罡、十二生肖、镇魔卫道、银币交易中心#r【作用】使用部分信誉与一张≥150级的打造符可制作出一件新的150级伞剑#r【使用方法】在铁匠处与其余材料合成#r#Y【注意事项】可在长安城（264，46）的银币商人处买卖",
+      "nativeShape": 16255,
+      "icon": "res://assets/equipment/native-weapons/316255--02b5df93.png"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+# In-battle summoned unit template config
+# These units are summoned by skills during battle; their stats are configured here
+
+ninjaHound:
+  labels:
+    - "忍犬·疾风"
+    - "忍犬·影袭"
+    - "忍犬·铁牙"
+  baseStats:
+    maxHp: 360
+    maxMp: 0
+    physicalAttack: 105
+    physicalDefense: 60
+    magicAttack: 0
+    magicDefense: 54
+    speed: 100
+  ghostReviveHp: 1
+  note: "忍者道·忍法召唤的忍犬，三个随机名称"
+
+xiaotianDog:
+  label: "忍犬"
+  baseStats:
+    maxHp: 360
+    maxMp: 0
+    physicalAttack: 105
+    physicalDefense: 60
+    magicAttack: 0
+    magicDefense: 54
+    speed: 100
+  ghostReviveHp: 1
+  note: "天枢·小天狗召唤的忍犬"
+
+swordGuardian:
+  label: "剑守"
+  baseStats:
+    maxHp: 360
+    maxMp: 0
+    physicalAttack: 0
+    physicalDefense: 60
+    magicAttack: 0
+    magicDefense: 54
+    speed: 1
+  ghostReviveHp: 1
+  hasProtectionStatus: true
+  note: "剑影守护召唤的剑守，带保护状态"
+
+swordSpirit:
+  label: "剑灵"
+  baseStats:
+    maxHp: 360
+    maxMp: 0
+    physicalAttack: 0
+    physicalDefense: 60
+    magicAttack: 0
+    magicDefense: 54
+    speed: 1
+  ghostReviveHp: 1
+  hasProtectionStatus: true
+  availableOnRound: "current"
+  note: "剑灵守护召唤的剑灵，本回合即可触发保护"
+
+# Ox-head has high HP and low attack, horse-face high attack and low HP; each base stat = owner level x coefficient, rounded down.
+# The HP coefficient is derived from the evolution healing observed in recorded battles of the reference game; the rest are WEGO settings.
+underworldCompanions:
+  oxHead:
+    label: "牛头"
+    statsPerLevel:
+      maxHp: 36
+      physicalAttack: 10
+      physicalDefense: 8
+      magicDefense: 5
+      speed: 3.5
+    skillIds: ["advanced-combo"]
+  horseFace:
+    label: "马面"
+    statsPerLevel:
+      maxHp: 18
+      physicalAttack: 13
+      physicalDefense: 6
+      magicDefense: 4
+      speed: 3.2
+    skillIds: ["advanced-critical"]
+  note: "通灵诀召唤牛头马面，70级召唤2只否则随机1只；修炼继承主人；星穹天赋追加技能书"
+
+mountainSpirit:
+  label: "巡山灵卫"
+  baseStats:
+    maxHp: 280
+    maxMp: 0
+    physicalAttack: 86
+    physicalDefense: 54
+    magicAttack: 0
+    magicDefense: 46
+    speed: 96
+  ghostReviveHp: 1
+  note: "巡山令召唤的灵卫"
+
+soulClone:
+  note: "形影相随的分身，复制施法者属性，气血魔法全满，怒气0，状态清空"
+  cloneBehavior: true
+
+corpseMirror:
+  note: "幽冥·尸返的镜像，复制目标召唤兽属性，换到施法方，第10回合离场"
+  cloneBehavior: true

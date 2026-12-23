@@ -1,0 +1,1628 @@
+{
+  "sets": {
+    "berserk_assault": {
+      "nativeId": 4174,
+      "name": "狂化强袭",
+      "category": "attached",
+      "energyCostByPieces": {
+        "3": 10,
+        "4": 10,
+        "5": 10
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】10\n【效果触发】进入战斗5回合后每回合末有较低几率触发，怪物对战中无回合限制且进战斗可触发。若已有相应的状态则不再触发。不占用回合",
+        "4": "【所需能量】10\n【效果触发】进入战斗5回合后每回合末有较低几率触发，怪物对战中无回合限制且进战斗可触发。若已有相应的状态则不再触发。不占用回合",
+        "5": "【所需能量】10\n【效果触发】进入战斗5回合后每回合末有较低几率触发，怪物对战中无回合限制且进战斗可触发。若已有相应的状态则不再触发。不占用回合"
+      },
+      "nativeDescription": "【增益辅助】一定回合内提高20%物理伤害结果和15%物理暴击几率\n消耗：无",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 200,
+        "4": 300,
+        "5": 500
+      }
+    },
+    "berserk_spell": {
+      "nativeId": 4175,
+      "name": "狂化灵法",
+      "category": "attached",
+      "energyCostByPieces": {
+        "3": 10,
+        "4": 10,
+        "5": 10
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】10\n【效果触发】进入战斗5回合后每回合末有较低几率触发，怪物对战中无回合限制且进战斗可触发。若已有相应的状态则不再触发。不占用回合",
+        "4": "【所需能量】10\n【效果触发】进入战斗5回合后每回合末有较低几率触发，怪物对战中无回合限制且进战斗可触发。若已有相应的状态则不再触发。不占用回合",
+        "5": "【所需能量】10\n【效果触发】进入战斗5回合后每回合末有较低几率触发，怪物对战中无回合限制且进战斗可触发。若已有相应的状态则不再触发。不占用回合"
+      },
+      "nativeDescription": "【增益辅助】一定回合内提高20%法术伤害结果和15%法术暴击几率\n消耗：无",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 200,
+        "4": 300,
+        "5": 500
+      }
+    },
+    "berserk_recovery": {
+      "nativeId": 4176,
+      "name": "狂化生息",
+      "category": "attached",
+      "energyCostByPieces": {
+        "3": 10,
+        "4": 10,
+        "5": 10
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】10\n【效果触发】进入战斗5回合后每回合末有较低几率触发，怪物对战中无回合限制且进战斗可触发。若已有相应的状态则不再触发。不占用回合",
+        "4": "【所需能量】10\n【效果触发】进入战斗5回合后每回合末有较低几率触发，怪物对战中无回合限制且进战斗可触发。若已有相应的状态则不再触发。不占用回合",
+        "5": "【所需能量】10\n【效果触发】进入战斗5回合后每回合末有较低几率触发，怪物对战中无回合限制且进战斗可触发。若已有相应的状态则不再触发。不占用回合"
+      },
+      "nativeDescription": "【增益辅助】一定回合内使用治疗法术、神技的恢复效果提高等级×2，且基础效果在100-130%之间波动\n消耗：无",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 200,
+        "4": 300,
+        "5": 500
+      }
+    },
+    "berserk_resilience": {
+      "nativeId": 4179,
+      "name": "狂化坚韧",
+      "category": "attached",
+      "energyCostByPieces": {
+        "3": 10,
+        "4": 10,
+        "5": 10
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】10\n【效果触发】进入战斗5回合后每回合末有较低几率触发，怪物对战中无回合限制且进战斗可触发。若已有相应的状态则不再触发。不占用回合",
+        "4": "【所需能量】10\n【效果触发】进入战斗5回合后每回合末有较低几率触发，怪物对战中无回合限制且进战斗可触发。若已有相应的状态则不再触发。不占用回合",
+        "5": "【所需能量】10\n【效果触发】进入战斗5回合后每回合末有较低几率触发，怪物对战中无回合限制且进战斗可触发。若已有相应的状态则不再触发。不占用回合"
+      },
+      "nativeDescription": "【增益辅助】一定回合内防御力、法术防御力提高20%，受到的伤害减免30%，玩家对战中自身造成的伤害降低50%\n消耗：无",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 200,
+        "4": 300,
+        "5": 500
+      }
+    },
+    "berserk_immortality": {
+      "nativeId": 4178,
+      "name": "狂化不灭",
+      "category": "attached",
+      "energyCostByPieces": {
+        "3": 10,
+        "4": 10,
+        "5": 10
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】10\n【效果触发】进入战斗5回合后每回合末有较低几率触发，怪物对战中无回合限制且进战斗可触发。若已有相应的状态则不再触发。不占用回合",
+        "4": "【所需能量】10\n【效果触发】进入战斗5回合后每回合末有较低几率触发，怪物对战中无回合限制且进战斗可触发。若已有相应的状态则不再触发。不占用回合",
+        "5": "【所需能量】10\n【效果触发】进入战斗5回合后每回合末有较低几率触发，怪物对战中无回合限制且进战斗可触发。若已有相应的状态则不再触发。不占用回合"
+      },
+      "nativeDescription": "【增益辅助】一定回合内受到致命伤害时保留1点气血进入[虚化]状态1回合\n#Y虚化#n\n无法被敌方选中且免疫致命伤害，但会在回合末倒地\n消耗：无",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 200,
+        "4": 300,
+        "5": 500
+      }
+    },
+    "berserk_rage": {
+      "nativeId": 4177,
+      "name": "狂化怒意",
+      "category": "attached",
+      "energyCostByPieces": {
+        "3": 10,
+        "4": 10,
+        "5": 10
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】10\n【效果触发】进入战斗5回合后每回合末有较低几率触发，怪物对战中无回合限制且进战斗可触发。若已有相应的状态则不再触发。不占用回合",
+        "4": "【所需能量】10\n【效果触发】进入战斗5回合后每回合末有较低几率触发，怪物对战中无回合限制且进战斗可触发。若已有相应的状态则不再触发。不占用回合",
+        "5": "【所需能量】10\n【效果触发】进入战斗5回合后每回合末有较低几率触发，怪物对战中无回合限制且进战斗可触发。若已有相应的状态则不再触发。不占用回合"
+      },
+      "nativeDescription": "【增益辅助】一定回合内使用神技的基础消耗降低10点；触发后首次使用神技降低40%愤怒要求（每场战斗一次）\n消耗：无",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 200,
+        "4": 300,
+        "5": 500
+      }
+    },
+    "beast_god_possession": {
+      "nativeId": 4164,
+      "name": "兽神附体",
+      "category": "attached",
+      "energyCostByPieces": {
+        "3": 7,
+        "4": 7,
+        "5": 7
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】7\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "4": "【所需能量】7\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "5": "【所需能量】7\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）"
+      },
+      "nativeDescription": "【增益辅助】临时提升自己的攻击力，是使用践踏、飞击、撕咬、疯狂连击、破胆怒吼的前提；触发后一定回合内无法再触发\n消耗：无",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 1800,
+        "4": 2200,
+        "5": 2500
+      }
+    },
+    "dragon_emergence": {
+      "nativeId": 4161,
+      "name": "蛟龙出海",
+      "category": "attached",
+      "energyCostByPieces": {
+        "3": 4,
+        "4": 4,
+        "5": 4
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "4": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "5": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）"
+      },
+      "nativeDescription": "【增益辅助】一定回合内增加自己的攻击力和少量的法术攻击力\n消耗：无",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 500,
+        "4": 800,
+        "5": 1000
+      }
+    },
+    "iron_clad": {
+      "nativeId": 4185,
+      "name": "坚甲",
+      "category": "attached",
+      "energyCostByPieces": {},
+      "triggerDescriptionByPieces": {
+        "3": "",
+        "4": "",
+        "5": ""
+      },
+      "nativeDescription": "【增益辅助】受到物理伤害时有几率降低25%，激活套装后持续生效",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": -5,
+        "5": 0
+      },
+      "triggerChanceByPieces": {
+        "3": 1500,
+        "4": 1800,
+        "5": 2000
+      }
+    },
+    "spirit_ward": {
+      "nativeId": 4186,
+      "name": "抗灵",
+      "category": "attached",
+      "energyCostByPieces": {},
+      "triggerDescriptionByPieces": {
+        "3": "",
+        "4": "",
+        "5": ""
+      },
+      "nativeDescription": "【增益辅助】受到法术伤害时有几率降低25%，激活套装后持续生效",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": -5,
+        "5": 0
+      },
+      "triggerChanceByPieces": {
+        "3": 1500,
+        "4": 1800,
+        "5": 2000
+      }
+    },
+    "yin_yang_eye": {
+      "nativeId": 4168,
+      "name": "阴阳眼",
+      "category": "attached",
+      "energyCostByPieces": {
+        "3": 4,
+        "4": 4,
+        "5": 4
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "4": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "5": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）"
+      },
+      "nativeDescription": "【增益辅助】为本方多人附加“感知”状态，可以看到隐身、潜行的目标，对隐身、潜行状态下的玩家及宠物伤害结果提高20%，非玩家对战中伤害结果不增加\n消耗：无",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 500,
+        "4": 800,
+        "5": 1000
+      }
+    },
+    "xiaotian_dog": {
+      "nativeId": 4171,
+      "name": "忍犬",
+      "category": "attached",
+      "energyCostByPieces": {
+        "3": 4,
+        "4": 4,
+        "5": 4
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "4": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "5": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）"
+      },
+      "nativeDescription": "【战斗召唤】召唤一只忍犬参与战斗\n消耗：无",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 500,
+        "4": 800,
+        "5": 1000
+      }
+    },
+    "dragon_scale_blessing": {
+      "nativeId": 4121,
+      "name": "龙鳞庇佑",
+      "category": "active",
+      "energyCostByPieces": {
+        "3": 12,
+        "4": 11,
+        "5": 10
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】12\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】11\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】10\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "nativeDescription": "【增益辅助】使用后为己方全体附加气血上限15%的护盾1回合，同一个目标5个回合内无法被多次附加\n消耗：魔法值：%mp",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      }
+    },
+    "calm_focus": {
+      "nativeId": 4124,
+      "name": "沉心定气",
+      "category": "active",
+      "energyCostByPieces": {
+        "3": 10,
+        "4": 9,
+        "5": 8
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】10\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】9\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】8\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "nativeDescription": "【增益辅助】使用后获得[沉心定气]状态4回合（处于封印状态下也可使用）\n#Y沉心定气#n\n抗封率、封印成功率及上限提高15%\n消耗：魔法值：%mp",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      }
+    },
+    "iron_bastion": {
+      "nativeId": 4125,
+      "name": "固若金汤",
+      "category": "active",
+      "energyCostByPieces": {
+        "3": 10,
+        "4": 9,
+        "5": 8
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】10\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】9\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】8\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "nativeDescription": "【增益辅助】使用后获得[固若金汤]状态5回合\n#Y固若金汤#n\n受到伤害降低20%\n消耗：魔法值：%mp",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      }
+    },
+    "spring_radiance": {
+      "nativeId": 4123,
+      "name": "逢春生辉",
+      "category": "active",
+      "energyCostByPieces": {
+        "3": 9,
+        "4": 8,
+        "5": 7
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】9\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】8\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "nativeDescription": "【增益辅助】使用后获得[逢春生辉]状态3回合，该状态消失时自身获得60点愤怒\n#Y逢春生辉#n\n每回合开始恢复自身等级×3的气血\n消耗：魔法值：%mp",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      }
+    },
+    "kaleidoscope": {
+      "nativeId": 4122,
+      "name": "千机百转",
+      "category": "active",
+      "energyCostByPieces": {
+        "3": 9,
+        "4": 8,
+        "5": 7
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】9\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】8\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "nativeDescription": "【增益辅助】根据自身力量点数和魔力点数对目标造成一次物理或法术伤害，使用后随机获得[千机暴]、[千机伤]、[千机灵]状态之一4回合，60%几率获得2种，20%几率全部获得\n#Y千机暴#n\n物理、法术暴击率提高10%\n#Y千机伤#n\n造成的伤害增加15%\n#Y千机灵#n\n每回合所有技能额外恢复1点能量\n消耗：魔法值：%mp",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      }
+    },
+    "dispel_fangcun": {
+      "nativeId": 4118,
+      "name": "解咒术",
+      "category": "active",
+      "energyCostByPieces": {
+        "3": 8,
+        "4": 7,
+        "5": 6
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】8\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "nativeDescription": "【战斗辅助】以较高的出手速率解除七星方寸封印技能的影响\n消耗：魔法值：%mp\n技能速率：130%",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      }
+    },
+    "clear_desires": {
+      "nativeId": 4119,
+      "name": "清心寡欲",
+      "category": "active",
+      "energyCostByPieces": {
+        "3": 8,
+        "4": 7,
+        "5": 6
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】8\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "nativeDescription": "【战斗辅助】以较高的出手速率解除盘丝岭封印技能的影响\n消耗：魔法值：%mp\n技能速率：130%",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      }
+    },
+    "mirror_flower": {
+      "nativeId": 4112,
+      "name": "镜花缘",
+      "category": "active",
+      "energyCostByPieces": {
+        "3": 8,
+        "4": 7,
+        "5": 6
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】8\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "nativeDescription": "【增益辅助】为自己或队友附加反射状态，受到法术攻击或法系神技将随机转移给敌方目标\n消耗：魔法值：%mp",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      }
+    },
+    "haunting_spirit": {
+      "nativeId": 4113,
+      "name": "阴魂不散",
+      "category": "active",
+      "energyCostByPieces": {
+        "3": 8,
+        "4": 7,
+        "5": 6
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】8\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "nativeDescription": "【水系法术攻击】使用水系法术固定伤害敌人，并驱散敌人随机1个正面状态（特殊状态除外），剩余正面状态均有一定几率被驱散\n消耗：魔法值：%mp",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      }
+    },
+    "first_strike": {
+      "nativeId": 4101,
+      "name": "先发制人",
+      "category": "active",
+      "energyCostByPieces": {
+        "3": 7,
+        "4": 6,
+        "5": 5
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】5\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "nativeDescription": "【近战物理攻击】攻击敌方单个目标，伤害结果减少40%\n消耗：气血值：%hp\n技能速率：160%",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      }
+    },
+    "cloud_pierce": {
+      "nativeId": 4108,
+      "name": "穿云斩",
+      "category": "active",
+      "energyCostByPieces": {
+        "3": 8,
+        "4": 7,
+        "5": 6
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】8\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "nativeDescription": "【近战物理攻击】连续物理攻击目标2次\n消耗：魔法值：%mp",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      }
+    },
+    "spirit_gathering": {
+      "nativeId": 4165,
+      "name": "聚灵术",
+      "category": "attached",
+      "energyCostByPieces": {
+        "3": 4,
+        "4": 4,
+        "5": 4
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "4": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "5": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）"
+      },
+      "nativeDescription": "【增益辅助】一定回合内临时提高自身灵力\n消耗：无",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 500,
+        "4": 800,
+        "5": 1000
+      }
+    },
+    "celestial_barrier": {
+      "nativeId": 4172,
+      "name": "天罡法障",
+      "category": "attached",
+      "energyCostByPieces": {
+        "3": 4,
+        "4": 4,
+        "5": 4
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "4": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "5": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）"
+      },
+      "nativeDescription": "【增益辅助】一定回合内增加自身的法术防御力并且抗封率提高\n消耗：无",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 500,
+        "4": 800,
+        "5": 1000
+      }
+    },
+    "silkworm_cocoon": {
+      "nativeId": 4170,
+      "name": "天蚕茧",
+      "category": "attached",
+      "energyCostByPieces": {
+        "3": 4,
+        "4": 4,
+        "5": 4
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "4": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "5": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）"
+      },
+      "nativeDescription": "【增益辅助】一定回合内增加自身的物理防御力并且抗封率提高\n消耗：无",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 500,
+        "4": 800,
+        "5": 1000
+      }
+    },
+    "lotus_salvation": {
+      "nativeId": 4160,
+      "name": "莲华度世",
+      "category": "attached",
+      "energyCostByPieces": {
+        "3": 4,
+        "4": 4,
+        "5": 4
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "4": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "5": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）"
+      },
+      "nativeDescription": "【治疗恢复】一定回合内恢复自己的气血和伤势\n消耗：无",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 500,
+        "4": 800,
+        "5": 1000
+      }
+    },
+    "mana_concentration": {
+      "nativeId": 4162,
+      "name": "凝神聚气",
+      "category": "attached",
+      "energyCostByPieces": {
+        "3": 4,
+        "4": 4,
+        "5": 4
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "4": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "5": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）"
+      },
+      "nativeDescription": "【治疗恢复】一定回合内恢复自己的魔法\n消耗：无",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 500,
+        "4": 800,
+        "5": 1000
+      }
+    },
+    "life_continuance": {
+      "nativeId": 4163,
+      "name": "生生不息",
+      "category": "attached",
+      "energyCostByPieces": {
+        "3": 4,
+        "4": 4,
+        "5": 4
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "4": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "5": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）"
+      },
+      "nativeDescription": "【治疗恢复】一定回合内恢复本方多人气血\n消耗：无",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 500,
+        "4": 800,
+        "5": 1000
+      }
+    },
+    "death_entanglement": {
+      "nativeId": 4169,
+      "name": "死亡缠绕",
+      "category": "attached",
+      "energyCostByPieces": {
+        "3": 4,
+        "4": 4,
+        "5": 4
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "4": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "5": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）"
+      },
+      "nativeDescription": "【增益辅助】为自己附加2回合诅咒状态，此状态下抗封率提高5%；受击时有15%使攻击者陷入“恐怖”状态2回合（每回合最多触发1次，对非人物目标触发几率提高30%）；触发后一定回合内无法再触发\n消耗：无",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 500,
+        "4": 800,
+        "5": 1000
+      }
+    },
+    "white_tiger": {
+      "nativeId": 4180,
+      "name": "白虎",
+      "category": "attached",
+      "energyCostByPieces": {},
+      "triggerDescriptionByPieces": {
+        "3": "",
+        "4": "",
+        "5": ""
+      },
+      "nativeDescription": "【属性加成】增加力量，激活套装后持续生效",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": -5,
+        "5": 0
+      }
+    },
+    "vermilion_bird": {
+      "nativeId": 4181,
+      "name": "朱雀",
+      "category": "attached",
+      "energyCostByPieces": {},
+      "triggerDescriptionByPieces": {
+        "3": "",
+        "4": "",
+        "5": ""
+      },
+      "nativeDescription": "【属性加成】增加魔力，激活套装后持续生效",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": -5,
+        "5": 0
+      }
+    },
+    "azure_dragon": {
+      "nativeId": 4182,
+      "name": "青龙",
+      "category": "attached",
+      "energyCostByPieces": {},
+      "triggerDescriptionByPieces": {
+        "3": "",
+        "4": "",
+        "5": ""
+      },
+      "nativeDescription": "【属性加成】增加体质，激活套装后持续生效",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": -5,
+        "5": 0
+      }
+    },
+    "black_tortoise": {
+      "nativeId": 4183,
+      "name": "玄武",
+      "category": "attached",
+      "energyCostByPieces": {},
+      "triggerDescriptionByPieces": {
+        "3": "",
+        "4": "",
+        "5": ""
+      },
+      "nativeDescription": "【属性加成】增加敏捷，激活套装后持续生效",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": -5,
+        "5": 0
+      }
+    },
+    "qilin": {
+      "nativeId": 4184,
+      "name": "麒麟",
+      "category": "attached",
+      "energyCostByPieces": {},
+      "triggerDescriptionByPieces": {
+        "3": "",
+        "4": "",
+        "5": ""
+      },
+      "nativeDescription": "【属性加成】增加耐力，激活套装后持续生效",
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": -5,
+        "5": 0
+      }
+    },
+    "native_4117": {
+      "id": "native_4117",
+      "nativeId": 4117,
+      "referenceName": "凝神诀",
+      "description": "【战斗辅助】以较高的出手速率解除天魔里封印技能的影响",
+      "category": "active",
+      "kind": "active",
+      "minimumPieces": 3,
+      "energyCostByPieces": {
+        "3": 8,
+        "4": 7,
+        "5": 6
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】8\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "name": "凝神诀",
+      "nativeDescription": "【战斗辅助】以较高的出手速率解除天魔里封印技能的影响"
+    },
+    "native_4120": {
+      "id": "native_4120",
+      "nativeId": 4120,
+      "referenceName": "唤醒",
+      "description": "【战斗辅助】以较高的出手速率解除凌霄天宫封印技能的影响",
+      "category": "active",
+      "kind": "active",
+      "minimumPieces": 3,
+      "energyCostByPieces": {
+        "3": 8,
+        "4": 7,
+        "5": 6
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】8\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "name": "唤醒",
+      "nativeDescription": "【战斗辅助】以较高的出手速率解除凌霄天宫封印技能的影响"
+    },
+    "native_4131": {
+      "id": "native_4131",
+      "nativeId": 4131,
+      "referenceName": "离魂失心",
+      "description": "【单体封印】令对手一定回合内无法使用技能，并降低灵力（使用封印法术时才有几率触发）",
+      "category": "passive",
+      "kind": "passive",
+      "minimumPieces": 3,
+      "energyCostByPieces": {},
+      "triggerDescriptionByPieces": {
+        "3": "【效果触发】对敌方使用本门派的封印法术时可能触发",
+        "4": "【效果触发】对敌方使用本门派的封印法术时可能触发",
+        "5": "【效果触发】对敌方使用本门派的封印法术时可能触发"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 1000,
+        "4": 1300,
+        "5": 1500
+      },
+      "name": "离魂失心",
+      "nativeDescription": "【单体封印】令对手一定回合内无法使用技能，并降低灵力（使用封印法术时才有几率触发）"
+    },
+    "native_4133": {
+      "id": "native_4133",
+      "nativeId": 4133,
+      "referenceName": "魔笛",
+      "description": "【单体封印】令对手一定回合内无法使用技能和物理攻击（使用封印法术时才有几率触发）",
+      "category": "passive",
+      "kind": "passive",
+      "minimumPieces": 3,
+      "energyCostByPieces": {},
+      "triggerDescriptionByPieces": {
+        "3": "【效果触发】对敌方使用本门派的封印法术时可能触发",
+        "4": "【效果触发】对敌方使用本门派的封印法术时可能触发",
+        "5": "【效果触发】对敌方使用本门派的封印法术时可能触发"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 700,
+        "4": 1000,
+        "5": 1200
+      },
+      "name": "魔笛",
+      "nativeDescription": "【单体封印】令对手一定回合内无法使用技能和物理攻击（使用封印法术时才有几率触发）"
+    },
+    "native_4134": {
+      "id": "native_4134",
+      "nativeId": 4134,
+      "referenceName": "迷乱",
+      "description": "【单体封印】令对手一定回合内使用技能和物理攻击时出现错乱（对敌方随机目标进行物理攻击，使用封印法术时才有几率触发）",
+      "category": "passive",
+      "kind": "passive",
+      "minimumPieces": 3,
+      "energyCostByPieces": {},
+      "triggerDescriptionByPieces": {
+        "3": "【效果触发】对敌方使用本门派的封印法术时可能触发",
+        "4": "【效果触发】对敌方使用本门派的封印法术时可能触发",
+        "5": "【效果触发】对敌方使用本门派的封印法术时可能触发"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 1000,
+        "4": 1300,
+        "5": 1500
+      },
+      "name": "迷乱",
+      "nativeDescription": "【单体封印】令对手一定回合内使用技能和物理攻击时出现错乱（对敌方随机目标进行物理攻击，使用封印法术时才有几率触发）"
+    },
+    "native_4135": {
+      "id": "native_4135",
+      "nativeId": 4135,
+      "referenceName": "契约束缚",
+      "description": "【单体封印】有几率令对手进入“束缚”一定回合，该状态下使用技能和物理攻击，将会减少一定气血（使用封印法术时才有几率触发）",
+      "category": "passive",
+      "kind": "passive",
+      "minimumPieces": 3,
+      "energyCostByPieces": {},
+      "triggerDescriptionByPieces": {
+        "3": "【效果触发】对敌方使用本门派的封印法术时可能触发",
+        "4": "【效果触发】对敌方使用本门派的封印法术时可能触发",
+        "5": "【效果触发】对敌方使用本门派的封印法术时可能触发"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 1000,
+        "4": 1300,
+        "5": 1500
+      },
+      "name": "契约束缚",
+      "nativeDescription": "【单体封印】有几率令对手进入“束缚”一定回合，该状态下使用技能和物理攻击，将会减少一定气血（使用封印法术时才有几率触发）"
+    },
+    "native_4136": {
+      "id": "native_4136",
+      "nativeId": 4136,
+      "referenceName": "赤炎咒",
+      "description": "【异常干扰】一定回合内减少目标气血，同时使其任何增加愤怒值的效果减半，命中当回合减少敌人30点愤怒，并在当回合结束时造成额外法术伤害",
+      "category": "passive",
+      "kind": "passive",
+      "minimumPieces": 3,
+      "energyCostByPieces": {},
+      "triggerDescriptionByPieces": {
+        "3": "【效果触发】对敌方使用本门派的法术时可能触发（使用群体法术时，仅对选中的目标触发。不占用回合）",
+        "4": "【效果触发】对敌方使用本门派的法术时可能触发（使用群体法术时，仅对选中的目标触发。不占用回合）",
+        "5": "【效果触发】对敌方使用本门派的法术时可能触发（使用群体法术时，仅对选中的目标触发。不占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 600,
+        "4": 900,
+        "5": 1000
+      },
+      "name": "赤炎咒",
+      "nativeDescription": "【异常干扰】一定回合内减少目标气血，同时使其任何增加愤怒值的效果减半，命中当回合减少敌人30点愤怒，并在当回合结束时造成额外法术伤害"
+    },
+    "native_4137": {
+      "id": "native_4137",
+      "nativeId": 4137,
+      "referenceName": "袖里乾坤",
+      "description": "【单体封印】令对手一定回合内无法使用技能、神技和物理攻击（使用封印法术时才有几率触发）",
+      "category": "passive",
+      "kind": "passive",
+      "minimumPieces": 3,
+      "energyCostByPieces": {},
+      "triggerDescriptionByPieces": {
+        "3": "【效果触发】对敌方使用本门派的封印法术时可能触发",
+        "4": "【效果触发】对敌方使用本门派的封印法术时可能触发",
+        "5": "【效果触发】对敌方使用本门派的封印法术时可能触发"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 600,
+        "4": 900,
+        "5": 1000
+      },
+      "name": "袖里乾坤",
+      "nativeDescription": "【单体封印】令对手一定回合内无法使用技能、神技和物理攻击（使用封印法术时才有几率触发）"
+    },
+    "native_4138": {
+      "id": "native_4138",
+      "nativeId": 4138,
+      "referenceName": "魅心",
+      "description": "【异常干扰】吸取对方的气血来补充自己的气血（补充量为对方损失量的一半），失败则只减少敌人5%的当前气血",
+      "category": "passive",
+      "kind": "passive",
+      "minimumPieces": 3,
+      "energyCostByPieces": {},
+      "triggerDescriptionByPieces": {
+        "3": "【效果触发】对敌方使用本门派的法术时可能触发（使用群体法术时，仅对选中的目标触发。不占用回合）",
+        "4": "【效果触发】对敌方使用本门派的法术时可能触发（使用群体法术时，仅对选中的目标触发。不占用回合）",
+        "5": "【效果触发】对敌方使用本门派的法术时可能触发（使用群体法术时，仅对选中的目标触发。不占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 1000,
+        "4": 1300,
+        "5": 1500
+      },
+      "name": "魅心",
+      "nativeDescription": "【异常干扰】吸取对方的气血来补充自己的气血（补充量为对方损失量的一半），失败则只减少敌人5%的当前气血"
+    },
+    "native_4141": {
+      "id": "native_4141",
+      "nativeId": 4141,
+      "referenceName": "蚀心蛊",
+      "description": "【异常干扰】令对手一定回合内中蚀心蛊状态",
+      "category": "passive",
+      "kind": "passive",
+      "minimumPieces": 3,
+      "energyCostByPieces": {},
+      "triggerDescriptionByPieces": {
+        "3": "【效果触发】对敌方使用本门派的法术时可能触发（使用群体法术时，仅对选中的目标触发。不占用回合）",
+        "4": "【效果触发】对敌方使用本门派的法术时可能触发（使用群体法术时，仅对选中的目标触发。不占用回合）",
+        "5": "【效果触发】对敌方使用本门派的法术时可能触发（使用群体法术时，仅对选中的目标触发。不占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 1000,
+        "4": 1300,
+        "5": 1500
+      },
+      "name": "蚀心蛊",
+      "nativeDescription": "【异常干扰】令对手一定回合内中蚀心蛊状态"
+    },
+    "native_4100": {
+      "id": "native_4100",
+      "nativeId": 4100,
+      "referenceName": "横扫天下",
+      "description": "【近战物理攻击】连续攻击目标（最多4次），使用后进入筋疲力竭2回合并且只能执行召唤指令或使用药品",
+      "category": "active",
+      "kind": "active",
+      "minimumPieces": 3,
+      "energyCostByPieces": {
+        "3": 8,
+        "4": 7,
+        "5": 6
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】8\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "name": "横扫天下",
+      "nativeDescription": "【近战物理攻击】连续攻击目标（最多4次），使用后进入筋疲力竭2回合并且只能执行召唤指令或使用药品"
+    },
+    "native_4103": {
+      "id": "native_4103",
+      "nativeId": 4103,
+      "referenceName": "止血",
+      "description": "【治疗恢复】可恢复自己或队员的气血，恢复气血时溢出部分将转化为50%的护盾，持续1回合",
+      "category": "active",
+      "kind": "active",
+      "minimumPieces": 3,
+      "energyCostByPieces": {
+        "3": 7,
+        "4": 6,
+        "5": 5
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】5\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "name": "止血",
+      "nativeDescription": "【治疗恢复】可恢复自己或队员的气血，恢复气血时溢出部分将转化为50%的护盾，持续1回合"
+    },
+    "native_4104": {
+      "id": "native_4104",
+      "nativeId": 4104,
+      "referenceName": "泽被苍生",
+      "description": "【治疗恢复】使用后可以恢复己方多人的气血",
+      "category": "active",
+      "kind": "active",
+      "minimumPieces": 3,
+      "energyCostByPieces": {
+        "3": 8,
+        "4": 7,
+        "5": 6
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】8\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "name": "泽被苍生",
+      "nativeDescription": "【治疗恢复】使用后可以恢复己方多人的气血"
+    },
+    "native_4106": {
+      "id": "native_4106",
+      "nativeId": 4106,
+      "referenceName": "疾风骤雨",
+      "description": "【水系法术攻击】使用水系法术攻击多个目标",
+      "category": "active",
+      "kind": "active",
+      "minimumPieces": 3,
+      "energyCostByPieces": {
+        "3": 7,
+        "4": 6,
+        "5": 5
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】5\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "name": "疾风骤雨",
+      "nativeDescription": "【水系法术攻击】使用水系法术攻击多个目标"
+    },
+    "native_4107": {
+      "id": "native_4107",
+      "nativeId": 4107,
+      "referenceName": "升龙",
+      "description": "【水系法术攻击】使用水系法术攻击单个目标",
+      "category": "active",
+      "kind": "active",
+      "minimumPieces": 3,
+      "energyCostByPieces": {
+        "3": 7,
+        "4": 6,
+        "5": 5
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】5\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "name": "升龙",
+      "nativeDescription": "【水系法术攻击】使用水系法术攻击单个目标"
+    },
+    "native_4109": {
+      "id": "native_4109",
+      "nativeId": 4109,
+      "referenceName": "漫天狂沙",
+      "description": "【土系法术攻击】使用土系法术攻击多个目标；攻击选中的目标触发吸收时，则有20%几率使其进入“魔法毒”状态4回合",
+      "category": "active",
+      "kind": "active",
+      "minimumPieces": 3,
+      "energyCostByPieces": {
+        "3": 8,
+        "4": 7,
+        "5": 6
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】8\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "name": "漫天狂沙",
+      "nativeDescription": "【土系法术攻击】使用土系法术攻击多个目标；攻击选中的目标触发吸收时，则有20%几率使其进入“魔法毒”状态4回合"
+    },
+    "native_4110": {
+      "id": "native_4110",
+      "nativeId": 4110,
+      "referenceName": "魔王真火",
+      "description": "【火系法术攻击】使用火系法术攻击单个目标，且有10%几率额外攻击一个目标，击倒选中目标则几率提高为30%",
+      "category": "active",
+      "kind": "active",
+      "minimumPieces": 3,
+      "energyCostByPieces": {
+        "3": 8,
+        "4": 7,
+        "5": 6
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】8\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "name": "魔王真火",
+      "nativeDescription": "【火系法术攻击】使用火系法术攻击单个目标，且有10%几率额外攻击一个目标，击倒选中目标则几率提高为30%"
+    }
+  },
+  "unavailableCatalog": [
+    {
+      "id": "native_4102",
+      "nativeId": 4102,
+      "referenceName": "以守为攻",
+      "description": "【近战物理攻击】使用后第一回合休息；第二回合临时提高攻击力和速度自动攻击目标",
+      "category": "active",
+      "kind": "active",
+      "minimumPieces": 3,
+      "energyCostByPieces": {
+        "3": 7,
+        "4": 6,
+        "5": 5
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】5\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "blockingReason": "蓄力时临时防御、灵力、攻击与速度的幅度未确认。"
+    },
+    {
+      "id": "native_4105",
+      "nativeId": 4105,
+      "referenceName": "影牙",
+      "description": "【近战物理攻击】临时降低自身一定速度，攻击敌人同时降低其物理防御力2回合",
+      "category": "active",
+      "kind": "active",
+      "minimumPieces": 3,
+      "energyCostByPieces": {
+        "3": 7,
+        "4": 6,
+        "5": 5
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】5\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "blockingReason": "目标降防幅度没有原生参数或现有同名公式。"
+    },
+    {
+      "id": "native_4111",
+      "nativeId": 4111,
+      "referenceName": "鬼隐术",
+      "description": "【增益辅助】只能在白天使用；隐藏自己或队友的身形，隐身状态下不能使用技能",
+      "category": "active",
+      "kind": "active",
+      "minimumPieces": 3,
+      "energyCostByPieces": {
+        "3": 8,
+        "4": 7,
+        "5": 6
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】8\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "blockingReason": "隐身持续回合及原生白天判定尚未闭合。"
+    },
+    {
+      "id": "native_4114",
+      "nativeId": 4114,
+      "referenceName": "火雷斩",
+      "description": "【近战物理攻击】物理攻击敌人同时使目标中火雷虚弱状态1回合",
+      "category": "active",
+      "kind": "active",
+      "minimumPieces": 3,
+      "energyCostByPieces": {
+        "3": 8,
+        "4": 7,
+        "5": 6
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】8\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "blockingReason": "火雷虚弱的30%增伤与1回合已确认；物理攻击公式尚缺对应实现。"
+    },
+    {
+      "id": "native_4115",
+      "nativeId": 4115,
+      "referenceName": "水土斩",
+      "description": "【近战物理攻击】物理攻击敌人同时使目标中水土虚弱状态1回合",
+      "category": "active",
+      "kind": "active",
+      "minimumPieces": 3,
+      "energyCostByPieces": {
+        "3": 8,
+        "4": 7,
+        "5": 6
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】8\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "blockingReason": "水土虚弱的30%增伤与1回合已确认；物理攻击公式尚缺对应实现。"
+    },
+    {
+      "id": "native_4116",
+      "nativeId": 4116,
+      "referenceName": "画地为牢",
+      "description": "【近战物理攻击】物理攻击目标，并使其进入“孤立”状态1回合，该状态下每回合受到的第一次伤害提高且无法被保护，若目标在被孤立首回合倒地，则恢复该技能1点能量",
+      "category": "active",
+      "kind": "active",
+      "minimumPieces": 3,
+      "energyCostByPieces": {
+        "3": 8,
+        "4": 7,
+        "5": 6
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】8\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "4": "【所需能量】7\n【效果触发】在法术选择界面主动使用（占用回合）",
+        "5": "【所需能量】6\n【效果触发】在法术选择界面主动使用（占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "blockingReason": "原生孤立1回合已确认；首次伤害幅度与倒地返能量关联尚未闭合。"
+    },
+    {
+      "id": "native_4130",
+      "nativeId": 4130,
+      "referenceName": "入梦符",
+      "description": "【单体封印】有几率将对手催眠，令其一定回合内无法进行任何行动；但受到伤害即解除",
+      "category": "passive",
+      "kind": "passive",
+      "minimumPieces": 3,
+      "energyCostByPieces": {},
+      "triggerDescriptionByPieces": {
+        "3": "【效果触发】对敌方使用本门派的封印法术时可能触发",
+        "4": "【效果触发】对敌方使用本门派的封印法术时可能触发",
+        "5": "【效果触发】对敌方使用本门派的封印法术时可能触发"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 1000,
+        "4": 1300,
+        "5": 1500
+      },
+      "blockingReason": "已确认睡眠与受伤解除；套装睡眠持续回合及封印命中公式未确认。"
+    },
+    {
+      "id": "native_4132",
+      "nativeId": 4132,
+      "referenceName": "陷地符",
+      "description": "【单体封印】令对手一定回合内无法使用物理攻击和逃跑，并降低物理防御力和灵力（使用封印法术时才有几率触发）",
+      "category": "passive",
+      "kind": "passive",
+      "minimumPieces": 3,
+      "energyCostByPieces": {},
+      "triggerDescriptionByPieces": {
+        "3": "【效果触发】对敌方使用本门派的封印法术时可能触发",
+        "4": "【效果触发】对敌方使用本门派的封印法术时可能触发",
+        "5": "【效果触发】对敌方使用本门派的封印法术时可能触发"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 1000,
+        "4": 1300,
+        "5": 1500
+      },
+      "blockingReason": "已确认禁止物理攻击和逃跑、降低物防与灵力；持续回合及两项降幅未确认。"
+    },
+    {
+      "id": "native_4139",
+      "nativeId": 4139,
+      "referenceName": "迷魂",
+      "description": "【异常干扰】一定几率吸取对方的魔法值来补充自己的魔法值",
+      "category": "passive",
+      "kind": "passive",
+      "minimumPieces": 3,
+      "energyCostByPieces": {},
+      "triggerDescriptionByPieces": {
+        "3": "【效果触发】对敌方使用本门派的法术时可能触发（使用群体法术时，仅对选中的目标触发。不占用回合）",
+        "4": "【效果触发】对敌方使用本门派的法术时可能触发（使用群体法术时，仅对选中的目标触发。不占用回合）",
+        "5": "【效果触发】对敌方使用本门派的法术时可能触发（使用群体法术时，仅对选中的目标触发。不占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 1000,
+        "4": 1300,
+        "5": 1500
+      },
+      "blockingReason": "已确认吸取目标魔法补充自身；吸取额度、上限与成功判定未确认。"
+    },
+    {
+      "id": "native_4140",
+      "nativeId": 4140,
+      "referenceName": "封心靡音",
+      "description": "【单体封印】有几率令对手一定回合内无法使用技能、物理攻击，同时无法被使用灵心丸之外的物品，该状态会在目标倒地时消失",
+      "category": "passive",
+      "kind": "passive",
+      "minimumPieces": 3,
+      "energyCostByPieces": {},
+      "triggerDescriptionByPieces": {
+        "3": "【效果触发】对敌方使用本门派的封印法术时可能触发",
+        "4": "【效果触发】对敌方使用本门派的封印法术时可能触发",
+        "5": "【效果触发】对敌方使用本门派的封印法术时可能触发"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 1000,
+        "4": 1300,
+        "5": 1500
+      },
+      "blockingReason": "已确认禁止技能和物理攻击、仅可接受灵心丸且倒地解除；持续回合与灵心丸放行执行链未确认。"
+    },
+    {
+      "id": "native_4142",
+      "nativeId": 4142,
+      "referenceName": "意乱",
+      "description": "【异常干扰】令两名对手一定回合内接受治疗恢复效果降低",
+      "category": "passive",
+      "kind": "passive",
+      "minimumPieces": 3,
+      "energyCostByPieces": {},
+      "triggerDescriptionByPieces": {
+        "3": "【效果触发】对敌方使用本门派的法术时可能触发（使用群体法术时，仅对选中的目标触发。不占用回合）",
+        "4": "【效果触发】对敌方使用本门派的法术时可能触发（使用群体法术时，仅对选中的目标触发。不占用回合）",
+        "5": "【效果触发】对敌方使用本门派的法术时可能触发（使用群体法术时，仅对选中的目标触发。不占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 500,
+        "4": 800,
+        "5": 1000
+      },
+      "blockingReason": "已确认套装文案为两名目标并降低受疗；持续回合、减疗幅度与第二目标选取规则未确认。"
+    },
+    {
+      "id": "native_4166",
+      "nativeId": 4166,
+      "referenceName": "以牙还牙",
+      "description": "【增益辅助】为自己附加反击状态，受到普通物理攻击时会自动反击敌人",
+      "category": "attached",
+      "kind": "passive",
+      "minimumPieces": 3,
+      "energyCostByPieces": {
+        "3": 4,
+        "4": 4,
+        "5": 4
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "4": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "5": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 500,
+        "4": 800,
+        "5": 1000
+      },
+      "blockingReason": "触发概率已确认；反击状态持续回合及反击公式尚未闭合。"
+    },
+    {
+      "id": "native_4167",
+      "nativeId": 4167,
+      "referenceName": "魔炎甲",
+      "description": "【增益辅助】为自己附加魔法反击状态，受到普通物理攻击时会自动以魔王真火反击对手，伤害为正常的80%",
+      "category": "attached",
+      "kind": "passive",
+      "minimumPieces": 3,
+      "energyCostByPieces": {
+        "3": 4,
+        "4": 4,
+        "5": 4
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "4": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "5": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 500,
+        "4": 800,
+        "5": 1000
+      },
+      "blockingReason": "触发概率与80%魔法反击已确认；持续回合与完整反击入口尚未闭合。"
+    },
+    {
+      "id": "native_4173",
+      "nativeId": 4173,
+      "referenceName": "大悲咒",
+      "description": "【增益辅助】为本方多人附加感化效果，接受恢复治疗效果增加",
+      "category": "attached",
+      "kind": "passive",
+      "minimumPieces": 3,
+      "energyCostByPieces": {
+        "3": 4,
+        "4": 4,
+        "5": 4
+      },
+      "triggerDescriptionByPieces": {
+        "3": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "4": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）",
+        "5": "【所需能量】4\n【效果触发】进入战斗时和每回合尾有可能触发（若已有相应的状态则不再触发。不占用回合）"
+      },
+      "skillLevelOffsetByPieces": {
+        "3": -10,
+        "4": 0,
+        "5": 5
+      },
+      "triggerChanceByPieces": {
+        "3": 500,
+        "4": 800,
+        "5": 1000
+      },
+      "blockingReason": "触发概率已确认；感化受疗加成、持续回合和目标数尚未闭合。"
+    }
+  ]
+}
