@@ -4,7 +4,7 @@ A server engine for turn-based multiplayer games, written in TypeScript on Node.
 
 The engine owns the parts every such game needs and no game wants to write twice: accounts and sessions, the request protocol, nearby-player sync, chat, the battle lifecycle, replays and persistence. Your game supplies the rules and the content through two interfaces.
 
-The combat rules and content of WEGO itself are not part of this repository. A small sample game, `examples/duel`, shows the whole API in about 600 lines.
+It also contains the game rules worked out for WEGO, starting with how summons grow: aptitudes, growth, stat panels, washing and breeding. See [Game rules](#game-rules). WEGO's other rules, such as combat and skills, are not here yet. Its story, art, sound and player data are not part of this repository. A small sample game, `examples/duel`, shows the whole server API in about 600 lines.
 
 ## What the engine does
 
@@ -171,18 +171,51 @@ Limits of the native engine:
 - `server.close()` does not wait for WebSocket connections, because they no longer belong to the HTTP server; close them first (the host's `closeConnections` does).
 - gzipped route batches decode to the same rows, but the compressed bytes can differ from Node's zlib.
 
+## Game rules
+
+`rules/` holds the rules as plain functions. They need no server or database, and every random draw comes from a source you pass in, so results can be reproduced.
+
+| Module | Contents |
+| --- | --- |
+| `rules/summon-rules` | Attribute points per level, the aptitude curve, and the panel formula for HP, MP, attack, defence, spirit, speed, hit and dodge |
+| `rules/summon-growth` | The five growth tiers of each battle-level band, grades and rolls |
+| `rules/summon-progression` | Raising aptitudes by feeding, washing, and the skills of a captured summon |
+| `rules/summon-breeding` | Species choice, skill inheritance and conflicts, offspring aptitudes and growth, and the exact skill-count distribution |
+
+```ts
+import { calculateSummonPanel, summonAttributesAtLevel } from "wego-engine/rules/summon-rules";
+
+const panel = calculateSummonPanel({
+  level: 104,
+  growth: 1.245,
+  aptitudes: { attack: 1200, defense: 1200, health: 1400, magic: 1500, speed: 1380 },
+  attributePoints: summonAttributesAtLevel(104, { strength: 0, constitution: 0, endurance: 0, agility: 0, magic: 570 }),
+});
+// { hp: 1969, mp: 2556, attack: 583, defense: 434, spirit: 773, speed: 223, ... }
+```
+
+These rules come from WEGO. They are not a verified copy of any other game. The values have different origins:
+
+| Origin | Values |
+| --- | --- |
+| Observed in the reference games, or taken from public material about them | Growth tiers from band 65 up (the complete table is not confirmed), several attribute weights in the panel formula, the feeding bands up to 1400 |
+| Read from the reference game's summon catalog | The lowest aptitude, 700 |
+| Set for WEGO | The aptitude curve, the HP coefficient, hit and dodge per level, washing and breeding odds, skill conflicts between survival skills, the +5 feeding threshold of 1500 |
+| Placeholder, not calibrated | Growth tiers below band 65 |
+
 ## Layout
 
 | Path | Contents |
 | --- | --- |
 | `server/` | Host, HTTP, accounts, database, section writer, area of interest, chat, battle kernel, replays, battle history, Model Context Protocol adapter |
 | `battle/` | Seeded randomness, roll helpers, probability helpers, event collector |
+| `rules/` | WEGO's game rules as pure functions |
 | `world/` | Grid functions, route planner, dynamic blocks, the chat message type |
 | `runtime.ts` | Clock, randomness, ids and timers, in real and agent mode |
 | `player-error.ts` | The error type whose message is shown to the player |
 | `native/`, `rust/` | The optional Rust engine and its TypeScript bindings |
 | `examples/duel/` | The sample game |
-| `tests/` | End-to-end tests against the sample |
+| `tests/` | End-to-end tests against the sample, and checks of the game rules |
 
 ## Limitations
 

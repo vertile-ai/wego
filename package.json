@@ -25,6 +25,7 @@
     "./server/*": "./server/*.ts",
     "./battle/*": "./battle/*.ts",
     "./world/*": "./world/*.ts",
+    "./rules/*": "./rules/*.ts",
     "./runtime": "./runtime.ts",
     "./player-error": "./player-error.ts"
   },
