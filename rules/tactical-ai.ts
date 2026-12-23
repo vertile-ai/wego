@@ -431,7 +431,7 @@ function selectTargets(
   } else if (heal) {
     candidates.sort((left, right) => healthRatio(left) - healthRatio(right) || left.id.localeCompare(right.id));
   } else if (ability.targetSide === "ally") {
-    // Applying statuses: first to allies without it (or on its last round), characters before summons, then by HP from low to high.
+    // Applying statuses: first to allies without it, characters before summons, then by HP from low to high.
     const fresh = (unit: UnitState) => alliedCleanse(ability) ? Number(sealedUnit(unit))
       : Number(statusIds.size > 0 && needsStatus(unit, statusIds));
     candidates.sort((left, right) => fresh(right) - fresh(left)
@@ -801,12 +801,9 @@ function appliedStatusIds(ability: AbilityDefinition): string[] {
     .map((effect) => effect.statusId);
 }
 
-/** The target has none of these statuses, or they are on their last round. */
+/** The target has none of these statuses. A status on its last round still counts: it expires at round end, so reapplying it this round fails. */
 function needsStatus(unit: UnitState, statusIds: ReadonlySet<string>): boolean {
-  return [...statusIds].some((statusId) => {
-    const status = unit.statuses.find((entry) => entry.statusId === statusId);
-    return !status || status.remainingRounds <= 1;
-  });
+  return [...statusIds].some((statusId) => !unit.statuses.some((entry) => entry.statusId === statusId));
 }
 
 /** Heal-plus-status skills: if the target already has this skill's status, the whole skill has no effect on it in resolution. */

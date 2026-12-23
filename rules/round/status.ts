@@ -1,5 +1,6 @@
 import { starEffectSkillId, starTalentEffectId } from "../star-talents";
 import { passive, buffValues } from "../treasures";
+import { getAbility, isAbilityId } from "../abilities";
 import { Battle } from "../battle";
 import { GHOST_CHILD_SEAL_DAMAGE } from "../character-runes";
 import { applyGuixuFatal } from "./guixu";
@@ -81,7 +82,16 @@ export function skillStatusAlreadyPresent(
   return target.statuses.some((current) => current.statusId === effect.statusId
     && !statusIsSpecial(current)
     && statusScope(current as { attackScope?: string }) === statusScope(effect)
-    && (current.sourceSkillId ?? "") === (appliedSkillId ?? ""));
+    && sameSkill(current.sourceSkillId, appliedSkillId));
+}
+
+/** Same-named skills of different paths in one sect (qielan zhanqi of chanxin and xuanhu) have different ids but count as one skill. */
+export function sameSkill(left: string | undefined, right: string | undefined): boolean {
+  if ((left ?? "") === (right ?? "")) return true;
+  if (left === undefined || right === undefined || !isAbilityId(left) || !isAbilityId(right)) return false;
+  const a = getAbility(left);
+  const b = getAbility(right);
+  return a.sectId !== undefined && a.sectId === b.sectId && a.label === b.label;
 }
 
 /** Lianhua Dushi heals before applying its status, so low HP is judged by HP before this action's heal. */

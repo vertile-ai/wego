@@ -12,8 +12,9 @@ import { evaluateStarTalentSupport, isYoumingDarkAuraAbilityId } from "../star-t
 import { defenseAt } from "../time";
 import { BASIS_POINTS } from "../rules";
 import { FORMATION_MORALE_MAX } from "../formations";
+import { statusIsPositive } from "../status-classes";
 import { BattleUnit, createBattleUnit } from "../unit";
-import type { AbilityDefinition, BattleState, RoundOrder, StatusInstance, TargetCondition, UnitId, UnitState } from "../types";
+import type { AbilityDefinition, AbilityEffect, BattleState, RoundOrder, StatusInstance, TargetCondition, UnitId, UnitState } from "../types";
 import { containsDamageEffect, containsStatusEffect } from "./effects";
 import { lingyueBattleStateOf } from "./lingyue";
 import { canReceiveCelestialHealing, isCelestialHealingAbility } from "./rune-destiny";
@@ -23,7 +24,7 @@ import { starBurstTargetBonus } from "./star-burst";
 import { starTalentRoll } from "./star-talent-physical";
 import { hasSealNativeStarTalent } from "./star-talent-seal";
 import { hasSupportStarTalentSkill } from "./star-talent-support";
-import { hasSealTypeStatus, skillStatusAlreadyPresent } from "./status";
+import { hasSealTypeStatus, sameSkill, skillStatusAlreadyPresent } from "./status";
 import { applySoulTargetPriority } from "./soul-skill-effects";
 import { rollSummonChance } from "./summon-skill-effects";
 
@@ -990,18 +991,31 @@ function retargetUnavailableSelections(
   });
 }
 
-/** Heal-plus-buff skills that randomly redirect when the target already has their status: lianhua dushi, linggua sanjie (putuo), luohan jinshen, mingwang zhenyu (wuliang). */
-function redirectsStatusHolders(ability: AbilityDefinition): boolean {
-  return (ability.sectId === "nanhai_putuo" && (ability.id.endsWith("_rain_touch") || ability.id.endsWith("_rain_field")))
-    || (ability.sectId === "wuliang" && (ability.id.endsWith("_circle_of_care") || ability.id.endsWith("_quiet_step")));
+/** Skills that only give allies normal buffs and whose effect lives in its own branch: sanshi jiachi, leihuo buru, shuitu buqin, longxian, guiyin shu. */
+const NATIVE_BUFF_SKILL_IDS: ReadonlySet<number> = new Set([1221, 2209, 2211, 2302, 3310]);
+
+/**
+ * Returns a check for whether a unit already has a normal buff from this skill, or undefined when the skill gives allies no normal buff.
+ * Skills that revive or dispel (qingjing puti, jingxin shu and others) do not redirect; special buffs (divine skills) and stacking statuses are not limited.
+ */
+function buffHolderCheck(ability: AbilityDefinition): ((unit: BattleUnit) => boolean) | undefined {
+  if (ability.targetSide !== "ally" || (ability.targetConditions ?? ["active"]).some((condition) => condition !== "active")) return undefined;
+  if (ability.nativeSkillId !== undefined && NATIVE_BUFF_SKILL_IDS.has(ability.nativeSkillId)) {
+    return (unit) => unit.statuses.some((status) => sameSkill(status.sourceSkillId, ability.id) && statusIsPositive(status));
+  }
+  const effects = flattenEffects(ability.effect);
+  if (effects.some((effect) => effect.kind === "cleanse" || effect.kind === "revive")) return undefined;
+  const buffs = effects.filter((effect): effect is Extract<AbilityEffect, { kind: "status" }> => (
+    effect.kind === "status" && effect.applyTo !== "source" && statusIsPositive(effect)));
+  return buffs.length === 0 ? undefined
+    : (unit) => buffs.some((buff) => skillStatusAlreadyPresent(unit, buff, ability.id, ability));
 }
 
 /**
- * When a target (clicked or auto-filled) of lianhua dushi, linggua sanjie, luohan jinshen or mingwang zhenyu
- * already has the skill's status, each such target is randomly redirected to a unit on our side that lacks the
- * status, is alive and selectable, and is not already a target of this cast (WEGO setting).
- * With no unit to redirect to, the original target stays and the status entry rules the skill has no effect on
- * it. Qingjing puti and jingxin shu do not redirect.
+ * When a target (clicked or auto-filled) of a skill that gives allies normal buffs (qielan zhanqi, luohan jinshen, lianhua dushi,
+ * lingyao jiuzhou, wuzhen and others) already has the skill's status, each such target is randomly redirected to a unit on our side
+ * that lacks the status, is alive and selectable, and is not already a target of this cast (WEGO setting).
+ * With no unit to redirect to, the original target stays and the status entry rules the skill has no effect on it.
  */
 function redirectSkillStatusHolders(
   battle: Battle,
@@ -1012,10 +1026,8 @@ function redirectSkillStatusHolders(
   collector: EventCollector,
   actionId: string,
 ): BattleUnit[] {
-  if (!redirectsStatusHolders(ability) || ability.effect?.kind !== "sequence") return [...targets];
-  const statusParts = ability.effect.effects.filter((part): part is Extract<typeof part, { kind: "status" }> => part.kind === "status");
-  if (statusParts.length === 0) return [...targets];
-  const holds = (unit: BattleUnit): boolean => statusParts.some((part) => skillStatusAlreadyPresent(unit, part, ability.id, ability));
+  const holds = buffHolderCheck(ability);
+  if (holds === undefined) return [...targets];
   const taken = new Set<UnitId>(targets.map((target) => target.id));
   const candidates = battle.unitsOn(actor.side)
     .filter((unit) => !taken.has(unit.id) && unit.kind !== "system" && unit.condition === "active"

@@ -225,6 +225,16 @@
     "race": "human"
   },
   {
+    "id": "htz-3006",
+    "gameName": "逍遥神牛",
+    "race": "demon"
+  },
+  {
+    "id": "htz-3101",
+    "gameName": "仙兽翼龙",
+    "race": "immortal"
+  },
+  {
     "id": "htz-mhxy-1",
     "gameName": "逍遥生",
     "race": "human"

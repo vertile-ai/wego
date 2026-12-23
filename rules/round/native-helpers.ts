@@ -1,7 +1,8 @@
 import type { Battle } from "../battle";
 import type { StatusInstance } from "../types";
 import type { BattleUnit } from "../unit";
-import { emitStatusRemovals } from "./status";
+import { statusIsPositive } from "../status-classes";
+import { emitStatusRemovals, sameSkill } from "./status";
 import { readRoll, type EventCollector, type RandomSource } from "./shared";
 
 export function remove(
@@ -48,4 +49,15 @@ export function randomUnit(
     hitIndex,
   });
   return units[Math.floor((units.length * roll) / 10_000)];
+}
+
+/** Applies a buff: fails without refreshing its rounds when the same buff from the same skill is already present; negative statuses are written as usual. */
+export function giveBuff(collector: EventCollector, actionId: string, unit: BattleUnit, status: StatusInstance) {
+  if (statusIsPositive(status) && unit.statuses.some((current) => (
+    current.statusId === status.statusId && sameSkill(current.sourceSkillId, status.sourceSkillId)))) {
+    collector.emit({ type: "StatusBlocked", actionId, sourceId: status.sourceId, targetId: unit.id,
+      statusId: status.statusId, reason: "already-present" });
+    return;
+  }
+  give(collector, actionId, unit, status);
 }

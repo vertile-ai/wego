@@ -2,7 +2,7 @@ import { abilities } from "./abilities";
 import { canPayAbilityCost } from "./ability-availability";
 import { abilityDamageKind, bypassesMagicImmunity, canChoose, estimatedPower, estimateStrikes, flattenEffects, healthRatio, immuneTo, isDamaging, type DamageKind } from "./ai-core";
 import { calculateDamage, type StrikeScale } from "./rules";
-import { isSealTypeStatusId, skillStatusAlreadyPresent } from "./round/status";
+import { isSealTypeStatusId, sameSkill, skillStatusAlreadyPresent } from "./round/status";
 import { abilityInsight, type AbilityInsight } from "./ability-insight";
 import { statusIsNegative, statusIsPositive } from "./status-classes";
 import { meetsAbilitySkillLevel, skillCurveScale, unitSkillLevel } from "./skill-level";
@@ -271,11 +271,10 @@ function defenseGain(context: SupportContext, unit: UnitState, kind: "physical" 
   return base <= 0 ? 0 : taken * Math.max(0, 1 - at(defense + amount) / base);
 }
 
-/** The target already has this status from the same skill with more than its last round left: reapplying gains nothing. */
+/** The target already has this status from the same skill: reapplying fails, even on the last round, because it only expires at round end. No gain. */
 function fresh(unit: UnitState, statusId: string, ability: AbilityDefinition): boolean {
-  const current = unit.statuses.find((status) => status.statusId === statusId
-    && ((status as { sourceSkillId?: string }).sourceSkillId === undefined || (status as { sourceSkillId?: string }).sourceSkillId === ability.id));
-  return !current || current.remainingRounds <= 1;
+  return !unit.statuses.some((status) => status.statusId === statusId
+    && (status.sourceSkillId === undefined || sameSkill(status.sourceSkillId, ability.id)));
 }
 
 const WUZHUANG = "zhenyuan_wuzhuang";

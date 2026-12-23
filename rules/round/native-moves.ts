@@ -1,4 +1,4 @@
-import { remove, give, randomUnit } from "./native-helpers";
+import { remove, give, giveBuff, randomUnit } from "./native-helpers";
 import { finishTreasureTurn, treasureBlocked } from "./treasures";
 import { createBattleUnit } from "../unit";
 import { unavailableNative } from "../native-moves";
@@ -62,7 +62,7 @@ export function castNativeMove(
     if (statusIsNegative({ statusId }) && target.hasStatus("abnormalImmune") && actor.side !== target.side) return;
     // Nuhai Chixiao I: sect buffs gained by self and sect debuffs applied by self last two more rounds.
     if (ability.sectId && hasMagicStarTalent(statusIsPositive({ statusId }) ? target : actor, 9123)) rounds += 2;
-    give(collector, actionId, target, {
+    giveBuff(collector, actionId, target, {
       statusId,
       sourceId: actor.id,
       sourceSkillId: ability.id,
@@ -134,7 +134,7 @@ export function castNativeMove(
             .sort((a, b) => (b.toState().attributePoints?.strength ?? 0) - (a.toState().attributePoints?.strength ?? 0))[0],
         ]) {
           if (ally)
-            give(collector, actionId, ally, {
+            giveBuff(collector, actionId, ally, {
               statusId: "dodgeBoost",
               sourceId: actor.id,
               sourceSkillId: ability.id,
@@ -167,14 +167,14 @@ export function castNativeMove(
           const hpAfter = pet.reviveFromGhost(amount);
           if (hpAfter !== null) collector.emit({ type: "SummonRevived", targetId: pet.id, hpAfter });
         } else if (isGhostCreature(pet)) hit({ kind: "heal", amount }, [pet]);
-        else give(collector, actionId, pet, { statusId: "borrowedGhost", sourceId: actor.id, sourceSkillId: ability.id, remainingRounds: 4 });
+        else giveBuff(collector, actionId, pet, { statusId: "borrowedGhost", sourceId: actor.id, sourceSkillId: ability.id, remainingRounds: 4 });
       }
       break;
     // Tongling Hejing, Mingfu Shengxi: enemy pets temporarily get advanced ghost skill, allied pets temporarily get ghost banishing.
     case 9548:
       for (const pet of battle.units) {
         if (pet.kind !== "summon" || !pet.isActive()) continue;
-        give(collector, actionId, pet, { statusId: pet.side === actor.side ? "borrowedExorcism" : "borrowedGhost",
+        giveBuff(collector, actionId, pet, { statusId: pet.side === actor.side ? "borrowedExorcism" : "borrowedGhost",
           sourceId: actor.id, sourceSkillId: ability.id, remainingRounds: 1 });
       }
       break;
@@ -279,7 +279,7 @@ export function castNativeMove(
         for (const unit of allies
           .sort((a, b) => b.effectiveStats().physicalAttack - a.effectiveStats().physicalAttack)
           .slice(0, 2)) {
-          give(collector, actionId, unit, {
+          giveBuff(collector, actionId, unit, {
             statusId: "dodgeBoost",
             sourceId: actor.id,
             sourceSkillId: ability.id,
@@ -315,7 +315,7 @@ export function castNativeMove(
     case 1420:
       if (seal(main, "skills", 8000)) {
         buff(main, { kind: "status", statusId: "defenseDown", amountBps: 1500, defenseScope: "physical", remainingRounds: 3 });
-        give(collector, actionId, actor, {
+        giveBuff(collector, actionId, actor, {
           statusId: "sealed",
           restriction: "skills",
           sourceId: actor.id,
@@ -342,7 +342,7 @@ export function castNativeMove(
     case 1604:
     case 2308:
       hit();
-      give(collector, actionId, actor, {
+      giveBuff(collector, actionId, actor, {
         statusId: "dodgeBoost",
         sourceId: actor.id,
         sourceSkillId: ability.id,
@@ -360,7 +360,7 @@ export function castNativeMove(
       break;
     case 1613:
       if (purge(actor, (s) => isSealTypeStatusId(s.statusId)).length)
-        give(collector, actionId, actor, {
+        giveBuff(collector, actionId, actor, {
           statusId: "windLin",
           sourceId: actor.id,
           sourceSkillId: ability.id,
@@ -437,7 +437,7 @@ export function castNativeMove(
       if (main.isActive()) buff(main, { kind: "status", statusId: "magicImmune", remainingRounds: 1 });
       break;
     case 3602:
-      give(collector, actionId, main, { statusId: "lingyueMoonWind", sourceId: actor.id, sourceSkillId: ability.id, remainingRounds: 2,
+      giveBuff(collector, actionId, main, { statusId: "lingyueMoonWind", sourceId: actor.id, sourceSkillId: ability.id, remainingRounds: 2,
         ...(hasLingyueStarSkill(actor.toState(), 13033) ? { ignoresCooldown: true } : {}) });
       break;
     case 3612: {
@@ -621,7 +621,7 @@ export function castNativeMove(
       }
       break;
     case 3408:
-      give(collector, actionId, actor, {
+      giveBuff(collector, actionId, actor, {
         statusId: "setSilkwormCocoon",
         sourceId: actor.id,
         sourceSkillId: ability.id,
@@ -656,7 +656,7 @@ export function castNativeMove(
     case 3615:
       for (const u of allies) {
         purge(u, statusIsNegative);
-        give(collector, actionId, u, {
+        giveBuff(collector, actionId, u, {
           statusId: "lingyueMoonStrike",
           remainingRounds: 2,
           sourceId: actor.id,
