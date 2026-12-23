@@ -2044,11 +2044,12 @@ maximumTargets: 4, targetsBySkillLevel: [{"skillLevel":35,"targets":3},{"skillLe
             effect: {
               kind: "status",
               statusId: "attackUp",
-              remainingRounds: 1,
+              // 推算：原版录像多为 5 回合，扣除蓝玉三的 2 回合得 3；基础回合数未核实。
+              remainingRounds: 3,
               amount: 400,
               attackScope: "physical",
             },
-            description: "提高多名己方单位的物理攻击，除点选目标外优先作用于物理攻击较高者；技能35/70级作用3/4个目标。",
+            description: "提高多名己方单位的物理攻击，持续3回合，除点选目标外优先作用于物理攻击较高者；技能35/70级作用3/4个目标。",
           },
           wuliangCircleOfCare,
         ],
@@ -2138,11 +2139,12 @@ maximumTargets: 4, targetsBySkillLevel: [{"skillLevel":35,"targets":3},{"skillLe
             effect: {
               kind: "status",
               statusId: "attackUp",
-              remainingRounds: 1,
+              // 推算：原版录像多为 5 回合，扣除蓝玉三的 2 回合得 3；基础回合数未核实。
+              remainingRounds: 3,
               amount: 400,
               attackScope: "physical",
             },
-            description: "提高多名己方单位的物理攻击，除点选目标外优先作用于物理攻击较高者；技能35/70级作用3/4个目标。",
+            description: "提高多名己方单位的物理攻击，持续3回合，除点选目标外优先作用于物理攻击较高者；技能35/70级作用3/4个目标。",
           },
           wuliangCircleOfCare,
           {
