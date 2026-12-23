@@ -194,6 +194,9 @@ export function attachGameHost<Player, Entry extends HostEntry<Player>, State>(
   });
 
   sockets.on("connection", (connection: WebSocket, request: IncomingMessage) => {
+    // `ws` already closes a connection that breaks the protocol or sends an oversize message. It also emits "error",
+    // which would end the process without a listener, so any unauthenticated client could stop the server.
+    connection.on("error", () => {});
     let accountId: string | undefined;
     const subscriptions = new Map<string, () => void>();
     let queue = Promise.resolve();

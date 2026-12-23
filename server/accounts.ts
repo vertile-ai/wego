@@ -42,8 +42,8 @@ export async function findLogin(database: Database, username: string): Promise<L
 /** Registers a login without any account. Returns undefined when the username is taken. */
 export async function createLogin(database: Database | DatabaseClient, username: string, passwordHash: string, accountType: AccountType = "human"): Promise<string | undefined> {
   const row = (await database.query(
-    `INSERT INTO logins (username, password_hash, account_type, ai_access_enabled) SELECT $1, $2, $3, $4
-     WHERE NOT EXISTS (SELECT 1 FROM logins WHERE lower(username) = lower($1)) RETURNING login_id`,
+    `INSERT INTO logins (username, password_hash, account_type, ai_access_enabled) VALUES ($1, $2, $3, $4)
+     ON CONFLICT (lower(username)) DO NOTHING RETURNING login_id`,
     [username, passwordHash, accountType, accountType === "ai"],
   )).rows[0] as { login_id: number } | undefined;
   return row ? String(row.login_id) : undefined;
@@ -68,20 +68,23 @@ export async function insertRole<State>(client: DatabaseClient, rules: RoleRules
   await client.query("SELECT 1 FROM logins WHERE login_id = $1 FOR UPDATE", [loginId]);
   const count = Number((await client.query("SELECT count(*) AS count FROM accounts WHERE login_id = $1", [loginId])).rows[0].count);
   if (count >= rules.maxRoles) throw new PlayerError(`每个账号最多创建${rules.maxRoles}个角色。`);
-  const taken = async (name: string) => (await client.query("SELECT 1 FROM accounts WHERE lower(player_name) = lower($1)", [name])).rowCount! > 0;
-  let name = playerName;
-  if (name !== undefined && await taken(name)) throw new PlayerError("角色名已存在，请重新填写。");
-  for (let attempt = 0; name === undefined && attempt < 20; attempt++) {
-    const candidate = rules.randomName();
-    if (!await taken(candidate)) name = candidate;
+  // The unique index decides whether a name is free: a separate check could pass for two concurrent creations.
+  const insert = async (name: string): Promise<string | undefined> => {
+    const row = (await client.query(
+      `INSERT INTO accounts (login_id, player_name, account_type, ai_access_enabled)
+       SELECT login_id, $2, account_type, ai_access_enabled FROM logins WHERE login_id = $1
+       ON CONFLICT (lower(player_name)) DO NOTHING RETURNING account_id`,
+      [loginId, name],
+    )).rows[0] as { account_id: number } | undefined;
+    return row && String(row.account_id);
+  };
+  let accountId: string | undefined;
+  if (playerName !== undefined) {
+    accountId = await insert(playerName);
+    if (accountId === undefined) throw new PlayerError("角色名已存在，请重新填写。");
   }
-  if (name === undefined) throw new PlayerError("暂时无法分配玩家名字，请自行填写。");
-  const inserted = (await client.query(
-    `INSERT INTO accounts (login_id, player_name, account_type, ai_access_enabled)
-     SELECT login_id, $2, account_type, ai_access_enabled FROM logins WHERE login_id = $1 RETURNING account_id`,
-    [loginId, name],
-  )).rows[0] as { account_id: number };
-  const accountId = String(inserted.account_id);
+  for (let attempt = 0; accountId === undefined && attempt < 20; attempt++) accountId = await insert(rules.randomName());
+  if (accountId === undefined) throw new PlayerError("暂时无法分配玩家名字，请自行填写。");
   await rules.initialize(client, accountId, initialState);
   return accountId;
 }
