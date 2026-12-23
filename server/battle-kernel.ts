@@ -102,7 +102,10 @@ export interface LockedRound<Order> {
 
 export interface BattleRuleset<Session extends AnyKernelSession, View extends KernelView, Locked extends LockedRound<OrderOf<Session>>,
   Finished extends KernelFinishedReplay> {
-  /** Snapshot for a participant viewing from `side`. */
+  /**
+   * Snapshot for a participant viewing from `side`. One publication shares the same object between battle history,
+   * listeners and the reply, so consumers must treat it as read-only.
+   */
   view(session: Session, nowMs: number, side: SideId): View;
   /** Read-only snapshot for a spectator following `side`. */
   spectatorView(session: Session, nowMs: number, side: SideId): View;
@@ -193,6 +196,8 @@ export function createBattleKernel<Session extends AnyKernelSession, View extend
   const spectators = new Map<string, { battleId: string; side: SideId }>();
   const historyWrites = new Map<string, Promise<void>>();
   const changedCommands = new WeakMap<Session, Set<BattleCommandHistory<Order>>>();
+  /** Views of the latest publication, shared by history, listeners and the reply to the publishing request. */
+  const publishedViews = new WeakMap<Session, { atMs: number; views: Partial<Record<SideId, View>> }>();
   /** Finished replays wait in memory for a while so clients can fetch the local copy or tick "save". */
   const finishedReplays = new Map<string, { finished: Finished; expiresAtMs: number }>();
   const replayWrites = new Map<string, Promise<void>>();
@@ -338,7 +343,7 @@ export function createBattleKernel<Session extends AnyKernelSession, View extend
     }
     publish(session, currentTime);
 
-    const snapshot = ruleset.view(session, now(), side);
+    const snapshot = publishedView(session, side);
     return ignoredActorIds.length ? { ...snapshot, ignoredOrderActorIds: ignoredActorIds } : snapshot;
   }
 
@@ -359,7 +364,7 @@ export function createBattleKernel<Session extends AnyKernelSession, View extend
       armTimer(session);
     }
     publish(session, now());
-    return ruleset.view(session, now(), side);
+    return publishedView(session, side);
   }
 
   function subscribe(battleId: string, listener: (snapshot: View) => void, accessToken?: string): () => void {
@@ -439,13 +444,13 @@ export function createBattleKernel<Session extends AnyKernelSession, View extend
     });
   }
 
-  function queueHistoryWrite(session: Session): void {
+  function queueHistoryWrite(session: Session, view = (side: SideId) => ruleset.view(session, now(), side)): void {
     if (!options.persistHistory) return;
     const updatedAtMs = now();
     // History stores state and commands only; round events are not written.
     const snapshots: Record<SideId, View> = {
-      ours: { ...ruleset.view(session, updatedAtMs, "ours"), events: [] },
-      enemy: { ...ruleset.view(session, updatedAtMs, "enemy"), events: [] },
+      ours: { ...view("ours"), events: [] },
+      enemy: { ...view("enemy"), events: [] },
     };
     // Snapshot before queueing: a pending command can be resolved before this write reaches Postgres.
     const changed = changedCommands.get(session);
@@ -492,12 +497,19 @@ export function createBattleKernel<Session extends AnyKernelSession, View extend
     }
   }
 
+  /** The view of `side` in the latest publication, built on first use. */
+  function publishedView(session: Session, side: SideId): View {
+    const { atMs, views } = publishedViews.get(session)!;
+    return views[side] ??= ruleset.view(session, atMs, side);
+  }
+
   function publish(session: Session, currentTime: number): void {
-    queueHistoryWrite(session);
+    publishedViews.set(session, { atMs: currentTime, views: {} });
+    queueHistoryWrite(session, side => publishedView(session, side));
     for (const listener of listeners.get(session.battleId) ?? []) {
       listener.notify(listener.spectator
         ? ruleset.spectatorView(session, currentTime, listener.side)
-        : ruleset.view(session, currentTime, listener.side));
+        : publishedView(session, listener.side));
     }
     reportActiveBattle(session);
   }
