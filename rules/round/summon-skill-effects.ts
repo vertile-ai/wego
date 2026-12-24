@@ -365,9 +365,12 @@ export function applySummonOnHit(
 
     // Both frost tiers last 3 rounds; normal slows by 10%, advanced by 20%.
     if (request.damageKind === "magic" && summonSkillTier(source, "frost") > 0) {
+      // Heroes with a frost transformation card use their total panel intellect points, the counterpart of summon magic points.
+      const magicPoints = source.kind === "hero"
+        ? source.toState().attributePoints?.intellect
+        : source.effectiveStats().summonMagicPoints;
       const chanceBps = Math.floor(
-        summonSkillValue(source, "frost", 2_000, 3_500)
-          * pointsRatioBps(source.effectiveStats().summonMagicPoints, source.level) / BASIS_POINTS,
+        summonSkillValue(source, "frost", 2_000, 3_500) * pointsRatioBps(magicPoints, source.level) / BASIS_POINTS,
       );
       if (rollSummonChance(battle, collector, random, actionId, source.id, target.id, "summon.frost", chanceBps)) {
         applyStatus(battle, collector, actionId, source.id, target, {

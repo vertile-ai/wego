@@ -1,4 +1,3 @@
-import { NATIVE_WILD_SPECIES } from "./native-wild-species";
 import { withPhysicalAttack, type AttributeId } from "./build";
 import type { BaseStats } from "./types";
 import { SUMMON_SKILL } from "./summon-skill-constants";
@@ -6,6 +5,7 @@ import { SINGLE_SPELL_ALIASES, SUMMON_SKILL_CATALOG, type SummonSkillId } from "
 import { WILD_SPECIES } from "./world/wild-encounters";
 import { isPlayableSummonSpecies } from "./summons";
 import { PlayerError } from "../player-error";
+import { NATIVE_CARD_TEXT, type NativeCardText } from "./transformation-card-data";
 
 export type TransformationCardVariant = "normal" | "mutated";
 export type TransformationAttributeId = Exclude<AttributeId, "fortune">;
@@ -35,7 +35,7 @@ export const TRANSFORMATION_CUSTOMIZATION = {
  * passive, and never create, replace or edit summon records.
  */
 export interface TransformationCardDefinition {
-  /** WEGO item entity ID; old cards keep 10014 to 10020, new cards start at 20000. */
+  /** WEGO item entity ID; old cards keep 10014 to 10020, WEGO cards start at 20000, generated native cards use 30000 + native item ID. */
   entityId: number;
   itemId: string;
   /** Matches the stable species ID in the codex; species sharing a model cannot be told apart by modelId alone. */
@@ -60,6 +60,8 @@ export interface TransformationCardDefinition {
   skillId?: SummonSkillId;
   skillName: string;
   skillDescription: string;
+  /** Native item ID of this card in the reference item table; absent on cards WEGO made up. Duplicate WEGO cards share it. */
+  nativeItemId?: number;
 }
 
 type TransformationPercentStat = "maxHp" | "physicalAttack" | "physicalDefense" | "speed" | "magicAttack";
@@ -71,48 +73,6 @@ type CardInput = Omit<TransformationCardDefinition, "skillName" | "skillDescript
 /** Attribute names in the native description and their panel fields; "attack" and "HP" are alternate names of the same field. */
 const NATIVE_STAT_KEYS: Readonly<Record<string, TransformationPercentStat>> = {
   气血上限: "maxHp", 气血: "maxHp", 防御: "physicalDefense", 速度: "speed", 攻击力: "physicalAttack", 攻击: "physicalAttack", 灵力: "magicAttack",
-};
-
-/** [native item ID, attached skill, attribute effect]; both text parts are copied from the reference client item table descriptions. */
-type NativeCardText = readonly [number, string, string];
-
-/**
- * Transformation cards from the reference client item table (module 01393) that share a name with a WEGO species.
- * Includes species that have both a normal and a mutant card natively, plus the divine beast jade rabbit, which
- * natively has only a normal card and is offered for player-vs-player battles; card level, uses and duration
- * still follow WEGO rules.
- */
-const NATIVE_CARD_TEXT: Readonly<Record<string, { normal: NativeCardText; mutated?: NativeCardText }>> = {
-  九尾灵狐: { normal: [12544, "高级感知", "防御-15%"], mutated: [12143, "高级感知", "防御-10%"] },
-  蒲牢: { normal: [12784, "高级毒", "灵力-10%"], mutated: [12195, "高级毒", "无"] },
-  死亡骑士: { normal: [12545, "高级反击", "速度-10%"], mutated: [12144, "高级反击", "速度-5%"] },
-  狐精: { normal: [12524, "高级机智", "气血上限-5% 防御-5%"], mutated: [12124, "高级机智", "防御-5%"] },
-  山精: { normal: [12517, "强力", "灵力-5%"], mutated: [12117, "强力", "无"] },
-  凤凰: { normal: [12538, "高级慧根", "无"], mutated: [12138, "高级慧根", "灵力+20"] },
-  罗刹女: { normal: [12542, "报复", "速度-5%"], mutated: [12141, "高级报复", "速度-5%"] },
-  飞贼: { normal: [12507, "反击", "攻击力-10%"], mutated: [12107, "反击", "攻击力-5%"] },
-  猫女: { normal: [12516, "感知", "防御-5%"], mutated: [12116, "感知", "无"] },
-  松果: { normal: [12573, "高级偷袭", "气血上限-10%"], mutated: [12159, "高级偷袭", "气血上限-5%"] },
-  弈灵: { normal: [12767, "高级感知", "防御-15%"], mutated: [12182, "高级感知", "防御-10%"] },
-  妙音: { normal: [12768, "无", "速度+10% 灵力-10%"], mutated: [12183, "无", "速度+15% 灵力-5%"] },
-  灵墨: { normal: [12769, "再生", "无"], mutated: [12184, "再生", "速度+20"] },
-  雪舞: { normal: [12753, "无", "灵力+20"], mutated: [12175, "无", "防御+5%；灵力+20"] },
-  烈焰战神: { normal: [12558, "必杀", "防御-5%"], mutated: [12147, "必杀", "无"] },
-  瑞兽: { normal: [12536, "高级冥思", "速度-5%"], mutated: [12136, "高级冥思", "灵力+15"] },
-  飞翼仙子: { normal: [12533, "飞行", "无"], mutated: [12133, "高级飞行", "灵力+20"] },
-  龙女: { normal: [12534, "再生", "无"], mutated: [12134, "再生", "气血上限+5%"] },
-  蝴蝶精灵: { normal: [12535, "高级法术波动", "防御-5%"], mutated: [12135, "高级法术波动", "无"] },
-  天庭卫士: { normal: [12537, "高级防御", "灵力-5%"], mutated: [12137, "高级防御", "无"] },
-  蛟龙: { normal: [12539, "高级震慑", "气血上限-10%"], mutated: [12139, "高级震慑", "气血上限-5%、防御-30"] },
-  火猪骑士: { normal: [13708, "强力", "灵力-5%"], mutated: [12206, "强力", "无"] },
-  穿山甲: { normal: [12572, "高级反震", "气血上限-5%"], mutated: [12158, "高级反震", "无"] },
-  无常: { normal: [12532, "高级夜战", "防御-5%"], mutated: [12132, "高级夜战", "无"] },
-  巡海章鱼: { normal: [12564, "高级夜战", "防御-5%"], mutated: [12152, "高级夜战", "无"] },
-  影卫: { normal: [12756, "夜战", "无"], mutated: [12177, "高级夜战", "无"] },
-  虎力: { normal: [12778, "高级夜战", "气血上限-5%"], mutated: [12190, "高级夜战", "无"] },
-  贪狼: { normal: [12755, "审判", "无"], mutated: [12176, "审判", "速度+20"] },
-  偃师: { normal: [12774, "审判", "无"], mutated: [12187, "审判", "防御+20"] },
-  神兽玉兔: { normal: [12556, "高级审判", "防御-5%"] },
 };
 
 const SKILL_ID_BY_LABEL = new Map(Object.values(SUMMON_SKILL_CATALOG).map(skill => [skill.label, skill.id]));
@@ -134,6 +94,7 @@ function nativeCardFields([itemNumber, skillText, statText]: NativeCardText) {
     skillId, statModifiers,
     ...(Object.keys(statPercentBps).length > 0 ? { statPercentBps } : {}),
     referenceSources: [`幻唐志物品表（模块01393）物品编号${itemNumber}`],
+    nativeItemId: itemNumber,
   };
 }
 
@@ -141,8 +102,10 @@ export function transformationCardTier(carryLevel: number): 1 | 2 | 3 {
   return carryLevel <= 45 ? 1 : carryLevel <= 85 ? 2 : 3;
 }
 
+const cardName = (label: string) => label.replace(/变身卡(·变异)?$/, "");
+
 function card(input: CardInput): TransformationCardDefinition {
-  const native = NATIVE_CARD_TEXT[input.label.replace(/变身卡(·变异)?$/, "")]?.[input.variant];
+  const native: NativeCardText | undefined = NATIVE_CARD_TEXT[cardName(input.label)]?.[input.variant];
   const resolved = native ? { ...input, ...nativeCardFields(native) } : input;
   const skill = resolved.skillId === undefined ? undefined : SUMMON_SKILL_CATALOG[resolved.skillId];
   if (!native && !skill) throw new Error(`变身卡技能不在召唤兽技能目录中：${input.skillId}`);
@@ -259,16 +222,14 @@ const OLD_CARDS: readonly TransformationCardDefinition[] = [
     modelId: "EmeraldShadowNaga",
     iconImage: "",
     variant: "normal",
-    statModifiers: { magicDefense: 80, magicAttack: -15 },
-    skillId: "advanced-perception",
+    statModifiers: {},
   }),
 ];
 
 /** Species in the starting collection. Only the minimal fields the card needs are stored here, to avoid a cycle with the summon store. */
 const INITIAL_CARD_INPUTS: readonly Omit<CardInput, "entityId" | "itemId" | "variant">[] = [
-  { speciesId: "biying-sheji", carryLevel: 0, label: "神兽青蛇", modelId: "EmeraldShadowNaga", iconImage: "", referenceSources: [], statModifiers: { magicDefense: 45 }, skillId: "advanced-perception" },
-  { speciesId: "yaoyun-tianju", carryLevel: 0, label: "神兽龙马", modelId: "SolarCloudSteed", iconImage: "", referenceSources: [], statModifiers: { speed: 18 }, skillId: "advanced-spell-fluctuation" },
-  { speciesId: "divine-dragon", carryLevel: 0, label: "神兽玉龙将", modelId: "DivineDragon", iconImage: "", referenceSources: [], statModifiers: { physicalAttack: 65 }, skillId: "advanced-agility" },
+  { speciesId: "yaoyun-tianju", carryLevel: 0, label: "神兽龙马", modelId: "SolarCloudSteed", iconImage: "", referenceSources: [], statModifiers: {} },
+  { speciesId: "divine-dragon", carryLevel: 0, label: "神兽玉龙将", modelId: "DivineDragon", iconImage: "", referenceSources: [], statModifiers: {} },
   // Natively only a normal card; the only level-119 judgment card that does not change speed.
   { speciesId: "native-special-3009", carryLevel: 0, label: "神兽玉兔", modelId: "3009", iconImage: "", referenceSources: [], statModifiers: {} },
   { speciesId: "void-plate-knight", carryLevel: 95, label: "死亡骑士", modelId: "1205", iconImage: "", referenceSources: [], statModifiers: {} },
@@ -302,7 +263,6 @@ const WILD_CARD_SKILLS: Readonly<Record<string, SummonSkillId>> = {
   "giant-frog": "wisdom-root",
   "wild-ghost": "night-combat",
   vampire: "lifesteal",
-  "jianhun": "night-combat",
   "celestial-general": "advanced-strength",
   "white-bear": "advanced-defense",
 };
@@ -355,20 +315,19 @@ const INITIAL_CARD_ENTITY_IDS: Readonly<Record<string, number>> = {
   "native-special-3009": 20_047,
 };
 
-const NATIVE_WILD_CARD_SPECIES = new Set([
-  "woodland-fox", "wild-phoenix", "impermanence",
-  "sea-patrol-octopus", "shadow-guard", "tiger-strength-immortal", "greedy-wolf", "puppet-master",
+/** Wild species whose shipped card takes its skill from the native table; every other native card is generated from the table below. */
+const SHIPPED_NATIVE_WILD_CARD_SPECIES = new Set([
+  "woodland-fox", "mountain-spirit", "wild-phoenix", "night-rakshasa", "jianhun", "flying-thief", "cat-woman", "pinecone",
+  "yiling", "miaoyin", "lingmo", "impermanence", "sea-patrol-octopus", "shadow-guard", "tiger-strength-immortal",
+  "greedy-wolf", "puppet-master",
 ]);
 
 const WILD_CARDS: readonly TransformationCardDefinition[] = Object.values(WILD_SPECIES).flatMap((species, index) => {
   // Species shared by the wild list and the starting collection keep the already-shipped starting card; no second card is generated.
   if (INITIAL_CARD_ENTITY_IDS[species.id] !== undefined) return [];
   const skillId = WILD_CARD_SKILLS[species.id];
-  // Only wild monsters are wired in this pass; the existing fox spirit and phoenix cards stay, and no new cards are issued from same-named native descriptions.
-  // Wuchang, patrol octopus, shadow guard and huli carry native advanced night-battle cards; tanlang and yanshi carry judgment cards; these are common cards in physical player-vs-player battles.
-  if (NATIVE_WILD_SPECIES[species.id] && !NATIVE_WILD_CARD_SPECIES.has(species.id)) return [];
-  // Newly added wild species do not automatically get transformation cards; only entries with an existing card skill or native description are generated.
-  if (!skillId && !NATIVE_CARD_TEXT[species.name]) return [];
+  // Only already-shipped wild cards are built here, so their entity and item IDs never move.
+  if (!skillId && !SHIPPED_NATIVE_WILD_CARD_SPECIES.has(species.id)) return [];
   return [generatedCard({
     speciesId: species.id,
     carryLevel: species.carryLevel,
@@ -427,8 +386,7 @@ const MUTATED_CARDS: readonly TransformationCardDefinition[] = Object.entries(MU
   });
 });
 
-/** Every species in the current codex has at least one normal card; same-named species that have a native mutant card also get a mutant card. */
-export const TRANSFORMATION_CARDS: readonly TransformationCardDefinition[] = [
+const SHIPPED_CARDS: readonly TransformationCardDefinition[] = [
   ...OLD_CARDS,
   ...WILD_CARDS,
   ...INITIAL_CARDS,
@@ -436,14 +394,40 @@ export const TRANSFORMATION_CARDS: readonly TransformationCardDefinition[] = [
   ...MUTATED_CARDS,
 ];
 
-/** The ruishou and butterfly spirit summons are retired; their transformation cards stay, with appearances switched to the Fantasy Westward Journey ancient ruishou and butterfly fairy, effects unchanged. */
-const RETIRED_SPECIES_WITH_CARDS = new Set(["stone-qilin", "butterfly-spirit"]);
+const NATIVE_CARD_ENTITY_BASE = 30_000;
 
+/** Native cards no shipped card covers; item IDs always use the normal card's native ID so icons can be mapped by it. */
+const GENERATED_NATIVE_CARDS: readonly TransformationCardDefinition[] = Object.entries(NATIVE_CARD_TEXT).flatMap(([name, entry]) => {
+  const shipped = SHIPPED_CARDS.find(existing => cardName(existing.label) === name);
+  return (["normal", "mutated"] as const).flatMap(variant => {
+    const text = entry[variant];
+    if (!text || SHIPPED_CARDS.some(existing => cardName(existing.label) === name && existing.variant === variant)) return [];
+    return [card({
+      entityId: NATIVE_CARD_ENTITY_BASE + text[0],
+      itemId: `transform_native_${entry.normal[0]}${variant === "mutated" ? "_mutated" : ""}`,
+      speciesId: shipped?.speciesId ?? entry.speciesId ?? `native-card-${entry.modelId}`,
+      carryLevel: shipped?.carryLevel ?? entry.carryLevel,
+      label: variant === "mutated" ? `${name}变身卡·变异` : name,
+      referenceSources: [],
+      modelId: shipped?.modelId ?? entry.modelId,
+      iconImage: "",
+      variant,
+      statModifiers: {},
+    })];
+  });
+});
+
+/** Shipped cards plus every remaining card of the reference item table. */
+export const TRANSFORMATION_CARDS: readonly TransformationCardDefinition[] = [...SHIPPED_CARDS, ...GENERATED_NATIVE_CARDS];
+
+const NATIVE_CARD_SPECIES = new Set(TRANSFORMATION_CARDS.filter(entry => entry.nativeItemId !== undefined).map(entry => entry.speciesId));
+
+/** Native cards are always playable; WEGO-made cards follow whether their summon species is open. */
 export function isPlayableTransformationSpecies(speciesId: string): boolean {
-  return isPlayableSummonSpecies(speciesId) || RETIRED_SPECIES_WITH_CARDS.has(speciesId);
+  return NATIVE_CARD_SPECIES.has(speciesId) || isPlayableSummonSpecies(speciesId);
 }
 
-/** The full definitions are kept for existing bag records; rewards, preparation and battle use only current native species. */
+/** The full definitions are kept for existing bag records; rewards, preparation and battle use only playable cards. */
 export const PLAYABLE_TRANSFORMATION_CARDS = TRANSFORMATION_CARDS.filter(card => isPlayableTransformationSpecies(card.speciesId));
 const PLAYABLE_NORMAL_CARDS = PLAYABLE_TRANSFORMATION_CARDS.filter(card => card.variant === "normal");
 
@@ -489,7 +473,10 @@ export function applyTransformationSkillStats(
       : has("advanced-agility") ? 12_000
         : has("agility") ? 11_000
           : 10_000;
-  if (speedMultiplierBps !== 10_000) result.speed = Math.floor(result.speed * speedMultiplierBps / 10_000);
+  const witBps = has("advanced-wit") || has("wit") ? 500 : 0;
+  if (speedMultiplierBps + witBps !== 10_000) result.speed = Math.floor(result.speed * (speedMultiplierBps + witBps) / 10_000);
+  // Sluggish: speed minus level x 0.6, then a further 20% off, as on the summon panel.
+  if (has("sluggish")) result.speed = Math.max(1, Math.floor(Math.max(1, result.speed - Math.floor(level * 0.6)) * 0.8));
 
   if (has("advanced-flight")) {
     add("physicalDodgeRateBps", 1_000);
@@ -499,6 +486,15 @@ export function applyTransformationSkillStats(
     addWithDefault("physicalHitRateBps", 10_000, 1_000);
   }
   if (has("advanced-perception")) addWithDefault("physicalHitRateBps", 10_000, 500);
+  if (has("advanced-precision") || has("precision")) {
+    addWithDefault("physicalHitRateBps", 10_000, has("advanced-precision") ? 4_000 : 2_000);
+    addWithDefault("magicHitRateBps", 10_000, has("advanced-precision") ? 1_500 : 1_000);
+  }
+  if (has("advanced-nimble")) add("physicalDodgeRateBps", 1_500);
+  else if (has("nimble")) add("physicalDodgeRateBps", 1_000);
+  if (has("advanced-luck")) add("magicDodgeRateBps", 500);
+  if (has("advanced-self-healing")) add("healingReceivedBps", 3_000);
+  else if (has("self-healing")) add("healingReceivedBps", 2_000);
   if (has("advanced-critical")) add("physicalCriticalChanceBps", 2_000);
   else if (has("critical")) add("physicalCriticalChanceBps", 1_000);
   const strengthAttack = has("advanced-strength") ? Math.floor(level * 0.8) : has("strength") ? Math.floor(level * 0.6) : 0;

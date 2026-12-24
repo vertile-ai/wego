@@ -183,3 +183,9 @@ test("Unstoppable lowers the caster's defense and spirit while fatigued", () => 
   expect(unit.effectiveStats().physicalDefense).toBe(Math.floor(before.physicalDefense * 0.85));
   expect(unit.effectiveStats().magicDefense).toBe(Math.floor(before.magicDefense * 0.85));
 });
+
+test("a hero's frost card rolls on total intellect points", () => {
+  const { damage, events } = setup(units => Object.assign(units[hero], { level: 119, skillIds: ["advanced-frost"], attributePoints: { intellect: 734 } }));
+  damage({ sourceId: hero, targetId: enemy, damageKind: "magic", basePower: 300, abilityId: ember, targetCount: 1 });
+  expect(events("ChanceRolled").find(event => event.checkId === "summon.frost")?.probabilityBps).toBe(3_500);
+});
