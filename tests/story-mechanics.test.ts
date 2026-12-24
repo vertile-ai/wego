@@ -1,5 +1,7 @@
 import { expect, test } from "vitest";
 import { createBattleRandom } from "wego-engine/battle/battle-random";
+import { buildEncounterEnemyUnits } from "wego-engine/rules/encounters";
+import { MONSTER_SQUAD_TEMPLATES, type MonsterSquadTemplateId } from "wego-engine/rules/monster-templates";
 import { resolveRound } from "wego-engine/rules/resolve-round";
 import { createFiveVFiveScenario } from "wego-engine/rules/scenario";
 import type { BattleState, RoundOrders, TowerMechanicId, UnitId } from "wego-engine/rules/types";
@@ -63,4 +65,11 @@ test("life-linked monsters share damage from round five on", () => {
     .map((event) => event.type === "DamageApplied" && event.targetId);
   expect(hit(4)).toEqual(["enemy-physical"]);
   expect(hit(5).sort()).toEqual([...ENEMY_HEROES].sort());
+});
+
+test("a squad template fields exactly its own seats, with no generic beasts added", () => {
+  for (const [squadTemplateId, seats] of Object.entries(MONSTER_SQUAD_TEMPLATES) as Array<[MonsterSquadTemplateId, readonly unknown[]]>) {
+    const units = buildEncounterEnemyUnits({ level: 119, tier: 64, label: "Boss", squadTemplateId, templateSeed: "seats" });
+    expect(units.length, squadTemplateId).toBe(seats.length);
+  }
 });

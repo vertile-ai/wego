@@ -24,7 +24,7 @@ export interface EncounterSquadOptions {
   compositionId?: CompositionId;
   side?: UnitState["side"];
   idPrefix?: string;
-  /** Places 5 characters first, then adds summons as needed; random-encounter squads have 5-10 units. */
+  /** Without a template: 5 characters first, then generic summons up to this count (10 by default). With a template: only caps its seats. */
   unitCount?: number;
   /** Monster list of the current wild scene, all summon-type units. */
   wildMonsters?: NpcSummonSpec[];
@@ -111,11 +111,12 @@ export function buildEncounterEnemyUnits(options: EncounterSquadOptions): UnitSt
     }));
   }
 
-  const summons: NpcSummonSpec[] = [...seatSummons, ...ENCOUNTER_SUMMON_MODELS.map((modelId, index) => ({
+  // A squad template lists its whole lineup; only template-free encounters fill up with generic beasts.
+  const summons: NpcSummonSpec[] = options.squadTemplateId ? seatSummons : ENCOUNTER_SUMMON_MODELS.map((modelId, index) => ({
     key: `m${index + 1}`,
     label: `${options.label}的灵兽`,
     modelId,
-  }))];
+  }));
 
   return buildNpcSquad(
     {
