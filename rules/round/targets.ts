@@ -781,7 +781,9 @@ function selectTargets(
     maximumTargets = taiyiMaximumTargets;
   } else if (randomTargetCount !== undefined) {
     const targetRangeMaximum = ability.maximumTargets;
-    const rangeMinimum = clamp(Math.floor(randomTargetCount.minimum), 1, targetRangeMaximum);
+    // With fewer enemies left than the range minimum, all of them are enough.
+    const available = eligibleUnits.filter(unit => canSelectEnemy(actor, unit)).length;
+    const rangeMinimum = clamp(Math.floor(Math.min(randomTargetCount.minimum, available)), 1, targetRangeMaximum);
     const rangeMaximum = clamp(Math.floor(randomTargetCount.maximum), rangeMinimum, targetRangeMaximum);
     if (uniqueValidSelectedTargetIds.length < rangeMinimum) {
       return [];

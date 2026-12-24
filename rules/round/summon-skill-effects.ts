@@ -62,6 +62,8 @@ function pickLowestBookEnemy(battle: Battle, source: BattleUnit, excludedId: Uni
 export function applySummonDistantStrike(battle: Battle, collector: EventCollector, request: DamageRequest,
   source: BattleUnit, original: BattleUnit, random: RandomSource, rules: CombatRulesConfig): void {
   if (!source.isActive() || source.hasStatus("distantStrikeUsed") || summonSkillTier(source, "distant-strike") === 0) return;
+  // Only attacks on a single target trigger it; a group skill stays a group attack with one enemy left.
+  if ((request.targetCount ?? 1) > 1 || request.abilityId !== undefined && getAbility(request.abilityId).maximumTargets > 1) return;
   const actionId = request.actionId ?? "round-end";
   const target = pickBookEnemy(battle, source, original.id, random, actionId, "summon.distant-strike-pick");
   if (!target || !rollSummonChance(battle, collector, random, actionId, source.id, target.id,
@@ -136,6 +138,15 @@ export function grantSignatureStatus(collector: EventCollector, actionId: string
     type: "StatusApplied", actionId, sourceId, targetId: unit.id, statusId: status.statusId,
     sourceSkillId: status.sourceSkillId, remainingRounds: status.remainingRounds,
   });
+}
+
+/** Harmful signature status on an enemy: ghosts are immune, as with every other enemy status. */
+function grantHostileSignatureStatus(collector: EventCollector, actionId: string, sourceId: UnitId, unit: BattleUnit, status: StatusInstance): void {
+  if (isGhostCreature(unit)) {
+    collector.emit({ type: "StatusBlocked", actionId, sourceId, targetId: unit.id, statusId: status.statusId, reason: "summon-immune" });
+    return;
+  }
+  grantSignatureStatus(collector, actionId, sourceId, unit, status);
 }
 
 /** Gains rock soul after attacking with stone-shatter, or when a summon with stone-shatter takes a physical attack. */
@@ -231,14 +242,14 @@ export function applySummonOnHit(
     if (request.abilityId === "summon_rain_ward" && actualHealthDamage >= 4
       && rollSummonChance(battle, collector, random, actionId, source.id, target.id, "summon.rain-ward",
         Math.floor(3_000 * pointsRatioBps(source.effectiveStats().summonMagicPoints, source.level) / BASIS_POINTS))) {
-      grantSignatureStatus(collector, actionId, source.id, target, {
+      grantHostileSignatureStatus(collector, actionId, source.id, target, {
         statusId: "waveFear", sourceId: source.id, sourceSkillId: request.abilityId, remainingRounds: 5,
         damage: Math.min(Math.floor(actualHealthDamage / 4), target.level * 6),
       });
     }
     if (request.abilityId === "summon_thunder_shadows"
       && rollSummonChance(battle, collector, random, actionId, source.id, target.id, "summon.thunder-shadows", 3_500)) {
-      grantSignatureStatus(collector, actionId, source.id, target, {
+      grantHostileSignatureStatus(collector, actionId, source.id, target, {
         statusId: "thunderCalamity", sourceId: source.id, sourceSkillId: request.abilityId, remainingRounds: 3,
       });
     }
@@ -266,7 +277,7 @@ export function applySummonOnHit(
     // Blazing heart: burning heart HP loss at each round end follows the poison rule (1/4 of this damage, at most target level x 5.5).
     if (actualHealthDamage > 0 && request.abilityId === "summon_blazing_heart" && request.damageKind === "magic" && request.trigger === undefined
       && rollSummonChance(battle, collector, random, actionId, source.id, target.id, "summon.blazing-heart", SUMMON_SKILL.blazingHeartChanceBps)) {
-      grantSignatureStatus(collector, actionId, source.id, target, {
+      grantHostileSignatureStatus(collector, actionId, source.id, target, {
         statusId: "burningHeart", sourceId: source.id, sourceSkillId: "summon_blazing_heart", remainingRounds: SUMMON_SKILL.blazingHeartRounds,
         damage: Math.max(1, Math.min(Math.floor(actualHealthDamage / SUMMON_SKILL.poisonDamageDivisor),
           Math.floor(target.level * SUMMON_SKILL.poisonCapPerLevelTenths / 10))),

@@ -276,7 +276,8 @@ export function applyResultVariance(
   const percentCount = Math.floor(maximumBps / 100) - minimumPercent + 1;
   const percent = minimumPercent + Math.floor(rollBps * percentCount / BASIS_POINTS);
   return {
-    amount: Math.max(1, Math.ceil(amount * percent / 100)),
+    // Fully prevented damage stays at 0.
+    amount: amount <= 0 ? 0 : Math.max(1, Math.ceil(amount * percent / 100)),
     varianceBps: percent * 100,
   };
 }

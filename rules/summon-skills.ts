@@ -132,7 +132,9 @@ export function summonDamageBonusBps(context: SummonDamageContext): number {
     bonus += (source.baseStats.deniedSuperBooks ?? 0) * 1_500;
     if (damageKind === "physical" && source.hasSummonSkill("mhxy-super-night-combat")) bonus += 1_000;
     if (source.hasSummonSkill("phantom-entry") && isHidden(source)) bonus += 1_000;
-    bonus += dragonOutputBonusBps(source.baseStats, damageKind, context.targetCount);
+    // Group or single follows the skill definition, as on the defender's side, even with one enemy left.
+    bonus += dragonOutputBonusBps(source.baseStats, damageKind,
+      context.abilityId !== undefined && getAbility(context.abilityId).maximumTargets > 1 ? 2 : context.targetCount);
     if (damageKind === "physical") {
       const sneakBps = source.hasSummonSkill("advanced-sneak-attack")
         ? summonSkillValue(source, "sneak-attack", SUMMON_SKILL.sneakAttackResultBps, SUMMON_SKILL.advancedSneakAttackResultBps)

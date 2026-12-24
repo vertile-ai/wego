@@ -1522,7 +1522,7 @@ export abstract class BattleUnit {
 
     if (
       this.statusBook.has("skillLocked")
-      && !["basicAttack", "defend", "useItem"].includes(ability.id)
+      && blockedBySeal(ability, "skills")
     ) {
       return "skill-locked";
     }

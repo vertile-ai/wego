@@ -104,6 +104,8 @@ export interface DamageRequest {
   guixuLinkShared?: true;
   /** Jiling succeeded for this hit, including any recursive resolution. */
   soulSilenceResolved?: true;
+  /** Cap stated by the skill, applied after formation, critical and other bonuses. */
+  maximumAmount?: number;
   /** Divide the final hit before each recipient uses its own shields. */
   splitLinkedDamage?: (amount: number) => number;
   /** The skill's own physical hit bonus. */

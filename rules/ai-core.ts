@@ -1,4 +1,4 @@
-import { sealedForAction } from "./unit";
+import { blockedBySeal, sealedForAction } from "./unit";
 import { unitSkillLevel } from "./skill-level";
 import { fixedDamageSkillTerm, multiHitCount, strikeScale, type StrikeScale } from "./rules";
 import { BALANCE_REFERENCE_LEVEL } from "./world/experience-curve";
@@ -28,7 +28,7 @@ export function canChoose(actor: UnitState, ability: AbilityDefinition): boolean
     && !((ability.id === "defend" || ability.id === "protect") && fatigues.some((status) => status.allowDefensiveCommands === true))
     && !(ability.id === "useItem" && !fatigues.some((status) => status.allowItems === false))) return false;
   if (actor.statuses.some((status) => status.statusId === "skillLocked")
-    && !["basicAttack", "defend", "useItem"].includes(ability.id)) return false;
+    && blockedBySeal(ability, "skills")) return false;
   if (actor.statuses.some((status) => status.statusId === "exorcismTower")
     && !["basicAttack", "defend", "useItem"].includes(ability.id)) return false;
   if (ability.requiresStatus && !ability.prepareIfMissingStatus && ability.missingStatusFallbackAbilityId === undefined

@@ -570,12 +570,11 @@ export function applyDamage(
         }, random, rules);
       }
     } else if (reflectSource?.isTargetable() && target.isActive()) {
+      // The caster's own spell returns: its attack, skill and element stay, only the target changes.
       applyDamage(battle, collector, {
-        actionId: request.actionId,
-        sourceId: target.id,
+        ...request,
         targetId: reflectSource.id,
-        damageKind: "magic",
-        basePower: Math.floor(request.basePower * mirrorFlower.reflectBps / BASIS_POINTS),
+        damageMultiplierBps: Math.floor((request.damageMultiplierBps ?? BASIS_POINTS) * mirrorFlower.reflectBps / BASIS_POINTS),
         trigger: "thorn-ward",
         recordSpellMark: false,
       }, random, rules);
@@ -1808,12 +1807,10 @@ export function applyDamage(
       if (armor && treasureRoll(target, armor[0])) blockReductionBps += armor[1];
     }
   }
-  // Fortified defense: extra damage reduction only while the target is in its own defend state.
+  // Fortified defense: extra damage reduction only after the defend command, not under other reduction statuses.
   const guardedStanceBps = isMitigated
     && request.damageKind === "physical"
-    && target.statuses.some((status) => (
-      status.statusId === "damageReduction" && status.sourceId === target.id
-    ))
+    && isDefending(target)
     ? targetPassives.guardedStanceBps ?? 0
     : 0;
   // Lucky digits: reduces damage when the last digit of the formula damage matches. The check uses the number before variance, so it is replayable.
@@ -1980,7 +1977,7 @@ export function applyDamage(
     addReduction(targetShieldGuardStatus?.sourceSkillId ?? "lingyueShieldGuard", targetShieldGuardStatus?.damageReductionBps ?? 0, false);
     for (const status of target.statuses) {
       if (status.statusId === "damageReduction" && (status.sourceSkillId?.includes("moon-curse-guard")
-        || status.sourceSkillId === "sect_nanhai_putuo_spring_rain_lotus_guard")) {
+        || status.sourceSkillId?.endsWith("_lotus_guard"))) {
         addReduction(status.sourceSkillId, status.amountBps, false);
       }
     }
@@ -2387,6 +2384,7 @@ export function applyDamage(
     if (target.hasSummonSkill("mhxy-super-luck")) criticalMultiplierBps = Math.max(BASIS_POINTS, criticalMultiplierBps - 5_000);
     amount = Math.floor(amount * criticalMultiplierBps / BASIS_POINTS);
   }
+  if (request.maximumAmount !== undefined) amount = Math.min(amount, request.maximumAmount);
   const afterCritical = amount;
   if (amount > 0 && !fixedShare && source.side !== target.side) {
     if (target.hasSummonSkill("mhxy-super-invisibility") && isHidden(target)) amount = Math.floor(amount * 0.9);
@@ -3722,15 +3720,15 @@ export function applyDamage(
     : undefined;
   if (
     thornWard !== undefined
+    && source.side !== target.side
     && !hasSneakAttack(source)
     && actualHealthDamage > 0
     && source.id !== target.id
     && source.isTargetable()
   ) {
-    const reflected = Math.min(
-      Math.floor(actualHealthDamage * thornWard.reflectBps / BASIS_POINTS),
-      thornWard.maximumPerAttackerLevel === undefined ? Infinity : source.level * thornWard.maximumPerAttackerLevel,
-    );
+    const maximumAmount = thornWard.maximumPerAttackerLevel === undefined ? undefined
+      : source.level * thornWard.maximumPerAttackerLevel;
+    const reflected = Math.min(Math.floor(actualHealthDamage * thornWard.reflectBps / BASIS_POINTS), maximumAmount ?? Infinity);
     if (reflected > 0) {
       applyDamage(battle, collector, {
         actionId: request.actionId,
@@ -3738,6 +3736,7 @@ export function applyDamage(
         targetId: source.id,
         damageKind: "direct",
         basePower: reflected,
+        ...(maximumAmount === undefined ? {} : { maximumAmount }),
         trigger: "thorn-ward",
       }, random, rules);
     }

@@ -484,10 +484,9 @@ const heavenlyThunderSkill: SkillSpec = {
   energyCost: 9,
   rageCost: 50,
   maximumTargets: 7,
-  minimumTargets: 4,
   randomTargetCount: { minimum: 4, maximum: 7 },
   effect: { kind: "damage", damageKind: "magic", basePower: 300 },
-  description: "消耗 50 点愤怒与 9 点能量，随机对四至七个敌方单位施放强力雷法。咒魂星穹之力生效时最多攻击三个目标。",
+  description: "消耗 50 点愤怒与 9 点能量，随机对四至七个敌方单位施放强力雷法，敌方不足四个时攻击全部。咒魂星穹之力生效时最多攻击三个目标。",
 };
 
 /** Lure Poison (youdu zhi shu), shared by both Tianmo paths. */
@@ -1200,7 +1199,7 @@ requiresStatus: "battlePlanning", consumesStatus: "battlePlanning", prepareIfMis
                 {
                   kind: "status",
                   statusId: "fatigued",
-                  remainingRounds: 3,
+                  remainingRounds: 2,
                   allowItems: true,
                   applyTo: "source",
                 },

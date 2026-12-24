@@ -72,12 +72,14 @@ export function applyResolvedHeal(
     }
     return { restoredAmount: 0, overflowAmount: 0 };
   }
+  if (!target.isTargetable()) return { restoredAmount: 0, overflowAmount: 0 };
+  // Injury first: the raised HP cap must be available to the same heal.
+  emitInjuryRestore(collector, actionId, sourceId, target, injuryAmount);
   const resolution = target.applyHeal(amount);
   if (!resolution) {
     return { restoredAmount: 0, overflowAmount: 0 };
   }
   const restoredAmount = resolution.hpAfter - resolution.hpBefore;
-  const injuryResolution = target.restoreInjury(injuryAmount);
 
   collector.emit({
     type: "HealApplied",
@@ -93,17 +95,6 @@ export function applyResolvedHeal(
     ...(healSource === undefined ? {} : { healSource }),
   });
 
-  if (injuryResolution.after < injuryResolution.before) {
-    collector.emit({
-      type: "InjuryRestored",
-      actionId,
-      sourceId,
-      targetId: target.id,
-      amount: injuryResolution.before - injuryResolution.after,
-      injuryBefore: injuryResolution.before,
-      injuryAfter: injuryResolution.after,
-    });
-  }
   const overflowAmount = Math.max(0, amount - restoredAmount);
   // Duocui brown crystal: overflow from star power and skill healing turns into a star shield; items and natural round-end recovery do not count.
   if (overflowAmount > 0 && hasSealStarSkill(target, 9716)) {
@@ -1044,14 +1035,17 @@ export function applyDrain(
   const fixedDamageBonus = effect.fixedDamageScaling === true
     ? battle.getUnit(sourceId).effectiveStats().fixedDamage ?? 0
     : 0;
-  const amount = Math.min(
-    effect.targetAttribute === undefined ? calculateDrainAmount(currentValue, effect, fixedDamageBonus)
-      : Math.max(0, Math.floor((target.toState().attributePoints?.[effect.targetAttribute] ?? 0) * (effect.attributeMultiplier ?? 1))),
+  const maximumAmount = Math.min(
     effect.maximumPerSourceLevel === undefined ? Infinity : Math.floor((
       sourceAbility?.sectId === "pansi_ling" && sourceAbility.id.endsWith("_soul_thread")
         ? unitSkillLevel(battle.getUnit(sourceId), sourceAbility.id) : battle.getUnit(sourceId).level
     ) * effect.maximumPerSourceLevel),
     effect.maximumPerTargetLevel === undefined ? Infinity : target.level * effect.maximumPerTargetLevel,
+  );
+  const amount = Math.min(
+    effect.targetAttribute === undefined ? calculateDrainAmount(currentValue, effect, fixedDamageBonus)
+      : Math.max(0, Math.floor((target.toState().attributePoints?.[effect.targetAttribute] ?? 0) * (effect.attributeMultiplier ?? 1))),
+    maximumAmount,
   );
   if (amount <= 0) {
     return;
@@ -1064,6 +1058,7 @@ export function applyDrain(
       targetId: target.id,
       damageKind: "direct",
       basePower: amount,
+      ...(maximumAmount === Infinity ? {} : { maximumAmount }),
     }, random, rules);
     const actualAmount = resolution ? resolution.hpBefore - resolution.hpAfter : 0;
     if (effect.restoreToSource && actualAmount > 0) {

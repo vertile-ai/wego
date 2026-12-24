@@ -225,7 +225,9 @@ export function resolveRound(
     const forcedByAbnormal = !lockedGuardedRush && forcesBasicAttack(battle, actor, order);
     const requestedAbility = forcedByAbnormal ? getAbility("basicAttack") : orderedAbility;
     let ability = requestedAbility;
-    const explicitFlee = requestedAbility.id === "flee";
+    // Terror only allows defending, so it also stops fleeing.
+    const feared = actor.statuses.some(status => status.statusId === "feared" && (status.activeFromRound ?? 0) <= battle.round);
+    const explicitFlee = requestedAbility.id === "flee" && !feared;
     const counterplotted = actor.kind === "summon" && actor.hasStatus("towerConfused");
     const actionStart = collector.events.length;
     const actionId = `r${state.round}-a${++actionNumber}`;
@@ -316,6 +318,7 @@ export function resolveRound(
       * (requestedAbility.id === "useItem" ? SOUL_SKILL.valiantItemHpBps : SOUL_SKILL.valiantActionHpBps);
     const automaticFleeChance = actor.kind === "summon"
       && fleeSkipReason === undefined
+      && !feared
       && !actor.hasStatus("unyielding")
       && !automaticFleeBlockedByLingyue
       && !valiantHolds
@@ -363,7 +366,7 @@ export function resolveRound(
     }
 
     if (
-      actor.statuses.some(status => status.statusId === "feared" && (status.activeFromRound ?? 0) <= battle.round)
+      feared
       && requestedAbility.id !== "defend"
       && !lockedGuardedRush
     ) {
@@ -381,7 +384,7 @@ export function resolveRound(
     // and target filtering in resolveTargets allows only other active summons on the same team.
     if (
       counterplotted
-      && !actor.statuses.some(status => status.statusId === "feared" && (status.activeFromRound ?? 0) <= battle.round)
+      && !feared
     ) {
       ability = getAbility("basicAttack");
       collector.emit({
