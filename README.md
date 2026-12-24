@@ -230,6 +230,7 @@ const panel = calculateSummonPanel({
 | Items, medicine, treasures, transformation cards | `inventory`, `round/consumables`, `treasures`, `transformation-cards` |
 | Progress outside battle: experience, level and realm, cultivation, life skills, stamina and vitality pools | `world/experience-curve`, `world/realm`, `world/cultivation`, `world/life-skills`, `world/support-skills` |
 | Wild encounters, monsters, dungeons, bosses | `npc-units`, `monster-*`, `wild-encounters`, `world/wild-encounters`, `tower`, `panlong`, `zhenmo`, `hero-dungeon`, `world-boss`, `star-boss-scripts` |
+| Monsters on shared field maps that every player can challenge: spawn cells, claiming one for a battle and settling it, drops over level bands, the unique top-star monster, the escorting squad, drop timers on the server clock | `world/field-monsters` (timers in `server/field-schedule`) |
 | Hidden wild encounters step by step: the checks on a new cell, setting up the battle, the capture roll; the cost of a defeat and the reward of a won encounter | `world/wild-encounter-roll`, `world/battle-aftermath` |
 | AI: players, monsters, evaluating a skill | `player-ai` (whole-team orders), `monster-ai`, `tactical-ai` (scoring under `player-ai`), `ai-core`, `ability-insight`, `round-sim` |
 | Economy: a market whose prices move with trades, buying and selling | `economy/trade-market`, `economy/trade` |
@@ -271,7 +272,7 @@ Skill, item and unit names and their descriptions are in Chinese. Comments use t
 
 | Path | Contents |
 | --- | --- |
-| `server/` | Host, HTTP, accounts, database, section writer, area of interest, chat, battle kernel, replays, battle history, Model Context Protocol adapter |
+| `server/` | Host, HTTP, accounts, database, section writer, area of interest, chat, battle kernel, replays, battle history, Model Context Protocol adapter, field monster drop timers |
 | `battle/` | Seeded randomness, roll helpers, probability helpers, event collector, session phase helpers |
 | `rules/` | WEGO's game rules and their data tables |
 | `config/units/` | Monster squads, dungeon floors and bosses, as YAML |
