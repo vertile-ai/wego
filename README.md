@@ -216,24 +216,31 @@ const panel = calculateSummonPanel({
 | Resolving a round: action order, triggers, round end, outcome | `resolve-round`, `round/*`, `order-validation`, `battle`, `unit`, `types` |
 | Damage, hit, dodge, critical hits, seals, cultivation in battle | `rules`, `round/damage`, `round/healing`, `round/status`, `status-classes` |
 | Formations, counters, time of day, team modifiers | `formations`, `formation-skills`, `time`, `team-modifiers` |
-| Hero panels: attribute points, equipment, sect passives | `build`, `sect-passives`, `fortune`, `level-curve` |
+| Hero panels: attribute points, equipment, sect passives | `build`, `sect-passives`, `fortune`, `level-curve`, `hero-panel` |
 | Equipment: crafting, gems, affixes, passives, sets, rage skills | `equipment-*`, `forge`, `sets`, `guaxiang`, `character-runes`, `rage-abilities`, `native-*-set-skills` |
 | Sects, skill trees, soul formulas, star talents | `sects`, `sect-skill-tree`, `soul-formulas`, `star-talents`, `star-talent-*`, `star-burst` |
 | Character skills and traits | `character-skills`, `native-character-traits`, `leader-traits` |
 | Summons: growth, panel, washing, breeding, skills, gear, rating | `summon-*`, `summons`, `dragon-tripod`, `soul-skills`, `divine-beasts`, `special-summons` |
+| Summons: species data, the final battle panel with skills, runes and gear, and every training step | `summon-species`, `summon-panel`, `summon-actions` |
 | Nascent spirits | `nascent-spirit*` |
+| Progression of treasures, the dragon tripod and equipment sets | `treasure-progression`, `dragon-tripod-progression`, `equipment-set-progression` |
 | Items, medicine, treasures, transformation cards | `inventory`, `round/consumables`, `treasures`, `transformation-cards` |
 | Progress outside battle: experience, cultivation, life skills | `world/experience-curve`, `world/cultivation`, `world/life-skills`, `world/support-skills` |
 | Wild encounters, monsters, dungeons, bosses | `npc-units`, `monster-*`, `wild-encounters`, `world/wild-encounters`, `tower`, `panlong`, `zhenmo`, `hero-dungeon`, `world-boss`, `star-boss-scripts` |
 | AI: players, monsters, evaluating a skill | `player-ai` (whole-team orders), `monster-ai`, `tactical-ai` (scoring under `player-ai`), `ai-core`, `ability-insight`, `round-sim` |
+| Economy: a market whose prices move with trades, buying and selling | `economy/trade-market`, `economy/trade` |
+| Rewards: tiered prize pools, weighted and choice draws, drop checks, a stop-timing lottery, points and exchanges | `economy/reward-pools`, `economy/draws`, `economy/first-clear`, `economy/lottery`, `economy/points` |
 | PvP scoring | `pvp-scoring` |
 | Ready-made line-ups and a five-on-five test battle | `compositions`, `scenario`, `test-harness` |
 | Optional second summon set | `mhxy-*` |
 
 Monster squads and dungeon floors are configured in `config/units/*.yaml` and read when the module that uses them is imported.
 
-Two things are left to the game:
+Each system is its own module, so a game can use the ones it wants. The battle rules do not depend on the economy or reward modules.
 
+These things are left to the game:
+
+- **Prizes, goods and planning.** The economy and reward modules hold the mechanisms and the probability algorithms. The game passes in its goods and base prices, its prizes with their values, weights and chances, and decides which activity gives what and when. `tests/economy.test.ts` shows both with sample data.
 - **Monster looks.** Units carry a model ID and nothing else. Call `setMonsterAppearance` from `rules/npc-units` once at startup to add dyes, weapons or adornments of your own.
 - **Treasure map targets.** `addInventoryItem` takes a function that picks the target cell, because maps are not part of the engine. It throws if a treasure map is added without one.
 

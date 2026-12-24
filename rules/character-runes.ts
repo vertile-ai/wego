@@ -1,3 +1,4 @@
+import { PlayerError } from "../player-error";
 import type { AttributeId } from "./build";
 import type { BaseStats } from "./types";
 
@@ -159,4 +160,93 @@ export function characterRuneContribution(state: CharacterRuneState | undefined,
     }
   }
   return result;
+}
+
+/** Random integer with node:crypto randomInt semantics: randomInt(max) is in [0, max), randomInt(min, max) is in [min, max). */
+export type RuneRandomInt = (minOrMax: number, max?: number) => number;
+
+/** High-grade chance of an affix line, in percent. */
+export const RUNE_AFFIX_HIGH_CHANCE_PERCENT = 35;
+/** After this many low grades in a row the next roll is high. */
+export const RUNE_AFFIX_PITY = 3;
+
+/** Reroll the main value: one of the three tiers of the rune's star. */
+export function rollRuneMain(rune: CharacterRune, randomInt: RuneRandomInt): void {
+  rune.main = RUNE_MAIN_VALUES[rune.star]![randomInt(3)]!;
+}
+
+/** A high roll is the top of the range; a low roll is uniform below the top. */
+export function rollRuneAffixValue(type: RuneAffixType, layer: number, high: boolean, randomInt: RuneRandomInt): number {
+  const [minimum, maximum] = RUNE_AFFIX_RANGES[layer]![type];
+  return high ? maximum : randomInt(minimum, maximum);
+}
+
+/** A new affix layer of three random lines. */
+export function rollRuneAffixLayer(layer: number, randomInt: RuneRandomInt): RuneAffixLayer {
+  const types = RUNE_AFFIX_TYPES;
+  const lowStreak = [0, 0, 0];
+  const lines = [0, 1, 2].map(index => {
+    const type = types[randomInt(types.length)]!;
+    const high = lowStreak[index]! >= RUNE_AFFIX_PITY || randomInt(100) < RUNE_AFFIX_HIGH_CHANCE_PERCENT;
+    lowStreak[index] = high ? 0 : lowStreak[index]! + 1;
+    const value = rollRuneAffixValue(type, layer, high, randomInt);
+    return { type, value, high };
+  });
+  return { lines, selectedType: lines[0]!.type, lowStreak, targetFailures: 0 };
+}
+
+/**
+ * A pending candidate for one affix line. A normal reroll keeps a per-line count: 35% high, and high for sure after three lows.
+ * A targeted reroll (with a spirit stone) always hits the target type and keeps its own failure count, as the official notes describe.
+ */
+export function rollRuneAffixCandidate(previous: RuneAffixLayer, target: RuneAffixType | undefined, lineIndex: number, layerIndex: number, randomInt: RuneRandomInt): RuneAffixLayer {
+  const lowStreak = [...previous.lowStreak];
+  const previousLowStreak = lowStreak[lineIndex] ?? 0;
+  const previousTargetFailures = previous.targetFailures;
+  const failures = target === undefined ? previousLowStreak : previousTargetFailures;
+  const high = failures >= RUNE_AFFIX_PITY || randomInt(100) < RUNE_AFFIX_HIGH_CHANCE_PERCENT;
+  if (target === undefined) lowStreak[lineIndex] = high ? 0 : previousLowStreak + 1;
+  const targetFailures = target === undefined ? previousTargetFailures : (high ? 0 : previousTargetFailures + 1);
+  const type = target ?? RUNE_AFFIX_TYPES[randomInt(RUNE_AFFIX_TYPES.length)]!;
+  const value = rollRuneAffixValue(type, layerIndex, high, randomInt);
+  return {
+    ...previous,
+    lowStreak,
+    targetFailures,
+    pending: { lineIndex, line: { type, value, high }, ...(target === undefined ? {} : { target }) },
+  };
+}
+
+/** A zero-star rune of the chosen element with a rolled main value. */
+export function exchangeRune(id: string, element: RuneElement, randomInt: RuneRandomInt): CharacterRune {
+  const exchanged: CharacterRune = { id, element, star: 0, main: 0, layers: [] };
+  rollRuneMain(exchanged, randomInt);
+  return exchanged;
+}
+
+/**
+ * Raise a rune one star at a character level: the main value keeps its tier, existing affixes stay,
+ * and stars one and two each unlock an affix layer; star three only raises the main value. Returns the fragment cost and tier.
+ */
+export function starUpRune(rune: CharacterRune, level: number, randomInt: RuneRandomInt): { fragments: number; tier: number } {
+  if (rune.star >= RUNE_MAX_STAR) throw new PlayerError("符石已经达到最高三星。");
+  if (!runeStarAvailable(rune.star + 1, level)) throw new PlayerError(`达到${RUNE_LEVELS[rune.star + 1]}级后才能升星。`);
+  const tier = (RUNE_MAIN_VALUES[rune.star] as readonly number[]).indexOf(rune.main);
+  if (tier < 0) throw new PlayerError("当前主属性不在三档范围内，请先洗炼主属性。");
+  const fragments = runeUpgradeCost(rune);
+  rune.star += 1;
+  rune.main = RUNE_MAIN_VALUES[rune.star]![tier]!;
+  if (rune.star <= RUNE_AFFIX_RANGES.length) rune.layers.push(rollRuneAffixLayer(rune.star - 1, randomInt));
+  return { fragments, tier };
+}
+
+/** Keep or drop the pending affix candidate of a layer. */
+export function resolveRuneAffix(layer: RuneAffixLayer, accept: boolean): void {
+  const pending = layer.pending;
+  if (!pending) throw new PlayerError("当前没有待处理的新附加属性。");
+  if (accept) {
+    layer.lines[pending.lineIndex] = pending.line;
+    if (!layer.lines.some(line => line.type === layer.selectedType)) layer.selectedType = pending.line.type;
+  }
+  delete layer.pending;
 }

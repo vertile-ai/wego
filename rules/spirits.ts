@@ -117,3 +117,18 @@ export function withSpiritAttributes(runes: NonNullable<CharacterBuild["runes"]>
   }
   return { ...runes, attributes };
 }
+
+/** A new stone: random color, then points by grade. The id is taken first so callers keep their id draw order. */
+export function rollSpiritStone(id: string, grade: 1 | 2, randomInt: (exclusiveMaximum: number) => number, random: () => number): SpiritStone {
+  return { id, grade, attribute: SPIRIT_ATTRIBUTES[randomInt(5)]!, points: rollSpiritStonePoints(grade, random) };
+}
+
+/** Shared seal levels 1-10 grant grade-one stones, higher levels grade-two stones. */
+export function spiritStoneGradeForLevel(level: number): 1 | 2 {
+  return level <= 10 ? 1 : 2;
+}
+
+/** The first 10 slots take grade-one stones only; the rest take grade-two stones only. */
+export function spiritSlotGrade(slot: number): 1 | 2 {
+  return slot < 10 ? 1 : 2;
+}
