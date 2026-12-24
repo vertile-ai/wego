@@ -217,9 +217,10 @@ const STORY_SQUADS = {
       seat("output", "虾兵", role, { maxHp: 2 }, { summon: true, modelId: "mhxy-2062", mechanics: ["puppet"] })),
   ],
   // Sheji: five Shen and five Ji gods; the true boss hides among them, acts first, resists physical, fears spells and
-  // keeps bringing fallen gods back until it falls.
+  // keeps bringing fallen gods back until it falls. All ten share one HP tier, because clients can see HP.
+  // Its speed must beat the other gods' fast skills (up to 180% speed), or acting first would not identify it.
   "wuxing-sheji": [
-    seat("output", "社神", "spell", { maxHp: 4, speed: -4, physicalDefense: -3, magicDefense: 6 },
+    seat("output", "社神", "spell", { maxHp: 5, speed: -12, physicalDefense: -3, magicDefense: 6 },
       { modelId: SHEJI_LOOK.社神, mechanics: ["altar-summon"], hiddenBoss: true }),
     ...(["spell", "physical", "support", "spell"] as const).map((role) => shejiSeat("社神", role)),
     ...(["physical", "support", "spell", "physical", "support"] as const).map((role) => shejiSeat("稷神", role)),
@@ -228,7 +229,7 @@ const STORY_SQUADS = {
   // damage, so the slow, defenseless shadow becomes the target. The boss warns on round 4. The shadow only basic-attacks.
   "tribulation-finale": [
     ...[
-      seat("boss", undefined, "physical", { maxHp: 1, attack: 0, speed: -2 },
+      seat("boss", "日魇", "physical", { maxHp: 1, attack: 0, speed: -2 },
         { sects: ["tiance"], aiProfile: { bossScript: "tribulation:riyan" } }),
       seat("output", "夸父后裔", "spell", { maxHp: 3, speed: 0 }),
       seat("output", "夸父后裔", "physical", { maxHp: 3, speed: 0 }),

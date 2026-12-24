@@ -162,9 +162,9 @@ export const BOSS_SCRIPTS: Readonly<Record<BossScriptId, readonly BossPhase[]>> 
     { id: "pojie", speaker: "天外守望者", line: "守望万古，今日破戒！", trigger: { hpAtMost: 0.5 }, guardBps: 5_000, berserk: true },
     { id: "juquan", speaker: "天外守望者", line: "天外一拳，接得住吗？", trigger: { every: 3, offset: 2 }, abilityId: "stargazer_tianwai_juquan", mark: true },
   ],
-  // Yijie Taoxing: the slot-one boss shouts when all other heavenly stars are down and revives them all next round; if sealed, it retries every round.
   // Tribulation finale: on round 4 the boss warns that every linked monster shares damage from round 5 (life-link tower mechanic).
   "tribulation:riyan": [{ id: "lianjie", speaker: "日魇", line: "下一回合起，我等性命相连，伤一个便是伤全部！", trigger: { round: 4 } }],
+  // Yijie Taoxing: the slot-one boss shouts when all other heavenly stars are down and revives them all next round; if sealed, it retries every round.
   "yijie-mo": [{ id: "guiwei", speaker: "异界逃星", line: GUIWEI_LINE, trigger: { alliesDown: true }, abilityId: "star_dixing_guiwei", retryUntilCast: true }],
   // Six-star "Shen" takes heavily reduced damage until it casts Dixing Guiwei, so players must clear the other heavenly stars first.
   "yijie-shen": [
