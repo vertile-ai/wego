@@ -217,7 +217,7 @@ const panel = calculateSummonPanel({
 | Damage, hit, dodge, critical hits, seals, cultivation in battle | `rules`, `round/damage`, `round/healing`, `round/status`, `status-classes` |
 | A battle around the resolver: parsing submitted orders, calling summons and nascent spirits mid-battle, moving a lineup to the other side, next-stage opponents, story battle outcomes, the authoritative ending, settlement facts | `battle-orders`, `battle-reserves`, `battle-sides`, `encounter-battle`, `battle-outcome`, `battle-settlement` |
 | What each side may see of a battle: the filtered view, effective skill costs, the spectator view, status polarity | `battle-view` |
-| A boss whose HP is one pool shared by many battles | `world-boss-battle` |
+| A boss whose HP is one pool shared by many battles: syncing each round, and the daily pool itself (HP that grows with each new account, scores, deaths and revive waits, the day's ranking) | `world-boss-battle`, `shared-boss-pool` |
 | Formations, counters, time of day, team modifiers | `formations`, `formation-skills`, `time`, `team-modifiers` |
 | Hero panels: attribute points, equipment, sect passives | `build`, `sect-passives`, `fortune`, `level-curve`, `hero-panel` |
 | Equipment: crafting, gems, affixes, passives, sets, rage skills | `equipment-*`, `forge`, `sets`, `guaxiang`, `character-runes`, `rage-abilities`, `native-*-set-skills` |
