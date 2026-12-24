@@ -60,7 +60,10 @@ export type TowerMechanicId =
   | "magic-immune"
   | "thief-reprisal"
   | "rich-counterplot"
-  | "bell-summon-flee";
+  | "bell-summon-flee"
+  | "guardian-blessing"
+  | "altar-summon"
+  | "life-link";
 export interface SetLoadout {
   /** Stable WEGO set id; research names stay only in the set catalog. */
   setId: string;

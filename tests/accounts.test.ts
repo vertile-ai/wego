@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
+import type { LoginRecord } from "../server/accounts";
 import { connect, logIn, signUp, startTestServer, stopEverything } from "./support";
 
 afterEach(stopEverything);
@@ -18,6 +19,21 @@ describe("accounts and sessions", () => {
     const wrong = await logIn(server, "alice", "not the password");
     expect(wrong.reply.type).toBe("error");
     expect(wrong.reply.playerFacing).toBe(true);
+  });
+
+  it("signs in through the game's authenticate hook and falls back to username and password", async () => {
+    let login: LoginRecord | undefined;
+    const server = await startTestServer(undefined, async (message) => (message.token === "game-session" ? login : undefined));
+    const { client, welcome } = await signUp(server, "gina");
+    await client.close();
+    const [row] = await server.query("SELECT login_id, username, password_hash, account_type, ai_access_enabled FROM logins");
+    login = { loginId: String(row!.login_id), username: row!.username, passwordHash: row!.password_hash, accountType: row!.account_type, aiAccessEnabled: row!.ai_access_enabled };
+
+    const byToken = await connect(server);
+    expect((await byToken.ok("login", { token: "game-session" })).player.accountId).toBe(welcome.player.accountId);
+    await byToken.close();
+    expect((await (await connect(server)).send("login", { token: "unknown" })).playerFacing).toBe(true);
+    expect((await logIn(server, "gina")).reply.type).toBe("welcome");
   });
 
   it("refuses requests before login, malformed messages and unknown request types", async () => {

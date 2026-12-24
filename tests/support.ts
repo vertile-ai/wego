@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import pg from "pg";
 import { WebSocket } from "ws";
 import type { DuelEvent, DuelView } from "../examples/duel/battle";
-import { DEFAULT_DATABASE_URL, startDuelServer } from "../examples/duel/server";
+import { DEFAULT_DATABASE_URL, startDuelServer, type DuelServerOptions } from "../examples/duel/server";
 
 /** Admin connection used to create and drop one temporary database per test server. */
 const ADMIN_URL = process.env.DATABASE_URL ?? DEFAULT_DATABASE_URL;
@@ -56,9 +56,9 @@ const running = new Set<TestServer>();
 const clients = new Set<TestClient>();
 
 /** Boots the sample in agent mode against a fresh temporary database. Stopped by `stopEverything`. */
-export async function startTestServer(seed = `seed-${randomBytes(4).toString("hex")}`): Promise<TestServer> {
+export async function startTestServer(seed = `seed-${randomBytes(4).toString("hex")}`, authenticate?: DuelServerOptions["authenticate"]): Promise<TestServer> {
   const databaseUrl = await createTestDatabase();
-  let instance = await startDuelServer({ databaseUrl, agent: { seed } });
+  let instance = await startDuelServer({ databaseUrl, agent: { seed }, authenticate });
   const http: TestServer["http"] = async (path, init = {}) => {
     const response = await fetch(`http://127.0.0.1:${server.port}${path}`, {
       method: init.method ?? (init.body === undefined ? "GET" : "POST"),
@@ -78,7 +78,7 @@ export async function startTestServer(seed = `seed-${randomBytes(4).toString("he
     async restart({ keepClients = false } = {}) {
       if (!keepClients) await closeClients();
       await instance.close();
-      instance = await startDuelServer({ databaseUrl, agent: { seed } });
+      instance = await startDuelServer({ databaseUrl, agent: { seed }, authenticate });
       server.port = instance.port;
     },
     async stop() {

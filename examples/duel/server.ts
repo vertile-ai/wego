@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { BATTLE_HISTORY_SCHEMA } from "../../server/battle-history-repository";
 import { openDatabase } from "../../server/database";
-import { attachGameHost } from "../../server/game-host";
+import { attachGameHost, type GameRuntime } from "../../server/game-host";
 import { closeDatabaseWith, listen, selectRuntime, serveHttp, type AgentOptions } from "../../server/http";
 import { REPLAY_ACCESS_SCHEMA, REPLAY_TABLE_SCHEMA } from "../../server/replay-repository";
 import { REPLAY_LABEL, type DuelBattles } from "./battle";
@@ -24,6 +24,8 @@ export interface DuelServerOptions {
   port?: number;
   /** Agent mode: seeded randomness and a clock that only moves through POST /api/agent/clock/advance. */
   agent?: AgentOptions;
+  /** Tests only: the optional sign-in hook of the game runtime. */
+  authenticate?: GameRuntime<DuelPlayer, DuelEntry, PlayerState>["authenticate"];
 }
 
 /** Boots the sample: WebSocket on /ws, AI HTTP under /api/ai/, health on /api/health. */
@@ -36,7 +38,7 @@ export async function startDuelServer(options: DuelServerOptions) {
   const { handleAiRequest, closeConnections } = attachGameHost<DuelPlayer, DuelEntry, PlayerState>(server, database, (host) => {
     const game = createDuelGame(host);
     battles = game.battles;
-    return game.runtime;
+    return options.authenticate ? { ...game.runtime, authenticate: options.authenticate } : game.runtime;
   });
   serveHttp(server, { service: "duel-example", agent, handleAiRequest });
   let connectionsClosed = Promise.resolve();

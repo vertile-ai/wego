@@ -2,9 +2,9 @@ import { canSelectEnemy } from "./targets";
 import { Battle } from "../battle";
 import { statusIsDispellable, statusIsNegative } from "../status-classes";
 import { ZHENMO_BOSS_SINGLE_POWER, ZHENMO_BOSS_SPELL_POWER } from "../zhenmo-boss-abilities";
-import { isTowerCommonerCloneId } from "../tower-mechanics";
+import { isTowerCommonerCloneId, TOWER_LIFE_LINK_ROUND } from "../tower-mechanics";
 import { BASIS_POINTS, type CombatRulesConfig } from "../rules";
-import { BattleUnit, createBattleUnit } from "../unit";
+import { BattleUnit, createBattleUnit, skillEnergyCaps } from "../unit";
 import type { AbilityDefinition, AbilityEffect, SideId, StatusInstance, UnitId, UnitState } from "../types";
 import { applyDamage } from "./damage";
 import { applyEffect } from "./effects";
@@ -48,6 +48,9 @@ const TOWER_BLOOD_SWEAT_CURRENT_HP_BPS = 2_000;
 const TOWER_CATCHER_MARK_CHANCE_BPS = 3_000;
 const TOWER_BELL_SUMMON_FLEE_CHANCE_BPS = 5_000;
 const TOWER_SELF_HEAL_BPS = 2_000;
+/** Guardian blessing revives at 50% max HP; altar summon brings back at most two per round (WEGO settings). */
+const TOWER_GUARDIAN_BLESSING_HP_BPS = 5_000;
+const TOWER_ALTAR_SUMMON_PER_ROUND = 2;
 const TOWER_BELL_SUMMON_FLEE_PER_BELL = 2;
 const BATTLE_FIELD_CELL_COUNT = 12;
 /** Normal cells for five characters and five summons; the left and right summoned-unit slots are for summoned units only. */
@@ -92,6 +95,25 @@ export function resolveTowerRoundStart(
 
   const actionId = `r${battle.round}-tower-start`;
   const orderedUnits = [...battle.units].sort((left, right) => left.id.localeCompare(right.id));
+
+  // Guardian blessing: while any guardian is on the field, every other active ally without divine blessing gets one for this round.
+  for (const guardian of orderedUnits.filter((unit) => unit.isActive() && unit.hasTowerMechanic("guardian-blessing"))) {
+    for (const ally of orderedUnits) {
+      if (ally.side !== guardian.side || !ally.isActive() || ally.hasTowerMechanic("guardian-blessing") || ally.hasStatus("divineBlessing")) continue;
+      const status: StatusInstance = {
+        statusId: "divineBlessing", sourceId: guardian.id, remainingRounds: 1, hpPercentBps: TOWER_GUARDIAN_BLESSING_HP_BPS,
+      };
+      ally.applyStatusInstance(status);
+      emitTowerStatusApplied(collector, actionId, guardian.id, ally, status);
+      collector.emit({ type: "TowerMechanicTriggered", actionId, sourceId: guardian.id, targetId: ally.id, mechanicId: "guardian-blessing" });
+    }
+  }
+
+  if (battle.round === TOWER_LIFE_LINK_ROUND) {
+    for (const unit of orderedUnits.filter((candidate) => candidate.isActive() && candidate.hasTowerMechanic("life-link"))) {
+      collector.emit({ type: "TowerMechanicTriggered", actionId, sourceId: unit.id, targetId: unit.id, mechanicId: "life-link" });
+    }
+  }
 
   for (const unit of orderedUnits) {
     if (!unit.isActive() || !unit.hasTowerMechanic("miracle-cleanse") || battle.round < 2) continue;
@@ -442,6 +464,37 @@ export function resolveTowerRoundEnd(
       0,
       random,
     );
+  }
+
+  // Altar summon: while the altar unit stands, bring back fallen allies as fresh clones, at most two per round,
+  // never more active units than the side opened with. Fallen clones leave next round with the commoner clones.
+  for (const altar of [...battle.units].filter((unit) => unit.isActive() && unit.hasTowerMechanic("altar-summon"))) {
+    const side = battle.unitsOn(altar.side);
+    const originals = side.filter((unit) => unit.toState().cloneSourceId === undefined);
+    const room = Math.min(TOWER_ALTAR_SUMMON_PER_ROUND, originals.length - side.filter((unit) => unit.isActive()).length);
+    const fallen = originals
+      .filter((unit) => unit.id !== altar.id && !unit.isActive()
+        && !side.some((clone) => clone.isActive() && clone.toState().cloneSourceId === unit.id))
+      .sort((left, right) => left.id.localeCompare(right.id))
+      .slice(0, Math.max(0, room));
+    for (const source of fallen) {
+      const sourceState = source.toState();
+      const cloneId = nextTowerCloneId(battle, source.id);
+      const cloneState = {
+        ...sourceState,
+        id: cloneId,
+        cloneSourceId: source.id,
+        condition: "active",
+        hp: sourceState.baseStats.maxHp,
+        mp: sourceState.baseStats.maxMp,
+        statuses: [],
+        skillEnergy: skillEnergyCaps("abilityIds" in sourceState ? sourceState.abilityIds : undefined),
+      } as UnitState;
+      battle.addUnit(createBattleUnit(cloneState, battle.mode));
+      const actionId = `r${battle.round}-tower-altar-${cloneId}`;
+      collector.emit({ type: "SummonCreated", actionId, sourceId: altar.id, targetId: cloneId, label: cloneState.label });
+      collector.emit({ type: "TowerMechanicTriggered", actionId, sourceId: altar.id, targetId: cloneId, mechanicId: "altar-summon" });
+    }
   }
 
   // Only original commoner units clone, at most one per original per round; clones lack commoner-clone and cannot clone again.

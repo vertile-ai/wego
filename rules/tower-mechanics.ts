@@ -28,7 +28,13 @@ export const TOWER_MECHANIC_DETAILS: Record<TowerMechanicId, { name: string; eff
   "thief-reprisal": { name: "飞贼报复", effect: "只有已被这只飞贼主动出手伤害过的对手才能伤害它（物理、法术、固定伤害都算），许可持续99回合且按来源分别记录。", counter: "让被飞贼打过的单位输出；不要封住它，封住它就拿不到许可。" },
   "rich-counterplot": { name: "富豪反间", effect: "回合初塔机制先行；每名活跃富豪随机选择一只对面活跃召唤兽，使其本回合把敌方目标转为己方召唤兽。富豪若被封印，会在下一回合初自动解封。", counter: "优先封控或击倒富豪，并保护己方召唤兽。" },
   "bell-summon-flee": { name: "驱兽铃", effect: "第1回合起每回合每只铃对至多2只敌方在场召唤兽分别作一次50%离场判定；双铃每回合最多4次判定。50%为WEGO当前参数。", counter: "预备补召，并保留人物队伍战力。" },
+  "guardian-blessing": { name: "星宿庇护", effect: "回合初只要己方有在场的庇护者，其余在场友方没有神佑的各补上一次神佑（倒下时恢复50%最大气血），当回合有效；庇护者自身不受庇护，全部倒下后不再补。50%与每回合一次为WEGO设定。", counter: "先击败庇护者；同一回合把同一单位打倒两次也能击杀。" },
+  "altar-summon": { name: "社稷补怪", effect: "回合末本单位在场时，补回至多2只倒下的友方，满血满蓝，己方在场单位不超过开场总数；补回的单位再倒下后下一回合移出战场。每回合2只为WEGO设定。", counter: "找出并先击败本单位，之后不再补怪。" },
+  "life-link": { name: "生命联结", effect: "第5回合起，带此机制的在场单位受到敌方物理或法术伤害时，由全部在场联结单位平摊，平摊方式与归虚同调相同。", counter: "攻击防御最低的联结单位，平摊后全体一起掉血；群体攻击同样划算。" },
 };
+
+/** Life link starts sharing damage from this round (native start round). */
+export const TOWER_LIFE_LINK_ROUND = 5;
 
 /** Units spawned by the tower commoner clone mechanic. Ids look like `<source>-clone-r<round>[-index]`, which keeps them apart from other cloneSourceId units such as zhenhun clones and shijing mirrors. */
 export function isTowerCommonerCloneId(id: string): boolean {

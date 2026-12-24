@@ -235,9 +235,9 @@ const LEVEL_CURVE_STAT: Record<Exclude<PveCurveAttribute, "physicalHit" | "physi
  * MP is not banded; it uses the MP of a same-level, same-role system character, enough to cast skills; hit and dodge use the dedicated level curve above.
  */
 export function pveMonsterStats(bands: PveMonsterBands, tier: number, level: number, role: SectRole): BaseStats {
-  const value = (attribute: Exclude<PveCurveAttribute, "physicalHit" | "physicalDodge">) => (
-    pveTierValue(attribute, bands[attribute], tier) * levelCurve(LEVEL_CURVE_STAT[attribute], level)
-  );
+  // Bands far below band 5 extrapolate past zero; a stat never goes negative.
+  const value = (attribute: Exclude<PveCurveAttribute, "physicalHit" | "physicalDodge">) => Math.max(0,
+    pveTierValue(attribute, bands[attribute], tier) * levelCurve(LEVEL_CURVE_STAT[attribute], level));
   const hitDodge = pveHitDodgeStats(bands, tier, level);
   return {
     maxHp: value("maxHp"),

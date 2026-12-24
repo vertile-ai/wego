@@ -1,7 +1,7 @@
 import type { NpcRole } from "./npc-units";
 import type { PvePresetId, PveRoleBands } from "./pve-tier-curves";
 import type { SectId, SectRole } from "./sects";
-import type { TowerMechanicId } from "./types";
+import type { MonsterAiProfile, TowerMechanicId } from "./types";
 
 /**
  * Monster templates: a template only sets each seat's combat role and possible sects;
@@ -37,6 +37,16 @@ export interface MonsterSeatTemplate {
   preset?: PvePresetId;
   /** Overrides a few tiers on the preset per drawn combat role. */
   bands?: Partial<Record<SectRole, Partial<PveRoleBands>>>;
+  /** Possible sects, replacing the role's candidates when the story fixes them. */
+  sects?: readonly SectId[];
+  /** Move configuration for this seat only (character seats); the boss seat falls back to the encounter's leader profile. */
+  aiProfile?: MonsterAiProfile;
+  /**
+   * True boss hidden among look-alike peers: this seat trades title, look, role and sect with a random seat (keeping its
+   * own tiers and mechanics) and the rolled squad is shuffled by seed, so every unit is equally likely to be the boss by
+   * id, order, name, look, sect or skills. Use a non-boss position.
+   */
+  hiddenBoss?: true;
 }
 
 /**
@@ -59,7 +69,8 @@ export function rollStarHeroModels(seed: string, count: number, leaderModelId?: 
 
 export type MonsterSquadTemplateId = "star-squad" | "zodiac-squad" | "zodiac-elite-squad" | "yijie-squad"
   | "stargazer-physical-squad" | "stargazer-spell-squad"
-  | "wanxiang-metal" | "wanxiang-wood" | "wanxiang-water" | "wanxiang-fire" | "wanxiang-earth" | "wanxiang-chaos";
+  | "wanxiang-metal" | "wanxiang-wood" | "wanxiang-water" | "wanxiang-fire" | "wanxiang-earth" | "wanxiang-chaos"
+  | "wuxing-tiance" | "wuxing-lingxiao" | "wuxing-mowang" | "wuxing-longgong" | "wuxing-sheji" | "tribulation-finale";
 
 /** Twelve zodiac: main monster plus guards, guardians, maids and protectors; seats follow the units observed together in zodiac battles of the reference game. */
 const ZODIAC_SEATS: readonly MonsterSeatTemplate[] = [
@@ -154,8 +165,84 @@ const WANXIANG_SQUADS = {
   ],
 } satisfies Record<string, readonly MonsterSeatTemplate[]>;
 
+/** One seat on its role's tier preset with a few tiers changed. */
+function seat(position: NpcRole, title: string | undefined, role: SectRole, bands: Partial<PveRoleBands>,
+  extra: Partial<MonsterSeatTemplate> = {}): MonsterSeatTemplate {
+  return { position, ...(title === undefined ? {} : { title }), roles: [role], preset: role, bands: { [role]: bands }, ...extra };
+}
+
+/** Sheji seats: two looks only, one per title (WEGO stand-in appearances). */
+const SHEJI_LOOK = { 社神: "2079", 稷神: "2077" } as const;
+const shejiSeat = (title: keyof typeof SHEJI_LOOK, role: SectRole): MonsterSeatTemplate =>
+  seat("output", title, role, { maxHp: 5, attack: 4 }, { modelId: SHEJI_LOOK[title] });
+
+/**
+ * Ascension Wuxing array (five battles) and the tribulation finale. Seat names and the play each battle asks for follow
+ * player guides (17173, 3DM, pyrustool); counts, roles of extra seats, tiers and the three new mechanics' numbers are
+ * WEGO settings. Bosses use their combat role's preset with a few tiers changed, not the boss preset.
+ */
+const STORY_SQUADS = {
+  // Tiance: Shen and Zi flank the boss with about twice the physical attack of a heavenly soldier; seal one, focus the other.
+  "wuxing-tiance": [
+    seat("boss", undefined, "physical", { maxHp: 1 }, { sects: ["tiance"] }),
+    seat("output", "参", "physical", { maxHp: 4, attack: -10, speed: 3 }),
+    seat("output", "觜", "physical", { maxHp: 4, attack: -10, speed: 3 }),
+    seat("output", "天兵", "physical", { maxHp: 4 }, { modelId: "mhxy-2061" }),
+    seat("output", "天兵", "physical", { maxHp: 4 }, { modelId: "mhxy-2061" }),
+    seat("support", "医官", "support", { maxHp: 4 }),
+  ],
+  // Lingxiao: while Xin or Kang stands, every other monster is blessed each round; seals do not work on them.
+  "wuxing-lingxiao": [
+    seat("boss", undefined, "spell", { maxHp: 1 }, { sects: ["lingxiao_tiangong"] }),
+    seat("seal", "心", "control", { maxHp: 3 }, { sealImmune: true, mechanics: ["guardian-blessing"] }),
+    seat("support", "亢", "support", { maxHp: 3 }, { sealImmune: true, mechanics: ["guardian-blessing"] }),
+    seat("output", "星官", "spell", { maxHp: 4 }),
+    seat("output", "星官", "physical", { maxHp: 4 }),
+    seat("output", "星官", "physical", { maxHp: 4 }),
+  ],
+  // Mowang: the boss ramps its damage every round and spikes spells on odd rounds; kill it first.
+  "wuxing-mowang": [
+    seat("boss", undefined, "spell", { maxHp: 2, magicDefense: 3 },
+      { sects: ["mowang_shan"], mechanics: ["warlike", "spell-critical", "odd-round-spell"] }),
+    ...(["physical", "spell", "physical", "spell", "physical"] as const).map((role) => seat("output", "魔兵", role, { maxHp: 3 })),
+  ],
+  // Longgong: the boss is immune to seals; when it falls, every shrimp, crab and turtle leaves the field. The boss is
+  // frailer and the followers sturdier than usual, so killing the boss first pays off over clearing followers.
+  "wuxing-longgong": [
+    seat("boss", undefined, "spell", { maxHp: 3, magicDefense: 4 },
+      { sects: ["donghai_longgong"], sealImmune: true, mechanics: ["puppet-owner"] }),
+    seat("output", "蟹将", "control", { maxHp: 2 }, { summon: true, modelId: "1105", mechanics: ["puppet"] }),
+    seat("output", "龟相", "support", { maxHp: 2 }, { summon: true, modelId: "1115", mechanics: ["puppet"] }),
+    ...(["physical", "spell", "physical"] as const).map((role) =>
+      seat("output", "虾兵", role, { maxHp: 2 }, { summon: true, modelId: "mhxy-2062", mechanics: ["puppet"] })),
+  ],
+  // Sheji: five Shen and five Ji gods; the true boss hides among them, acts first, resists physical, fears spells and
+  // keeps bringing fallen gods back until it falls.
+  "wuxing-sheji": [
+    seat("output", "社神", "spell", { maxHp: 4, speed: -4, physicalDefense: -3, magicDefense: 6 },
+      { modelId: SHEJI_LOOK.社神, mechanics: ["altar-summon"], hiddenBoss: true }),
+    ...(["spell", "physical", "support", "spell"] as const).map((role) => shejiSeat("社神", role)),
+    ...(["physical", "support", "spell", "physical", "support"] as const).map((role) => shejiSeat("稷神", role)),
+  ],
+  // Tribulation finale (borrowed from the Tao Yaoyao route): nothing can be sealed; from round 5 every monster shares
+  // damage, so the slow, defenseless shadow becomes the target. The boss warns on round 4. The shadow only basic-attacks.
+  "tribulation-finale": [
+    ...[
+      seat("boss", undefined, "physical", { maxHp: 1, attack: 0, speed: -2 },
+        { sects: ["tiance"], aiProfile: { bossScript: "tribulation:riyan" } }),
+      seat("output", "夸父后裔", "spell", { maxHp: 3, speed: 0 }),
+      seat("output", "夸父后裔", "physical", { maxHp: 3, speed: 0 }),
+      seat("output", "蚩尤余部", "spell", { maxHp: 3, speed: 4 }, { sects: ["mowang_shan"] }),
+      seat("support", "桃林怨气", "support", { maxHp: 3, speed: 1 }, { sects: ["nanhai_putuo", "wuliang"] }),
+      seat("output", "神秘影子", "physical", { maxHp: 1, attack: 6, physicalDefense: 12, magicDefense: 12, speed: 8 },
+        { modelId: "2073", aiProfile: { tree: "skill-table", skillWeights: { 普通攻击: 100 } } }),
+    ].map((finale): MonsterSeatTemplate => ({ ...finale, sealImmune: true, mechanics: [...(finale.mechanics ?? []), "life-link"] })),
+  ],
+} satisfies Record<string, readonly MonsterSeatTemplate[]>;
+
 export const MONSTER_SQUAD_TEMPLATES: Readonly<Record<MonsterSquadTemplateId, readonly MonsterSeatTemplate[]>> = {
   ...WANXIANG_SQUADS,
+  ...STORY_SQUADS,
   /**
    * Tiangang and Disha stars: following Fantasy Westward Journey, all ten seats are the boss and four follower types (Kuanggong, Guifa, Shenfeng, Changsheng), no generic spirit beasts.
    * Front row: the boss plus one of each type; back row: two more Kuanggong and one each of Guifa, Shenfeng, Changsheng (the Fantasy Westward Journey Tianyi star mix).
@@ -226,18 +313,20 @@ export interface RolledMonsterSeat {
   sealImmune?: true;
   preset?: PvePresetId;
   bands?: Partial<PveRoleBands>;
+  aiProfile?: MonsterAiProfile;
 }
 
 /** Draws the whole group's roles and sects by seed; the same seed always gives the same group. */
 export function rollMonsterSquad(templateId: MonsterSquadTemplateId, seed: string): RolledMonsterSeat[] {
   const random = seededRandom(seed);
-  return MONSTER_SQUAD_TEMPLATES[templateId].map((seat) => {
+  const template = MONSTER_SQUAD_TEMPLATES[templateId];
+  const rolled = template.map((seat): RolledMonsterSeat => {
     const combatRole = pick(seat.roles, random);
     return {
       position: seat.position,
       ...(seat.title === undefined ? {} : { title: seat.title }),
       combatRole,
-      sectId: pick(ROLE_SECT_CANDIDATES[combatRole], random),
+      sectId: pick(seat.sects ?? ROLE_SECT_CANDIDATES[combatRole], random),
       ...(seat.summon ? { summon: true as const } : {}),
       ...(seat.modelId ? { modelId: seat.modelId } : {}),
       ...(seat.nativeDyeColors ? { nativeDyeColors: [...seat.nativeDyeColors] } : {}),
@@ -245,8 +334,26 @@ export function rollMonsterSquad(templateId: MonsterSquadTemplateId, seed: strin
       ...(seat.sealImmune ? { sealImmune: true as const } : {}),
       ...(seat.preset ? { preset: seat.preset } : {}),
       ...(seat.bands?.[combatRole] ? { bands: seat.bands[combatRole] } : {}),
+      ...(seat.aiProfile ? { aiProfile: { ...seat.aiProfile } } : {}),
     };
   });
+  const hidden = template.findIndex((seat) => seat.hiddenBoss);
+  if (hidden < 0) return rolled;
+  // The hidden boss takes a random seat's identity (that seat gets the boss's), then the whole squad is shuffled.
+  const boss = rolled[hidden]!;
+  const twin = rolled[Math.floor(random() * rolled.length)]!;
+  for (const key of ["title", "modelId", "nativeDyeColors", "combatRole", "sectId", "preset"] as const) swapField(boss, twin, key);
+  for (let index = rolled.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(random() * (index + 1));
+    [rolled[index], rolled[swap]] = [rolled[swap]!, rolled[index]!];
+  }
+  return rolled;
+}
+
+function swapField<K extends keyof RolledMonsterSeat>(left: RolledMonsterSeat, right: RolledMonsterSeat, key: K): void {
+  const value = left[key];
+  left[key] = right[key];
+  right[key] = value;
 }
 
 function pick<T>(items: readonly T[], random: () => number): T {

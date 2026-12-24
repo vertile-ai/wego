@@ -73,6 +73,11 @@ export interface GameHost<Player, Entry extends HostEntry<Player>> {
 }
 
 export interface GameRuntime<Player, Entry extends HostEntry<Player>, State> {
+  /**
+   * Optional sign-in tried before username and password on login and register, e.g. a session token the game issued.
+   * Returns the login the message proves, or undefined to fall through to username and password.
+   */
+  authenticate?(message: Record<string, unknown>): Promise<LoginRecord | undefined>;
   /** Loads an account from the database and builds its entry. */
   load(accountId: string, username: string, playerName: string): Promise<Entry>;
   /** Runs before every save of an account. */
@@ -218,6 +223,8 @@ export function attachGameHost<Player, Entry extends HostEntry<Player>, State>(
 
     /** Verifies username and password; register first creates the login (with selectRole) or the login and its first role. */
     async function authenticate(message: Record<string, unknown>): Promise<LoginRecord> {
+      const byGame = await runtime.authenticate?.(message);
+      if (byGame) return byGame;
       const credentials = readCredentials(message);
       if (message.type === "register") {
         const passwordHash = await hashPassword(credentials.password);

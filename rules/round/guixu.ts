@@ -12,6 +12,7 @@ import {
   GUIXU_MUTATION_STEP_BPS,
 } from "../guixu";
 import { BASIS_POINTS } from "../rules";
+import { TOWER_LIFE_LINK_ROUND } from "../tower-mechanics";
 import type { BattleUnit } from "../unit";
 import { type EventCollector, type RandomSource, readRoll } from "./shared";
 
@@ -43,12 +44,19 @@ export function guixuIncomingDamageBonusBps(battle: Battle, source: BattleUnit, 
   return Math.min(GUIXU_DUEL_CAP_BPS, battle.round * GUIXU_DUEL_STEP_BPS);
 }
 
-/** Attunement: when taking enemy physical or magic damage, the other attuned allies share it evenly. */
+/**
+ * Attunement: when taking enemy physical or magic damage, the other attuned allies share it evenly.
+ * The tower life link shares the same way from its start round, so both use this one split.
+ */
 export function guixuLinkedAllies(battle: Battle, target: BattleUnit): BattleUnit[] {
-  if (!target.hasGuixuAffix("tongtiao")) return [];
+  if (!sharesDamage(battle, target)) return [];
   return battle.unitsOn(target.side)
-    .filter(unit => unit.id !== target.id && unit.isActive() && unit.isTargetable() && unit.hasGuixuAffix("tongtiao"))
+    .filter(unit => unit.id !== target.id && unit.isActive() && unit.isTargetable() && sharesDamage(battle, unit))
     .sort((left, right) => left.id.localeCompare(right.id));
+}
+
+function sharesDamage(battle: Battle, unit: BattleUnit): boolean {
+  return unit.hasGuixuAffix("tongtiao") || unit.hasTowerMechanic("life-link") && battle.round >= TOWER_LIFE_LINK_ROUND;
 }
 
 /** Adaptation: if no mutated monster is alive at round start, one random unit on the adapting side mutates. */

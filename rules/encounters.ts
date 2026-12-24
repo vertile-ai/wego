@@ -96,7 +96,7 @@ export function buildEncounterEnemyUnits(options: EncounterSquadOptions): UnitSt
       nativeDyeColors: seat.nativeDyeColors ?? (seat.modelId === "1180" ? chiefDyeColors : undefined),
       ...(seat.preset ? { preset: seat.preset } : {}),
       ...(seat.bands ? { bands: seat.bands } : {}),
-      ...(seat.position === "boss" ? leaderProfile : {}),
+      ...(seat.aiProfile ? { aiProfile: seat.aiProfile } : seat.position === "boss" ? leaderProfile : {}),
     }));
   } else {
     const members = getComposition(options.compositionId ?? "balanced").members;
