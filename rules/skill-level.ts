@@ -60,6 +60,15 @@ export function unitSkillLevel(unit: SkillLevelSource, abilityId?: string): numb
   return unit.skillLevel ?? skillLevelForCharacterLevel(unit.level ?? 0);
 }
 
+/** Duration of a status at the caster's sect skill level; effects without a table keep remainingRounds. */
+export function statusRoundsAtSkillLevel(
+  effect: { remainingRounds: number; roundsBySkillLevel?: ReadonlyArray<{ skillLevel: number; rounds: number }> },
+  skillLevel: number,
+): number {
+  const reached = effect.roundsBySkillLevel?.filter((row) => skillLevel >= row.skillLevel).at(-1);
+  return reached?.rounds ?? effect.remainingRounds;
+}
+
 export function meetsAbilitySkillLevel(ability: AbilityDefinition, unit: SkillLevelSource): boolean {
   return ability.minimumSkillLevel === undefined
     || unitSkillLevel(unit.level === undefined && unit.skillLevel === undefined && unit.sectSkillLevels === undefined

@@ -2586,6 +2586,8 @@ export type AbilityEffect =
       sealAlwaysHits?: boolean;
       /** Seal-type statuses: duration varies with caster sect skill level, one more round once the threshold level is reached. */
       sealRoundsBySkillLevel?: boolean;
+      /** Duration by caster sect skill level; the highest reached row replaces remainingRounds. */
+      roundsBySkillLevel?: ReadonlyArray<{ skillLevel: number; rounds: number }>;
       /** Set curses are consumed by the first hit taken each round; normal sect effects do not set this. */
       oncePerRound?: boolean;
       /** Remaining hits of the Dushi physical immunity status. */

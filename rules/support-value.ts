@@ -5,7 +5,7 @@ import { calculateDamage, type StrikeScale } from "./rules";
 import { isSealTypeStatusId, sameSkill, skillStatusAlreadyPresent } from "./round/status";
 import { abilityInsight, type AbilityInsight } from "./ability-insight";
 import { statusIsNegative, statusIsPositive } from "./status-classes";
-import { meetsAbilitySkillLevel, skillCurveScale, unitSkillLevel } from "./skill-level";
+import { meetsAbilitySkillLevel, skillCurveScale, statusRoundsAtSkillLevel, unitSkillLevel } from "./skill-level";
 import type { AbilityDefinition, AbilityEffect, BattleEvent, BattleState, SideId, UnitId, UnitState } from "./types";
 
 /**
@@ -291,7 +291,7 @@ function starTalents(unit: UnitState): number[] {
 function statusValue(context: SupportContext, actor: UnitState, ability: AbilityDefinition, effect: Extract<AbilityEffect, { kind: "status" }>, unit: UnitState): [number, number, number] | undefined {
   const e = effect as Record<string, unknown> & { statusId: string; remainingRounds: number };
   const n = (key: string) => typeof e[key] === "number" ? e[key] as number : 0;
-  const duration = e.remainingRounds;
+  const duration = statusRoundsAtSkillLevel(effect, unitSkillLevel(actor, ability.id));
   if (!fresh(unit, e.statusId, ability)) return [0, 0, 0];
   const r = rounds(context, actor, ability, unit, duration);
   switch (e.statusId) {

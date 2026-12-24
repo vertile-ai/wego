@@ -4,7 +4,7 @@ import { getAbility, isAbilityId } from "../abilities";
 import { Battle } from "../battle";
 import { GHOST_CHILD_SEAL_DAMAGE } from "../character-runes";
 import { applyGuixuFatal } from "./guixu";
-import { skillCurveScale, unitSkillLevel } from "../skill-level";
+import { skillCurveScale, statusRoundsAtSkillLevel, unitSkillLevel } from "../skill-level";
 import { statusIsSpecial, statusIsSpecialFromSource, statusIsNegative, statusIsPositive, specialStatusFamily, specialStatusStrength, statusPolarity, statusScope } from "../status-classes";
 import { isBlessingStatus, isGhostCreature, isGhostSeal, summonSkillTier, summonSkillValue } from "../summon-skills";
 import { getSect } from "../sects";
@@ -167,6 +167,9 @@ export function applyStatus(
   }
   let putuoPetLotusMagicReduction = false;
   if (supportSource && sourceAbility) {
+    if (effect.roundsBySkillLevel) {
+      effect = { ...effect, remainingRounds: statusRoundsAtSkillLevel(effect, actionSkillLevel(supportSource, sourceAbility)) };
+    }
     const lingyueStatusEvaluation = evaluateStarTalentLingyue({
       actor: supportSource.toState(),
       talentIds: supportSource.toState().starTalentIds,

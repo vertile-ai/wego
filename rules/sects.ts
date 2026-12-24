@@ -772,6 +772,17 @@ const wuliangLifeGuard: SkillSpec = {
   description: "使一名己方单位免疫物理伤害，并使其法术防御降低20%。",
 };
 
+/**
+ * Qielan Zhanqi targets: the current client skill table (01343) gives 3 from level 60 and 4 from level 90.
+ * Two targets below level 60 is inferred.
+ */
+const wuliangBattleChantTargets = [{ skillLevel: 35, targets: 2 }, { skillLevel: 60, targets: 3 }, { skillLevel: 90, targets: 4 }];
+/**
+ * Qielan Zhanqi rounds: original recordings show a base of 5 for casters at character levels 114 to 150.
+ * The client has no duration table, so the steps below that are inferred and not confirmed.
+ */
+const wuliangBattleChantRounds = [{ skillLevel: 35, rounds: 3 }, { skillLevel: 60, rounds: 4 }, { skillLevel: 90, rounds: 5 }];
+
 const wuliangCircleOfCare: SkillSpec = {
   key: "circle_of_care", label: "罗汉金身", shape: "attackBuff", mpMultiplier: 2, minimumSkillLevel: 30,
   maximumTargets: 4, targetsBySkillLevel: [{ skillLevel: 35, targets: 3 }, { skillLevel: 70, targets: 4 }],
@@ -2036,7 +2047,7 @@ element: "water", maximumTargets: 5, targetsBySkillLevel: [{"skillLevel":30,"tar
           wuliangLifeGuard,
           wuliangSteadyPulse,
           {
-maximumTargets: 4, targetsBySkillLevel: [{"skillLevel":35,"targets":3},{"skillLevel":70,"targets":4}], targetSelection: "highest-physical-attack",
+maximumTargets: 4, targetsBySkillLevel: wuliangBattleChantTargets, targetSelection: "highest-physical-attack",
             mpMultiplier: 2.5, minimumSkillLevel: 35,
             key: "mercy_mark",
             label: "伽蓝战气",
@@ -2044,12 +2055,12 @@ maximumTargets: 4, targetsBySkillLevel: [{"skillLevel":35,"targets":3},{"skillLe
             effect: {
               kind: "status",
               statusId: "attackUp",
-              // 推算：原版录像多为 5 回合，扣除蓝玉三的 2 回合得 3；基础回合数未核实。
-              remainingRounds: 3,
+              remainingRounds: 5,
+              roundsBySkillLevel: wuliangBattleChantRounds,
               amount: 400,
               attackScope: "physical",
             },
-            description: "提高多名己方单位的物理攻击，持续3回合，除点选目标外优先作用于物理攻击较高者；技能35/70级作用3/4个目标。",
+            description: "提高多名己方单位的物理攻击，除点选目标外优先作用于物理攻击较高者；技能35/60/90级作用2/3/4个目标，持续3/4/5回合。",
           },
           wuliangCircleOfCare,
         ],
@@ -2131,7 +2142,7 @@ element: "water", maximumTargets: 5, targetsBySkillLevel: [{"skillLevel":30,"tar
             description: "【增益辅助】解除自己或队友的非封系异常状态、属性异常状态以及酒抗和药抗，同时附加乾坤状态2回合，并恢复一定的气血。消耗魔法值（技能等级的2.5倍）与5点能量。",
           },
           {
-maximumTargets: 4, targetsBySkillLevel: [{"skillLevel":35,"targets":3},{"skillLevel":70,"targets":4}], targetSelection: "highest-physical-attack",
+maximumTargets: 4, targetsBySkillLevel: wuliangBattleChantTargets, targetSelection: "highest-physical-attack",
             mpMultiplier: 2.5, minimumSkillLevel: 35,
             key: "golden_chant",
             label: "伽蓝战气",
@@ -2139,12 +2150,12 @@ maximumTargets: 4, targetsBySkillLevel: [{"skillLevel":35,"targets":3},{"skillLe
             effect: {
               kind: "status",
               statusId: "attackUp",
-              // 推算：原版录像多为 5 回合，扣除蓝玉三的 2 回合得 3；基础回合数未核实。
-              remainingRounds: 3,
+              remainingRounds: 5,
+              roundsBySkillLevel: wuliangBattleChantRounds,
               amount: 400,
               attackScope: "physical",
             },
-            description: "提高多名己方单位的物理攻击，持续3回合，除点选目标外优先作用于物理攻击较高者；技能35/70级作用3/4个目标。",
+            description: "提高多名己方单位的物理攻击，除点选目标外优先作用于物理攻击较高者；技能35/60/90级作用2/3/4个目标，持续3/4/5回合。",
           },
           wuliangCircleOfCare,
           {
