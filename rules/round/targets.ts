@@ -706,7 +706,8 @@ function selectTargets(
         allyTargetScore(battle, left, rule) - allyTargetScore(battle, right, rule)
         || left.id.localeCompare(right.id)
       ));
-      const primary = ability.sectId === "wuliang" && ability.label === "伽蓝战气"
+      const primary = (ability.sectId === "wuliang" && ability.label === "伽蓝战气"
+        || ability.sectId === "nanhai_putuo" && ability.label === "灵耀九州")
         ? candidates.find(target => target.id === validSelectedTargetIds[0]) : undefined;
       const targets = primary === undefined ? candidates.slice(0, targetCount)
         : [primary, ...candidates.filter(target => target.id !== primary.id).slice(0, targetCount - 1)];

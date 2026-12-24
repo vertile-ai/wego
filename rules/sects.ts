@@ -462,13 +462,13 @@ const putuoSharedSkills: SkillSpec[] = [
     description: "以160%出手速率使一名己方单位本回合受到的所有伤害结果降低80%。",
   },
   {
-maximumTargets: 4, targetsBySkillLevel: [{"skillLevel":35,"targets":3},{"skillLevel":70,"targets":4}],
+maximumTargets: 4, targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 90, targets: 4 }], targetSelection: "highest-magic-attack",
     mpMultiplier: 3, minimumSkillLevel: 30,
     key: "flowing_step",
     label: "灵耀九州",
     shape: "attackBuff",
     effect: { kind: "status", statusId: "setDamageBoost", remainingRounds: 2, setId: "putuo-spirit-radiance", damageKind: "magic", damageBonusBps: 1_000 },
-    description: "提高一名己方单位两回合的法术伤害结果。",
+    description: "提高多名己方单位两回合的法术伤害结果，除点选目标外优先作用于法术攻击较高者；技能30/90级作用3/4个目标。",
   },
 ];
 
@@ -527,11 +527,11 @@ const pansiSkills: SkillSpec[] = [
   {
     mpMultiplier: 2, minimumSkillLevel: 1,
     key: "venom_thread", label: "千蛛手", shape: "areaMagic", element: "earth",
-    maximumTargets: 5, targetsBySkillLevel: [{"skillLevel":30,"targets":3},{"skillLevel":60,"targets":4},{"skillLevel":100,"targets":5}],
+    maximumTargets: 4, targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 90, targets: 4 }],
     effect: { kind: "sequence", effects: [
       { kind: "fixedDamage", basePower: 420 },
       { kind: "status", statusId: "poison", remainingRounds: 3, amount: 200, chanceBps: 3_000 },
-    ] }, description: "以土系固定伤害攻击敌人，技能30/60/100级作用3/4/5个目标，有概率附加动物毒。",
+    ] }, description: "以土系固定伤害攻击敌人，技能30/90级作用3/4个目标，有概率附加动物毒。",
   },
   {
     key: "silk_step", label: "守护", shape: "attackBuff",
@@ -582,9 +582,9 @@ const guiguSkills: SkillSpec[] = [
     element: "thunder",
     mpMultiplier: 2,
     maximumTargets: 4,
-    targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 60, targets: 4 }],
+    targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 100, targets: 4 }],
     effect: { kind: "damage", damageKind: "magic", basePower: 320 },
-    description: "雷系法术攻击多个敌方目标；技能30级作用3个目标，60级作用4个目标。",
+    description: "雷系法术攻击多个敌方目标；技能30/100级作用3/4个目标。",
   },
   {
     minimumSkillLevel: 18,
@@ -753,16 +753,16 @@ energyCost: 4,
 
 const wuliangSharedBreath: SkillSpec = {
   key: "shared_breath", label: "泽被苍生", shape: "groupHeal", mpMultiplier: 3, minimumSkillLevel: 18,
-  maximumTargets: 4, targetsBySkillLevel: [{ skillLevel: 35, targets: 3 }, { skillLevel: 70, targets: 4 }],
+  maximumTargets: 4, targetsBySkillLevel: [{ skillLevel: 18, targets: 2 }, { skillLevel: 50, targets: 3 }, { skillLevel: 90, targets: 4 }],
   effect: { kind: "heal", amount: 781 },
-  description: "群体恢复气血，不恢复伤势。基础回血高于固本培元，人数越多每人回复越少。技能35/70级作用3/4个目标。",
+  description: "群体恢复气血，不恢复伤势。基础回血高于固本培元，人数越多每人回复越少。技能18/50/90级作用2/3/4个目标。",
 };
 
 const wuliangSteadyPulse: SkillSpec = {
   key: "steady_pulse", label: "固本培元", shape: "groupHeal", mpMultiplier: 4, minimumSkillLevel: 35,
-  maximumTargets: 4, targetsBySkillLevel: [{ skillLevel: 35, targets: 3 }, { skillLevel: 70, targets: 4 }],
+  maximumTargets: 4, targetsBySkillLevel: [{ skillLevel: 35, targets: 2 }, { skillLevel: 60, targets: 3 }, { skillLevel: 90, targets: 4 }],
   effect: { kind: "heal", amount: 658, injuryAmount: 360 },
-  description: "群体恢复气血和伤势。基础回血低于泽被苍生，人数越多每人回复气血越少。技能35/70级作用3/4个目标。",
+  description: "群体恢复气血和伤势。基础回血低于泽被苍生，人数越多每人回复气血越少。技能35/60/90级作用2/3/4个目标。",
 };
 
 /** The Xuanhu and Chanxin star talents enhance each other's original Luohan Jinshen and Puti Huyou, so both paths need both. */
@@ -771,6 +771,13 @@ const wuliangLifeGuard: SkillSpec = {
   effect: { kind: "soulFormula", formula: "bodhi-protection" },
   description: "使一名己方单位免疫物理伤害，并使其法术防御降低20%。",
 };
+
+/*
+ * Target counts by skill level follow the current client skill table (01343), not the outdated 02537.
+ * Inferred, because the client text only lists the higher levels: two targets below the first listed level of the
+ * Wuliang buffs and heals, and three targets below level 90 for Lingguan Sanjie, Lingyao Jiuzhou, Leihuo Buru and
+ * Shuitu Buqin. The client limits the Putuo Lingjue spells to one target in PvP; WEGO keeps several there.
+ */
 
 /**
  * Qielan Zhanqi targets: the current client skill table (01343) gives 3 from level 60 and 4 from level 90.
@@ -785,9 +792,9 @@ const wuliangBattleChantRounds = [{ skillLevel: 35, rounds: 3 }, { skillLevel: 6
 
 const wuliangCircleOfCare: SkillSpec = {
   key: "circle_of_care", label: "罗汉金身", shape: "attackBuff", mpMultiplier: 2, minimumSkillLevel: 30,
-  maximumTargets: 4, targetsBySkillLevel: [{ skillLevel: 35, targets: 3 }, { skillLevel: 70, targets: 4 }],
+  maximumTargets: 4, targetsBySkillLevel: [{ skillLevel: 30, targets: 2 }, { skillLevel: 60, targets: 3 }, { skillLevel: 90, targets: 4 }],
   effect: { kind: "sequence", effects: [{ kind: "status", statusId: "defenseUp", remainingRounds: 2, amount: 300, defenseScope: "physical" }, { kind: "status", statusId: "damageReduction", remainingRounds: 2, amountBps: 2_500, damageKind: "physical" }, { kind: "heal", amount: 200 }] },
-  description: "提高己方单位的物理防御，降低受到的物理伤害并恢复少量气血；技能35/70级作用3/4个目标。",
+  description: "提高己方单位的物理防御，降低受到的物理伤害并恢复少量气血；技能30/60/90级作用2/3/4个目标。",
 };
 
 /**
@@ -1131,14 +1138,11 @@ requiresStatus: "battlePlanning", consumesStatus: "battlePlanning", prepareIfMis
             label: "雷霆斩",
             shape: "areaPhysical",
             maximumTargets: 4,
-            minimumTargets: 2,
-            targetsBySkillLevel: [
-              { skillLevel: 0, targets: 2 },
-              { skillLevel: 30, targets: 3 },
-              { skillLevel: 60, targets: 4 },
-            ],
+            minimumTargets: 1,
+            targetSelection: "selected-plus-random",
+            targetsBySkillLevel: [{ skillLevel: 0, targets: 2 }, { skillLevel: 30, targets: 3 }, { skillLevel: 100, targets: 4 }],
             effect: { kind: "damage", damageKind: "physical", basePower: 0 },
-            description: "对敌方多个单位造成物理伤害；技能30级作用3个目标，60级作用4个目标。雷魂由哮天犬被动产生。",
+            description: "对敌方多个单位造成物理伤害；技能30/100级作用3/4个目标。雷魂由哮天犬被动产生。",
           },
           {
             mpMultiplier: 2.6, minimumSkillLevel: 70,
@@ -1249,9 +1253,9 @@ targetSelection: "all-enemies",
             element: "fire",
             shape: "areaMagic",
             maximumTargets: 2,
-            targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 60, targets: 4 }],
+            targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 100, targets: 4 }],
             effect: { kind: "damage", damageKind: "magic", basePower: 240 },
-            description: "使用火系法术攻击多个敌人；技能30级作用3个目标，60级作用4个目标。",
+            description: "使用火系法术攻击多个敌人；技能30/100级作用3/4个目标。",
           },
           {
             key: "flame_wrath",
@@ -1322,7 +1326,7 @@ targetSelection: "all-enemies",
             element: "fire",
             shape: "areaMagic",
             maximumTargets: 4,
-            targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 60, targets: 4 }],
+            targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 100, targets: 4 }],
             effect: { kind: "damage", damageKind: "magic", basePower: 240 },
             description: "对多个敌方单位造成火系法术伤害。",
           },
@@ -1446,7 +1450,7 @@ requiresStatus: "beastForm", missingStatusFallbackKey: "predator_roar",
             description: "兽神附体后攻击单个敌人，同时对目标造成伤势；使用后不进入飞击的休息状态。",
           },
           {
-ignoresGroupAttackRule: true, targetsBySkillLevel: [{"skillLevel":35,"targets":4},{"skillLevel":125,"targets":5}], targetSelection: "selected-plus-random",
+ignoresGroupAttackRule: true, targetsBySkillLevel: [{ skillLevel: 35, targets: 3 }, { skillLevel: 75, targets: 4 }, { skillLevel: 135, targets: 5 }], targetSelection: "selected-plus-random",
             mpMultiplier: 4, minimumSkillLevel: 35,
             key: "sky_hunt",
             label: "飞击",
@@ -1456,7 +1460,7 @@ ignoresGroupAttackRule: true, targetsBySkillLevel: [{"skillLevel":35,"targets":4
             minimumTargets: 1,
             requiresStatus: "beastForm", missingStatusFallbackKey: "predator_roar",
             effect: { kind: "sequence", effects: [{ kind: "damage", damageKind: "physical", basePower: 180 }, { kind: "status", statusId: "fatigued", remainingRounds: 2, allowDefensiveCommands: true, applyTo: "source" }] },
-            description: "兽形下攻击多个目标，不受群攻规则影响；技能35级起攻击4个目标、125级起攻击5个目标，下一回合只能防御、保护、召唤宠物或使用物品。",
+            description: "兽形下攻击多个目标，不受群攻规则影响；技能35/75/135级起攻击3/4/5个目标，下一回合只能防御、保护、召唤宠物或使用物品。",
           },
           {
             mpMultiplier: 4, minimumSkillLevel: 35,
@@ -1513,7 +1517,7 @@ targetConditions: ["active", "ghost"],
         summaryEn: "Speed-led pressure with single-target finishing.",
         skills: [
           {
-ignoresGroupAttackRule: true, targetsBySkillLevel: [{"skillLevel":35,"targets":4},{"skillLevel":125,"targets":5}], targetSelection: "selected-plus-random",
+ignoresGroupAttackRule: true, targetsBySkillLevel: [{ skillLevel: 35, targets: 3 }, { skillLevel: 75, targets: 4 }, { skillLevel: 135, targets: 5 }], targetSelection: "selected-plus-random",
             mpMultiplier: 4, minimumSkillLevel: 35,
             // The Nushou star talent text also requires Flying Strike (feiji); it reuses the actual effect of Changkong Feiji, but the path generates its own skill id.
             key: "sky_hunt",
@@ -1524,7 +1528,7 @@ ignoresGroupAttackRule: true, targetsBySkillLevel: [{"skillLevel":35,"targets":4
             minimumTargets: 1,
             requiresStatus: "beastForm", missingStatusFallbackKey: "blood_scent",
             effect: { kind: "sequence", effects: [{ kind: "damage", damageKind: "physical", basePower: 180 }, { kind: "status", statusId: "fatigued", remainingRounds: 2, allowDefensiveCommands: true, applyTo: "source" }] },
-            description: "兽形下攻击多个目标，不受群攻规则影响；技能35级起攻击4个目标、125级起攻击5个目标，下一回合只能防御、保护、召唤宠物或使用物品。",
+            description: "兽形下攻击多个目标，不受群攻规则影响；技能35/75/135级起攻击3/4/5个目标，下一回合只能防御、保护、召唤宠物或使用物品。",
           },
           {
             mpMultiplier: 2.7, minimumSkillLevel: 40,
@@ -1656,7 +1660,7 @@ maximumTargets: 1, targetConditions: ["active", "ghost"],
             element: "water",
             shape: "areaMagic",
             maximumTargets: 5,
-            targetsBySkillLevel: [{"skillLevel":25,"targets":3},{"skillLevel":50,"targets":4},{"skillLevel":75,"targets":5}],
+            targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 75, targets: 4 }, { skillLevel: 100, targets: 5 }],
             effect: { kind: "damage", damageKind: "magic", basePower: 240 },
             description: "按技能等级使用水系法术攻击多个敌方单位；不附带代码臆造的减速或法防穿透。",
           },
@@ -1740,7 +1744,7 @@ targetSelection: "all-enemies",
             element: "water",
             shape: "areaMagic",
             maximumTargets: 5,
-            targetsBySkillLevel: [{"skillLevel":25,"targets":3},{"skillLevel":50,"targets":4},{"skillLevel":75,"targets":5}],
+            targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 75, targets: 4 }, { skillLevel: 100, targets: 5 }],
             effect: { kind: "damage", damageKind: "magic", basePower: 240 },
             description: "按技能等级使用水系法术攻击多个敌方单位。",
           },
@@ -1793,7 +1797,7 @@ targetSelection: "all-enemies",
         summaryEn: "Balances area damage and single-target burst.",
         skills: [
           {
-targetsBySkillLevel: [{"skillLevel":30,"targets":3},{"skillLevel":60,"targets":4}],
+targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 100, targets: 4 }],
             minimumSkillLevel: 1,
             key: "flying_sand",
             label: "漫天狂沙",
@@ -1812,7 +1816,7 @@ targetsBySkillLevel: [{"skillLevel":30,"targets":3},{"skillLevel":60,"targets":4
                 chanceBps: 2_000,
               },
             },
-            description: "使用土系法术攻击敌方多个目标；技能30/60级以上作用3/4个目标，攻击选中的目标触发吸收时有20%几率令其进入四回合魔法毒。",
+            description: "使用土系法术攻击敌方多个目标；技能30/100级以上作用3/4个目标，攻击选中的目标触发吸收时有20%几率令其进入四回合魔法毒。",
           },
           {
             mpMultiplier: 2, minimumSkillLevel: 18,
@@ -1867,7 +1871,7 @@ targetsBySkillLevel: [{"skillLevel":30,"targets":3},{"skillLevel":60,"targets":4
         summaryEn: "Sustained burn pressure and tempo acceleration.",
         skills: [
           {
-targetsBySkillLevel: [{"skillLevel":30,"targets":3},{"skillLevel":60,"targets":4}],
+targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 100, targets: 4 }],
             minimumSkillLevel: 1,
             key: "flying_sand",
             label: "漫天狂沙",
@@ -1886,7 +1890,7 @@ targetsBySkillLevel: [{"skillLevel":30,"targets":3},{"skillLevel":60,"targets":4
                 chanceBps: 2_000,
               },
             },
-            description: "使用土系法术攻击敌方多个目标；技能30/60级以上作用3/4个目标，攻击选中的目标触发吸收时有20%几率令其进入四回合魔法毒。",
+            description: "使用土系法术攻击敌方多个目标；技能30/100级以上作用3/4个目标，攻击选中的目标触发吸收时有20%几率令其进入四回合魔法毒。",
           },
           {
             mpMultiplier: 6, requiresLingjue: true, energyCost: 8,
@@ -1978,13 +1982,13 @@ targetsBySkillLevel: [{"skillLevel":30,"targets":3},{"skillLevel":60,"targets":4
         summaryEn: "Expand healing coverage and sustain the team.",
         skills: [
           {
-element: "water", maximumTargets: 5, targetsBySkillLevel: [{"skillLevel":30,"targets":3},{"skillLevel":60,"targets":4},{"skillLevel":100,"targets":5}],
+element: "water", maximumTargets: 4, targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 90, targets: 4 }],
             mpMultiplier: 2, minimumSkillLevel: 1,
             key: "pure_chant",
             label: "净世梵音",
             shape: "areaMagic",
             effect: { kind: "fixedDamage", basePower: 420 },
-            description: "以水系固定法术伤害攻击敌人，技能30/60/100级作用3/4/5个目标。",
+            description: "以水系固定法术伤害攻击敌人，技能30/90级作用3/4个目标。",
           },
           {
             mpMultiplier: 3, minimumSkillLevel: 40,
@@ -2074,13 +2078,13 @@ maximumTargets: 4, targetsBySkillLevel: wuliangBattleChantTargets, targetSelecti
         summaryEn: "Trade direct recovery for stronger team tempo.",
         skills: [
           {
-element: "water", maximumTargets: 5, targetsBySkillLevel: [{"skillLevel":30,"targets":3},{"skillLevel":60,"targets":4},{"skillLevel":100,"targets":5}],
+element: "water", maximumTargets: 4, targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 90, targets: 4 }],
             mpMultiplier: 2, minimumSkillLevel: 1,
             key: "pure_chant",
             label: "净世梵音",
             shape: "areaMagic",
             effect: { kind: "fixedDamage", basePower: 420 },
-            description: "以水系固定法术伤害攻击敌人，技能30/60/100级作用3/4/5个目标。",
+            description: "以水系固定法术伤害攻击敌人，技能30/90级作用3/4个目标。",
           },
           {
             mpMultiplier: 3, minimumSkillLevel: 40,
@@ -2159,13 +2163,13 @@ maximumTargets: 4, targetsBySkillLevel: wuliangBattleChantTargets, targetSelecti
           },
           wuliangCircleOfCare,
           {
-maximumTargets: 4, targetsBySkillLevel: [{"skillLevel":35,"targets":3},{"skillLevel":70,"targets":4}],
+maximumTargets: 4, targetsBySkillLevel: [{ skillLevel: 35, targets: 2 }, { skillLevel: 60, targets: 3 }, { skillLevel: 90, targets: 4 }],
             mpMultiplier: 2.5, minimumSkillLevel: 35,
             key: "quiet_step",
             label: "明王镇狱",
             shape: "speedBuff",
             effect: { kind: "sequence", effects: [{ kind: "status", statusId: "dodgeBoost", remainingRounds: 2, amountBps: 1_500, physicalOnly: true, hitRateBonusBps: 1_000 }, { kind: "heal", amount: 200 }] },
-            description: "提高己方单位的物理命中与物理躲避，并恢复少量气血；技能35/70级作用3/4个目标。",
+            description: "提高己方单位的物理命中与物理躲避，并恢复少量气血；技能35/60/90级作用2/3/4个目标。",
           },
           wuliangLifeGuard,
         ],
@@ -2236,7 +2240,7 @@ maximumTargets: 4, targetsBySkillLevel: [{"skillLevel":35,"targets":3},{"skillLe
             description: "复活一名倒地的己方人物并恢复部分气血与伤势。",
           },
           {
-targetsBySkillLevel: [{"skillLevel":35,"targets":3},{"skillLevel":70,"targets":4}],
+targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 90, targets: 4 }],
             mpMultiplier: 3, minimumSkillLevel: 30,
             key: "rain_field",
             label: "灵贯三界",
@@ -2245,7 +2249,7 @@ targetsBySkillLevel: [{"skillLevel":35,"targets":3},{"skillLevel":70,"targets":4
             maximumTargets: 4,
 
             effect: { kind: "sequence", effects: [{ kind: "status", statusId: "defenseUp", remainingRounds: 2, amount: 300, defenseScope: "magic" }, { kind: "status", statusId: "damageReduction", remainingRounds: 2, amountBps: 1_500, damageKind: "magic" }, { kind: "heal", amount: 200 }] },
-            description: "提高多名己方单位的法术防御、降低所受法术伤害并恢复少量气血，技能35/70级作用3/4个目标。",
+            description: "提高多名己方单位的法术防御、降低所受法术伤害并恢复少量气血，技能30/90级作用3/4个目标。",
           },
           ...putuoSharedSkills,
         ],
@@ -2259,16 +2263,16 @@ targetsBySkillLevel: [{"skillLevel":35,"targets":3},{"skillLevel":70,"targets":4
         summaryEn: "Reinforce the front line and recovery tempo.",
         skills: [
           {
-element: "fire", maximumTargets: 4, targetsBySkillLevel: [{"skillLevel":30,"targets":3},{"skillLevel":129,"targets":4}],
+element: "fire", maximumTargets: 4, targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 90, targets: 4 }],
             mpMultiplier: 2, minimumSkillLevel: 25,
             key: "sun_radiance",
             label: "火灵诀",
             shape: "areaMagic",
             effect: { kind: "fixedDamage", basePower: 420, injuryBps: 10_000, injuryChanceBps: 2_500 },
-            description: "以火系固定法术伤害攻击敌人，25%几率造成伤势；技能30/129级作用3/4个目标。",
+            description: "以火系固定法术伤害攻击敌人，25%几率造成伤势；技能30/90级作用3/4个目标。",
           },
           {
-            // Native 2206 (01343 PERFORM_DATA): natural spell level 15, MP lv*2; target count is a WEGO setting: 3 at skill 30, 4 at 129 (hero level 119).
+            // Native 2206 (01343 PERFORM_DATA): natural spell level 15, MP lv*2.
             // All three elemental attacks share Fire Spirit's base power.
             mpMultiplier: 2, minimumSkillLevel: 15,
             key: "water_spirit",
@@ -2276,9 +2280,9 @@ element: "fire", maximumTargets: 4, targetsBySkillLevel: [{"skillLevel":30,"targ
             shape: "areaMagic",
             element: "water",
             maximumTargets: 4,
-            targetsBySkillLevel: [{"skillLevel":30,"targets":3},{"skillLevel":129,"targets":4}],
+            targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 90, targets: 4 }],
             effect: { kind: "fixedDamage", basePower: 420, injuryBps: 10_000, injuryChanceBps: 2_500 },
-            description: "以水系固定法术伤害攻击敌人，对普通怪物伤害增加，25%几率造成伤势；技能30/129级作用3/4个目标。",
+            description: "以水系固定法术伤害攻击敌人，对普通怪物伤害增加，25%几率造成伤势；技能30/90级作用3/4个目标。",
           },
           {
             mpMultiplier: 2, minimumSkillLevel: 1,
@@ -2287,9 +2291,9 @@ element: "fire", maximumTargets: 4, targetsBySkillLevel: [{"skillLevel":30,"targ
             shape: "areaMagic",
             element: "thunder",
             maximumTargets: 4,
-            targetsBySkillLevel: [{"skillLevel":30,"targets":3},{"skillLevel":129,"targets":4}],
+            targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 90, targets: 4 }],
             effect: { kind: "fixedDamage", basePower: 420, injuryBps: 10_000, injuryChanceBps: 2_500 },
-            description: "以雷系固定法术伤害攻击敌人，25%几率造成伤势；技能30/129级作用3/4个目标。",
+            description: "以雷系固定法术伤害攻击敌人，25%几率造成伤势；技能30/90级作用3/4个目标。",
           },
           {
             mpMultiplier: 2, minimumSkillLevel: 18,
@@ -2306,7 +2310,7 @@ element: "fire", maximumTargets: 4, targetsBySkillLevel: [{"skillLevel":30,"targ
             description: "为一名己方单位恢复气血和伤势，并附加持续数回合的莲华度世恢复状态。",
           },
           {
-targetsBySkillLevel: [{"skillLevel":35,"targets":3},{"skillLevel":70,"targets":4}],
+targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 90, targets: 4 }],
             mpMultiplier: 3, minimumSkillLevel: 30,
             key: "rain_field",
             label: "灵贯三界",
@@ -2315,7 +2319,7 @@ targetsBySkillLevel: [{"skillLevel":35,"targets":3},{"skillLevel":70,"targets":4
             maximumTargets: 4,
 
             effect: { kind: "sequence", effects: [{ kind: "status", statusId: "defenseUp", remainingRounds: 2, amount: 300, defenseScope: "magic" }, { kind: "status", statusId: "damageReduction", remainingRounds: 2, amountBps: 1_500, damageKind: "magic" }, { kind: "heal", amount: 200 }] },
-            description: "提高多名己方单位的法术防御、降低所受法术伤害并恢复少量气血，技能35/70级作用3/4个目标。",
+            description: "提高多名己方单位的法术防御、降低所受法术伤害并恢复少量气血，技能30/90级作用3/4个目标。",
           },
           {
             minimumSkillLevel: 25,
