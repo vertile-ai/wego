@@ -1,7 +1,8 @@
 export { formatBattleChannelEvent, formatBattleLog } from "./format-log";
 export { planMonsterOrders, planMonsterDecisions } from "./monster-ai";
 export type { MonsterDecision } from "./monster-ai";
-export { planTacticalOrders } from "./tactical-ai";
+export { planPlayerDecisions } from "./player-ai";
+export type { PlayerDecision } from "./player-ai";
 export type { TacticalAiOptions, TacticalOrderDecision } from "./tactical-ai";
 export {
   autoAbilityOptionsFor,

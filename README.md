@@ -179,13 +179,13 @@ This plays a five-on-five battle to its end, with the built-in AI on both sides:
 
 ```ts
 import { createBattleRandom } from "wego-engine/battle/battle-random";
+import { planPlayerDecisions } from "wego-engine/rules/player-ai";
 import { determineBattleOutcome, resolveRound } from "wego-engine/rules/resolve-round";
-import { tacticalOrders } from "wego-engine/rules/round-sim";
 import { createFiveVFiveScenario } from "wego-engine/rules/scenario";
 
 let state = createFiveVFiveScenario("balanced", "pve").initialState;
 while (!determineBattleOutcome(state)) {
-  const orders = [...tacticalOrders(state, "ours"), ...tacticalOrders(state, "enemy")];
+  const orders = [...planPlayerDecisions(state, "ours"), ...planPlayerDecisions(state, "enemy")].map(({ order }) => order);
   const result = resolveRound(state, orders, { random: createBattleRandom(`my-seed:${state.round}`) });
   console.log(state.round, result.events.length, "events");
   state = result.nextState;
@@ -225,7 +225,7 @@ const panel = calculateSummonPanel({
 | Items, medicine, treasures, transformation cards | `inventory`, `round/consumables`, `treasures`, `transformation-cards` |
 | Progress outside battle: experience, cultivation, life skills | `world/experience-curve`, `world/cultivation`, `world/life-skills`, `world/support-skills` |
 | Wild encounters, monsters, dungeons, bosses | `npc-units`, `monster-*`, `wild-encounters`, `world/wild-encounters`, `tower`, `panlong`, `zhenmo`, `hero-dungeon`, `world-boss`, `star-boss-scripts` |
-| AI: players, monsters, evaluating a skill | `tactical-ai`, `player-ai`, `monster-ai`, `ai-core`, `ability-insight`, `round-sim` |
+| AI: players, monsters, evaluating a skill | `player-ai` (whole-team orders), `monster-ai`, `tactical-ai` (scoring under `player-ai`), `ai-core`, `ability-insight`, `round-sim` |
 | PvP scoring | `pvp-scoring` |
 | Ready-made line-ups and a five-on-five test battle | `compositions`, `scenario`, `test-harness` |
 | Optional second summon set | `mhxy-*` |

@@ -57,22 +57,11 @@ export interface TacticalAiOptions {
 
 type TacticalActor = Extract<UnitState, { kind: "hero" | "summon" | "nascent-spirit" }>;
 
-/** Re-evaluates every active unit from the current server snapshot; it stores no turn plan. */
-export function planTacticalOrders(
-  state: BattleState,
-  side: SideId,
-  options: TacticalAiOptions = {},
-): TacticalOrderDecision[] {
-  const actors = Object.values(state.units)
-    .filter((unit) => unit.side === side && (unit.condition === "active"
-      || options.includeDownedHeroes === true && unit.kind === "hero" && unit.condition === "downed")
-      && (unit.kind === "hero" || unit.kind === "summon" || unit.kind === "nascent-spirit"))
-    .filter(isTacticalActor)
-    .sort((left, right) => left.id.localeCompare(right.id));
-  return rankTeam(state, side, actors, options).map((decisions) => decisions[0]);
-}
-
-/** All candidate orders of each acting unit, by tactical priority from high to low; the first item is what `planTacticalOrders` picks. */
+/**
+ * All candidate orders of each acting unit, by tactical priority from high to low, re-evaluated from the current snapshot.
+ * This is the scoring layer under `planPlayerDecisions` (the player AI) and `createAutoBattleOrders` (a player's
+ * preset skills); use those to get a team's orders.
+ */
 export function rankTacticalOrders(
   state: BattleState,
   side: SideId,

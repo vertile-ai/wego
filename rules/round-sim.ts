@@ -43,7 +43,7 @@ export function rankedDecisions(state: BattleState, side: SideId, extra: Tactica
     if (first && claimsTarget(first)) claimed.set(first.targetIds?.[0] ?? "", { actorId: first.actorId, order: first });
     result[index] = chosen;
   }
-  if (state.mode === "pvp") planReviveFollowUps(state, result, claimed);
+  if (state.mode === "pvp" && extra.allowItems !== false) planReviveFollowUps(state, result, claimed);
   return result;
 }
 
@@ -141,7 +141,10 @@ function revivedState(state: BattleState, order: RoundOrder, target: UnitState):
   return { hp, injury: maxHp - cap, baseStats: target.baseStats, level: target.level };
 }
 
-/** `extra` passes situation info such as consecutive battles and reserve summons; see `TacticalAiOptions`. */
+/**
+ * Orders from the scoring layer alone, without the behavior tree: the fixed baseline for offline evaluation and training.
+ * To play a team, use `planPlayerDecisions`. `extra` passes situation info such as consecutive battles and reserve summons; see `TacticalAiOptions`.
+ */
 export function tacticalOrders(state: BattleState, side: SideId, extra: TacticalAiOptions = {}): RoundOrders {
   return rankedOrders(state, side, extra).map(orders => orders[0]);
 }

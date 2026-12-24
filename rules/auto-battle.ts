@@ -1,6 +1,6 @@
 import { abilities } from "./abilities";
 import { canPlanBattleAction } from "./order-validation";
-import { planTacticalOrders } from "./tactical-ai";
+import { rankTacticalOrders } from "./tactical-ai";
 import { mhxyAbilityIds } from "./mhxy-summon-skills";
 import type { AbilityId, BattleState, RoundOrder, SideId, UnitId, UnitState } from "./types";
 
@@ -96,9 +96,9 @@ export function createAutoBattleOrders(
 ): RoundOrder[] {
   const units = controlledUnits(state, side);
   const preferredAbilityIds = Object.fromEntries(units.map((unit) => [unit.id, autoAbilityOptionsFor(unit).includes(rules[unit.id]?.abilityId) ? rules[unit.id].abilityId : "basicAttack"]));
-  return planTacticalOrders(state, side, {
+  return rankTacticalOrders(state, side, {
     preferredAbilityIds, configuredAbilityIds: preferredAbilityIds, includeDownedHeroes: true,
-  }).map(entry => entry.order);
+  }).map(([first]) => first!.order);
 }
 
 /**

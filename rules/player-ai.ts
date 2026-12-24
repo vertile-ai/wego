@@ -38,6 +38,8 @@ interface Context {
   enemies: UnitState[];
   /** HP our side lost over the last two rounds; empty when unknown. */
   recentDamage?: number;
+  /** False when the caller forbids items; the wine and feeding nodes read the item bar themselves, so they must check it. */
+  allowItems: boolean;
 }
 
 type Node = (context: Context) => PlayerDecision | undefined;
@@ -369,7 +371,8 @@ function topRageCost(state: BattleState, actor: UnitState): number {
  * (minimumFree is the idle level), opened slots can be used regardless of remaining slots.
  */
 function drinkWine(minimumFree: number): Node {
-  return ({ state, actor }) => {
+  return ({ state, actor, allowItems }) => {
+    if (!allowItems) return undefined;
     const target = topRageCost(state, actor);
     if (actor.kind !== "hero" || actor.rage >= target || !actor.combatItemSlots || !canChoose(actor, getAbility("useItem"))) return undefined;
     const ownerId = actor.combatItemOwnerId ?? actor.id;
@@ -533,7 +536,8 @@ const FEED_GAIN_TIE = 0.1;
  * feed: high for shield pets, while damage pets feed only when the owner is truly critical.
  */
 function feedOwner(line: number, label: string): Node {
-  return ({ state, actor }) => {
+  return ({ state, actor, allowItems }) => {
+    if (!allowItems) return undefined;
     const owner = ownerOf(state, actor);
     if (!owner || owner.condition !== "active" || healthRatio(owner) > line || !actor.combatItemSlots || !canChoose(actor, getAbility("useItem"))) return undefined;
     const ownerId = actor.combatItemOwnerId ?? actor.id;
@@ -610,14 +614,14 @@ export function planPlayerDecisions(state: BattleState, side: SideId, options: T
     if (ranked.length === 0) return ranked;
     // Unused special skills are removed entirely; damage by sealers and supports moves after all candidates, so fall-through reaches attacking last; damage pets feed medicine when the owner is critical and do not guard.
     const lastToOutput = actor.kind === "hero" && (actor.role === "control" || actor.role === "support");
-    const context = { state, actor, candidates: ranked, allies, enemies, recentDamage: options.recentDamageTaken };
+    const context = { state, actor, candidates: ranked, allies, enemies, recentDamage: options.recentDamageTaken, allowItems: options.allowItems !== false };
     const support = needsPetSupport(state, actor);
     const usable = ranked.filter(({ order }) => specialAllowed(state, order.abilityId)
       && !(support && order.abilityId === "basicAttack"));
     const candidates = lastToOutput ? [...usable.filter((candidate) => !output(candidate, context)), ...usable.filter((candidate) => output(candidate, context))]
       : actor.kind === "summon" && !isRescuePet(actor) ? usable.filter((candidate) => candidate.order.abilityId !== "protect") : usable;
     if (candidates.length === 0) candidates.push({ order: { actorId: actor.id, abilityId: "defend" }, priority: 0, reason: "没有可用指令，防御" });
-    const decision = treeFor(state, actor)({ state, actor, candidates, allies, enemies, recentDamage: options.recentDamageTaken });
+    const decision = treeFor(state, actor)({ ...context, candidates });
     if (!decision) return candidates;
     // Defend fallback, wine and summon feeding are not among the candidates; they are placed first as new candidates.
     const chosen = candidates.find((candidate) => candidate.order === decision.order)

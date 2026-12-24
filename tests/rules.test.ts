@@ -1,13 +1,14 @@
 import { expect, test } from "vitest";
 import { createBattleRandom } from "wego-engine/battle/battle-random";
 import { createSeededUint32Source } from "wego-engine/battle/probability";
+import { planPlayerDecisions } from "wego-engine/rules/player-ai";
 import { determineBattleOutcome, resolveRound } from "wego-engine/rules/resolve-round";
-import { tacticalOrders } from "wego-engine/rules/round-sim";
 import { createFiveVFiveScenario } from "wego-engine/rules/scenario";
 import { breedSummons, calculateSummonBreedingPreview, type SummonBreedingParent } from "wego-engine/rules/summon-breeding";
 import { summonGrowthTiers } from "wego-engine/rules/summon-growth";
 import { feedSummonYuanxiao, washSummon } from "wego-engine/rules/summon-progression";
 import { calculateSummonPanel, summonAttributesAtLevel, summonFreeAttributePointsAtLevel } from "wego-engine/rules/summon-rules";
+import type { UnitState } from "wego-engine/rules/types";
 
 const aptitudes = { attack: 1200, defense: 1200, health: 1400, magic: 1500, speed: 1380 };
 
@@ -52,7 +53,7 @@ test("a five-on-five battle plays to its end, and the same seed gives the same e
     let state = createFiveVFiveScenario("balanced", "pve").initialState;
     const events = [];
     while (!determineBattleOutcome(state) && state.round <= 60) {
-      const orders = [...tacticalOrders(state, "ours"), ...tacticalOrders(state, "enemy")];
+      const orders = [...planPlayerDecisions(state, "ours"), ...planPlayerDecisions(state, "enemy")].map(({ order }) => order);
       const result = resolveRound(state, orders, { random: createBattleRandom(`${seed}:${state.round}`) });
       events.push(...result.events);
       state = result.nextState;
@@ -63,4 +64,23 @@ test("a five-on-five battle plays to its end, and the same seed gives the same e
   expect(first.outcome).not.toBeNull();
   expect(play("readme")).toEqual(first);
   expect(play("another").events).not.toEqual(first.events);
+});
+
+test("with items off, the player AI does not drink, feed its owner or heal after a revive", () => {
+  const usesItem = (mode: "pve" | "pvp", allowItems: boolean, change: (units: Record<string, UnitState>) => void) => {
+    const { initialState } = createFiveVFiveScenario("balanced", mode);
+    const state = structuredClone(initialState);
+    change(state.units);
+    return planPlayerDecisions(state, "ours", { allowItems }).some(({ order }) => order.abilityId === "useItem");
+  };
+  const wine = (units: Record<string, UnitState>) => {
+    const support = units["ours-support"]!;
+    if (support.kind === "hero") support.abilityIds = [...support.abilityIds ?? [], "rage_incite"];
+  };
+  const woundedOwner = (units: Record<string, UnitState>) => { units["ours-physical-a"]!.hp = 500; };
+  const downed = (units: Record<string, UnitState>) => { Object.assign(units["ours-magic"]!, { hp: 0, condition: "downed" }); };
+  for (const [mode, change] of [["pve", wine], ["pve", woundedOwner], ["pvp", downed]] as const) {
+    expect(usesItem(mode, true, change)).toBe(true);
+    expect(usesItem(mode, false, change)).toBe(false);
+  }
 });
