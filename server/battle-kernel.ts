@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { PlayerError } from "../player-error";
 import { serverSchedule } from "../runtime";
 import type { BattleMode, SideId } from "../battle/side";
+import { isAiOnly, isWaitingForPvpOpponent, type BattlePhase } from "../battle/session";
 import {
   markReplaySave as markRecorderSave, recordReplayRound, setReplayInRound, tagReplay as tagRecorder, tapReplayEvents,
   REPLAY_PICKUP_MS, type ReplayDecision, type ReplayHint,
@@ -15,7 +16,7 @@ import {
 
 export const BATTLE_HISTORY_RETENTION_MS = 10 * 24 * 60 * 60 * 1000;
 
-export type BattlePhase = "planning" | "presenting" | "finished";
+export { isAiOnly, isWaitingForPvpOpponent, type BattlePhase };
 
 export interface BattleCommandHistory<Order> {
   round: number;
@@ -165,19 +166,6 @@ export interface BattleKernelOptions<Session extends AnyKernelSession, View, Fin
   onReplayPersistenceError?: (error: unknown, battleId: string) => void;
   onReplayFinished?: (finished: Finished) => void;
   onResolvedEvents?: (events: EventOf<Session>[]) => void;
-}
-
-export function isAiOnly(session: Pick<AnyKernelSession, "mode" | "aiSides">): boolean {
-  if (session.mode === "pve") {
-    return session.aiSides.ours === true || session.aiSides.enemy === true;
-  }
-  return session.aiSides.ours === true && session.aiSides.enemy === true;
-}
-
-export function isWaitingForPvpOpponent(session: Pick<AnyKernelSession, "mode" | "playerSide" | "opponentSide" | "accountIds">): boolean {
-  return session.mode === "pvp"
-    && session.accountIds[session.playerSide] !== undefined
-    && session.accountIds[session.opponentSide] === undefined;
 }
 
 export function createBattleKernel<Session extends AnyKernelSession, View extends KernelView, Locked extends LockedRound<OrderOf<Session>>,

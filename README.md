@@ -215,6 +215,9 @@ const panel = calculateSummonPanel({
 | --- | --- |
 | Resolving a round: action order, triggers, round end, outcome | `resolve-round`, `round/*`, `order-validation`, `battle`, `unit`, `types` |
 | Damage, hit, dodge, critical hits, seals, cultivation in battle | `rules`, `round/damage`, `round/healing`, `round/status`, `status-classes` |
+| A battle around the resolver: parsing submitted orders, calling summons and nascent spirits mid-battle, moving a lineup to the other side, next-stage opponents, story battle outcomes, the authoritative ending, settlement facts | `battle-orders`, `battle-reserves`, `battle-sides`, `encounter-battle`, `battle-outcome`, `battle-settlement` |
+| What each side may see of a battle: the filtered view, effective skill costs, the spectator view, status polarity | `battle-view` |
+| A boss whose HP is one pool shared by many battles | `world-boss-battle` |
 | Formations, counters, time of day, team modifiers | `formations`, `formation-skills`, `time`, `team-modifiers` |
 | Hero panels: attribute points, equipment, sect passives | `build`, `sect-passives`, `fortune`, `level-curve`, `hero-panel` |
 | Equipment: crafting, gems, affixes, passives, sets, rage skills | `equipment-*`, `forge`, `sets`, `guaxiang`, `character-runes`, `rage-abilities`, `native-*-set-skills` |
@@ -268,7 +271,7 @@ Skill, item and unit names and their descriptions are in Chinese. Comments use t
 | Path | Contents |
 | --- | --- |
 | `server/` | Host, HTTP, accounts, database, section writer, area of interest, chat, battle kernel, replays, battle history, Model Context Protocol adapter |
-| `battle/` | Seeded randomness, roll helpers, probability helpers, event collector |
+| `battle/` | Seeded randomness, roll helpers, probability helpers, event collector, session phase helpers |
 | `rules/` | WEGO's game rules and their data tables |
 | `config/units/` | Monster squads, dungeon floors and bosses, as YAML |
 | `world/` | Grid functions, route planner, dynamic blocks, the chat message type |
