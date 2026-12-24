@@ -82,7 +82,7 @@ export function expectedDamagePerTarget(actor: UnitState, ability: AbilityDefini
 
 function mainBasePower(ability: AbilityDefinition): number {
   for (const part of flattenEffects(ability.effect)) {
-    if ((part.kind === "damage" || part.kind === "multiDamage") && part.basePower) return part.basePower;
+    if ((part.kind === "damage" || part.kind === "multiDamage") && part.basePower !== undefined) return part.basePower;
     if (part.kind === "twoStageDamage") return part.firstBasePower;
   }
   return STANDARD_POWER;

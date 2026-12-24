@@ -352,6 +352,31 @@ function spellTerms(input: DamageCalculationInput, level: number, skill: number,
   }
 }
 
+// "Temporarily raises attack" adds level * 1.5 attack before defense, once, with no separate skill power.
+// Public material: Desperate Strike is (attack - defense + level * 1.5) * result. Earlier Shenwu tests of the same
+// skill fit an additive term of 107 to 137 for pet levels 86 to 115. Thunder Shock tests (980 normal, 1160 skill)
+// also fit level * 1.5. Applying the same term to other skills with this wording is an estimate.
+// Other physical skills with basePower 0 deal normal attack damage times their result. Earlier Shenwu tests cover
+// Thunder Slash, Heavenly Sword Qi, Double Combo and the 70% skills; the remaining summon skills are estimates.
+const TEMPORARY_ATTACK_ABILITIES = new Set([
+  "summon_frightening_sword",
+  "summon_charging_assault",
+  "summon_sacred_tree_descent",
+  "summon_desperate_strike",
+  "summon_dragon_spear",
+  "summon_holy_sword",
+  "summon_roaring_wind_break",
+  "summon_moonlight_judgment",
+  "summon_wind_devour",
+  "summon_war_truce",
+  "summon_stone_shatter",
+  "summon_primal_break",
+  "summon_cloud_climb",
+  "summon_nupo_jiuxiao",
+  "summon_serpent_shadow_assault",
+  "sect_lingxiao_tiangong_thunder_guard_earth_shock",
+]);
+
 /** Resolve one hit before cultivation, critical rolls and result variance. */
 export function calculateDamage(
   input: DamageCalculationInput,
@@ -369,7 +394,10 @@ export function calculateDamage(
       ? 6_500
       : groupAttackCoefficientBps(targetCount, rules);
   const spell = input.kind === "magic" ? spellTerms(input, level, skillLevel, targetCount, split) : undefined;
-  const skillTerm = spell?.skillTerm ?? skillTermAt(input.basePower, level, rules, skillLevel);
+  const skillTerm = spell?.skillTerm
+    ?? (input.kind === "physical" && TEMPORARY_ATTACK_ABILITIES.has(input.abilityId ?? "")
+      ? Math.floor(level * 1.5)
+      : skillTermAt(input.basePower, level, rules, skillLevel));
   const splitBps = spell?.splitBps ?? split;
   const attack = Math.floor(input.attack * (input.strike?.attackBps ?? BASIS_POINTS) / BASIS_POINTS);
   const difference = attack + skillTerm - Math.floor(input.defense);

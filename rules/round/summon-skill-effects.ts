@@ -767,7 +767,7 @@ export function applySummonAfterAction(
           "summon.combo", superCombo ? 5_500 : summonSkillValue(actor, "combo", 4_500, 5_500)));
       if (comboTriggered) {
         applyDamage(battle, collector, {
-          actionId, sourceId: actor.id, targetId: target.id, damageKind: "physical", basePower: 80,
+          actionId, sourceId: actor.id, targetId: target.id, damageKind: "physical", basePower: 0,
           abilityId: "basicAttack", targetCount: 1, trigger: "combo", hitIndex: 1,
         }, random, rules);
         // Nascent spirit qianren: after a combo, 30% chance to combo once more.
@@ -776,7 +776,7 @@ export function applySummonAfterAction(
           || hasNascentMastery(actor, "thousand-blades")
           && rollSummonChance(battle, collector, random, actionId, actor.id, target.id, "nascent.thousand-blades", 3_000))) {
           applyDamage(battle, collector, {
-            actionId, sourceId: actor.id, targetId: target.id, damageKind: "physical", basePower: 80,
+            actionId, sourceId: actor.id, targetId: target.id, damageKind: "physical", basePower: 0,
             abilityId: "basicAttack", targetCount: 1, trigger: "combo", hitIndex: 2,
           }, random, rules);
         }

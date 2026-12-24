@@ -1572,9 +1572,8 @@ export function applyDamage(
         * Math.max(0, target.baseStats.maxHp - target.hp) / Math.max(1, target.baseStats.maxHp))
       / (target.kind === "hero" ? 1 : 2))
     : 0;
-  // The temporary attack coefficients of serpent shadow assault and sacred tree descent are not public; WEGO setting fixes them at 20%, and consecutive follow-ups reuse that skill's value.
+  // Serpent shadow assault and sacred tree descent get their temporary attack in calculateDamage.
   const temporaryAttackBonusBps = surgeAttackBps + horseSingleSpellAttackBonusBps + dragonAbyssAttackBonusBps
-    + (request.abilityId === "summon_serpent_shadow_assault" ? 2_000 : 0)
     + roaringWindAttackBonusBps
     + (request.attackPowerBonusBps ?? 0)
     - (request.damageKind === "physical" && source.hasSummonSkill("mhxy-super-invisibility") && isHidden(source) ? 1_000 : 0);

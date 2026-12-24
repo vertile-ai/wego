@@ -5,7 +5,9 @@ import { referenceMpCost, LINGJUE_REQUIREMENTS } from "./skill-level";
 
 // Ordinary school and spirit tables. Codes are the offline cast IDs.
 type Move = Pick<AbilityDefinition, "label" | "description" | "targetSide" | "tags" | "maximumTargets" | "mpCost"> & Partial<AbilityDefinition> & { description: string };
-const physical = (damageMultiplierBps = 10_000): AbilityEffect => ({ kind: "damage", damageKind: "physical", basePower: 180, damageMultiplierBps });
+// Default power 180 is an unconfirmed WEGO setting. Skills described only as a reduced result pass 0:
+// earlier Shenwu tests put them at about 70% of a normal attack. Wild Claw at three targets tests at about 60%, hence 85% * 0.7.
+const physical = (damageMultiplierBps = 10_000, basePower = 180): AbilityEffect => ({ kind: "damage", damageKind: "physical", basePower, damageMultiplierBps });
 const spell = (damageMultiplierBps = 10_000): AbilityEffect => ({ kind: "damage", damageKind: "magic", basePower: 320, damageMultiplierBps });
 const revive: AbilityEffect = { kind: "revive", hpAmount: 1600, hpSkillLevelCurve: true, injuryHpBps: 13_000 };
 const moves: Record<number, Move> = {
@@ -24,7 +26,7 @@ const moves: Record<number, Move> = {
   1105: { nativeSkillId: 1105, sectId: "tiance", minimumSkillLevel: 30,
     label: "抛砖引玉", targetSide: "enemy", tags: ["physical"], maximumTargets: 1, mpCost: 0,
     effect: { kind: "sequence", effects: [
-      { kind: "damage", damageKind: "physical", basePower: 300 },
+      { kind: "damage", damageKind: "physical", basePower: 0 },
       { kind: "status", statusId: "counterAttack", remainingRounds: 2, chanceBps: 10_000, amountBps: 10_000, applyTo: "source" },
       { kind: "selfDamage", hpBps: 500, basis: "current" },
     ] }, description: "物理攻击单个敌人，消耗当前气血的5%。本回合及下回合受到主动攻击时反击一次，暗器和偷袭除外。" },
@@ -33,7 +35,7 @@ const moves: Record<number, Move> = {
     effect: { kind: "damage", damageKind: "physical", basePower: 180, damageMultiplierBps: 9000, hitRateBonusBps: 2000 }, description: "以较高命中率攻击目标，伤害结果降低10%，同时在一定回合内提高自己和一名力量点数较高的队友的命中率，消耗当前气血的3%。" },
   1109: { nativeSkillId: 1109, sectId: "tiance", minimumSkillLevel: 35,
     label: "定神诀", targetSide: "enemy", tags: ["physical"], maximumTargets: 1, mpCost: 0,
-    effect: physical(7000), description: "攻击目标，伤害结果降低30%，同时在一定回合内临时提高自身法术防御，消耗当前气血的3%。" },
+    effect: physical(7000, 0), description: "攻击目标，伤害结果降低30%，同时在一定回合内临时提高自身法术防御，消耗当前气血的3%。" },
   1116: { nativeSkillId: 1116, sectId: "tiance", ...LINGJUE_REQUIREMENTS,
     label: "势不可挡", targetSide: "enemy", tags: ["physical"], maximumTargets: 1, minimumHpBps: 4_000, mpCost: 0, energyCost: 8,
     effect: physical(), description: "连续攻击3次，攻击时自身气血高于60%，则击倒目标后令其进入3回合“断魂”，该状态下无法被复活，使用后虚弱2回合，降低一定防御和灵力，只能执行召唤指令，须有四成气血，消耗气血上限的10%。" },
@@ -87,7 +89,7 @@ const moves: Record<number, Move> = {
     effect: physical(), description: "物理攻击目标，并且会免疫接下来受到的首次任何攻击或技能，并在接下来2回合获得该技能的使用权（只会获得人物技能、宠物技能、特技），使用复制的伤害技能时，将根据双方攻击力、灵力的最大值来计算伤害，最大值拥有上限，受人物等级影响" },
   1609: { nativeSkillId: 1609, sectId: "wuming_gu", minimumSkillLevel: 125,
     requiredRealm: "ascended", label: "登云之跃", targetSide: "enemy", tags: ["physical"], maximumTargets: 1, actionSpeedMultiplierBps: 18000, mpCost: referenceMpCost(2.5), mpCostMultiplier: 2.5,
-    effect: physical(7000), description: "临时提高速度攻击敌人，伤害结果降低30%，令自己进入“灭魂”状态2回合（若击倒目标则回合数+1），该状态下可以无视选中目标的复活、保命、不屈类效果。需飞升" },
+    effect: physical(7000, 0), description: "临时提高速度攻击敌人，伤害结果降低30%，令自己进入“灭魂”状态2回合（若击倒目标则回合数+1），该状态下可以无视选中目标的复活、保命、不屈类效果。需飞升" },
   1533: { nativeSkillId: 1533, sectId: "tianmo_li", pathId: "shadow_strike", ...LINGJUE_REQUIREMENTS,
     label: "御毒躯", targetSide: "none", tags: ["support"], maximumTargets: 0, mpCost: referenceMpCost(4), mpCostMultiplier: 4, energyCost: 8,
     effect: { kind: "nativeSkill" }, description: "自身进入御毒状态3回合，受伤时令攻击者中植物毒，被击倒时御毒消失并获得2回合潜行。" },
@@ -156,10 +158,10 @@ const moves: Record<number, Move> = {
     effect: { kind: "nativeSkill" }, description: "有几率令怪物或宠物一定回合内无法使用技能和物理攻击，对玩家无效" },
   3107: { nativeSkillId: 3107, sectId: "wanshou_ling", minimumSkillLevel: 60,
     label: "聚灵术", targetSide: "enemy", tags: ["physical"], maximumTargets: 1, mpCost: referenceMpCost(2.5), mpCostMultiplier: 2.5,
-    effect: physical(7000), description: "攻击目标，伤害结果降低30%，同时在一定回合内临时提高自身灵力" },
+    effect: physical(7000, 0), description: "攻击目标，伤害结果降低30%，同时在一定回合内临时提高自身灵力" },
   3113: { nativeSkillId: 3113, sectId: "wanshou_ling", minimumSkillLevel: 1,
     label: "狂爪", targetSide: "enemy", tags: ["physical"], maximumTargets: 3, targetSelection: "selected-plus-random", targetsBySkillLevel: [{ skillLevel: 1, targets: 2 }, { skillLevel: 30, targets: 3 }], mpCost: referenceMpCost(2), mpCostMultiplier: 2,
-    effect: physical(7000), description: "物理攻击对方多个目标（造成的伤害结果降低），技能30级以上作用3个目标" },
+    effect: physical(8500, 0), description: "物理攻击对方多个目标（造成的伤害结果降低），技能30级以上作用3个目标" },
   3114: { nativeSkillId: 3114, sectId: "wanshou_ling", minimumSkillLevel: 130,
     requiredRealm: "ascended", label: "万兽统领", targetSide: "enemy", tags: ["physical"], maximumTargets: 1, requiresStatus: "beastForm", mpCost: referenceMpCost(4), mpCostMultiplier: 4, energyCost: 4,
     effect: physical(), description: "兽神附体后使用，攻击对方单个目标同时命令己方力量点最高的宠物跟随攻击1次，同时提高兽神附体状态2回合，拥有主动技能的宠物有几率使用随机主动技能。需飞升" },
@@ -254,7 +256,7 @@ const starMoves: Record<number, StarMove> = {
   9129: { sectId: "donghai_longgong", pathId: "tidal_wave", label: "潜龙闹海", targetSide: "enemy", tags: ["spell"], maximumTargets: 5, energyCost: 8, element: "water", targetSelection: "selected-plus-random",
     effect: spell(), description: "使用疾风骤雨并增加伤害结果攻击敌方5个目标，令场上进入潜龙闹海领域：己方龙宫触发星穹之力的几率翻倍" },
   9216: { sectId: "zhenyuan_wuzhuang", pathId: "sword_intent", label: "逍遥剑意", targetSide: "enemy", tags: ["physical"], maximumTargets: 5, energyCost: 8, targetSelection: "selected-plus-random",
-    effect: physical(), description: "使用天罡剑气攻击敌方5个目标；自身生生不息时伤害结果增加40%，且有50%几率忽视目标30%伤害减免；己方其他每个生生不息使伤害结果再增加20%，且有50%几率忽视目标15%×数量的伤害减免" },
+    effect: physical(10_000, 0), description: "使用天罡剑气攻击敌方5个目标；自身生生不息时伤害结果增加40%，且有50%几率忽视目标30%伤害减免；己方其他每个生生不息使伤害结果再增加20%，且有50%几率忽视目标15%×数量的伤害减免" },
   // Qiankun's Sixiang Tonggui targets allies; Jianyi Chixiao III grants the enemy-target version, with cost and learn level taken from the original skill.
   11717: { sectId: "zhenyuan_wuzhuang", pathId: "sword_intent", label: "四象同归", targetSide: "enemy", tags: ["physical"], maximumTargets: 1,
     minimumSkillLevel: 130, mpCostMultiplier: 3.5, energyCost: 4,

@@ -362,7 +362,7 @@ const offensiveSpecs: readonly RageAbilitySpec[] = [
     id: "unmatched_combo", referenceName: "无双连击", rageCost: 80,
     targetSide: "enemy", maximumTargets: 1,
     description: "对一名敌方单位连续发动两次物理攻击。",
-    effect: { kind: "multiDamage", accuracyCheck: "per-hit", damageKind: "physical", basePower: 280, hits: 2, hitMultiplierBps: 10_000 },
+    effect: { kind: "multiDamage", accuracyCheck: "per-hit", damageKind: "physical", basePower: 0, hits: 2, hitMultiplierBps: 10_000 },
   },
   {
     id: "beacon_barrage", referenceName: "烽火连城", rageCost: 80,

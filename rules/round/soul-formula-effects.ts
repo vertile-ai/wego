@@ -516,8 +516,7 @@ export function applySoulFormula(
     for (const target of targets) {
       const reduction = Math.floor((magic ? target.effectiveStats().magicDefense : target.effectiveStats().physicalDefense) * ratio / BASIS_POINTS);
       applyEffect(battle, collector, actionId, sourceId, {
-        kind: "damage", damageKind: scope, basePower: magic ? 240 : 180,
-        ...(magic ? {} : { attackPowerBonusBps: 2_000 }),
+        kind: "damage", damageKind: scope, basePower: magic ? 240 : 0,
       }, [target], random, rules, sourceAbility);
       applyStatus(battle, collector, actionId, sourceId, target, {
         kind: "status", statusId: "defenseDown", amount: enhanced ? Math.floor(reduction * 1.1) : reduction, defenseScope: scope, remainingRounds: 4,

@@ -222,7 +222,7 @@ const universalAbilities: Record<string, AbilityDefinition> = {
     actionSpeedMultiplierBps: 16_000,
     targetSide: "enemy",
     maximumTargets: 1,
-    effect: { kind: "damage", damageKind: "physical", basePower: 80, damageMultiplierBps: 8_000 },
+    effect: { kind: "damage", damageKind: "physical", basePower: 0, damageMultiplierBps: 8_000 },
   },
   [SET_CLOUD_PIERCE_ABILITY]: {
     id: SET_CLOUD_PIERCE_ABILITY,
@@ -414,14 +414,14 @@ const universalAbilities: Record<string, AbilityDefinition> = {
     description: "临时提高攻击和命中进行物理攻击，扣除伤害结果50%的魔法，最高等级×5；攻击宠物且自身当前魔法更高时，按力量点额外增伤，最高40%。消耗等级×2魔法。",
     tags: ["physical"], summonOnly: true, mpCost: 198, mpCostMultiplier: 2,
     targetSide: "enemy", maximumTargets: 1,
-    effect: { kind: "damage", damageKind: "physical", basePower: 280, attackPowerBonusBps: 2_000, hitRateBonusBps: 1_000 },
+    effect: { kind: "damage", damageKind: "physical", basePower: 0, hitRateBonusBps: 1_000 },
   },
   // Serpent shadow assault (divine beast qingshe): temporarily raises attack, 1.5x crit chance; ignores an extra 20% defense when attacking pets;
   // on a crit it attacks that target once more, at most twice; without a crit it deals 130% damage result.
   [SUMMON_SERPENT_SHADOW_ASSAULT]: {
     id: SUMMON_SERPENT_SHADOW_ASSAULT,
     label: "蛇影狂袭",
-    description: "近战物理攻击，临时提高20%攻击力并以1.5倍必杀几率攻击，必杀伤害为1.5倍；攻击宠物额外忽视 20% 防御；触发必杀则追加一次，最多追加两次、合计三次攻击；每段未触发必杀造成130%伤害结果。消耗魔法值：自身等级×3。",
+    description: "近战物理攻击，临时提高攻击力并以1.5倍必杀几率攻击，必杀伤害为1.5倍；攻击宠物额外忽视 20% 防御；触发必杀则追加一次，最多追加两次、合计三次攻击；每段未触发必杀造成130%伤害结果。消耗魔法值：自身等级×3。",
     tags: ["physical"],
     summonOnly: true,
     mpCost: 297,
@@ -431,14 +431,14 @@ const universalAbilities: Record<string, AbilityDefinition> = {
     effect: {
       kind: "damage",
       damageKind: "physical",
-      basePower: 360,
+      basePower: 0,
       criticalChanceMultiplierBps: 15_000,
       nonCriticalFirstHitBonusBps: 3_000,
       defenseIgnoreSummonBps: 2_000,
       chainCriticalFollowUp: true,
       criticalFollowUp: {
         damageKind: "physical",
-        basePower: 360,
+        basePower: 0,
         maxHits: 2,
         defenseIgnoreSummonBps: 2_000,
       },
@@ -497,7 +497,7 @@ const universalAbilities: Record<string, AbilityDefinition> = {
     description: "近战物理攻击，临时提高命中。80%几率造成双倍伤害，否则为目标恢复气血。目标处于圣树降临或皮糙肉厚状态时必定双倍。对非人物目标造成双倍伤害时，额外增加自身等级×1的基础伤害。消耗等级×2魔法。",
     tags: ["physical"], summonOnly: true, mpCost: 198, mpCostMultiplier: 2,
     targetSide: "enemy", maximumTargets: 1,
-    effect: { kind: "damage", damageKind: "physical", basePower: 180, hitRateBonusBps: 1_000 },
+    effect: { kind: "damage", damageKind: "physical", basePower: 0, hitRateBonusBps: 1_000 },
   },
   summon_charging_assault: {
     id: "summon_charging_assault", label: "冲锋陷阵",
@@ -505,22 +505,21 @@ const universalAbilities: Record<string, AbilityDefinition> = {
     tags: ["physical"], summonOnly: true, mpCost: 297, mpCostMultiplier: 3,
     targetSide: "enemy", targetSelection: "selected-plus-random", maximumTargets: 2,
     damageDelivery: "sequential", ignoresGroupAttackRule: true,
-    effect: { kind: "damage", damageKind: "physical", basePower: 180, attackPowerBonusBps: 2_000, damageMultiplierBps: 14_000 },
+    effect: { kind: "damage", damageKind: "physical", basePower: 0, damageMultiplierBps: 14_000 },
   },
   summon_sacred_tree_descent: {
     id: "summon_sacred_tree_descent", label: "圣树降临",
     description: "临时提高攻击和命中进行近战物理攻击，伤害结果增加20%；携带此技能时受到物理攻击有30%几率反击。消耗等级×3魔法。",
     tags: ["physical"], summonOnly: true, mpCost: 297, mpCostMultiplier: 3,
     targetSide: "enemy", maximumTargets: 1,
-    effect: { kind: "damage", damageKind: "physical", basePower: 180, damageMultiplierBps: 12_000,
-      attackPowerBonusBps: 2_000, hitRateBonusBps: 1_000 },
+    effect: { kind: "damage", damageKind: "physical", basePower: 0, damageMultiplierBps: 12_000, hitRateBonusBps: 1_000 },
   },
   summon_double_star_flash: {mpCostMultiplier: 2,
     id: "summon_double_star_flash", label: "双星闪",
     description: "连续物理攻击同一目标两次，每次造成85%伤害；气血低于上限15%时不能使用。",
     tags: ["physical"], summonOnly: true, mpCost: 198, targetSide: "enemy", maximumTargets: 1,
     minimumHpBps: 1_500,
-    effect: { kind: "multiDamage", accuracyCheck: "per-hit", damageKind: "physical", basePower: 80, hits: 2, hitMultiplierBps: 8_500 },
+    effect: { kind: "multiDamage", accuracyCheck: "per-hit", damageKind: "physical", basePower: 0, hits: 2, hitMultiplierBps: 8_500 },
   },
   // Fantasy Westward Journey special skill books; power and MP cost are WEGO settings modeled on similar skill books.
   summon_spell_buildup: {
@@ -822,10 +821,9 @@ const universalAbilities: Record<string, AbilityDefinition> = {
     effect: {
       kind: "damage",
       damageKind: "physical",
-      basePower: 180,
+      basePower: 0,
       damageMultiplierBps: 15_000,
       hitRateBonusBps: 1_000,
-      attackPowerBonusBps: 2_000,
       selfDamageBps: 2_000,
     },
   },
@@ -835,8 +833,7 @@ const universalAbilities: Record<string, AbilityDefinition> = {
     tags: ["physical"], physicalRange: "ranged", summonOnly: true,
     mpCost: 297, mpCostMultiplier: 3, targetSide: "enemy", maximumTargets: 3,
     targetSelection: "selected-plus-random",
-    effect: { kind: "damage", damageKind: "physical", basePower: 180,
-      attackPowerBonusBps: 2_000, damageMultiplierBps: 11_500 },
+    effect: { kind: "damage", damageKind: "physical", basePower: 0, damageMultiplierBps: 11_500 },
   },
   // The following four divine beast skills follow the 1343/1344.PERFORM_DATA text; ratios it does not state are WEGO settings.
   summon_qingshuang_sword_dance: {mpCostMultiplier: 2,
@@ -844,15 +841,14 @@ const universalAbilities: Record<string, AbilityDefinition> = {
     description: "连续物理攻击同一目标两次，每次造成85%伤害；气血低于上限15%时不能使用。消耗自身等级×2魔法。",
     tags: ["physical"], summonOnly: true, mpCost: 198, targetSide: "enemy", maximumTargets: 1,
     minimumHpBps: 1_500,
-    effect: { kind: "multiDamage", accuracyCheck: "per-hit", damageKind: "physical", basePower: 80, hits: 2, hitMultiplierBps: 8_500 },
+    effect: { kind: "multiDamage", accuracyCheck: "per-hit", damageKind: "physical", basePower: 0, hits: 2, hitMultiplierBps: 8_500 },
   },
   summon_holy_sword: {
     id: "summon_holy_sword", label: "圣道之剑",
     description: "临时提高攻击力近战攻击一个目标，造成120%伤害，并获得持续2回合、数值为伤害结果60%的护盾；携带时进入战斗获得攻击力×40%的护盾。消耗自身等级×2.5魔法。",
     tags: ["physical"], summonOnly: true, mpCost: 248, mpCostMultiplier: 2.5,
     targetSide: "enemy", maximumTargets: 1,
-    effect: { kind: "damage", damageKind: "physical", basePower: 180,
-      attackPowerBonusBps: 2_000, damageMultiplierBps: 12_000 },
+    effect: { kind: "damage", damageKind: "physical", basePower: 0, damageMultiplierBps: 12_000 },
   },
   // Roaring wind break and shan-shaking: native 709 and 710. Per-target attack bonus, damage reduction bypass, knockdown follow-ups, and mid-battle entry are handled in resolution.
   summon_roaring_wind_break: {
@@ -860,7 +856,7 @@ const universalAbilities: Record<string, AbilityDefinition> = {
     description: "临时提高攻击力近战攻击2个目标，按自身力量加点和目标已损失气血比例再提高5%～20%攻击力，攻击非人物目标时这部分减半；击倒目标后有50%几率追加一次攻击，击倒人物时必定追加。消耗自身等级×3魔法。",
     tags: ["physical"], summonOnly: true, mpCost: 297, mpCostMultiplier: 3,
     targetSide: "enemy", targetSelection: "selected-plus-random", maximumTargets: 2,
-    effect: { kind: "damage", damageKind: "physical", basePower: 180, attackPowerBonusBps: 2_000 },
+    effect: { kind: "damage", damageKind: "physical", basePower: 0 },
   },
   summon_mountain_shaker: {
     id: "summon_mountain_shaker", label: "撼山镇岳",
@@ -870,13 +866,13 @@ const universalAbilities: Record<string, AbilityDefinition> = {
     effect: { kind: "damage", damageKind: "physical", basePower: 180, damageMultiplierBps: 12_000 },
   },
   // Reference game signature skills: description, targets, MP cost, and action mode come from native PERFORM_DATA (module 01343);
-  // power and the 20% "temporarily raises attack" reuse the WEGO settings of similar skill books; extra effects are in summon-skill-constants.ts.
+  // "temporarily raises attack" adds level * 1.5 (estimate, see calculateDamage); extra effects are in summon-skill-constants.ts.
   summon_moonlight_judgment: {
     id: "summon_moonlight_judgment", label: "月光审判",
     description: "临时提高攻击力近战攻击一个敌人；攻击非人物目标时伤害结果增加20%，并使目标两回合内物理防御或法术防御降低20%（伤害低于目标等级×3时不触发）。消耗自身等级×2魔法。",
     tags: ["physical"], summonOnly: true, mpCost: 198, mpCostMultiplier: 2,
     targetSide: "enemy", maximumTargets: 1,
-    effect: { kind: "damage", damageKind: "physical", basePower: 180, attackPowerBonusBps: 2_000 },
+    effect: { kind: "damage", damageKind: "physical", basePower: 0 },
   },
   summon_flying_blossom: {
     id: "summon_flying_blossom", label: "飞花逐月",
@@ -904,14 +900,14 @@ const universalAbilities: Record<string, AbilityDefinition> = {
     description: "临时提高命中，按自身攻击、目标攻击和防御结算一次近战攻击。消耗自身等级×2魔法。",
     tags: ["physical"], summonOnly: true, mpCost: 198, mpCostMultiplier: 2,
     targetSide: "enemy", maximumTargets: 1,
-    effect: { kind: "damage", damageKind: "physical", basePower: 180, hitRateBonusBps: 1_000 },
+    effect: { kind: "damage", damageKind: "physical", basePower: 0, hitRateBonusBps: 1_000 },
   },
   summon_wind_devour: {
     id: "summon_wind_devour", label: "噬风斩",
     description: "临时提高攻击力近战攻击，按力量忽视10%至35%防御，玩家对战中仅对人物破防。消耗自身等级×2魔法。",
     tags: ["physical"], summonOnly: true, mpCost: 198, mpCostMultiplier: 2,
     targetSide: "enemy", maximumTargets: 1,
-    effect: { kind: "damage", damageKind: "physical", basePower: 180, attackPowerBonusBps: 2_000 },
+    effect: { kind: "damage", damageKind: "physical", basePower: 0 },
   },
   summon_rain_ward: {
     id: "summon_rain_ward", label: "祈雨镇邪",
@@ -946,14 +942,14 @@ const universalAbilities: Record<string, AbilityDefinition> = {
     description: "临时提高攻击力，近战造成110%伤害。攻击后本回合获得卸力，受到的第一次伤害降低35%。消耗自身等级×2魔法。",
     tags: ["physical"], summonOnly: true, mpCost: 198, mpCostMultiplier: 2,
     targetSide: "enemy", maximumTargets: 1,
-    effect: { kind: "damage", damageKind: "physical", basePower: 180, attackPowerBonusBps: 2_000, damageMultiplierBps: 11_000 },
+    effect: { kind: "damage", damageKind: "physical", basePower: 0, damageMultiplierBps: 11_000 },
   },
   summon_meteor_arrows: {
     id: "summon_meteor_arrows", label: "流星飞矢",
     description: "远程物理攻击同一目标，低于30级攻击2次、30级起攻击3次，每次视作单体物理攻击，造成60%伤害。消耗自身等级×3魔法。",
     tags: ["physical"], physicalRange: "ranged", summonOnly: true, mpCost: 297, mpCostMultiplier: 3,
     targetSide: "enemy", maximumTargets: 1,
-    effect: { kind: "multiDamage", accuracyCheck: "per-hit", damageKind: "physical", basePower: 180, hits: 3, hitMultiplierBps: 6_000 },
+    effect: { kind: "multiDamage", accuracyCheck: "per-hit", damageKind: "physical", basePower: 0, hits: 3, hitMultiplierBps: 6_000 },
   },
   summon_fallen_heaven: {
     id: "summon_fallen_heaven", label: "堕天一击",
@@ -967,7 +963,7 @@ const universalAbilities: Record<string, AbilityDefinition> = {
     description: "临时提高攻击力近战攻击一个敌人，造成130%伤害；攻击后或受到物理攻击时获得岩魂3回合（石破天惊伤害提高，受到单体物理伤害降低20%、单体法术伤害提高20%）；攻击时有20%几率直接获得岩魂加成，攻击召唤兽时几率再提高15%。消耗自身等级×3魔法。",
     tags: ["physical"], summonOnly: true, mpCost: 297, mpCostMultiplier: 3,
     targetSide: "enemy", maximumTargets: 1,
-    effect: { kind: "damage", damageKind: "physical", basePower: 180, attackPowerBonusBps: 2_000, damageMultiplierBps: 13_000 },
+    effect: { kind: "damage", damageKind: "physical", basePower: 0, damageMultiplierBps: 13_000 },
   },
   summon_double_thunder: {
     id: "summon_double_thunder", label: "双重雷劫",
@@ -981,14 +977,14 @@ const universalAbilities: Record<string, AbilityDefinition> = {
     description: "临时提高攻击力近战攻击一个敌人；目标速度低于自身且不是人物时造成115%～150%伤害，怪物对战中必定造成140%伤害。消耗自身等级×2魔法。",
     tags: ["physical"], summonOnly: true, mpCost: 198, mpCostMultiplier: 2,
     targetSide: "enemy", maximumTargets: 1,
-    effect: { kind: "damage", damageKind: "physical", basePower: 180, attackPowerBonusBps: 2_000 },
+    effect: { kind: "damage", damageKind: "physical", basePower: 0 },
   },
   summon_cloud_climb: {
     id: "summon_cloud_climb", label: "登云破险",
     description: "临时提高攻击力近战攻击2个目标，优先攻击召唤兽；受击后气血低于上限5%的目标，有几率再受到其当前气血的伤害，几率随力量加点提高，最高40%。消耗自身等级×2魔法。",
     tags: ["physical"], summonOnly: true, mpCost: 198, mpCostMultiplier: 2,
     targetSide: "enemy", targetSelection: "selected-plus-random", maximumTargets: 2,
-    effect: { kind: "damage", damageKind: "physical", basePower: 180, attackPowerBonusBps: 2_000 },
+    effect: { kind: "damage", damageKind: "physical", basePower: 0 },
   },
   summon_sword_mountains: {
     id: "summon_sword_mountains", label: "剑荡河山",
@@ -996,7 +992,7 @@ const universalAbilities: Record<string, AbilityDefinition> = {
     tags: ["physical"], physicalRange: "ranged", summonOnly: true, mpCost: 248, mpCostMultiplier: 2.5,
     targetSide: "enemy", targetSelection: "selected-plus-random",
     maximumTargets: 3, maximumTargetsBelowLevel30: 1, maximumTargetsBelowLevel60: 2,
-    effect: { kind: "damage", damageKind: "physical", basePower: 180 },
+    effect: { kind: "damage", damageKind: "physical", basePower: 0 },
   },
   // Purple gourd is usable only in the round after jiandang heshan; power and MP cost are WEGO settings.
   summon_purple_gourd: {
@@ -1005,15 +1001,14 @@ const universalAbilities: Record<string, AbilityDefinition> = {
     tags: ["physical"], physicalRange: "ranged", summonOnly: true, mpCost: 248, mpCostMultiplier: 2.5,
     targetSide: "enemy", maximumTargets: 1,
     requiresStatus: "purpleGourd", consumesStatus: "purpleGourd",
-    effect: { kind: "damage", damageKind: "physical", basePower: 180 },
+    effect: { kind: "damage", damageKind: "physical", basePower: 0 },
   },
   summon_nupo_jiuxiao: {
     id: "summon_nupo_jiuxiao", label: "怒破九霄",
     description: "近战物理攻击一个目标，临时提高攻击力，造成160%伤害结果；自身损耗相应伤害结果20%的气血，最多扣除气血上限的20%。消耗自身等级×2魔法。",
     tags: ["physical"], summonOnly: true, mpCost: 198, mpCostMultiplier: 2,
     targetSide: "enemy", maximumTargets: 1,
-    // WEGO setting: the source text "temporarily raises attack" gives no number; 20%, the same as sheshen yibo.
-    effect: { kind: "damage", damageKind: "physical", basePower: 180, damageMultiplierBps: 16_000, attackPowerBonusBps: 2_000,
+    effect: { kind: "damage", damageKind: "physical", basePower: 0, damageMultiplierBps: 16_000,
       selfDamageBps: 2_000, selfDamageMaxHpBps: 2_000 },
   },
   summon_tiger_might: {
@@ -1021,7 +1016,7 @@ const universalAbilities: Record<string, AbilityDefinition> = {
     description: "近战物理攻击三个目标，并附加目标当前气血一定比例的伤害；比例随力量加点提高，力量满额时为10%，附加伤害最高为自身等级×5。消耗自身等级×2魔法。",
     tags: ["physical"], summonOnly: true, mpCost: 198, mpCostMultiplier: 2,
     targetSide: "enemy", targetSelection: "selected-plus-random", maximumTargets: 3,
-    effect: { kind: "damage", damageKind: "physical", basePower: 180 },
+    effect: { kind: "damage", damageKind: "physical", basePower: 0 },
   },
   summon_brave_charge: {
     id: "summon_brave_charge", label: "勇猛冲锋",
@@ -1029,7 +1024,7 @@ const universalAbilities: Record<string, AbilityDefinition> = {
     tags: ["physical"], summonOnly: true, mpCost: 198, mpCostMultiplier: 2,
     targetSide: "enemy", maximumTargets: 1,
     // Hit count and per-hit targets are decided hit by hit in resolution; per-hit power is the same as each hit of double-star-flash.
-    effect: { kind: "damage", damageKind: "physical", basePower: 80 },
+    effect: { kind: "damage", damageKind: "physical", basePower: 0 },
   },
 };
 
