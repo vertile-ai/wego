@@ -18,7 +18,7 @@ It also contains WEGO's complete game rules: round resolution, damage and status
 
 **Area of interest.** Players only receive movement and presence updates for players near them. Crowded areas are sent in batches, compressed above a size threshold.
 
-**Grid world.** Walkability, portals, route validation, line of sight, standable cells and a route planner over a plain grid value, plus a registry for cells blocked at runtime.
+**Grid world.** Walkability, portals, route validation, line of sight, standable cells and a route planner over a plain grid value, plus a registry for cells blocked at runtime. `world/movement` answers where a walk timed by the server clock stands, checks where a walk or flight may start, and finds a landing cell.
 
 **Persistence.** A Postgres pool with a schema you extend, and a section writer that saves only the parts of a player's state that changed.
 
@@ -228,8 +228,9 @@ const panel = calculateSummonPanel({
 | Nascent spirits | `nascent-spirit*` |
 | Progression of treasures, the dragon tripod and equipment sets | `treasure-progression`, `dragon-tripod-progression`, `equipment-set-progression` |
 | Items, medicine, treasures, transformation cards | `inventory`, `round/consumables`, `treasures`, `transformation-cards` |
-| Progress outside battle: experience, cultivation, life skills | `world/experience-curve`, `world/cultivation`, `world/life-skills`, `world/support-skills` |
+| Progress outside battle: experience, level and realm, cultivation, life skills, stamina and vitality pools | `world/experience-curve`, `world/realm`, `world/cultivation`, `world/life-skills`, `world/support-skills` |
 | Wild encounters, monsters, dungeons, bosses | `npc-units`, `monster-*`, `wild-encounters`, `world/wild-encounters`, `tower`, `panlong`, `zhenmo`, `hero-dungeon`, `world-boss`, `star-boss-scripts` |
+| Hidden wild encounters step by step: the checks on a new cell, setting up the battle, the capture roll; the cost of a defeat and the reward of a won encounter | `world/wild-encounter-roll`, `world/battle-aftermath` |
 | AI: players, monsters, evaluating a skill | `player-ai` (whole-team orders), `monster-ai`, `tactical-ai` (scoring under `player-ai`), `ai-core`, `ability-insight`, `round-sim` |
 | Economy: a market whose prices move with trades, buying and selling | `economy/trade-market`, `economy/trade` |
 | Rewards: tiered prize pools, weighted and choice draws, drop checks, a stop-timing lottery, points and exchanges | `economy/reward-pools`, `economy/draws`, `economy/first-clear`, `economy/lottery`, `economy/points` |
@@ -274,7 +275,7 @@ Skill, item and unit names and their descriptions are in Chinese. Comments use t
 | `battle/` | Seeded randomness, roll helpers, probability helpers, event collector, session phase helpers |
 | `rules/` | WEGO's game rules and their data tables |
 | `config/units/` | Monster squads, dungeon floors and bosses, as YAML |
-| `world/` | Grid functions, route planner, dynamic blocks, the chat message type |
+| `world/` | Grid functions, route planner, walks timed by the server clock, dynamic blocks, the chat message type |
 | `runtime.ts` | Clock, randomness, ids and timers, in real and agent mode |
 | `player-error.ts` | The error type whose message is shown to the player |
 | `native/`, `rust/` | The optional Rust engine and its TypeScript bindings |

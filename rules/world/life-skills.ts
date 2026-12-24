@@ -38,6 +38,42 @@ export function energyCapWithSkill(level: number, skillLevel: number): number {
 /** Stamina and vitality refill to the current cap once every 24 hours. */
 export const ENERGY_FULL_RECOVERY_MS = 24 * 60 * 60 * 1000;
 
+export interface EnergyPools {
+  stamina: number;
+  vitality: number;
+}
+
+const ENERGY_LABELS: Readonly<Record<keyof EnergyPools, string>> = { stamina: "体力", vitality: "活力" };
+
+/** Caps of both pools: the level's base cap plus fitness (stamina) or health (vitality) cultivation. */
+export function energyCaps(level: number, skillLevels: EnergyPools): EnergyPools {
+  return { stamina: energyCapWithSkill(level, skillLevels.stamina), vitality: energyCapWithSkill(level, skillLevels.vitality) };
+}
+
+/**
+ * One pool recovering over time, the whole cap every `ENERGY_FULL_RECOVERY_MS`: returns the new value and the new
+ * settle time. A fraction of a point stays in the settle time; a full pool moves the settle time to `at`, so recovery is
+ * never banked.
+ */
+export function settledPool(value: number, settledAtMs: number, cap: number, at: number): [number, number] {
+  if (value >= cap || cap <= 0) return [value, at];
+  const gained = Math.floor(Math.max(0, at - settledAtMs) * cap / ENERGY_FULL_RECOVERY_MS);
+  if (value + gained >= cap) return [cap, at];
+  return [value + gained, settledAtMs + Math.ceil(gained * ENERGY_FULL_RECOVERY_MS / cap)];
+}
+
+/** Spends from one pool and returns what is left; refused when the pool holds less than `amount`. */
+export function spendEnergy(pool: keyof EnergyPools, value: number, amount: number): number {
+  if (value < amount) throw new PlayerError(`${ENERGY_LABELS[pool]}不足：需要 ${amount}，当前 ${value}。`);
+  return value - amount;
+}
+
+/** One refill: both pools up to their caps (a pool above its cap keeps its value); refused when both are full already. */
+export function refillEnergy(pools: EnergyPools, caps: EnergyPools): EnergyPools {
+  if (pools.stamina >= caps.stamina && pools.vitality >= caps.vitality) throw new PlayerError("体力和活力都已满，无需回满。");
+  return { stamina: Math.max(pools.stamina, caps.stamina), vitality: Math.max(pools.vitality, caps.vitality) };
+}
+
 /** Stamina cost to forge one piece of hero equipment: equal to the equipment level; everyone can forge without learning. */
 export function forgeStaminaCost(equipmentLevel: number): number {
   return Math.max(0, Math.floor(equipmentLevel));
