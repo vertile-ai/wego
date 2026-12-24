@@ -235,7 +235,7 @@ const panel = calculateSummonPanel({
 | AI: players, monsters, evaluating a skill | `player-ai` (whole-team orders), `monster-ai`, `tactical-ai` (scoring under `player-ai`), `ai-core`, `ability-insight`, `round-sim` |
 | Economy: a market whose prices move with trades, buying and selling | `economy/trade-market`, `economy/trade` |
 | Rewards: tiered prize pools, weighted and choice draws, drop checks, a stop-timing lottery, points and exchanges | `economy/reward-pools`, `economy/draws`, `economy/first-clear`, `economy/lottery`, `economy/points` |
-| PvP scoring | `pvp-scoring` |
+| PvP scoring; a ranked ladder: hidden rating, divisions, promotion series, season reset, queue pairing | `pvp-scoring`, `ladder` |
 | Ready-made line-ups and a five-on-five test battle | `compositions`, `scenario`, `test-harness` |
 | Optional second summon set | `mhxy-*` |
 
