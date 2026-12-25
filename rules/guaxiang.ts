@@ -35,7 +35,7 @@ export interface GuaxiangDefinition {
 
 export const GUAXIANG: readonly GuaxiangDefinition[] = [
   { id: "hp", statText: "基础气血+110", label: "气血卦象", itemId: "guaxiang_hp", stats: { maxHp: 110 },
-    effect: "使用特技消耗的愤怒减少10%；与装备神通「愤怒」共存时本效果失效，气血属性保留。", passiveId: "gua_rage_discount" },
+    effect: "使用特技消耗的愤怒减少10%；与装备特效「愤怒」共存时本效果失效，气血属性保留。", passiveId: "gua_rage_discount" },
   { id: "spirit", statText: "灵力+21", label: "灵力卦象", itemId: "guaxiang_spirit", stats: { spiritualPower: 21 },
     effect: "对敌方非人物单位，法术伤害结果增加（等级÷2+20）。", passiveId: "gua_spirit_bonus" },
   { id: "defense", statText: "防御+35", label: "防御卦象", itemId: "guaxiang_defense", stats: { physicalDefense: 35 },
@@ -49,7 +49,7 @@ export const GUAXIANG: readonly GuaxiangDefinition[] = [
   { id: "healing", statText: "受到治疗效果+5%", label: "受疗卦象", itemId: "guaxiang_healing", stats: { healingReceivedBps: 500 },
     effect: "每回合前三次增加愤怒时，额外增加该次增加量的7%再加1点。", passiveId: "gua_rage_bonus" },
   { id: "abnormal", statText: "异常10%回合-1", label: "异常卦象", itemId: "guaxiang_abnormal", stats: {},
-    effect: "使用师门技能（含御魂法诀）的恢复效果增加20%；特技、神技的恢复不受影响。", statPassiveId: "gua_abnormal_shorten", passiveId: "gua_heal_boost" },
+    effect: "使用师门技能（含御魂法诀）的恢复效果增加20%；特技的恢复不受影响。", statPassiveId: "gua_abnormal_shorten", passiveId: "gua_heal_boost" },
 ];
 
 const byId = new Map(GUAXIANG.map(entry => [entry.id, entry]));

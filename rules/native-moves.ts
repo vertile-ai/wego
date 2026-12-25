@@ -128,7 +128,7 @@ const moves: Record<number, Move> = {
     effect: { kind: "nativeSkill" }, description: "令队友进入“沐雨”状态4回合，该状态下每回合恢复一定气血和伤势，同时让指定技能恢复1点能量，每回合结束时额外恢复1点能量。需飞升" },
   2222: { nativeSkillId: 2222, sectId: "nanhai_putuo", ...LINGJUE_REQUIREMENTS,
     label: "慈渡莲生", targetSide: "ally", tags: ["support"], maximumTargets: 1, mpCost: referenceMpCost(5), mpCostMultiplier: 5, energyCost: 8,
-    effect: { kind: "nativeSkill" }, description: "为队友恢复等于其等级的气血，2回合内免疫法术攻击和法系神技伤害，受到的物理伤害提高20%。" },
+    effect: { kind: "nativeSkill" }, description: "为队友恢复等于其等级的气血，2回合内免疫法术攻击和法系特技伤害，受到的物理伤害提高20%。" },
   2302: { nativeSkillId: 2302, sectId: "donghai_longgong", minimumSkillLevel: 15,
     label: "龙涎", targetSide: "ally", tags: ["support"], maximumTargets: 1, mpCost: referenceMpCost(2.5), mpCostMultiplier: 2.5,
     effect: { kind: "nativeSkill" }, description: "解除自己或队友所中的毒状态，同时附加”抗毒”状态3回合" },
@@ -210,7 +210,7 @@ const moves: Record<number, Move> = {
     effect: { kind: "nativeSkill" }, description: "令目标进入动物毒状态一定回合，同时有较高几率令其一定回合内无法使用技能、物理攻击。需飞升" },
   3420: { nativeSkillId: 3420, sectId: "pansi_ling", ...LINGJUE_REQUIREMENTS,
     label: "绝情迷阵", targetSide: "none", tags: ["control"], maximumTargets: 0, mpCost: referenceMpCost(6), mpCostMultiplier: 6, energyCost: 9,
-    effect: { kind: "nativeSkill" }, description: "开启3回合领域，敌方接受技能、药物或神技治疗后获得3回合意乱。开启当回合敌方受疗降低30%，不可被其他领域替换，施法者倒地时领域结束。" },
+    effect: { kind: "nativeSkill" }, description: "开启3回合领域，敌方接受技能、药物或特技治疗后获得3回合意乱。开启当回合敌方受疗降低30%，不可被其他领域替换，施法者倒地时领域结束。" },
   // The native text gives no MP, energy or duration: like the other moon curses, 2.5x MP, 4 energy and 2 rounds, all WEGO settings.
   3602: { nativeSkillId: 3602, sectId: "lingyue", minimumSkillLevel: 130,
     requiredRealm: "ascended", label: "月咒乘风", targetSide: "ally", tags: ["support"], maximumTargets: 1, mpCost: referenceMpCost(2.5), mpCostMultiplier: 2.5, energyCost: 4,

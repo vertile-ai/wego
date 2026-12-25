@@ -261,7 +261,7 @@ export const equipmentPassiveList: readonly EquipmentPassiveDefinition[] = [
   },
   {
     id: "seal_after_rage",
-    description: "使用神技后，提高8个百分点封印成功率，持续2回合。",
+    description: "使用特技后，提高8个百分点封印成功率，持续2回合。",
     referenceName: "封锁",
     slots: ["weapon"],
     runtime: { sealAfterRageBonusBps: 800, sealAfterRageRounds: 2 },
@@ -397,7 +397,7 @@ export const equipmentPassiveList: readonly EquipmentPassiveDefinition[] = [
   },
   {
     id: "rage_cost_discount",
-    description: "神技的愤怒消耗降至80%，向上取整。",
+    description: "特技的愤怒消耗降至80%，向上取整。",
     referenceName: "愤怒",
     slots: ["belt"],
     // The 0.80 and rounding up are fixed by the equipment and rage design.

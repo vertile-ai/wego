@@ -93,7 +93,7 @@ export function forgeEquipment(
   let rageAbilityId: string | undefined;
 
   const charm = request.charm;
-  if (charm === "passive" && request.passivePool.length === 0) throw new Error("该部位没有可供神通符使用的被动。");
+  if (charm === "passive" && request.passivePool.length === 0) throw new Error("该部位没有可供特效符使用的被动。");
   if (charm === "rageAbility" && request.rageAbilityPool.length === 0) throw new Error("没有可供怒气符使用的怒气技能。");
 
   let rageSuccess = charm === "rageAbility";

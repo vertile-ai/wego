@@ -277,7 +277,7 @@ const setRules: readonly SetDefinition[] = [
   {
     id: "berserk_rage",
     referenceName: "狂化怒意",
-    description: "触发后首次神技暂按愤怒消耗降低40%执行，每场战斗一次；之后状态内神技基础消耗降低10点。首次要求与实际扣费的关系尚待原作校准。",
+    description: "触发后首次特技暂按愤怒消耗降低40%执行，每场战斗一次；之后状态内特技基础消耗降低10点。首次要求与实际扣费的关系尚待原作校准。",
     minimumPieces: 3,
     kind: "passive",
     triggerChanceByPieces: berserkChanceByPieces,

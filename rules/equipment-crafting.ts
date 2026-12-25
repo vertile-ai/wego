@@ -179,8 +179,8 @@ const craftingMaterialById = new Map(craftingMaterials.map((material) => [materi
 
 /** Crafting charms: only from event lotteries, not sold in shops; at most one per craft. */
 export const EQUIPMENT_FORGE_CHARMS: Record<EquipmentForgeCharm, { itemId: string; label: string }> = {
-  passive: { itemId: "guaranteed_passive_charm", label: "神通符" },
-  rageAbility: { itemId: "guaranteed_rage_ability_charm", label: "神技符" },
+  passive: { itemId: "guaranteed_passive_charm", label: "特效符" },
+  rageAbility: { itemId: "guaranteed_rage_ability_charm", label: "特技符" },
 };
 
 /** Effective forge chances after fortune, for the workshop preview. */

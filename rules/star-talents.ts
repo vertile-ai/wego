@@ -186,7 +186,7 @@ export const STAR_TALENT_DATA = rawStarTalentData as RawData;
  * Nodes changed by WEGO, overriding native names and descriptions by stable node key on all four level pages; native ids and costs stay.
  * WEGO setting: orange light III of the Wuzhuang Qiankun and Jianyi schools becomes "Xiuxin" from Fantasy Westward Journey's Wuzhuang Guan Qijing Bamai; resolution is xiuxinManaCost in star-talent-seal.ts.
  */
-const XIUXIN_DESCRIPTION = "愤怒不足时使用神技（涅槃重生除外），改为消耗所需愤怒×20点魔法，每场战斗限一次";
+const XIUXIN_DESCRIPTION = "愤怒不足时使用特技（涅槃重生除外），改为消耗所需愤怒×20点魔法，每场战斗限一次";
 const PROJECT_NODE_OVERRIDES: Record<string, Pick<RawNode, "name" | "title" | "description" | "displayDescription">> = {
   "native:8:乾坤:3:2": { name: "修心", title: "五庄修心", description: XIUXIN_DESCRIPTION, displayDescription: XIUXIN_DESCRIPTION },
   "native:8:剑意:3:2": { name: "修心", title: "五庄修心", description: XIUXIN_DESCRIPTION, displayDescription: XIUXIN_DESCRIPTION },

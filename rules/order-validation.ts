@@ -175,7 +175,7 @@ export function validateOrders(state: BattleState, side: SideId, orders: RoundOr
       throw new PlayerError("元神不能使用人物战斗道具。");
     }
     if ((actor.kind === "summon" || actor.kind === "nascent-spirit") && order.abilityId.startsWith("rage_") && !exempt.abilitiesAcrossUnitKinds) {
-      throw new PlayerError("召唤兽和元神不能使用人物神技。");
+      throw new PlayerError("召唤兽和元神不能使用人物特技。");
     }
     if (order.abilityId === "basicAttack" && order.targetIds) {
       for (const targetId of order.targetIds) {

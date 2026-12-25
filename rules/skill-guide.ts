@@ -230,7 +230,7 @@ function effectText(a: AbilityDefinition, e: AbilityEffect, level: number, build
         case "youming-difu-soul-binding-art": return "存活目标双攻及双防降低10%，持续2回合";
         case "youming-difu-death-withering": return "首目标蛊毒3回合，基础毒伤300并等量致伤，其余存活目标各有50%基础概率传染";
         case "nascent-front-blade": return "临时物攻+20%，吸血20%，非鬼魂目标另按实际气血损失的20%回魔";
-        case "empty-cicada": return "本回合免疫法术与神技，物防降低30%";
+        case "empty-cicada": return "本回合免疫法术与特技，物防降低30%";
         case "mirror-flower": return "法术免疫与反射持续1回合";
         case "lingyue-jade-branch-heal": return "基础回血" + skillCurveScale(560, level) + "、治伤" + skillCurveScale(96, level) + "，治疗加成10%，清除负面状态";
         case "difu-death-contract": return "本场同一只己方召唤兽只可献祭一次，按献祭前气血恢复，自身气血与伤势各不超过" + level * 35;

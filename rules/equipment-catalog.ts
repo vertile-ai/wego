@@ -49,6 +49,18 @@ type NativeStatRanges = Partial<Record<keyof BaseStats, EquipmentStatRange>>;
 interface NativeSlotRanges { normal: NativeStatRanges; enhanced?: NativeStatRanges }
 
 /**
+ * Weapon hit by level. The reference game's weapons give attack only; hit follows Fantasy Westward Journey, whose normal range is
+ * [10 + 3.5 x level, 1.3 x that floor] and whose enhanced range is 1.05 x the normal one (player-collected forging tables,
+ * e.g. https://kset.top/equipment-guide.html; level 110: normal 395-513, enhanced 414-538). Its hit-to-damage conversion is not used.
+ */
+function weaponHitRange(requiredLevel: number, enhanced: boolean): EquipmentStatRange {
+  const floor = 100 + 35 * requiredLevel; // tenths, so the products below stay exact integers
+  return enhanced
+    ? [Math.floor(floor * 105 / 1_000), Math.floor(floor * 1_365 / 10_000)]
+    : [Math.floor(floor / 10), Math.floor(floor * 13 / 100)];
+}
+
+/**
  * The reference game's forging table `EQUIP_ATTR` (current script payload 01245, matching 02482 and
  * 03425): base stat ranges of normal and enhanced forging per slot for levels 30-110.
  * Enhanced forging opens only from level 80 in the reference game, so levels 30-70 have no enhanced range.
@@ -250,14 +262,16 @@ export interface EquipmentCatalogEntry {
 }
 
 function slotRanges(slot: EquipmentSlot, requiredLevel: number): EquipmentCatalogEntry["baseStatRanges"] {
+  const hit = (enhanced: boolean): NativeStatRanges => slot === "weapon" ? { physicalHit: weaponHitRange(requiredLevel, enhanced) } : {};
   const fixed = LOW_LEVEL_FIXED_STATS[requiredLevel]?.[slot];
   if (fixed) {
-    const ranges = Object.fromEntries(Object.entries(fixed).map(([stat, value]) => [stat, [value, value] as const]));
+    // Shop items have fixed stats, so hit takes the midpoint of its range.
+    const ranges = Object.fromEntries(Object.entries({ ...fixed, ...midpointStats(hit(false)) }).map(([stat, value]) => [stat, [value, value] as const]));
     return { normal: ranges, enhanced: {} };
   }
   const native = NATIVE_FORGE_RANGES[requiredLevel]?.[slot];
   if (!native) throw new Error(`原版打造表缺少 ${requiredLevel} 级${SLOT_NAMES[slot]}。`);
-  return { normal: native.normal, enhanced: native.enhanced ?? {} };
+  return { normal: { ...native.normal, ...hit(false) }, enhanced: native.enhanced ? { ...native.enhanced, ...hit(true) } : {} };
 }
 
 /** Default values of a catalog item are the midpoint of the normal forging range. */

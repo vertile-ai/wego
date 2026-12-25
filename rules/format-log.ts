@@ -321,7 +321,7 @@ const defaultStatusLabels: Record<StatusId, string> = {
   sealWard: "净心抗封",
   windLin: "风临",
   abnormalImmune: "异常免疫",
-  rageImmune: "神技免疫",
+  rageImmune: "特技免疫",
   physicalImmune: "物理免疫",
   greatCompassion: "大悲咒",
   lingXing: "灵性",

@@ -118,7 +118,7 @@ const universalAbilities: Record<string, AbilityDefinition> = {
   },
   divineMend: {
     id: "divineMend",
-    label: "神技治疗",
+    label: "特技治疗",
     tags: ["rage", "support"],
     mpCost: 0,
     rageCost: 50,

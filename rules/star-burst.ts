@@ -16,7 +16,7 @@ const STAR_BURSTS: Record<string, StarBurstDefinition> = {
   "youming_difu/nether_king": { cost: 85, description: "使用死亡缠绕时额外为己方一个宠物附加一回合诅咒，优先力量或魔力较高的宠物；该诅咒下每回合首次受击必定令攻击者恐怖两回合。" },
   "tiance/breakthrough": { cost: 70, description: "单体物理攻击忽视目标30%防御，但自身额外消耗5%最大气血，人物等级达到飞升120级后不消耗气血。" },
   "tiance/hidden_edge": { cost: 75, description: "星爆状态下，单体物理攻击将目标击倒时无视目标的复活、保命、不屈类效果，并使目标进入[断魂]3回合。断魂状态下无法被复活。" },
-  "wuliang/recovery": { cost: 90, description: "治疗类法术、复活法术效果提高50%，同时解除受治疗目标的非封系、属性异常状态以及[酒精消化度]和[药品消化度]。酒精消化度：使用酒类道具恢复愤怒的效果降低；药品消化度：受到药物、神技治疗时的效果降低。" },
+  "wuliang/recovery": { cost: 90, description: "治疗类法术、复活法术效果提高50%，同时解除受治疗目标的非封系、属性异常状态以及[酒精消化度]和[药品消化度]。酒精消化度：使用酒类道具恢复愤怒的效果降低；药品消化度：受到药物、特技治疗时的效果降低。" },
   "wuliang/benediction": { cost: 80, description: "星爆状态下若成功复活目标，则清除目标携带的所有非封印异常状态，并使其获得2回合的降生状态；若复活时目标处于驱逐阴或断魂状态，则清除目标的驱逐、断魂状态，目标会在回合末复活并获得2回合的降生。" },
   "qixing_fangcun/talisman_guard": { cost: 90, description: "星爆状态下可不消耗魔法、气血、能量使用门派技能。" },
   "qixing_fangcun/curse_script": { cost: 70, description: "星爆状态下使用神霄雷法会额外多攻击两个目标，优先选择不处于符印状态的目标。" },

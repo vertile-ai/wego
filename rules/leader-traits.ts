@@ -162,7 +162,7 @@ const FIELD_TEXT: Record<LeaderFieldEffect["kind"], string> = {
   moveSpeed: "场外移动速度",
   journalDrop: "召唤兽图鉴碎片掉落几率",
   specialSkillToken: "特殊兽诀令牌掉落几率",
-  forgeLuck: "打造时神通、神技与次级属性的出现几率",
+  forgeLuck: "打造时特效、特技与次级属性的出现几率",
   encounterRate: "野外遇敌几率",
   treasureRare: "藏宝图挖出兽诀的几率",
 };

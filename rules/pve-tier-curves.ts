@@ -120,8 +120,8 @@ function bandEndpoints(curve: PveTierCurve, band: number): readonly [number, num
 }
 
 /**
- * The level curve of hit and dodge follows a "standard physical hero": recommended points (all free points in strength), sect skill level = hero level + 10, no equipment.
- *   reference hit(L) = strength x 2 + 30 + 14 x sect = 26 x L + 210
+ * The level curve of hit and dodge follows a "standard physical hero": recommended points (all free points in strength), sect skill level = hero level + 10, carrying an average weapon of the level.
+ *   reference hit(L) = strength x 2 + 30 + 10 x sect + weapon (about 4 x L + 40) = 26 x L + 210
  *   reference dodge(L) = agility + 10 + 10 x sect = 11 x L + 130
  * Monster hit scales with the growth of reference dodge, and monster dodge with the growth of reference hit: a monster of the same band and tier
  * has the same dodge rate against a same-level standard physical hero at every level.

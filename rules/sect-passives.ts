@@ -16,8 +16,11 @@ export interface SectPassiveRates {
   speed?: number;
 }
 
-/** Every sect gains 14 physical hit and 10 physical dodge (values) per sect skill level. */
-export const SECT_PASSIVE_PHYSICAL_HIT_PER_LEVEL = 14;
+/**
+ * Every sect gains 10 physical hit and 10 physical dodge (values) per sect skill level. Hit was 14 before weapons carried hit;
+ * the difference is what a top weapon now gives (level 119: 129 x 4 = 516 against at most 538), so total hit stays about the same.
+ */
+export const SECT_PASSIVE_PHYSICAL_HIT_PER_LEVEL = 10;
 export const SECT_PASSIVE_PHYSICAL_DODGE_PER_LEVEL = 10;
 
 // Physical sect attack rates are derived from player reports (public material). A reference-game guide says tiance shows the
