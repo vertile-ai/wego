@@ -61,12 +61,6 @@ export const NATIVE_WEAPON_KINDS: readonly NativeWeaponKind[] = [...new Set(nati
 export const NATIVE_WEAPON_RECORDS = nativeEquipment.weapons as readonly NativeWeaponRecord[];
 export const NATIVE_WEAPON_SPIRIT_RECORDS = nativeEquipment.spirits as readonly NativeWeaponSpiritRecord[];
 
-/** Native items with confirmed levels; when one level has two appearances, take the one with the lower ID. */
-export function nativeWeaponRecord(kind: NativeWeaponKind, requiredLevel: number): NativeWeaponRecord | undefined {
-  return NATIVE_WEAPON_RECORDS.find((row) => row.weaponKind === kind
-    && (row.requiredLevel === requiredLevel || row.levelIcons?.[requiredLevel] !== undefined));
-}
-
 export function nativeWeaponSpiritRecord(kind: NativeWeaponKind, requiredLevel: number): NativeWeaponSpiritRecord | undefined {
   return NATIVE_WEAPON_SPIRIT_RECORDS.find((row) => row.weaponKind === kind && row.requiredLevel === requiredLevel);
 }

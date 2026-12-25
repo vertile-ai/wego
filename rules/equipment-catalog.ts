@@ -1,8 +1,5 @@
 import type { EquipmentDefinition, EquipmentSlot } from "./build";
 import {
-  NATIVE_WEAPON_KINDS,
-  nativeWeaponRecord,
-  type NativeWeaponKind,
   WEAPON_KIND_LABELS as WEAPON_NAMES,
   WEAPON_KINDS,
   type WeaponKind,
@@ -223,25 +220,12 @@ const SLOT_NAMES: Record<EquipmentSlot, string> = {
   boots: "鞋子",
 };
 
-function isNativeWeaponKind(kind: WeaponKind): kind is NativeWeaponKind {
-  return NATIVE_WEAPON_KINDS.includes(kind as NativeWeaponKind);
-}
-
+/**
+ * Names follow Fantasy Westward Journey (item table of its game client, levels 0-150; male headwear and armor).
+ * Zithers and ruyi do not exist there and no hero wields them, so they are named by level and class.
+ */
 function weaponPresentation(kind: WeaponKind, requiredLevel: number): { name: string; lore: string } {
-  if (isNativeWeaponKind(kind)) {
-    const native = nativeWeaponRecord(kind, requiredLevel);
-    if (native) {
-      const lore = native.description?.split("#r")[0]?.replaceAll("#Y", "");
-      return {
-        name: native.name,
-        lore: lore || `武器类型：${WEAPON_NAMES[kind]}`,
-      };
-    }
-  }
-  const presentation = isNativeWeaponKind(kind) ? undefined : PRESENTATION[kind]?.[requiredLevel / 10];
-  if (presentation) return presentation;
-  // Levels not covered by the native level table, and weapons used only by Fantasy Westward Journey characters, use an explicit level placeholder.
-  return {
+  return PRESENTATION[kind]?.[requiredLevel / 10] ?? {
     name: `${requiredLevel}级${WEAPON_NAMES[kind]}`,
     lore: `武器类型：${WEAPON_NAMES[kind]}；等级需求：${requiredLevel}级。`,
   };
