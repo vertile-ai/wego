@@ -735,7 +735,8 @@ energyCost: 4,
     mpMultiplier: 4, minimumSkillLevel: 80,
     key: "soul_reap", label: "阳寿未尽", shape: "singleHeal", targetConditions: ["downed"],
     effect: { kind: "sequence", effects: [
-      { kind: "revive", hpPercentBps: 4_000, injuryHpBps: 13_000 },
+      // Fixed revival HP at skill level 129, measured from match videos (602 and 662 at level 119).
+      { kind: "revive", hpAmount: 600, hpSkillLevelCurve: true, injuryHpBps: 13_000 },
       { kind: "status", statusId: "attackUp", remainingRounds: 3, amountBps: 500, attackScope: "both" },
       { kind: "status", statusId: "defenseDown", remainingRounds: 3, amountBps: 1_000, defenseScope: "both" },
     ] },
@@ -2006,7 +2007,8 @@ element: "water", maximumTargets: 4, targetsBySkillLevel: [{ skillLevel: 30, tar
             shape: "singleHeal",
             mpMultiplier: 3.5,
             targetConditions: ["downed"],
-            effect: { kind: "sequence", effects: [{ kind: "revive", hpPercentBps: 5_000, injuryHpBps: 13_000 }, { kind: "soulFormula", formula: "bodhi-protection" }] },
+            // Fixed revival HP at skill level 129, measured from match videos (894 to 1298 across levels, 894 most common).
+            effect: { kind: "sequence", effects: [{ kind: "revive", hpAmount: 890, hpSkillLevelCurve: true, injuryHpBps: 13_000 }, { kind: "soulFormula", formula: "bodhi-protection" }] },
             description: "复活一名倒地队友，恢复气血和伤势并附加渡世：免疫四次物理攻击，法术防御降低20%。",
           },
           wuliangSharedBreath,
@@ -2102,7 +2104,8 @@ element: "water", maximumTargets: 4, targetsBySkillLevel: [{ skillLevel: 30, tar
             shape: "singleHeal",
             mpMultiplier: 3.5,
             targetConditions: ["downed"],
-            effect: { kind: "sequence", effects: [{ kind: "revive", hpPercentBps: 5_000, injuryHpBps: 13_000 }, { kind: "soulFormula", formula: "bodhi-protection" }] },
+            // Fixed revival HP at skill level 129, measured from match videos (894 to 1298 across levels, 894 most common).
+            effect: { kind: "sequence", effects: [{ kind: "revive", hpAmount: 890, hpSkillLevelCurve: true, injuryHpBps: 13_000 }, { kind: "soulFormula", formula: "bodhi-protection" }] },
             description: "复活一名倒地队友，恢复气血和伤势并附加渡世：免疫四次物理攻击，法术防御降低20%。",
           },
           wuliangSharedBreath,
@@ -2233,7 +2236,9 @@ maximumTargets: 4, targetsBySkillLevel: [{ skillLevel: 35, targets: 2 }, { skill
             targetConditions: ["downed"],
             effect: {
               kind: "revive",
-              hpPercentBps: 5_000,
+              // Fixed revival HP at skill level 129, measured from match videos (950 at level 119 in three videos, once 1035).
+              hpAmount: 950,
+              hpSkillLevelCurve: true,
               injuryHpBps: 13_000,
             },
             description: "复活一名倒地的己方人物并恢复部分气血与伤势。",
@@ -2329,7 +2334,9 @@ targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 90, targets:
             targetConditions: ["downed"],
             effect: {
               kind: "revive",
-              hpPercentBps: 5_000,
+              // Fixed revival HP at skill level 129, measured from match videos (950 at level 119 in three videos, once 1035).
+              hpAmount: 950,
+              hpSkillLevelCurve: true,
               injuryHpBps: 13_000,
             },
             description: "复活一名倒地的己方人物并恢复部分气血与伤势。",
@@ -3297,7 +3304,8 @@ energyCost: 4,
             mpMultiplier: 4, minimumSkillLevel: 80,
             key: "soul_reap", label: "阳寿未尽", shape: "singleHeal", targetConditions: ["downed"],
             effect: { kind: "sequence", effects: [
-              { kind: "revive", hpPercentBps: 4_000, injuryHpBps: 13_000 },
+              // Fixed revival HP at skill level 129, measured from match videos (602 and 662 at level 119).
+              { kind: "revive", hpAmount: 600, hpSkillLevelCurve: true, injuryHpBps: 13_000 },
               { kind: "status", statusId: "attackUp", remainingRounds: 3, amountBps: 500, attackScope: "both" },
               { kind: "status", statusId: "defenseDown", remainingRounds: 3, amountBps: 1_000, defenseScope: "both" },
             ] }, description: "复活一个友方，暂时提高物理和法术攻击5%、降低物理和法术防御10%。",
@@ -3353,7 +3361,8 @@ energyCost: 4,
             mpMultiplier: 4, minimumSkillLevel: 80,
             key: "soul_exorcism", label: "阳寿未尽", shape: "singleHeal", targetConditions: ["downed"],
             effect: { kind: "sequence", effects: [
-              { kind: "revive", hpPercentBps: 4_000, injuryHpBps: 13_000 },
+              // Fixed revival HP at skill level 129, measured from match videos (602 and 662 at level 119).
+              { kind: "revive", hpAmount: 600, hpSkillLevelCurve: true, injuryHpBps: 13_000 },
               { kind: "status", statusId: "attackUp", remainingRounds: 3, amountBps: 500, attackScope: "both" },
               { kind: "status", statusId: "defenseDown", remainingRounds: 3, amountBps: 1_000, defenseScope: "both" },
             ] }, description: "复活一个友方，暂时提高物理和法术攻击5%、降低物理和法术防御10%。",

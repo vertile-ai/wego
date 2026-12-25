@@ -189,3 +189,18 @@ test("a hero's frost card rolls on total intellect points", () => {
   damage({ sourceId: hero, targetId: enemy, damageKind: "magic", basePower: 300, abilityId: ember, targetCount: 1 });
   expect(events("ChanceRolled").find(event => event.checkId === "summon.frost")?.probabilityBps).toBe(3_500);
 });
+
+test("Huihun Ganlu and Suoluo Shuang revive with a fixed base on the skill curve, not a share of max HP", () => {
+  const revived = (abilityId: string, skillLevel: number) => {
+    const { battle, log, random } = setup(units => {
+      Object.assign(units["enemy-support"], { level: 119, skillLevel, sectSkillLevels: undefined, starTalentIds: [] });
+      Object.assign(units[enemy], { hp: 0, injury: 0, condition: "downed" });
+    });
+    log.emit({ type: "ActionStarted", actionId: "a", actorId: "enemy-support", abilityId, mpCost: 0, mpBefore: 0, mpAfter: 0 } as any);
+    const ability = getAbility(abilityId as any);
+    applyEffect(battle, log, "a", "enemy-support", ability.effect!, [battle.getUnit(enemy)], random, rules, ability);
+    return battle.getUnit(enemy).hp;
+  };
+  expect([129, 119].map(level => revived("sect_nanhai_putuo_spring_rain_kindle_life", level))).toEqual([950, 829]);
+  expect([129, 119].map(level => revived("soul_nanhai_putuo_sara-double", level))).toEqual([850, 741]);
+});

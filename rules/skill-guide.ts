@@ -210,8 +210,8 @@ function effectText(a: AbilityDefinition, e: AbilityEffect, level: number, build
         case "wanshou-ling-lion-king-roar": return "攻击后基础概率50%附加混乱1回合";
         case "wanshou-ling-sky-flash": return "物理攻击后若仍有变身状态，延长1回合";
         case "wuliang-pharmacist-chant": return "用前有毒时防毒3回合，无毒时防毒1回合";
-        case "nanhai-putuo-paradise-return": return "倒地者按50%气血复活，存活者基础回血" + skillCurveScale(1000, level) + "、治伤" + skillCurveScale(240, level);
-        case "pansi-ling-blood-sacrifice": return "按50%气血复活。自身气血和可恢复上限降到1，玩家对战另扣魔法上限50%，获得复活冷却3回合";
+        case "nanhai-putuo-paradise-return": return "倒地者复活基础气血" + skillCurveScale(950, level) + "（参照其他复活技能推算），存活者基础回血" + skillCurveScale(1000, level) + "、治伤" + skillCurveScale(240, level);
+        case "pansi-ling-blood-sacrifice": return "复活基础气血" + skillCurveScale(950, level) + "（参照其他复活技能推算）。自身气血和可恢复上限降到1，玩家对战另扣魔法上限50%，获得复活冷却3回合";
         case "pansi-ling-shape-shadow-follow": return "场上须有空余分身位，自己已有存活分身时无法重复召唤";
         case "tianmo-li-swallow-return": return "禁技能基础命中60%，持续3回合。自身本回合进入空蝉，物防降低30%";
         case "tianmo-li-shadow-flash": return "先物理攻击，再进入2回合潜行";
