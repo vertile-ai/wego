@@ -232,6 +232,7 @@ const panel = calculateSummonPanel({
 | Wild encounters, monsters, dungeons, bosses | `npc-units`, `monster-*`, `wild-encounters`, `world/wild-encounters`, `tower`, `panlong`, `zhenmo`, `hero-dungeon`, `world-boss`, `star-boss-scripts` |
 | Monsters on shared field maps that every player can challenge: spawn cells, claiming one for a battle and settling it, drops over level bands, the unique top-star monster, the escorting squad, drop timers on the server clock | `world/field-monsters` (timers in `server/field-schedule`) |
 | Hidden wild encounters step by step: the checks on a new cell, setting up the battle, the capture roll; the cost of a defeat and the reward of a won encounter | `world/wild-encounter-roll`, `world/battle-aftermath` |
+| Rules explained in Chinese text, for AI players that only see what an interface returns: what each unit can and cannot do now, status, medicine and skill effects with real numbers, a glossary | `battle-guide` (`battleGuide(view)` for a whole battle view), `skill-guide`, `combat-terms` |
 | AI: players, monsters, evaluating a skill | `player-ai` (whole-team orders), `monster-ai`, `tactical-ai` (scoring under `player-ai`), `ai-core`, `ability-insight`, `round-sim` |
 | Economy: a market whose prices move with trades, buying and selling | `economy/trade-market`, `economy/trade` |
 | Rewards: tiered prize pools, weighted and choice draws, drop checks, a stop-timing lottery, points and exchanges | `economy/reward-pools`, `economy/draws`, `economy/first-clear`, `economy/lottery`, `economy/points` |
