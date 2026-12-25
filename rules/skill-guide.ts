@@ -16,7 +16,7 @@ import { evaluateStarTalentPhysical } from "./star-talent-physical";
 import { evaluateStarTalentMagic } from "./star-talent-magic";
 import { evaluateStarTalentSeal, xiuxinManaCost } from "./star-talent-seal";
 import { evaluateStarTalentLingyue, lingyueAbilityKey, lingyuePathForPage } from "./star-talent-lingyue";
-import { abilityMpCost, LINGJUE_LEVEL, hasStarMoonHpBypass, skillCurveScale, statusRoundsAtSkillLevel, unitSkillLevel, wuliangGroupHealPower, type SkillLevelSource } from "./skill-level";
+import { abilityMpCost, LINGJUE_LEVEL, hasStarMoonHpBypass, reviveHpAtSkillLevel, skillCurveScale, statusRoundsAtSkillLevel, unitSkillLevel, wuliangGroupHealPower, type SkillLevelSource } from "./skill-level";
 import { starTalentEffectId, starTalentDefinitionByNativeTalentId, starTalentResonanceStats } from "./star-talents";
 import { evaluateStarTalentSupport, WULIANG_GROUP_HEALS } from "./star-talent-support";
 import type { AbilityDefinition, AbilityEffect, BattleState, UnitState } from "./types";
@@ -160,7 +160,8 @@ function effectText(a: AbilityDefinition, e: AbilityEffect, level: number, build
     case "selfDamage": return "自身消耗" + (e.amount ? e.amount + "气血" : (e.basis === "maximum" ? "气血上限" : "当前气血") + percent(e.hpBps));
     case "twoStageDamage": return join("两段基础威力" + e.firstBasePower + "/" + e.secondBasePower, "同目标概率" + percent(e.sameTargetChanceBps),
       e.followUpRequiresStatus && "追击要求" + statusName(e.followUpRequiresStatus));
-    case "revive": return join("复活", !!e.hpPercentBps && "气血" + percent(e.hpPercentBps), !!e.hpAmount && "基础值" + e.hpAmount);
+    case "revive": return join("复活", !!e.hpPercentBps && "气血" + percent(e.hpPercentBps), !!e.hpAmount && "基础值" + e.hpAmount,
+      e.hpLevelFactor !== undefined && "基础气血" + reviveHpAtSkillLevel(e.hpLevelFactor, level));
     case "cleanse": return join("解除异常", !!e.maximumStatuses && "最多" + e.maximumStatuses + "个", !!e.chanceBps && "概率" + percent(e.chanceBps));
     case "drain": return join("吸取资源", !!e.amount && String(e.amount), !!e.amountBps && percent(e.amountBps), !!e.chanceBps && "概率" + percent(e.chanceBps));
     case "manaRestore": return "恢复魔法" + e.amount;
@@ -210,8 +211,8 @@ function effectText(a: AbilityDefinition, e: AbilityEffect, level: number, build
         case "wanshou-ling-lion-king-roar": return "攻击后基础概率50%附加混乱1回合";
         case "wanshou-ling-sky-flash": return "物理攻击后若仍有变身状态，延长1回合";
         case "wuliang-pharmacist-chant": return "用前有毒时防毒3回合，无毒时防毒1回合";
-        case "nanhai-putuo-paradise-return": return "倒地者复活基础气血" + skillCurveScale(950, level) + "（参照其他复活技能推算），存活者基础回血" + skillCurveScale(1000, level) + "、治伤" + skillCurveScale(240, level);
-        case "pansi-ling-blood-sacrifice": return "复活基础气血" + skillCurveScale(950, level) + "（参照其他复活技能推算）。自身气血和可恢复上限降到1，玩家对战另扣魔法上限50%，获得复活冷却3回合";
+        case "nanhai-putuo-paradise-return": return "倒地者复活基础气血" + reviveHpAtSkillLevel(5, level) + "（参照其他复活技能推算），存活者基础回血" + skillCurveScale(1000, level) + "、治伤" + skillCurveScale(240, level);
+        case "pansi-ling-blood-sacrifice": return "复活基础气血" + reviveHpAtSkillLevel(5, level) + "（参照其他复活技能推算）。自身气血和可恢复上限降到1，玩家对战另扣魔法上限50%，获得复活冷却3回合";
         case "pansi-ling-shape-shadow-follow": return "场上须有空余分身位，自己已有存活分身时无法重复召唤";
         case "tianmo-li-swallow-return": return "禁技能基础命中60%，持续3回合。自身本回合进入空蝉，物防降低30%";
         case "tianmo-li-shadow-flash": return "先物理攻击，再进入2回合潜行";

@@ -670,8 +670,8 @@ export function applySoulFormula(
       if (target.condition === "downed") {
         applyRevive(battle, collector, actionId, sourceId, target, {
           kind: "revive",
-          hpAmount: 950,
-          hpSkillLevelCurve: true,
+          // Estimated from the other revive skills, no video numbers.
+          hpLevelFactor: 5,
           injuryHpBps: 13_000,
         }, random, rules);
       } else if (target.isActive()) {
@@ -911,7 +911,7 @@ export function applySoulFormula(
 
   if (is("pansi-ling-blood-sacrifice")) {
     for (const target of targets) {
-      applyRevive(battle, collector, actionId, sourceId, target, { kind: "revive", hpAmount: 950, hpSkillLevelCurve: true, injuryHpBps: 13_000 }, random, rules);
+      applyRevive(battle, collector, actionId, sourceId, target, { kind: "revive", hpLevelFactor: 5, injuryHpBps: 13_000 }, random, rules); // Estimated from the other revive skills, no video numbers.
     }
     if (source.isActive()) {
       const hpBefore = source.hp;

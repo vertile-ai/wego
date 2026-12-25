@@ -8,6 +8,7 @@ import { infuseLingyueInBattle, lingyueInfusionIsFree } from "./star-talent-ling
 import { medicineHpGain, rankTacticalOrders, type TacticalAiOptions, type TacticalOrderDecision } from "./tactical-ai";
 import { isOrderAccepted, recordSummonUse } from "./order-validation";
 import { getInventoryItem, itemAmount, type CombatItemEffect } from "./inventory";
+import { reviveHpAtSkillLevel, unitSkillLevel } from "./skill-level";
 import type { AbilityEffect, BattleState, RoundOrder, RoundOrders, SideId, UnitId, UnitState } from "./types";
 import { determinePvpOutcome, updatePvpScores, type PvpScores } from "./pvp-scoring";
 import { PlayerError } from "../player-error";
@@ -130,7 +131,13 @@ function revivedState(state: BattleState, order: RoundOrder, target: UnitState):
     injury = effect.injury === undefined ? 0 : itemAmount(effect.injury, slot.quality, target.level);
   } else {
     const effect = reviveOf(order) as Extract<AbilityEffect, { kind: "revive" }>;
-    hp = Math.min((effect.hpAmount ?? 0) + Math.floor(maxHp * (effect.hpPercentBps ?? (effect.hpAmount === undefined ? 5_000 : 0)) / 10_000),
+    // Level-factor revivals use the reviver's real sect skill level for this move.
+    const baseHp = effect.hpLevelFactor !== undefined
+      ? reviveHpAtSkillLevel(effect.hpLevelFactor, unitSkillLevel(state.units[order.actorId]!, order.abilityId))
+      : effect.hpAmount ?? 0;
+    const percentBps = effect.hpPercentBps
+      ?? (effect.hpAmount === undefined && effect.hpLevelFactor === undefined ? 5_000 : 0);
+    hp = Math.min(baseHp + Math.floor(maxHp * percentBps / 10_000),
       effect.maximumPerTargetLevel === undefined ? Infinity : (target.level ?? 0) * effect.maximumPerTargetLevel);
     injury = Math.min((effect.injuryAmount ?? 0) + Math.floor(hp * (effect.injuryHpBps ?? 0) / 10_000)
       + Math.floor(maxHp * (effect.injuryMaxHpBps ?? 0) / 10_000),

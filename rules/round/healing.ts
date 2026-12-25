@@ -2,7 +2,7 @@ import { starTalentEffectId } from "../star-talents";
 import { passive } from "../treasures";
 import { rollSummonChance } from "./summon-skill-effects";
 import { getAbility } from "../abilities";
-import { skillCurveScale, unitSkillLevel } from "../skill-level";
+import { reviveHpAtSkillLevel, skillCurveScale, unitSkillLevel } from "../skill-level";
 import { Battle } from "../battle";
 import { statusIsDispellable, statusIsPositive } from "../status-classes";
 import { isGhostCreature } from "../summon-skills";
@@ -707,14 +707,16 @@ export function applyRevive(
     + (sourceSupport?.stats.healingPowerBonusBps ?? 0)
     + reviveHealingBonusBps;
   // Revival uses only the caster's healing bonus; the target's healing received and healing ban do not affect revival HP.
-  // Wangsheng Zhou revivals scale with sect skill level and count the caster's healing power, not a share of the target's max HP.
-  const fixedHp = effect.hpSkillLevelCurve
+  // Sect and Yuhun revivals take a base from the caster's sect skill level (reviveHpAtSkillLevel), then the caster's healing power; not a share of the target's max HP.
+  const fixedHp = effect.hpLevelFactor !== undefined
+    ? reviveHpAtSkillLevel(effect.hpLevelFactor, unitSkillLevel(reviver, sourceAbilityId)) + (sourceStats.healingFlat ?? 0)
+    : effect.hpSkillLevelCurve
     ? skillCurveScale(effect.hpAmount ?? 0, unitSkillLevel(reviver, sourceAbilityId)) + (sourceStats.healingFlat ?? 0)
     : effect.hpAmount ?? 0;
   const baseHpAmount = Math.min(
     fixedHp + Math.floor(
       target.baseStats.maxHp * clamp(effect.hpPercentBps
-        ?? (effect.hpAmount === undefined && !effect.hpSkillLevelCurve ? 5_000 : 0), 0, BASIS_POINTS) / BASIS_POINTS,
+        ?? (effect.hpAmount === undefined && !effect.hpSkillLevelCurve && effect.hpLevelFactor === undefined ? 5_000 : 0), 0, BASIS_POINTS) / BASIS_POINTS,
     ),
     effect.maximumPerTargetLevel === undefined ? Infinity : target.level * effect.maximumPerTargetLevel,
   );

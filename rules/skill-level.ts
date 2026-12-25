@@ -38,6 +38,16 @@ export function wuliangGroupHealPower(fullValue: number, skillLevel: number): nu
   return Math.round(fullValue * level / SKILL_CURVE_MAX_LEVEL);
 }
 
+/**
+ * Sect and Yuhun revival HP fitted to original-game match videos: X = max(0, skill level - 5), floor(X^2 / 144 + factor x X).
+ * Factor 6 reproduces Huihun Ganlu 699/774/928 at skill 109/119/139; factor 5 Wangsheng Zhou and Suoluo Shuang 595/660/794;
+ * factor 4 Yangshou Weijin 491/546/602/660 at skill 109/119/129/139 (measured from match videos).
+ */
+export function reviveHpAtSkillLevel(factor: number, skillLevel: number): number {
+  const x = Math.max(0, Math.floor(skillLevel) - 5);
+  return Math.floor((x * x + 144 * factor * x) / 144);
+}
+
 export function skillLevelForCharacterLevel(characterLevel: number): number {
   return characterLevel + SKILL_LEVEL_BONUS;
 }

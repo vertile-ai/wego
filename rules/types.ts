@@ -2297,6 +2297,8 @@ export type AbilityEffect =
       hpAmount?: number;
       /** Fixed-value revival: hpAmount is the max-level value, scaled with sect skill by skillCurveScale, plus caster healing power. */
       hpSkillLevelCurve?: true;
+      /** Revival HP from the caster's sect skill level by reviveHpAtSkillLevel with this factor; replaces hpAmount and hpPercentBps. */
+      hpLevelFactor?: 4 | 5 | 6;
       /** Special skill revival: fixed HP plus max HP share, capped by target level. */
       maximumPerTargetLevel?: number;
       healingPowerBps?: number;

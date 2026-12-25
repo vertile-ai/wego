@@ -190,7 +190,7 @@ test("a hero's frost card rolls on total intellect points", () => {
   expect(events("ChanceRolled").find(event => event.checkId === "summon.frost")?.probabilityBps).toBe(3_500);
 });
 
-test("Huihun Ganlu and Suoluo Shuang revive with a fixed base on the skill curve, not a share of max HP", () => {
+test("Huihun Ganlu, Suoluo Shuang and Yangshou Weijin revive by the skill-level formula, not a share of max HP", () => {
   const revived = (abilityId: string, skillLevel: number) => {
     const { battle, log, random } = setup(units => {
       Object.assign(units["enemy-support"], { level: 119, skillLevel, sectSkillLevels: undefined, starTalentIds: [] });
@@ -201,6 +201,8 @@ test("Huihun Ganlu and Suoluo Shuang revive with a fixed base on the skill curve
     applyEffect(battle, log, "a", "enemy-support", ability.effect!, [battle.getUnit(enemy)], random, rules, ability);
     return battle.getUnit(enemy).hp;
   };
-  expect([129, 119].map(level => revived("sect_nanhai_putuo_spring_rain_kindle_life", level))).toEqual([950, 829]);
-  expect([129, 119].map(level => revived("soul_nanhai_putuo_sara-double", level))).toEqual([850, 741]);
+  const levels = [109, 119, 129, 139];
+  expect(levels.map(level => revived("sect_nanhai_putuo_spring_rain_kindle_life", level))).toEqual([699, 774, 850, 928]);
+  expect(levels.map(level => revived("soul_nanhai_putuo_sara-double", level))).toEqual([595, 660, 726, 794]);
+  expect(levels.map(level => revived("sect_youming_difu_dominion_soul_reap", level))).toEqual([491, 546, 602, 660]);
 });
