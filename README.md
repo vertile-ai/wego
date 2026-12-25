@@ -18,7 +18,7 @@ It also contains WEGO's complete game rules: round resolution, damage and status
 
 **Area of interest.** Players only receive movement and presence updates for players near them. Crowded areas are sent in batches, compressed above a size threshold.
 
-**Grid world.** Walkability, portals, route validation, line of sight, standable cells and a route planner over a plain grid value, plus a registry for cells blocked at runtime. `world/movement` answers where a walk timed by the server clock stands, checks where a walk or flight may start, and finds a landing cell.
+**Grid world.** Walkability, portals, route validation, line of sight, standable cells and a route planner over a plain grid value, plus a registry for cells blocked at runtime. `world/movement` answers where a walk timed by the server clock stands, decides where a walk or flight starts, and finds a landing cell. A client's claimed start is taken only within legal speed plus a jitter tolerance the game chooses; the lead each accepted claim gains is carried into the next check, so many small forward claims cannot add up to a speed or teleport hack.
 
 **Persistence.** A Postgres pool with a schema you extend, and a section writer that saves only the parts of a player's state that changed.
 
