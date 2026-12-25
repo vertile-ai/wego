@@ -50,14 +50,13 @@ interface NativeSlotRanges { normal: NativeStatRanges; enhanced?: NativeStatRang
 
 /**
  * Weapon hit by level. The reference game's weapons give attack only; hit follows Fantasy Westward Journey, whose normal range is
- * [10 + 3.5 x level, 1.3 x that floor] and whose enhanced range is 1.05 x the normal one (player-collected forging tables,
+ * [10 + 3.5 x level, 1.3 x that floor] and whose enhanced range is 1.05 x the normal one, each rounded down (player-collected forging tables,
  * e.g. https://kset.top/equipment-guide.html; level 110: normal 395-513, enhanced 414-538). Its hit-to-damage conversion is not used.
  */
 function weaponHitRange(requiredLevel: number, enhanced: boolean): EquipmentStatRange {
-  const floor = 100 + 35 * requiredLevel; // tenths, so the products below stay exact integers
-  return enhanced
-    ? [Math.floor(floor * 105 / 1_000), Math.floor(floor * 1_365 / 10_000)]
-    : [Math.floor(floor / 10), Math.floor(floor * 13 / 100)];
+  const floor = 10 + requiredLevel * 7 / 2;
+  const normal = [floor, Math.floor(floor * 13 / 10)] as const;
+  return enhanced ? [Math.floor(normal[0] * 105 / 100), Math.floor(normal[1] * 105 / 100)] : normal;
 }
 
 /**
