@@ -480,7 +480,7 @@ const itemDefinitions: InventoryItemData[] = [
   },
   {
     entityId: 12251, id: HIDDEN_WEAPON_ITEM_ID, referenceName: "梅花镖", label: "梅花镖",
-    category: "equipment", description: "人物专用暗器\n【作用】战斗中投向一名存活敌人，造成固定伤害10，不消耗魔法、愤怒或能量\n【耐久】初始1000，每次投掷消耗1点；耗尽后保留但不能使用\n【补充耐久】背包右键花5000银两补充100耐久",
+    category: "equipment", description: "人物专用暗器\n【作用】战斗中投向一名存活敌人，造成固定伤害10，不消耗魔法、愤怒或能量\n【耐久】初始1000，命中生效才消耗1点，耗尽后保留但不能使用\n【补充耐久】背包右键花5000银两补充100耐久",
     referenceSources: ["幻唐志离线物品表12251、原生图标312251；战斗数值按本项目规则"],
     mechanicsSource: "project-rule", stackable: false, iconIndex: 0,
     iconImage: "res://assets/items/hidden-weapons/312251.png",
@@ -1263,10 +1263,10 @@ export function defineInventoryItem(item: InventoryItemData): InventoryItemDefin
   }
   const battleCharacterUse: ItemEntryDefinition = item.mechanicsSource === "project-rule" && item.combatUsable && item.combatEffect
     ? { function: "useCombatItem", description: item.combatEffect.kind === "hidden-weapon"
-      ? "人物向一名存活敌人投掷暗器，每次消耗1点耐久，不消耗魔法、愤怒或能量。"
+      ? "人物向一名存活敌人投掷暗器，命中生效才消耗1点耐久，不消耗魔法、愤怒或能量。"
       : item.combatEffect.kind === "wine"
-      ? "战斗中通过道具指令饮用，按酒类效果结算并消耗一份。"
-      : "战斗中通过道具指令选择友方目标，按药效说明结算并消耗一份。" }
+      ? "战斗中通过道具指令饮用，实际增加愤怒才消耗一份并附加酒类效果。"
+      : "战斗中通过道具指令选择友方目标，药效成功才消耗。复活药必须实际拉起目标。" }
     : item.id === "dongming_herb" ? { function: "useDongmingHerb", description: "战斗中通过道具指令选择后，点击一名敌方单位使用，不占回合；本场战斗能看到敌方气血。" }
     : unavailable("禁止在战斗中使用此物品。" + (item.mechanicsSource !== "project-rule" ? "战斗效果尚未接入。" : ""));
   const battleSummonUse = item.combatEffect?.kind === "hidden-weapon"
