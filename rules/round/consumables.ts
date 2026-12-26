@@ -1,5 +1,6 @@
 import { treasureWine } from "./treasures";
-import { itemAmount, type InventoryItemDefinition } from "../inventory";
+import { combatItemSlotBlocked, itemAmount, type CombatItemEffect } from "../inventory";
+import { PlayerError } from "../../player-error";
 import { Battle } from "../battle";
 import { SUMMON_SKILL } from "../summon-skills";
 import { medicineCleanseStatusIds } from "../medicine-cleanse";
@@ -20,23 +21,25 @@ function applyWine(
   collector: EventCollector,
   actionId: string,
   sourceId: UnitId,
-  effect: Extract<InventoryItemDefinition["combatEffect"] & object, { kind: "wine" }>,
+  effect: Extract<CombatItemEffect, { kind: "wine" }>,
   quality: number | undefined,
   random: RandomSource,
-): void {
+): boolean {
   const drinker = battle.findUnit(sourceId);
-  if (!drinker || !drinker.isActive()) return;
+  if (!drinker || !drinker.isActive()) return false;
 
-  treasureWine(battle, collector, actionId, drinker, random);
   const resistance = drinker.statuses.find((status) => status.statusId === "wineResistance");
   const reductionBps = resistance === undefined ? 0 : WINE_RESISTANCE_REDUCTION_BPS[resistance.remainingRounds] ?? 0;
   const baseRage = itemAmount(effect.rage, quality);
   // The hero trait wine bonus multiplies with the wine resistance reduction.
   const traitWineBps = traitOf(drinker).wineRageBps ?? 0;
+  const rageBefore = drinker.rage;
   gainRage(collector, drinker, sourceId, Math.floor(
     Math.floor(baseRage * (BASIS_POINTS + traitWineBps) / BASIS_POINTS) * (BASIS_POINTS - reductionBps) / BASIS_POINTS,
   ), actionId);
 
+  if (drinker.rage <= rageBefore) return false;
+  treasureWine(battle, collector, actionId, drinker, random);
   const apply = (status: StatusInstance, amount?: number): void => {
     drinker.applyStatusInstance(status);
     collector.emit({
@@ -56,40 +59,156 @@ function applyWine(
     // The drinking round ends by deducting 1 round, so writing 3 or 4 makes frenzy apply over the following 2 or 3 rounds.
     apply({ statusId: "frenzy", sourceId, remainingRounds: rollBps < BASIS_POINTS / 2 ? 3 : 4 });
   }
+  return true;
 }
 
+export function selectConsumable(battle: Battle, actor: BattleUnit, itemSlot: number) {
+  const ownerId = actor.toState().combatItemOwnerId;
+  const owner = ownerId ? battle.getUnit(ownerId) : actor;
+  if (owner.side !== actor.side) throw new PlayerError("药栏必须属于同一队伍。");
+  const blocked = combatItemSlotBlocked(owner.id, battle.units.filter(unit => unit.side === actor.side)
+    .map(unit => ({ id: unit.id, combatItemActivated: unit.combatItemActivatedSlots,
+      combatItemsFromBackpack: unit.toState().combatItemsFromBackpack })), itemSlot);
+  const selected = !blocked && Number.isInteger(itemSlot) && owner.getConsumable(itemSlot, actor.kind);
+  return selected ? { ...selected, owner, actor, itemSlot } : null;
+}
+
+type SelectedConsumable = NonNullable<ReturnType<typeof selectConsumable>>;
+
+/** Project rule: only an effective item action spends inventory. Secondary procs cannot make a failed use succeed. */
 export function applyConsumableEffect(
   battle: Battle,
   collector: EventCollector,
   actionId: string,
-  sourceId: UnitId,
-  itemId: string,
-  item: Pick<InventoryItemDefinition, "combatEffect">,
-  quality: number | undefined,
-  targets: BattleUnit[],
+  selected: SelectedConsumable,
+  target: BattleUnit,
+  rules: CombatRulesConfig,
+  random: RandomSource,
+): boolean {
+  const { item, actor: source, slot: { quality } } = selected;
+  const { combatEffect: effect, id: itemId } = item;
+  const sourceId = source.id;
+  if (!effect) return false;
+  if (effect.kind === "wine") {
+    return applyWine(battle, collector, actionId, sourceId, effect, quality, random);
+  }
+  if (effect.kind === "hidden-weapon") {
+    const hit = applyDamage(battle, collector, {
+      actionId, sourceId, targetId: target.id, abilityId: "useItem", damageKind: "direct", basePower: effect.baseDamage,
+    }, random, rules);
+    return hit !== null;
+  }
+
+  const sourcePassives = equipmentPassivesOf(source);
+  const lingdanBps = source instanceof HeroUnit ? LINGDAN_MIAOYAO_BPS : 0;
+  // Native algorithm: potency is first multiplied by max(20%, 100% + feeder bonus + receiver bonus), then HP decays by medicine resistance; injury does not decay.
+  // Feeder bonuses are Lingdan Miaoyao, Apothecary and hero traits; the receiver bonus is Medicine King; all apply only to consumables.
+  const targetPassives = equipmentPassivesOf(target);
+  const ratioBps = Math.max(MIN_MEDICINE_RATIO_BPS, BASIS_POINTS + lingdanBps
+    + (sourcePassives.consumableHealingOutBps ?? 0)
+    + (targetPassives.consumableHealingInBps ?? 0)
+    + (traitOf(source).medicineBps ?? 0));
+  const scaled = (amount: NonNullable<typeof effect.hp>): number =>
+    Math.floor(itemAmount(amount, quality, target.level) * ratioBps / BASIS_POINTS);
+  if (effect.revive !== undefined) {
+    return applyRevive(battle, collector, actionId, sourceId, target, {
+      kind: "revive",
+      hpAmount: effect.hp === undefined ? 1 : scaled(effect.hp),
+      ...(effect.injury === undefined ? {} : { injuryAmount: scaled(effect.injury) }),
+    }, random, rules, selected.itemSlot);
+  }
+  let applied = false;
+  if (effect.cleanse !== undefined) {
+    const cleansed = medicineCleanseStatusIds(effect.cleanse);
+    const removed = target.removeStatuses((status) => cleansed.has(status.statusId)
+      && (effect.cleanse === "alcohol" || statusIsDispellable(status) || status.sourceSkillId?.startsWith("formation_skill_") === true));
+    applied = removed.length > 0;
+    emitStatusRemovals(collector, actionId, sourceId, target.id, removed, "dispel");
+    const applyMedicineStatus = (status: StatusInstance): void => {
+      target.applyStatusInstance(status);
+      const event = collector.emit({ type: "StatusApplied", actionId, sourceId, targetId: target.id, statusId: status.statusId, remainingRounds: status.remainingRounds });
+      if (event.type === "StatusApplied") applied = true;
+    };
+    if (effect.cleanse === "seal") {
+      // Lingxin Pill: raises seal resistance for the next 2 rounds; if the target had no seal-type abnormal status, it is stunned (cannot act) next round.
+      // The medicine round ends by deducting 1 round first, so every duration is written 1 higher.
+      // Lingxiao Doufa adjustment: statuses added by Lingxin Pill and Qiankun Pill are special statuses that cannot be dispelled and do not take normal slots.
+      applyMedicineStatus({ statusId: "sealGuard", sourceId, remainingRounds: 3, special: true });
+      if (removed.length === 0) applyMedicineStatus({ statusId: "dizzy", sourceId, remainingRounds: 2, activeFromRound: battle.round + 1 });
+    }
+    if (effect.cleanse === "poison") {
+      // Exorcism Pill: poison resistance for the next 1 round.
+      applyMedicineStatus({ statusId: "poisonGuard", sourceId, remainingRounds: 2 });
+    }
+    if (effect.cleanse === "attribute") {
+      // Qiankun Pill: after removing stat-type abnormal statuses, adds the qiankun status for 2 rounds.
+      applyMedicineStatus({ statusId: "qiankun", sourceId, remainingRounds: 2, special: true });
+    }
+  }
+  if (effect.hp !== undefined || effect.injury !== undefined) {
+    const amount = effect.hp === undefined ? 0 : reduceByMedicineDigestion(target, scaled(effect.hp));
+    const injuryAmount = effect.injury === undefined ? 0 : scaled(effect.injury);
+    const hpBefore = target.hp;
+    const injuryBefore = target.injury;
+    const heal = applyHeal(battle, collector, actionId, sourceId, target, amount, rules, 0, random, injuryAmount);
+    // A blocked, reversed or redirected heal did not restore the intended recipient.
+    const restoredHp = heal.restoredAmount > 0 && target.hp > hpBefore;
+    if (restoredHp || target.injury < injuryBefore) applied = true;
+    if (effect.tier === 3 && itemId !== "golden_wound_medicine"
+      && effect.hp !== undefined && effect.injury === undefined && effect.mp === undefined && restoredHp) {
+      recordMedicineUse(battle, collector, actionId, sourceId, target);
+    }
+  }
+  if (effect.mp !== undefined) {
+    // MP restore only takes the Lingdan Miaoyao bonus (native story skill description: increases HP and MP restore effects).
+    const manaChange = target.restoreMp(Math.floor(itemAmount(effect.mp, quality, target.level) * (BASIS_POINTS + lingdanBps) / BASIS_POINTS));
+    if (manaChange.after > manaChange.before) {
+      applied = true;
+      collector.emit({
+        type: "ManaRestored",
+        actionId,
+        sourceId,
+        targetId: target.id,
+        itemId,
+        amount: manaChange.after - manaChange.before,
+        mpBefore: manaChange.before,
+        mpAfter: manaChange.after,
+      });
+    }
+  }
+  return applied;
+}
+
+/** Called only after the primary effect succeeded, including for revives resolved at round end. */
+export function commitConsumable(
+  battle: Battle,
+  collector: EventCollector,
+  actionId: string,
+  selected: SelectedConsumable,
+  target: BattleUnit,
   rules: CombatRulesConfig,
   random: RandomSource,
 ): void {
+  const { owner, actor: source, item, slot, itemSlot } = selected;
+  const sourceId = source.id;
   const effect = item.combatEffect;
-  if (!effect) {
-    return;
-  }
-  if (effect.kind === "wine") {
-    applyWine(battle, collector, actionId, sourceId, effect, quality, random);
-    return;
-  }
-
-  if (effect.kind === "hidden-weapon") {
-    for (const target of targets) applyDamage(battle, collector, {
-      actionId, sourceId, targetId: target.id, abilityId: "useItem", damageKind: "direct", basePower: effect.baseDamage,
-    }, random, rules);
-    return;
-  }
-
-  const source = battle.findUnit(sourceId);
-  const sourcePassives = source ? equipmentPassivesOf(source) : {};
+  // Medicine Spirit pays for a successful tier-3 use by the hero or its pet.
+  const ownerId = source instanceof SummonUnit ? source.summonOwnerId : source.id;
+  const spiritHolder = ownerId === undefined ? undefined : battle.findUnit(ownerId);
+  const spirit = effect?.kind === "medicine" && effect.tier === 3
+    ? spiritHolder?.removeStatuses(status => status.statusId === "lingyueMedicineSpirit") ?? [] : [];
+  if (spiritHolder && spirit.length > 0) emitStatusRemovals(collector, actionId, sourceId, spiritHolder.id, spirit);
+  const consumed = spirit.length > 0 ? { remainingQuantity: slot.quantity } : owner.consumeConsumable(itemSlot);
+  if (!consumed) throw new Error("Resolved item is no longer available in the selected slot");
+  collector.emit({
+    type: "ConsumableUsed", actionId, actorId: sourceId, itemId: item.id, slotIndex: itemSlot,
+    ...(slot.quality === undefined ? {} : { quality: slot.quality }),
+    remainingQuantity: consumed.remainingQuantity, consumablesUsed: owner.consumablesUsed,
+    ...(spirit.length === 0 ? {} : { free: true }),
+  });
+  if (effect?.kind !== "medicine") return;
   const gourdId = source instanceof SummonUnit ? `${source.side}:${source.toState().collectionSummonId ?? source.id}` : "";
-  if (effect.kind === "medicine" && source instanceof SummonUnit
+  if (source instanceof SummonUnit
     && source.hasSummonSkill("gourd-immortal-art") && (battle.gourdMedicineUses[gourdId] ?? 0) < SUMMON_SKILL.gourdMedicineTriggerLimit) {
     battle.gourdMedicineUses[gourdId] = (battle.gourdMedicineUses[gourdId] ?? 0) + 1;
     const amountBps = (source.baseStats.summonAgilityPoints ?? 0) < source.level * SUMMON_SKILL.pointsPerLevel
@@ -99,105 +218,22 @@ export function applyConsumableEffect(
     collector.emit({ type: "StatusApplied", actionId, sourceId, targetId: sourceId,
       statusId: status.statusId, sourceSkillId: status.sourceSkillId, remainingRounds: 1, amount: amountBps, damageKind: "physical" });
   }
-  // Lingdan Miaoyao: the hero using medicine counts as max level, and medicine given to self or others is amplified by it.
-  const lingdanBps = source instanceof HeroUnit ? LINGDAN_MIAOYAO_BPS : 0;
-  for (const target of targets) {
-    if (effect.kind === "medicine") {
-      // Revival medicine works only on downed targets; other medicines only on targets still on the field.
-      if ((effect.revive !== undefined) !== (target.condition === "downed")) {
-        continue;
-      }
-      // Native algorithm: potency is first multiplied by max(20%, 100% + feeder bonus + receiver bonus), then HP decays by medicine resistance; injury does not decay.
-      // Feeder bonuses are Lingdan Miaoyao, Apothecary and hero traits; the receiver bonus is Medicine King; all apply only to consumables.
-      const targetPassives = equipmentPassivesOf(target);
-      const ratioBps = Math.max(MIN_MEDICINE_RATIO_BPS, BASIS_POINTS + lingdanBps
-        + (sourcePassives.consumableHealingOutBps ?? 0)
-        + (targetPassives.consumableHealingInBps ?? 0)
-        + (source === undefined ? 0 : traitOf(source).medicineBps ?? 0));
-      const scaled = (amount: NonNullable<typeof effect.hp>): number =>
-        Math.floor(itemAmount(amount, quality, target.level) * ratioBps / BASIS_POINTS);
-      if (effect.revive !== undefined) {
-        applyRevive(battle, collector, actionId, sourceId, target, {
-          kind: "revive",
-          hpAmount: effect.hp === undefined ? 1 : scaled(effect.hp),
-          ...(effect.injury === undefined ? {} : { injuryAmount: scaled(effect.injury) }),
-        }, random, rules);
-        continue;
-      }
-      if (effect.cleanse !== undefined) {
-        const cleansed = medicineCleanseStatusIds(effect.cleanse);
-        const removed = target.removeStatuses((status) => cleansed.has(status.statusId)
-          && (effect.cleanse === "alcohol" || statusIsDispellable(status) || status.sourceSkillId?.startsWith("formation_skill_") === true));
-        emitStatusRemovals(collector, actionId, sourceId, target.id, removed, "dispel");
-        const applyMedicineStatus = (status: StatusInstance): void => {
-          target.applyStatusInstance(status);
-          collector.emit({ type: "StatusApplied", actionId, sourceId, targetId: target.id, statusId: status.statusId, remainingRounds: status.remainingRounds });
-        };
-        if (effect.cleanse === "seal") {
-          // Lingxin Pill: raises seal resistance for the next 2 rounds; if the target had no seal-type abnormal status, it is stunned (cannot act) next round.
-          // The medicine round ends by deducting 1 round first, so every duration is written 1 higher.
-          // Lingxiao Doufa adjustment: statuses added by Lingxin Pill and Qiankun Pill are special statuses that cannot be dispelled and do not take normal slots.
-          applyMedicineStatus({ statusId: "sealGuard", sourceId, remainingRounds: 3, special: true });
-          if (removed.length === 0) applyMedicineStatus({ statusId: "dizzy", sourceId, remainingRounds: 2, activeFromRound: battle.round + 1 });
-        }
-        if (effect.cleanse === "poison") {
-          // Exorcism Pill: poison resistance for the next 1 round.
-          applyMedicineStatus({ statusId: "poisonGuard", sourceId, remainingRounds: 2 });
-        }
-        if (effect.cleanse === "attribute") {
-          // Qiankun Pill: after removing stat-type abnormal statuses, adds the qiankun status for 2 rounds.
-          target.applyStatusInstance({ statusId: "qiankun", sourceId, remainingRounds: 2, special: true });
-          collector.emit({ type: "StatusApplied", actionId, sourceId, targetId: target.id, statusId: "qiankun", remainingRounds: 2 });
-        }
-      }
-      let restoredHp = 0;
-      if (effect.hp !== undefined || effect.injury !== undefined) {
-        const amount = effect.hp === undefined ? 0 : reduceByMedicineDigestion(target, scaled(effect.hp));
-        const injuryAmount = effect.injury === undefined ? 0 : scaled(effect.injury);
-        restoredHp = applyHeal(battle, collector, actionId, sourceId, target, amount, rules, 0, random, injuryAmount).restoredAmount;
-        // Medicine Aroma absorption: the medicine user also restores a small amount of HP.
-        const selfHealBps = sourcePassives.consumableSelfHealBps ?? 0;
-        if (selfHealBps > 0 && source !== undefined && source.id !== target.id && source.isActive()) {
-          applyHeal(
-            battle,
-            collector,
-            actionId,
-            sourceId,
-            source,
-            Math.floor(source.baseStats.maxHp * selfHealBps / BASIS_POINTS),
-            rules,
-            0,
-            random,
-          );
-        }
-      }
-      if (effect.mp !== undefined) {
-        const manaBefore = target.mp;
-        // MP restore only takes the Lingdan Miaoyao bonus (native story skill description: increases HP and MP restore effects).
-        const manaChange = target.restoreMp(Math.floor(itemAmount(effect.mp, quality, target.level) * (BASIS_POINTS + lingdanBps) / BASIS_POINTS));
-        if (manaChange.after !== manaBefore) {
-          collector.emit({
-            type: "ManaRestored",
-            actionId,
-            sourceId,
-            targetId: target.id,
-            itemId,
-            amount: manaChange.after - manaBefore,
-            mpBefore: manaBefore,
-            mpAfter: manaChange.after,
-          });
-        }
-      }
-      if (effect.tier === 3 && itemId !== "golden_wound_medicine"
-        && effect.hp !== undefined && effect.injury === undefined && effect.mp === undefined && restoredHp > 0) {
-        // Only tier-3 pure HP medicines trigger medicine resistance; tier-2 medicines, MP medicines, medicines with injury and Jinchuang medicine do not count.
-        recordMedicineUse(battle, collector, actionId, sourceId, target);
-      }
-      continue;
-    }
-
+  // Medicine Aroma absorption: the medicine user also restores a small amount of HP.
+  const selfHealBps = equipmentPassivesOf(source).consumableSelfHealBps ?? 0;
+  if (!effect.revive && (effect.hp || effect.injury) && selfHealBps > 0 && source !== target && source.isActive()) {
+    applyHeal(
+      battle,
+      collector,
+      actionId,
+      sourceId,
+      source,
+      Math.floor(source.baseStats.maxHp * selfHealBps / BASIS_POINTS),
+      rules,
+      0,
+      random,
+    );
   }
-  if (effect.kind === "medicine" && effect.tier === 3 && source?.hasSummonSkill("furnace-mastery")) {
+  if (effect.tier === 3 && source.hasSummonSkill("furnace-mastery")) {
     // The speed decay curve is not published natively; WEGO setting: level x 2 is the full-effect speed cap, decaying proportionally beyond it.
     const speedFactor = Math.min(1, source.level * 2 / Math.max(1, source.effectiveStats().speed));
     const amount = Math.floor(source.level * 2 * speedFactor * (source.hasSummonSkill("sluggish") ? 1.5 : 1));

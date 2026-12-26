@@ -17,6 +17,7 @@ import { isFaith, isSuperBook } from "../mhxy-blessing";
 import { SUMMON_SKILL_CATALOG, type SummonSkillId } from "../summon-skill-catalog";
 import { poisonTickDamage } from "./damage-reactions";
 import { applyDamage } from "./damage";
+import { commitConsumable, selectConsumable } from "./consumables";
 import { resolveAutomaticSets, rollRuneDestiny } from "./equipment";
 import { resolveGuiguRoundEnd } from "./guigu";
 import { applyHeal, applyManaRestore, applyResolvedHeal, emitInjuryRestore, reviveFromDeath } from "./healing";
@@ -124,6 +125,7 @@ function resolvePendingStarRevives(
   collector: EventCollector,
   random: RandomSource,
   units: readonly BattleUnit[],
+  rules: CombatRulesConfig,
 ): void {
   for (const target of units) {
     const pending = target.starTalentBattle.pendingStarRevive;
@@ -135,7 +137,11 @@ function resolvePendingStarRevives(
     target.starTalentBattle = { ...target.starTalentBattle };
     delete target.starTalentBattle.pendingStarRevive;
 
-    const actionId = `r${battle.round}-star-revive-${target.id}`;
+    const actionId = pending.item?.actionId ?? `r${battle.round}-star-revive-${target.id}`;
+    const reviver = battle.findUnit(pending.sourceId);
+    // A faster rescue or a shared slot used in the meantime must not cost another pill.
+    const item = pending.item && reviver ? selectConsumable(battle, reviver, pending.item.slot) : null;
+    if (pending.item && !item) continue;
     const hpAfter = reviveFromDeath(battle, collector, actionId, pending.sourceId, target, pending.hpAmount, pending.injuryAmount);
     if (hpAfter === null) {
       continue;
@@ -149,7 +155,6 @@ function resolvePendingStarRevives(
     }
     if (pending.rage) gainRage(collector, target, pending.sourceId, pending.rage, actionId);
 
-    const reviver = battle.findUnit(pending.sourceId);
     if (reviver && pending.ghostChildEligible) applyGhostChildShield(battle, collector, actionId, reviver, target, random);
 
     if (battle.mode !== "pvp") emitInjuryRestore(collector, actionId, pending.sourceId, target, pending.injuryAmount);
@@ -172,6 +177,7 @@ function resolvePendingStarRevives(
         injuryAfter: target.injury,
       });
     }
+    if (item) commitConsumable(battle, collector, actionId, item, target, rules, random);
   }
 }
 
@@ -190,7 +196,7 @@ export function resolveRoundEnd(
   const orderedUnits = [...battle.units].sort((left, right) => left.id.localeCompare(right.id));
 
   // The chanxin duanhun revive must enter this round's shared status settlement at round end before abnormal statuses and damage over time are handled.
-  resolvePendingStarRevives(battle, collector, random, orderedUnits);
+  resolvePendingStarRevives(battle, collector, random, orderedUnits, rules);
   finishNativeRound(battle, collector, random, rules);
   resolveStarRoundEnd(battle, collector, random);
 

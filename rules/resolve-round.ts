@@ -7,7 +7,6 @@ import { accumulateFormationMorale, activateFormationSkills } from "./formation-
 import { getAbility } from "./abilities";
 import { fleeSuccessRateBps, lowHpFleeChanceBps } from "./flee";
 import { hasStarMoonHpBypass } from "./skill-level";
-import { combatItemSlotBlocked } from "./inventory";
 import { Battle } from "./battle";
 import { buildupAttacks, focusQiManaFreeChanceBps, isHidden, summonManaCost, summonSkillValue } from "./summon-skills";
 import { evaluateStarTalentPhysical, shadowFlashEnergyCost } from "./star-talent-physical";
@@ -26,7 +25,7 @@ import { moonWindEnergyCost } from "./ability-availability";
 import type {
   AbilityEffect, BattleEvent, BattleOutcome, BattleState, BaseStats, RoundOrder, RoundOrders, RoundResult, SideId, StatusInstance, UnitId, UnitState } from "./types";
 import { applyCharacterSkill, applyJinxuanStrategy, characterSkillSkipReason, clearPvpTauntAfterHostileAction, gainRage, recordJinxuanRecall } from "./round/character-skills";
-import { applyConsumableEffect } from "./round/consumables";
+import { applyConsumableEffect, commitConsumable, selectConsumable } from "./round/consumables";
 import { applyBoundActionDamage, resolveFormationAfterAction } from "./round/damage";
 import { applyEffect, applySectDamageRecovery, consumeAbilityStatus, scaleSpecialtyCount } from "./round/effects";
 import { traitSpecialtySkillBonus } from "./native-character-traits";
@@ -55,7 +54,6 @@ import { applyRuneAfterHeroDowned, settleNightWitchSeals } from "./round/rune-de
 import { applySummonAfterAction, applySummonBerserk, queueSummonEntryTalent } from "./round/summon-skill-effects";
 import { queueAutomaticCloneOrders } from "./round/summoned-units";
 import { canSelectEnemy, canTargetHiddenUnit, groupSpellTargetCount, removeStealth, resolveTargets, shouldBreakStealth } from "./round/targets";
-import { PlayerError } from "../player-error";
 import { isCicadaEscape } from "./mhxy-summon-skills";
 import { validateRoundOrders } from "./order-validation";
 
@@ -661,17 +659,7 @@ export function resolveRound(
     rageCost = sealStarRageCost({ ...actor.toState(), starTalentBattle: actor.starTalentBattle }, ability, rageCost);
 
     const itemSlot = ability.id === "useItem" ? order.itemSlot : undefined;
-    const itemOwnerId = actor.toState().combatItemOwnerId;
-    const itemOwner = itemOwnerId ? battle.getUnit(itemOwnerId) : actor;
-    if (itemOwner.side !== actor.side) throw new PlayerError("药栏必须属于同一队伍。");
-    // A slot already enabled by another group on the same team, or a new slot after this group has ten, counts as unavailable.
-    const itemSlotBlocked = itemSlot !== undefined && combatItemSlotBlocked(itemOwner.id,
-      battle.units.filter((unit) => unit.side === actor.side)
-        .map((unit) => ({ id: unit.id, combatItemActivated: unit.combatItemActivatedSlots,
-          combatItemsFromBackpack: unit.toState().combatItemsFromBackpack })), itemSlot);
-    const selectedConsumable = ability.id === "useItem"
-      ? itemSlot !== undefined && Number.isInteger(itemSlot) && !itemSlotBlocked ? itemOwner.getConsumable(itemSlot, actor.kind) : null
-      : null;
+    const selectedConsumable = itemSlot === undefined ? null : selectConsumable(battle, actor, itemSlot);
     if (ability.id === "useItem" && !selectedConsumable) {
       collector.emit({
         type: "ActionSkipped",
@@ -720,15 +708,19 @@ export function resolveRound(
     }
 
     order = concealedOrder(battle, collector, actionId, actor, order, random);
-    const hiddenWeapon = selectedConsumable?.item.combatEffect?.kind === "hidden-weapon";
+    const itemEffect = selectedConsumable?.item.combatEffect;
+    const hiddenWeapon = itemEffect?.kind === "hidden-weapon";
     const itemAbility = hiddenWeapon ? { ...ability, targetSide: "enemy" as const, targetConditions: ["active" as const] } : ability;
     const requestedWeaponTarget = hiddenWeapon && order.targetIds?.length === 1 ? battle.findUnit(order.targetIds[0]) : undefined;
     const breaksStealth = actor.hasStatus("stealthed") && shouldBreakStealth(itemAbility, actor);
     const targets = hiddenWeapon && (!requestedWeaponTarget || requestedWeaponTarget.side === actor.side || !requestedWeaponTarget.isActive())
       ? [] : resolveTargets(battle, actor, itemAbility, order, random, collector, actionId);
     targets.push(...sealExtraTargets(battle, actor, ability, targets));
-    if (selectedConsumable && selectedConsumable.item.id !== "lingxin_pill"
-        && targets.some(u => u.statuses.some(s => s.statusId === "sealed" && s.sourceSkillId?.endsWith("_3407")))) {
+    // Allow a prediction at planning time. Only the recipient's condition at the actual turn matters.
+    const wrongMedicineTarget = itemEffect?.kind === "medicine"
+      && targets.some(target => itemEffect.revive ? target.condition !== "downed" : !target.isActive());
+    if (wrongMedicineTarget || (selectedConsumable && selectedConsumable.item.id !== "lingxin_pill"
+        && targets.some(u => u.statuses.some(s => s.statusId === "sealed" && s.sourceSkillId?.endsWith("_3407"))))) {
       collector.emit({type:"ActionSkipped",actionId,actorId:actor.id,abilityId:ability.id,reason:"no-valid-target"});
       continue;
     }
@@ -952,7 +944,6 @@ export function resolveRound(
     // command does not spend spirit seals. The mark ids of each base skill come from the sect skill snapshot.
     const lingyueState = ensureLingyueBattleStateOf(actor);
     if (lingyueState !== undefined) {
-      const itemEffect = selectedConsumable?.item.combatEffect;
       const lingyueResult = applyLingyueActionState(lingyueState, actor.toState(), {
         abilityId: ability.id,
         actionId,
@@ -1103,41 +1094,10 @@ export function resolveRound(
         else battle.addUnit(createBattleUnit(called, battle.mode));
         collector.emit({ type: "SummonCreated", actionId, sourceId: actor.id, targetId: called.id, label: called.label });
       }
-    } else if (ability.id === "useItem" && itemSlot !== undefined) {
-      // Medicine Spirit (yaoling): a tier-3 medicine used by the hero or its pet does not use up the medicine slot.
-      const usedMedicine = selectedConsumable?.item.combatEffect;
-      const ownerId = actor instanceof SummonUnit ? actor.summonOwnerId : actor.id;
-      const spiritHolder = usedMedicine?.kind === "medicine" && usedMedicine.tier === 3 && ownerId !== undefined
-        ? battle.findUnit(ownerId) : undefined;
-      const spirit = spiritHolder?.removeStatuses(status => status.statusId === "lingyueMedicineSpirit") ?? [];
-      if (spiritHolder && spirit.length > 0) emitStatusRemovals(collector, actionId, actor.id, spiritHolder.id, spirit);
-      const consumed = spirit.length > 0 && selectedConsumable
-        ? { item: selectedConsumable.item, quality: selectedConsumable.slot.quality, remainingQuantity: selectedConsumable.slot.quantity }
-        : itemOwner.consumeConsumable(itemSlot);
-      if (consumed) {
-        collector.emit({
-          type: "ConsumableUsed",
-          actionId,
-          actorId: actor.id,
-          itemId: consumed.item.id,
-          slotIndex: itemSlot,
-          ...(consumed.quality === undefined ? {} : { quality: consumed.quality }),
-          remainingQuantity: consumed.remainingQuantity,
-          consumablesUsed: itemOwner.consumablesUsed,
-          ...(spirit.length === 0 ? {} : { free: true }),
-        });
-        applyConsumableEffect(
-          battle,
-          collector,
-          actionId,
-          actor.id,
-          consumed.item.id,
-          consumed.item,
-          consumed.quality,
-          targets,
-          rules,
-          random,
-        );
+    } else if (selectedConsumable) {
+      const target = targets[0]!;
+      if (applyConsumableEffect(battle, collector, actionId, selectedConsumable, target, rules, random)) {
+        commitConsumable(battle, collector, actionId, selectedConsumable, target, rules, random);
       }
     } else if (preparesTianceGuardedRush) {
       const target = targets[0];

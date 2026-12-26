@@ -625,7 +625,8 @@ export function applyRevive(
   effect: Extract<AbilityEffect, { kind: "revive" }>,
   random: RandomSource = deterministicRoll,
   rules: CombatRulesConfig = DEFAULT_COMBAT_RULES,
-): void {
+  itemSlot?: number,
+): boolean {
   const reviver = battle.getUnit(sourceId);
   const reviverStarBurst = reviver.activeStarBurst(battle.round);
   // Duanhun and Quzhu Yin: normal revival cannot handle them; Ci'en revives immediately and clears both, Chanxin clears them and delays revival to round end.
@@ -645,7 +646,7 @@ export function applyRevive(
       targetId: target.id,
       reason: "revive-blocked",
     });
-    return;
+    return false;
   }
 
   const sourceAbilityId = actionSkillId(collector, actionId, sourceId);
@@ -743,14 +744,16 @@ export function applyRevive(
     target.starTalentBattle = {
       ...target.starTalentBattle,
       pendingStarRevive: { sourceId, hpAmount, injuryAmount, ...(ghostChildEligible && { ghostChildEligible }),
+        ...(itemSlot !== undefined && { item: { slot: itemSlot, actionId } }),
         ...(reviverStarBurst !== "wuliang/benediction" && { withoutBlessing: true }) },
     };
-    return;
+    // A delayed revival has not succeeded yet. Round end settles its item after revival.
+    return false;
   }
 
   const hpAfter = reviveFromDeath(battle, collector, actionId, sourceId, target, hpAmount, injuryAmount);
   if (hpAfter === null) {
-    return;
+    return false;
   }
   applyWuliangFormulaBenediction(
     battle,
@@ -891,6 +894,7 @@ export function applyRevive(
       injuryAfter: target.injury,
     });
   }
+  return true;
 }
 
 /**

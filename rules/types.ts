@@ -1843,6 +1843,7 @@ export interface UnitStateBase {
     wuliangBodhiPhysicalImmunityRemaining?: number;
     pendingStarRevive?: {
       sourceId: UnitId;
+      item?: { slot: number; actionId: string };
       hpAmount: number;
       injuryAmount: number;
       ghostChildEligible?: boolean;
@@ -2952,6 +2953,7 @@ export type BattleEventInput =
       itemId?: string;
     }
   | {
+      /** Emitted after the item's primary effect succeeds. ActionStarted alone never authorizes a debit. */
       type: "ConsumableUsed";
       actionId: string;
       actorId: UnitId;

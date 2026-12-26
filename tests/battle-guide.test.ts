@@ -25,6 +25,31 @@ test("the limits shown to an AI player match what the resolver lets the unit do"
   }
 });
 
+test("only an effective item use activates a slot and reports consumption", () => {
+  const state = createFiveVFiveScenario("balanced", "pvp").initialState;
+  const slots = state.units[hero]!.combatItemSlots!;
+  for (const itemId of ["nine_turn_revival_pill", "golden_wound_medicine", "jade_toad_pill", "lingxin_pill"]) {
+    const itemSlot = slots.findIndex(slot => slot?.itemId === itemId);
+    const { nextState, events } = resolveRound(state, [{ actorId: hero, abilityId: "useItem", targetIds: [hero], itemSlot }]);
+    const user = nextState.units[hero]!;
+    const uses = events.filter(event => event.type === "ConsumableUsed");
+    if (itemId === "lingxin_pill") {
+      // Even at full HP with no seal, the guard is a real effect.
+      const guard = events.find(event => event.type === "StatusApplied" && event.statusId === "sealGuard");
+      expect(guard).toBeDefined();
+      expect(uses).toHaveLength(1);
+      expect(events.indexOf(uses[0]!)).toBeGreaterThan(events.indexOf(guard!));
+      expect(user.combatItemActivated).toEqual([itemSlot]);
+      expect(user.combatItemSlots![itemSlot]).toBeNull();
+    } else {
+      expect(uses).toHaveLength(0);
+      expect(user.combatItemSlots).toEqual(slots);
+      expect(user.combatItemActivated).toEqual([]);
+      expect(user.consumablesUsed).toBe(0);
+    }
+  }
+});
+
 test("statuses and medicine are explained with their real numbers", () => {
   expect(statusEffectText({ statusId: "shield", sourceId: hero, remainingRounds: 2, amount: 595 })).toContain("595");
   expect(statusEffectText({ statusId: "sealed", sourceId: hero, remainingRounds: 2, restriction: "all" })).toContain("全封");
