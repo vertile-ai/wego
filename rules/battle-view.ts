@@ -20,7 +20,8 @@ import { NASCENT_SPIRIT_CALL_LIMIT } from "./nascent-spirits";
 import { nativeTraitEffects } from "./native-character-traits";
 import { canPlanBattleAction, SUMMON_LIMIT } from "./order-validation";
 import { abilityWithPhoenixReturnRage, effectiveMpCost, effectiveRageCost } from "./rage-cost";
-import { starTalentTargetsHidden } from "./round/targets";
+import { isSwallowed } from "./round/mhxy-divine-star-effects";
+import { canSelectEnemy, starTalentTargetsHidden } from "./round/targets";
 import { getSetEnergyCost } from "./sets";
 import { isSoulFormulaAbilityId } from "./soul-formulas";
 import { getStarBurst } from "./star-burst";
@@ -34,6 +35,7 @@ import { PARTY_SLOTS } from "./world/roster";
 import type { AbilityId, BaseStats, BattleEvent, BattleOutcome, BattleState, RoundOrders, SideId, StatusInstance, UnitState } from "./types";
 import { isAiOnly, isWaitingForPvpOpponent, type BattlePhase } from "../battle/session";
 import type { BattleMode } from "../battle/side";
+import { PlayerError } from "../player-error";
 
 /**
  * What one side of a battle may see: the battle state filtered by visibility (opponent details in pvp, unrevealed soul skills,
@@ -52,7 +54,7 @@ export type EffectiveAbilityCosts = Record<string, Record<string, EffectiveAbili
 export interface BattleView {
   /** Special win, loss and acting rules of a story battle. */
   questRules?: QuestBattleRules;
-  /** Pvp: whether this side has used Dongming Cao to see opponent HP. Opponent MP, rage, attributes and summon skills are never sent. */
+  /** PvP spectators see both sides' HP. A single item inspection never changes this. */
   opponentHpRevealed?: boolean;
   /** Only in the reply to an order submission: units whose orders were ignored because they cannot act now (departed, downed non-heroes and so on). */
   ignoredOrderActorIds?: string[];
@@ -152,13 +154,30 @@ export interface BattleViewSession extends Pick<ReserveBattle, "mode" | "state" 
   presentedSides: Set<SideId>;
   /** Soul skills already shown in action (`unit:skill`); only those are visible to the opponent. */
   revealedSoulSkills: Set<string>;
-  /** Sides that used Dongming Cao this pvp battle and see the opponent's HP. */
-  opponentHpRevealed?: Partial<Record<SideId, true>>;
   combatItemSettlements: CombatItemSettlement[];
   questRules?: QuestBattleRules;
   autoBattleRules: AutoBattleRules;
   scenario: { compositionId: CompositionId; enemyCompositionId: CompositionId; maximumRounds: number | null };
   encounter?: Pick<EncounterBattleOptions, "summon" | "squadTemplateId">;
+}
+
+/** Project rule: Dongming herb reads a single enemy once, without changing either side's view. */
+export function inspectDongmingHp(state: BattleState, side: SideId, actorId: string, targetId: string) {
+  const battle = Battle.fromState(state);
+  const actor = battle.findUnit(actorId);
+  const item = getAbility("useItem");
+  if (!actor || actor.side !== side || (actor.kind !== "hero" && actor.kind !== "summon") || isCorpseMirrorUnit(state.units[actorId])) {
+    throw new PlayerError("请指定己方人物或召唤兽使用洞冥草。");
+  }
+  if (!actor.isActive() || actor.actionSkipReason(item, battle.round) || isSwallowed(battle, actor)
+    || actor.hasStatus("confused") || actor.hasStatus("frenzy") || actor.kind === "summon" && actor.hasStatus("towerConfused")
+    || actor.statuses.some(s => s.statusId === "feared" && (s.activeFromRound ?? 0) <= battle.round)) {
+    throw new PlayerError("该单位当前不能使用物品。");
+  }
+  const target = battle.findUnit(targetId);
+  if (!target || !canSelectEnemy(actor, target, item)) throw new PlayerError("请选择一名可选中的存活敌人。");
+  const unit = state.units[targetId];
+  return { targetId, label: unit.label, hp: unit.hp, maxHp: unit.baseStats.maxHp };
 }
 
 /** Automatic rules of the units of `side`. */
@@ -248,7 +267,7 @@ export function battleViewOf(
     unit.skillEnergy = Object.fromEntries(Object.entries(unit.skillEnergy).filter(([abilityId]) => !hiddenSoulSkill(unit.id, abilityId)));
   }
   // Spectators of pvp see both sides' HP; everything else follows the visibility of the side they follow.
-  const visibility = { viewerSide, opponentHpRevealed: spectator || session.opponentHpRevealed?.[viewerSide] === true };
+  const visibility = { viewerSide, opponentHpRevealed: spectator };
   if (session.mode === "pvp") applyOpponentVisibility(visibleState, visibility);
   const bossHidden = hidesBoss(session.encounter);
   if (bossHidden) hideOpponentDetails(visibleState, viewerSide);

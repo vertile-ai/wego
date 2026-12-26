@@ -93,10 +93,11 @@ export function applyConsumableEffect(
     return applyWine(battle, collector, actionId, sourceId, effect, quality, random);
   }
   if (effect.kind === "hidden-weapon") {
-    const hit = applyDamage(battle, collector, {
+    // Project rule: releasing the weapon spends durability even if the target negates the damage.
+    applyDamage(battle, collector, {
       actionId, sourceId, targetId: target.id, abilityId: "useItem", damageKind: "direct", basePower: effect.baseDamage,
     }, random, rules);
-    return hit !== null;
+    return true;
   }
 
   const sourcePassives = equipmentPassivesOf(source);

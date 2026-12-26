@@ -2,7 +2,7 @@ import type { BattleEvent, BattleState, SideId, UnitState } from "./types";
 
 /**
  * PvP visibility: a side sees only the opponent units' appearance, sect, level, alive state and status icons, star-burst value and energy,
- * not their HP, MP, rage, stats, summon skills or inventory. A side that has used Dongming Cao also sees the opponent's HP.
+ * not their HP, MP, rage, stats, summon skills or inventory. Item inspections do not change the snapshot.
  * Server snapshots and training observations share this rule, so humans, AI accounts and training see the same information.
  */
 
@@ -32,7 +32,7 @@ const SHARED_INTERNAL_FIELDS = ["chanceBps", "rollBps", "probabilityBps", "sourc
 
 export interface OpponentVisibility {
   viewerSide: SideId;
-  /** This side has used Dongming Cao: opponent HP and max HP are visible. */
+  /** Spectator access to both sides' HP. */
   opponentHpRevealed: boolean;
 }
 
