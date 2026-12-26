@@ -1,5 +1,5 @@
 import { treasureMoves, unavailableTreasure } from "./treasures";
-import type { AbilityDefinition, AbilityEffect, UnitState } from "./types";
+import type { AbilityDefinition, AbilityEffect, ReviveLevelFactor, UnitState } from "./types";
 import type { SectId, SectSkillDefinition } from "./sects";
 import { referenceMpCost, LINGJUE_REQUIREMENTS } from "./skill-level";
 
@@ -9,7 +9,7 @@ type Move = Pick<AbilityDefinition, "label" | "description" | "targetSide" | "ta
 // earlier Shenwu tests put them at about 70% of a normal attack. Wild Claw at three targets tests at about 60%, hence 85% * 0.7.
 const physical = (damageMultiplierBps = 10_000, basePower = 180): AbilityEffect => ({ kind: "damage", damageKind: "physical", basePower, damageMultiplierBps });
 const spell = (damageMultiplierBps = 10_000): AbilityEffect => ({ kind: "damage", damageKind: "magic", basePower: 320, damageMultiplierBps });
-const revive: AbilityEffect = { kind: "revive", hpAmount: 1600, hpSkillLevelCurve: true, injuryHpBps: 13_000 };
+const revive = (hpLevelFactor: ReviveLevelFactor): AbilityEffect => ({ kind: "revive", hpLevelFactor, injuryHpBps: 13_000 });
 const moves: Record<number, Move> = {
   516: { nativeSkillId: 516, label: "火云诀", targetSide: "enemy",
     tags: ["spell"], maximumTargets: 1, mpCost: referenceMpCost(2.5), mpCostMultiplier: 2.5, element: "fire",
@@ -19,7 +19,7 @@ const moves: Record<number, Move> = {
     effect: { kind: "heal", amount: 1450, injuryAmount: 1450 }, description: "可恢复自己或队友的气血和伤势" },
   518: { nativeSkillId: 518, label: "归魂术", targetSide: "ally",
     tags: ["support"], maximumTargets: 1, targetConditions: ["downed"], mpCost: referenceMpCost(4), mpCostMultiplier: 4,
-    effect: revive, description: "使用可复活已经倒地的队友，并恢复一定气血和伤势（在玩家对战中，每场战斗最多使用10次）" },
+    effect: revive("soul-return"), description: "使用可复活已经倒地的队友，并恢复一定气血和伤势（在玩家对战中，每场战斗最多使用10次）" },
   519: { nativeSkillId: 519, label: "破壁怒击", targetSide: "enemy",
     tags: ["physical"], maximumTargets: 1, mpCost: referenceMpCost(2), mpCostMultiplier: 2,
     effect: { kind: "damage", damageKind: "physical", basePower: 180, defenseIgnoreBps: 3000, attackPowerBonusBps: 2000 }, description: "临时提高攻击力并忽视目标30%物理防御力进行攻击" },
@@ -53,7 +53,7 @@ const moves: Record<number, Move> = {
     effect: spell(), description: "使用雷系法术固定伤害敌人" },
   1223: { nativeSkillId: 1223, sectId: "wuliang", minimumSkillLevel: 40,
     label: "降生咒", targetSide: "ally", tags: ["support"], maximumTargets: 1, actionSpeedMultiplierBps: 16000, mpCost: referenceMpCost(3.5), mpCostMultiplier: 3.5, energyCost: 5,
-    effect: { kind: "heal", amount: 600, injuryAmount: 0 }, description: "为自己或队友附加“降生”状态2回合并恢复少量气血，该状态下倒地必然复活并恢复一定气血，复活后状态消失" },
+    effect: { kind: "nativeSkill" }, description: "为自己或队友附加“降生”状态2回合并恢复少量气血，该状态下倒地必然复活并恢复一定气血，复活后状态消失" },
   1224: { nativeSkillId: 1224, sectId: "wuliang", minimumSkillLevel: 130,
     requiredRealm: "ascended", label: "饮鸩止渴", targetSide: "ally", tags: ["support"], maximumTargets: 1, mpCost: referenceMpCost(3.5), mpCostMultiplier: 3.5, energyCost: 5,
     effect: { kind: "heal", amount: 3000, injuryAmount: 0 }, description: "为自身或队友恢复大量气血，但之后每回合会损失一定气血。需飞升" },
@@ -122,7 +122,7 @@ const moves: Record<number, Move> = {
     effect: { kind: "nativeSkill" }, description: "为自己或队友附加水土不侵效果（技能35/90级作用3/4个目标），受水系或土系法术攻击时有一定几率不受伤害，并且不会受到物理必杀、法术暴击或暗器暴击" },
   2216: { nativeSkillId: 2216, sectId: "nanhai_putuo", minimumSkillLevel: 125,
     requiredRealm: "ascended", label: "神怜苍生", targetSide: "ally", tags: ["support"], maximumTargets: 1, targetConditions: ["downed"], mpCost: referenceMpCost(3.5), mpCostMultiplier: 3.5, energyCost: 5,
-    effect: revive, description: "复活倒地队友并恢复一定气血和伤势，同时附加“慈渡莲生”状态1回合，该状态下免疫所有法术攻击和法术特技伤害。需飞升" },
+    effect: revive(6), description: "复活倒地队友并恢复一定气血和伤势，同时附加“慈渡莲生”状态1回合，该状态下免疫所有法术攻击和法术特技伤害。需飞升" },
   2217: { nativeSkillId: 2217, sectId: "nanhai_putuo", minimumSkillLevel: 130,
     requiredRealm: "ascended", label: "如沐春风", targetSide: "ally", tags: ["support"], maximumTargets: 1, excludesSelf: true, mpCost: referenceMpCost(3), mpCostMultiplier: 3, energyCost: 5,
     effect: { kind: "nativeSkill" }, description: "令队友进入“沐雨”状态4回合，该状态下每回合恢复一定气血和伤势，同时让指定技能恢复1点能量，每回合结束时额外恢复1点能量。需飞升" },
@@ -217,7 +217,7 @@ const moves: Record<number, Move> = {
     effect: { kind: "status", statusId: "lingyueMoonWind", remainingRounds: 2 }, description: "古巫状态下才可使用，对自己或队友使用，令其2回合内使用能量法术时不消耗使用次数。需飞升" },
   3612: { nativeSkillId: 3612, sectId: "lingyue", minimumSkillLevel: 125,
     requiredRealm: "ascended", label: "枯木逢春", targetSide: "ally", tags: ["support"], maximumTargets: 1, targetConditions: ["downed"], mpCost: referenceMpCost(4), mpCostMultiplier: 4, energyCost: 5,
-    effect: revive, description: "复活已经倒地的队友，并恢复一定气血、伤势和40点愤怒。需飞升" },
+    effect: revive("lingyue-ascended"), description: "复活已经倒地的队友，并恢复一定气血、伤势和40点愤怒。需飞升" },
   3614: { nativeSkillId: 3614, sectId: "lingyue", minimumSkillLevel: 140,
     requiredRealm: "ascended", label: "月盈巫峡", targetSide: "none", tags: ["support"], maximumTargets: 0, mpCost: referenceMpCost(6), mpCostMultiplier: 6, energyCost: 8,
     effect: { kind: "nativeSkill" }, description: "场上创造一个持续3回合的领域，领域存在期间己方攻击忽视目标10%防御力和法术防御力，领域开启当回合己方免疫一切异常状态，领域施放者退场或倒地，直接结束领域效果，领域开启当回合无法被其他领域顶替。需飞升" },

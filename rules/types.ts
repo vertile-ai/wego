@@ -2107,6 +2107,8 @@ export type DamageKind = "physical" | "magic" | "poison" | "direct";
  */
 export type DamageOrigin = "active" | "passive";
 
+export type ReviveLevelFactor = 4 | 5 | 6 | "soul-return" | "lingyue" | "lingyue-ascended";
+
 export type AbilityEffect =
   | { kind: "nativeSkill" }
   | { kind: "escape" }
@@ -2296,10 +2298,8 @@ export type AbilityEffect =
       kind: "revive";
       hpPercentBps?: number;
       hpAmount?: number;
-      /** Fixed-value revival: hpAmount is the max-level value, scaled with sect skill by skillCurveScale, plus caster healing power. */
-      hpSkillLevelCurve?: true;
-      /** Revival HP from the caster's sect skill level by reviveHpAtSkillLevel with this factor; replaces hpAmount and hpPercentBps. */
-      hpLevelFactor?: 4 | 5 | 6;
+      /** The skill curve replaces hpAmount. An explicit max HP share is added separately. */
+      hpLevelFactor?: ReviveLevelFactor;
       /** Special skill revival: fixed HP plus max HP share, capped by target level. */
       maximumPerTargetLevel?: number;
       healingPowerBps?: number;

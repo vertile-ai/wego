@@ -655,7 +655,7 @@ const formulaSpecs: readonly SoulFormulaSpec[] = [
     targetConditions: ["active", "downed"],
     effect: soulEffect("nanhai-putuo-paradise-return"),
     referenceSources: [SOURCES.putuo, "https://htz.duoyi.com/diy/newcont/tianyan/"],
-    alignmentNotes: "01342 普通服聚合记录明确自己或队友恢复气血和伤势、目标倒地时复活，100% 速率、5 点能量；存活目标治疗沿用本门派莲华度世项目值 1000 气血/240 伤势，倒地复活气血按技能等级公式 X=技能等级-5、⌊X²/144+5X⌋ 计算（技能129级为726），无录像实测，参照其他复活技能推算，伤势按复活气血130%恢复（项目设定）。",
+    alignmentNotes: "01342 普通服聚合记录明确自己或队友恢复气血和伤势、目标倒地时复活，100% 速率、5 点能量；存活目标治疗沿用本门派莲华度世项目值 1000 气血/240 伤势，倒地复活气血按技能等级公式 X=技能等级-5、⌊X²/144+4X⌋ 计算（由录像技能119级回复546等样本推算），伤势按复活气血130%恢复（项目设定）。",
   },
   {
     mpCostMultiplier: 4,
@@ -704,7 +704,7 @@ const formulaSpecs: readonly SoulFormulaSpec[] = [
     key: "blood-sacrifice",
     formula: "pansi-ling-blood-sacrifice",
     label: "血祭",
-    description: "复活己方其他倒地队友，恢复固定基础气血；自身气血与可恢复气血上限降为1，3回合内不能被复活。玩家对战额外扣除最大魔法的50%。消耗5点能量及人物等级×5魔法。",
+    description: "复活己方其他倒地队友，按技能等级和目标最大气血恢复气血；自身气血与可恢复气血上限降为1，3回合内不能被复活。玩家对战额外扣除最大魔法的50%。消耗5点能量及人物等级×5魔法。",
     tags: ["support"],
     targetSide: "ally",
     maximumTargets: 10,
@@ -714,7 +714,7 @@ const formulaSpecs: readonly SoulFormulaSpec[] = [
     actionSpeedMultiplierBps: 10_000,
     targetConditions: ["downed"],
     referenceSources: [SOURCES.pansi, SOURCES.current2025, "https://htz.duoyi.com/news/news_17356.shtm"],
-    alignmentNotes: "01342 普通服聚合记录明确自身等级×5蓝耗，并写明使用后将自身气血和气血上限降为1、玩家对战中额外扣除上限50%魔法；2025 普通服公告确认能量为5。复活气血按技能等级公式 X=技能等级-5、⌊X²/144+5X⌋ 计算（技能129级为726），无录像实测，参照其他复活技能推算，自身代价保留；伤势只在妨碍复活气血时让出所需上限，不额外恢复全部伤势。施法者禁止被复活状态沿用3回合，施放当回合计入；该时长仍是项目参数。",
+    alignmentNotes: "01342 普通服聚合记录明确自身等级×5蓝耗，并写明使用后将自身气血和气血上限降为1、玩家对战中额外扣除上限50%魔法；2025 普通服公告确认能量为5。同一施法救起多个单位时，各目标实回不同。按录像暂估为 X=技能等级-5，⌊X²/144+6X⌋ 加目标最大气血的15%（取整）。具体加成未完全分离，自身代价保留；伤势只在妨碍复活气血时让出所需上限，不额外恢复全部伤势。施法者禁止被复活状态沿用3回合，施放当回合计入；该时长仍是项目参数。",
   },
   {
     mpCostMultiplier: 4.5,
@@ -859,12 +859,12 @@ const formulaSpecs: readonly SoulFormulaSpec[] = [
     effect: {
       kind: "sequence",
       effects: [
-        { kind: "revive", hpLevelFactor: 5, injuryHpBps: 13_000 },
+        { kind: "revive", hpLevelFactor: 4, injuryHpBps: 13_000 },
         { kind: "status", statusId: "magicImmune", remainingRounds: 1, enemyOnly: true },
       ],
     },
     referenceSources: [SOURCES.wuzhuang, "https://htz.duoyi.com/news/news_17356.shtm", "https://htz.bbs.duoyi.com/posts/29734215"],
-    alignmentNotes: "01342 普通服聚合记录明确复活队友并附加法术护罩 1 回合；法术护罩的免疫范围按原文处理；复活气血按技能等级公式 X=技能等级-5、⌊X²/144+5X⌋ 计算（技能129级为726），无录像实测，参照其他复活技能推算。",
+    alignmentNotes: "01342 普通服聚合记录明确复活队友并附加法术护罩 1 回合；法术护罩的免疫范围按原文处理；复活气血按技能等级公式 X=技能等级-5、⌊X²/144+4X⌋ 计算，录像技能109、119、139、149级实回491、546、660、720。",
   },
   {
     mpCostMultiplier: 4,

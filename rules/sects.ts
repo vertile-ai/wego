@@ -820,8 +820,7 @@ const lingyueSkills: SkillSpec[] = [
   {
     minimumSkillLevel: 30,
     key: "revive", label: "复苏", shape: "singleHeal", mpMultiplier: 4, targetConditions: ["downed"],
-    // Revival HP factor 4 on reviveHpAtSkillLevel, approximate: match videos show 480 at skill 109 and 657 at skill 139 (formula 491 and 660).
-    effect: { kind: "revive", hpLevelFactor: 4, injuryHpBps: 13_000 },
+    effect: { kind: "revive", hpLevelFactor: "lingyue", injuryHpBps: 13_000 },
     description: "复活一名倒地己方单位；清辉、流光可消耗灵印使复活延迟到回合末。",
   },
   {

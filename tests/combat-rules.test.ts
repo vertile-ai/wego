@@ -1,4 +1,7 @@
 import { expect, test } from "vitest";
+import {
+  birthBlessingHeal, featherRevivalHp, necklaceRevivalHp, reviveHpAtSkillLevel, skillLevelForCharacterLevel,
+} from "wego-engine/rules/skill-level";
 import { getAbility } from "wego-engine/rules/abilities";
 import { Battle } from "wego-engine/rules/battle";
 import { resolveRound } from "wego-engine/rules/resolve-round";
@@ -188,6 +191,18 @@ test("a hero's frost card rolls on total intellect points", () => {
   const { damage, events } = setup(units => Object.assign(units[hero], { level: 119, skillIds: ["advanced-frost"], attributePoints: { intellect: 734 } }));
   damage({ sourceId: hero, targetId: enemy, damageKind: "magic", basePower: 300, abilityId: ember, targetCount: 1 });
   expect(events("ChanceRolled").find(event => event.checkId === "summon.frost")?.probabilityBps).toBe(3_500);
+});
+
+test("revival curves follow the recorded levels for each source", () => {
+  const levels = [99, 109, 119, 129];
+  const skills = levels.map(skillLevelForCharacterLevel);
+  expect([99, 119, 129].map(featherRevivalHp)).toEqual([495, 595, 645]);
+  expect([...levels, 150].map(necklaceRevivalHp)).toEqual([496, 536, 576, 616, 700]);
+  expect(skills.map(birthBlessingHeal)).toEqual([208, 228, 248, 268]);
+  expect([109, 129, 139].map(level => reviveHpAtSkillLevel(5, level))).toEqual([595, 726, 794]);
+  expect([69, ...levels].map(level => reviveHpAtSkillLevel("soul-return", level))).toEqual([158, 218, 238, 258, 278]);
+  expect([109, 139].map(level => reviveHpAtSkillLevel("lingyue", level))).toEqual([480, 657]);
+  expect(reviveHpAtSkillLevel("lingyue-ascended", 139)).toBe(791);
 });
 
 test("Huihun Ganlu, Suoluo Shuang and Yangshou Weijin revive by the skill-level formula, not a share of max HP", () => {

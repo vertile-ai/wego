@@ -102,7 +102,7 @@ export const treasures: Treasure[] = [
   { id: 23001, name: "逆命璇玑", skill: 29015, kind: "passive", role: "control", cost: 0, npcId: "changan-wanxiang-keeper", quest: "璇玑逆转",
     summary: "施加的异常被解除时，@%几率缩短目标一项增益1回合，至少保留1回合。每回合限一次。", levels: [[5300], [5600], [5900], [6200], [6800], [7400], [8000]] },
   { id: 24001, name: "涅槃金羽", skill: 29014, kind: "passive", role: "support", cost: 0, npcId: "native-1001-52-27", quest: "浴火重生",
-    summary: "回合末倒地时@%几率复活，每场至多@次。", levels: [[1100, 2], [1200, 2], [1300, 3], [1400, 3], [1600, 3], [1800, 3], [2000, 3]] },
+    summary: "回合末倒地时@%几率复活，基础回复自身等级×5点气血，每场至多@次。", levels: [[1100, 2], [1200, 2], [1300, 3], [1400, 3], [1600, 3], [1800, 3], [2000, 3]] },
 ];
 
 export const treasureById = new Map(treasures.map(item => [item.id, item]));

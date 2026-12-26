@@ -670,8 +670,8 @@ export function applySoulFormula(
       if (target.condition === "downed") {
         applyRevive(battle, collector, actionId, sourceId, target, {
           kind: "revive",
-          // Estimated from the other revive skills, no video numbers.
-          hpLevelFactor: 5,
+          // Standing heals are separate. Downed targets show 546 at skill 119 and 531 with +40 at 109.
+          hpLevelFactor: 4,
           injuryHpBps: 13_000,
         }, random, rules);
       } else if (target.isActive()) {
@@ -911,7 +911,11 @@ export function applySoulFormula(
 
   if (is("pansi-ling-blood-sacrifice")) {
     for (const target of targets) {
-      applyRevive(battle, collector, actionId, sourceId, target, { kind: "revive", hpLevelFactor: 5, injuryHpBps: 13_000 }, random, rules); // Estimated from the other revive skills, no video numbers.
+      // Empirical estimate. The same sacrifice heals different targets by different amounts.
+      // At skill 129, a target with 4482 max HP received 1522. Other modifiers are not fully isolated.
+      applyRevive(battle, collector, actionId, sourceId, target, {
+        kind: "revive", hpLevelFactor: 6, hpPercentBps: 1_500, injuryHpBps: 13_000,
+      }, random, rules);
     }
     if (source.isActive()) {
       const hpBefore = source.hp;

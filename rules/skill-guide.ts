@@ -16,7 +16,7 @@ import { evaluateStarTalentPhysical } from "./star-talent-physical";
 import { evaluateStarTalentMagic } from "./star-talent-magic";
 import { evaluateStarTalentSeal, xiuxinManaCost } from "./star-talent-seal";
 import { evaluateStarTalentLingyue, lingyueAbilityKey, lingyuePathForPage } from "./star-talent-lingyue";
-import { abilityMpCost, LINGJUE_LEVEL, hasStarMoonHpBypass, reviveHpAtSkillLevel, skillCurveScale, statusRoundsAtSkillLevel, unitSkillLevel, wuliangGroupHealPower, type SkillLevelSource } from "./skill-level";
+import { abilityMpCost, birthBlessingHeal, deceptionRevivalHp, LINGJUE_LEVEL, hasStarMoonHpBypass, reviveHpAtSkillLevel, skillCurveScale, statusRoundsAtSkillLevel, unitSkillLevel, wuliangGroupHealPower, type SkillLevelSource } from "./skill-level";
 import { starTalentEffectId, starTalentDefinitionByNativeTalentId, starTalentResonanceStats } from "./star-talents";
 import { evaluateStarTalentSupport, WULIANG_GROUP_HEALS } from "./star-talent-support";
 import type { AbilityDefinition, AbilityEffect, BattleState, UnitState } from "./types";
@@ -87,11 +87,12 @@ function nativeDetail(id: number, level: number) {
   const rounds = level >= SEAL_FOURTH_ROUND_SKILL_LEVEL ? 4 : 3;
   const extra: Record<number, string> = {
     1221: "三世加持持续2回合", 1226: "领域3回合，己方物攻最高两人获得15%物理闪避及命中加成",
+    1223: "施放时基础回血" + birthBlessingHeal(level) + "，降生触发时回复气血" + reviveHpAtSkillLevel(5, level),
     1228: "存活目标基础恢复气血和伤势各" + skillCurveScale(600, level) + "，禁忌防护3回合",
     1401: "同时影响双方，清除可移除的正负状态", 1405: "基础命中60%，连续两回合点同一目标降到30%，浅眠" + rounds + "回合，受伤会醒",
     1420: "禁技能基础命中80%，持续" + rounds + "回合，命中后物防降低15%持续3回合",
     1421: "反封1回合，自身重伤2回合", 1508: "潜行3回合，仍可用门派技能，出手破隐，受到伤害结果提高20%",
-    1527: "禁技能基础命中60%，持续" + rounds + "回合，自身获得2回合欺瞒",
+    1527: "禁技能基础命中60%，持续" + rounds + "回合，自身获得2回合欺瞒，触发时回复气血" + deceptionRevivalHp(level) + "（推算）",
     1613: "被封时仍可出手。仅成功解封才获得风临，未被封时空放无收益",
     2104: "本回合保护点选目标", 2209: "防护3回合", 2211: "防护3回合",
     2217: "恢复1点技能能量，未指定时按技能顺序找未满项，关联4回合",
@@ -211,8 +212,8 @@ function effectText(a: AbilityDefinition, e: AbilityEffect, level: number, build
         case "wanshou-ling-lion-king-roar": return "攻击后基础概率50%附加混乱1回合";
         case "wanshou-ling-sky-flash": return "物理攻击后若仍有变身状态，延长1回合";
         case "wuliang-pharmacist-chant": return "用前有毒时防毒3回合，无毒时防毒1回合";
-        case "nanhai-putuo-paradise-return": return "倒地者复活基础气血" + reviveHpAtSkillLevel(5, level) + "（参照其他复活技能推算），存活者基础回血" + skillCurveScale(1000, level) + "、治伤" + skillCurveScale(240, level);
-        case "pansi-ling-blood-sacrifice": return "复活基础气血" + reviveHpAtSkillLevel(5, level) + "（参照其他复活技能推算）。自身气血和可恢复上限降到1，玩家对战另扣魔法上限50%，获得复活冷却3回合";
+        case "nanhai-putuo-paradise-return": return "倒地者复活基础气血" + reviveHpAtSkillLevel(4, level) + "，存活者基础回血" + skillCurveScale(1000, level) + "、治伤" + skillCurveScale(240, level);
+        case "pansi-ling-blood-sacrifice": return "复活基础气血" + reviveHpAtSkillLevel(6, level) + "加目标最大气血的15%（推算）。自身气血和可恢复上限降到1，玩家对战另扣魔法上限50%，获得复活冷却3回合";
         case "pansi-ling-shape-shadow-follow": return "场上须有空余分身位，自己已有存活分身时无法重复召唤";
         case "tianmo-li-swallow-return": return "禁技能基础命中60%，持续3回合。自身本回合进入空蝉，物防降低30%";
         case "tianmo-li-shadow-flash": return "先物理攻击，再进入2回合潜行";

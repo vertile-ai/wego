@@ -283,6 +283,10 @@ A value without such a note has no recorded origin. Treat it as unconfirmed. Sum
 
 Summon HP, attack, defense, spirit and speed use [historical desktop estimates](https://sw.17173.com/content/2017-01-26/20170126184503241.shtml) checked against [worked examples](https://www.cnblogs.com/dewxin/p/19466102). The HP spreadsheet uses 0.01008 for the level-squared term. All five aptitudes enter linearly. Speed depends on the entire attribute allocation, with agility weighted seven times as much as each other attribute. The current reference server's exact formulas and rounding are unconfirmed. MP, physical hit and dodge, and washing and breeding odds are WEGO settings.
 
+Character revival HP is derived from battle observations. The necklace follows 4 × character level + 100 across levels 99, 109, 119, 129 and 150. The feather follows 5 × character level at 99, 119 and 129. Only the level-119 feather samples have an explicit skill identifier. The other two tiers use timing and HP changes. Casting the birth blessing and triggering it use separate curves based on the caster's skill level. See [skill-level.ts](rules/skill-level.ts) for the measured points and assumptions.
+
+Blood sacrifice is a provisional estimate. Adding 15% of the target's maximum HP to the factor-6 curve reproduces one measured target and falls 70 HP short for another in the same cast. The available observations do not separate all modifiers. Deception has only one confirmed level bracket. The Lingyue curves are also estimates. None of these fits establishes the reference server's exact formula.
+
 Skill, item and unit names and their descriptions are in Chinese. Comments use the code's identifiers, or pinyin where no identifier exists.
 
 `WEGO_MHXY_SUMMON_SKILLS=1`, read when the process starts, switches on an optional second set of summons and summon skills.

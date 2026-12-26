@@ -1,4 +1,5 @@
 import { remove, give, randomUnit } from "./native-helpers";
+import { featherRevivalHp } from "../skill-level";
 import { passive, treasureBySkill, treasureById } from "../treasures";
 import type { Battle } from "../battle";
 import type { CombatRulesConfig } from "../rules";
@@ -203,7 +204,7 @@ export function finishTreasureTurn(battle: Battle, collector: EventCollector, ac
   }
   const feather = passive(unit, 24001);
   if (unit.condition === "downed" && feather && (data.featherRevives ?? 0) < feather[1] && chance(feather[0])) {
-    applyEffect(battle, collector, actionId, unit.id, { kind: "revive", hpPercentBps: 3000, injuryHpBps: 13000 }, [unit], random, rules);
+    applyEffect(battle, collector, actionId, unit.id, { kind: "revive", hpAmount: featherRevivalHp(unit.level), injuryHpBps: 13_000 }, [unit], random, rules);
     if (unit.isActive()) data.featherRevives = (data.featherRevives ?? 0) + 1;
   }
   if (!unit.isActive()) return;

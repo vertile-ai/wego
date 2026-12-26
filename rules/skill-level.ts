@@ -1,4 +1,4 @@
-import type { AbilityDefinition, StatusInstance } from "./types";
+import type { AbilityDefinition, ReviveLevelFactor, StatusInstance } from "./types";
 import { BALANCE_REFERENCE_LEVEL, realmSatisfies, type PlayerRealm } from "./world/experience-curve";
 import { sectBigSkillSlot } from "./sect-skill-tree";
 
@@ -22,7 +22,7 @@ export const SKILL_CURVE_MAX_LEVEL = 129;
 const SKILL_CURVE_CLAMP_LEVEL = 160;
 
 /**
- * Shared growth curve for main skills (damage skill entries, fixed damage, sect and Yuhun healing, fixed-value revive):
+ * Shared growth curve for main skills (damage skill entries, fixed damage, sect and Yuhun healing):
  * full value x (1/7 + 6/7 x (skill level / 129)^2). At skill level 0 it is one seventh of full value; at 129 it is full value.
  * The quadratic curve is slow early and fast late; full level keeps the original value. The shape is a WEGO setting. Above 129 it keeps growing by the same formula.
  */
@@ -43,9 +43,37 @@ export function wuliangGroupHealPower(fullValue: number, skillLevel: number): nu
  * Factor 6 reproduces Huihun Ganlu 699/774/928 at skill 109/119/139; factor 5 Wangsheng Zhou and Suoluo Shuang 595/660/794;
  * factor 4 Yangshou Weijin 491/546/602/660 at skill 109/119/129/139 (measured from match videos).
  */
-export function reviveHpAtSkillLevel(factor: number, skillLevel: number): number {
-  const x = Math.max(0, Math.floor(skillLevel) - 5);
+export function reviveHpAtSkillLevel(factor: ReviveLevelFactor, skillLevel: number): number {
+  const level = Math.max(0, Math.floor(skillLevel));
+  // Secret skill on a spirit: recorded base 158/218/238/258/278 at levels 69/99/109/119/129.
+  if (factor === "soul-return") return 2 * (level + SKILL_LEVEL_BONUS);
+  const x = Math.max(0, level - 5);
+  if (factor === "lingyue" || factor === "lingyue-ascended") {
+    // Empirical fit, not a published curve. Revive: 480/596/657 at skill 109/129/139
+    // (596 inferred from 696 with +100). The ascended variant shows 791 at 139.
+    return Math.floor(Math.max(0, x - 24) ** 2 / 100) + (factor === "lingyue" ? 4 : 5) * x;
+  }
   return Math.floor((x * x + 144 * factor * x) / 144);
+}
+
+// Separate from the revival. The initial cast healed 208/228/248/268 at skills 109/119/129/139.
+export function birthBlessingHeal(skillLevel: number): number {
+  return 2 * Math.max(0, Math.floor(skillLevel) - 5);
+}
+
+// Match measurements for characters. Neither proc scales with the wearer's HP pool.
+export function featherRevivalHp(level: number): number {
+  return level * 5;
+}
+
+export function necklaceRevivalHp(level: number): number {
+  return level * 4 + 100;
+}
+
+// Provisional proportional fit. After Deception, repeated lethal hits at skill 139 restored 592.
+// Other skill levels have not been isolated in the recordings.
+export function deceptionRevivalHp(skillLevel: number): number {
+  return Math.floor(skillLevel * 426 / 100);
 }
 
 export function skillLevelForCharacterLevel(characterLevel: number): number {

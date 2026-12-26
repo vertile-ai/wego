@@ -4,7 +4,7 @@ import { clearsRageOnKnockdown, PROTECT_SHARE_BPS } from "../damage-rules";
 import { starTalentEffectId } from "../star-talents";
 import { buffValues, passive } from "../treasures";
 import { calculateDodgeChanceBps, calculatePhysicalDodgeChanceBps, skillPhysicalHitBonus } from "../rules";
-import { unitSkillLevel } from "../skill-level";
+import { deceptionRevivalHp, necklaceRevivalHp, reviveHpAtSkillLevel, unitSkillLevel } from "../skill-level";
 import { sectGuardNetSlot } from "../sect-skill-tree";
 import { HERO_BASE_PHYSICAL_CRITICAL_CHANCE_BPS } from "../build";
 import { higherPoints, hasSoulSkill, SOUL_SKILL, soulPointsChanceBps } from "../soul-skills";
@@ -2736,22 +2736,25 @@ export function applyDamage(
   }
   const blessing = !reviveIgnored && healthDamage >= target.hp && target.isActive() && !target.hasStatus("soulSevered")
     ? target.statuses.find(s=>s.statusId==="birthBlessing" || s.statusId==="deception") : undefined;
-  const lethalReviveHp = blessing ? Math.max(1,Math.floor(target.baseStats.maxHp*0.3)) : divineBlessingTriggered
-    ? Math.max(1, Math.floor(
-        target.baseStats.maxHp * divineBlessingStatus.hpPercentBps / BASIS_POINTS,
-      ))
-    : divineRescueTriggered
-      ? Math.max(1, Math.floor(
-          target.baseStats.maxHp * (targetPassives.divineRescueHpBps ?? 0) / BASIS_POINTS,
-        ))
-      : towerDevoutTriggered
-        ? Math.max(1, Math.floor(target.baseStats.maxHp * 3_000 / BASIS_POINTS))
-      : putuoStarTalentReviveTriggered || nascentBlessingTriggered
-        // Chunyu chixiao 1: +15% healing the first time star power triggers in a battle.
-        ? Math.max(1, Math.floor(target.baseStats.maxHp * 1_500 / BASIS_POINTS
-          * (putuoStarTalentReviveTriggered && !target.starTalentBattle.putuoBlessingTriggered
-            && hasSupportStarTalentSkill(target, 9029) ? 1.15 : 1)))
-      : undefined;
+  // The caster of the consumed status determines the heal, never the attacker or the victim's HP pool.
+  const blessingLevel = blessing ? unitSkillLevel(battle.getUnit(blessing.sourceId), blessing.sourceSkillId) : 0;
+  let lethalReviveHp: number | undefined;
+  if (blessing) {
+    lethalReviveHp = blessing.statusId === "birthBlessing"
+      ? reviveHpAtSkillLevel(5, blessingLevel)
+      : deceptionRevivalHp(blessingLevel);
+  } else if (divineBlessingTriggered) {
+    lethalReviveHp = Math.max(1, Math.floor(target.baseStats.maxHp * divineBlessingStatus.hpPercentBps / BASIS_POINTS));
+  } else if (divineRescueTriggered) {
+    lethalReviveHp = necklaceRevivalHp(target.level);
+  } else if (towerDevoutTriggered) {
+    lethalReviveHp = Math.max(1, Math.floor(target.baseStats.maxHp * 3_000 / BASIS_POINTS));
+  } else if (putuoStarTalentReviveTriggered || nascentBlessingTriggered) {
+    // Chunyu chixiao 1: +15% healing the first time star power triggers in a battle.
+    lethalReviveHp = Math.max(1, Math.floor(target.baseStats.maxHp * 1_500 / BASIS_POINTS
+      * (putuoStarTalentReviveTriggered && !target.starTalentBattle.putuoBlessingTriggered
+        && hasSupportStarTalentSkill(target, 9029) ? 1.15 : 1)));
+  }
   if (putuoStarTalentReviveTriggered) target.starTalentBattle.putuoBlessingTriggered = true;
   if (divineBlessingTriggered || towerDevoutTriggered) {
     const removed = target.removeStatuses((status) => status.statusId === "divineBlessing", 1);

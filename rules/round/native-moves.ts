@@ -9,11 +9,11 @@ import type { AbilityDefinition, AbilityEffect, StatusInstance } from "../types"
 import type { BattleUnit } from "../unit";
 import { getAbility } from "../abilities";
 import { statusIsDispellable, statusIsNegative, statusIsPositive } from "../status-classes";
-import { unitSkillLevel } from "../skill-level";
+import { birthBlessingHeal, unitSkillLevel } from "../skill-level";
 import { applyEffect } from "./effects";
 import { applyDamage } from "./damage";
 import { applyManaDamage } from "./damage-reactions";
-import { applyResolvedHeal } from "./healing";
+import { applyHeal, applyResolvedHeal } from "./healing";
 import { applyStatus, isSealTypeStatusId } from "./status";
 import { gainRage } from "./character-skills";
 import { hasLingyueStarSkill } from "../star-talent-lingyue";
@@ -230,7 +230,7 @@ export function castNativeMove(
       damage(main, level * 6);
       break;
     case 1223:
-      hit();
+      applyHeal(battle, collector, actionId, actor.id, main, birthBlessingHeal(level), rules, 0, random, 0, undefined, { activeSkillHeal: true });
       put(main, "birthBlessing", 2);
       break;
     case 1224:

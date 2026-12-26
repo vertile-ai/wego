@@ -91,7 +91,6 @@ export interface EquipmentPassiveRuntime {
   lastStandChanceBps?: number;
   /** Divine protection: chance to revive with a share of HP on each lethal hit; the chance is amplified by luck. */
   divineRescueChanceBps?: number;
-  divineRescueHpBps?: number;
   /** Guaxiang: spell damage bonus against enemy non-hero units (level / 2 + 20). */
   guaSpellBonusVsNonCharacter?: number;
   /** Guaxiang: chance to chase the next target after a normal attack knocks down its target. */
@@ -351,11 +350,11 @@ export const equipmentPassiveList: readonly EquipmentPassiveDefinition[] = [
   },
   {
     id: "divine_rescue",
-    description: "受到致命伤害时有20%基础几率神佑，恢复20%气血；实际几率受气运影响。",
+    description: "受到致命伤害时有20%基础几率神佑，恢复自身等级×4＋100点气血；实际几率受气运影响。",
     referenceName: "神佑",
     slots: ["necklace"],
     conflictsWith: ["last_stand"],
-    runtime: { divineRescueChanceBps: 2_000, divineRescueHpBps: 2_000 },
+    runtime: { divineRescueChanceBps: 2_000 },
   },
   {
     id: "medicine_reception",
