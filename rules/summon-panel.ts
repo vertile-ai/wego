@@ -183,9 +183,10 @@ export function summonSnapshotStats(summon: SummonRecord, disableFlight: boolean
   for (const id of suppressedBooks([...skills])) skills.delete(id as SummonSkillId);
   const has = (id: string) => skills.has(id as SummonSkillId);
   const panelWithMagic = calculateSummonPanel(panelInput);
-  const withoutMagic = has("lingshan-chant")
-    ? calculateSummonPanel({ ...panelInput, attributePoints: { ...attributes, magic: 0 } }) : undefined;
-  const basePanel = withoutMagic ?? panelWithMagic;
+  // Lingshan chant removes magic from spell attack only. Speed and spell defense still use it.
+  const basePanel = has("lingshan-chant")
+    ? { ...panelWithMagic, spirit: calculateSummonPanel({ ...panelInput, attributePoints: { ...attributes, magic: 0 } }).spirit }
+    : panelWithMagic;
   // The chaos dragon rune "base attack up" is a percentage of panel attack.
   const panel = dragonPanel?.attackBonusBps
     ? { ...basePanel, attack: basePanel.attack + Math.floor(basePanel.attack * dragonPanel.attackBonusBps / 10_000) }

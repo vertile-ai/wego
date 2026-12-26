@@ -204,7 +204,7 @@ const panel = calculateSummonPanel({
   aptitudes: { attack: 1200, defense: 1200, health: 1400, magic: 1500, speed: 1380 },
   attributePoints: summonAttributesAtLevel(104, { strength: 0, constitution: 0, endurance: 0, agility: 0, magic: 570 }),
 });
-// { hp: 1969, mp: 2556, attack: 583, defense: 434, spirit: 773, speed: 223, ... }
+// { hp: 1929, mp: 2556, attack: 647, defense: 476, spirit: 770, speed: 282, ... }
 ```
 
 ### Where to find a rule
@@ -263,7 +263,9 @@ These rules come from WEGO. They are not a verified copy of any other game. They
 | WEGO setting | Chosen for WEGO |
 | unconfirmed | A best guess that nobody has checked against the reference game |
 
-A value without such a note has no recorded origin; treat it as unconfirmed. For summon growth in particular: the growth tiers from band 65 up were observed or taken from public material, but the full table is not confirmed, and the tiers below band 65 are placeholders. The aptitude curve, the HP coefficient, hit and dodge per level, and the washing and breeding odds are WEGO settings.
+A value without such a note has no recorded origin. Treat it as unconfirmed. Summon growth tiers from band 65 up were observed or taken from public material. The full table is unconfirmed and the tiers below band 65 are placeholders.
+
+Summon HP, attack, defense, spirit and speed use [historical desktop estimates](https://sw.17173.com/content/2017-01-26/20170126184503241.shtml) checked against [worked examples](https://www.cnblogs.com/dewxin/p/19466102). The HP spreadsheet uses 0.01008 for the level-squared term. All five aptitudes enter linearly. Speed depends on the entire attribute allocation, with agility weighted seven times as much as each other attribute. The current reference server's exact formulas and rounding are unconfirmed. MP, physical hit and dodge, and washing and breeding odds are WEGO settings.
 
 Skill, item and unit names and their descriptions are in Chinese. Comments use the code's identifiers, or pinyin where no identifier exists.
 

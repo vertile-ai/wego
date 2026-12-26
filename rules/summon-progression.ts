@@ -42,8 +42,8 @@ export const DEFAULT_SUMMON_PROGRESSION_RULES: SummonProgressionRules = {
       { maximumCurrent: 1_099, minimumIncrease: 5, maximumIncrease: 40 },
       { maximumCurrent: 1_200, minimumIncrease: 25, maximumIncrease: 38 },
       { maximumCurrent: 1_300, minimumIncrease: 18, maximumIncrease: 25 },
-      // WEGO setting: the fixed +5 starts above 1500. In the reference game it starts at 1400.
-      { maximumCurrent: 1_500, minimumIncrease: 8, maximumIncrease: 15 },
+      // Desktop feeding observations: fixed +5 from 1400. https://sw.yzz.cn/exp/202102-1631367.shtml
+      { maximumCurrent: 1_399, minimumIncrease: 8, maximumIncrease: 15 },
       { maximumCurrent: Number.MAX_SAFE_INTEGER, minimumIncrease: 5, maximumIncrease: 5 },
     ],
   },

@@ -16,7 +16,7 @@ test("a level 104 magic summon has the documented panel", () => {
   const magic = summonFreeAttributePointsAtLevel(104);
   const attributePoints = summonAttributesAtLevel(104, { strength: 0, constitution: 0, endurance: 0, agility: 0, magic });
   expect(calculateSummonPanel({ level: 104, growth: 1.245, aptitudes, attributePoints }))
-    .toMatchObject({ hp: 1969, mp: 2556, attack: 583, defense: 434, spirit: 773, speed: 223 });
+    .toMatchObject({ hp: 1929, mp: 2556, attack: 647, defense: 476, spirit: 770, speed: 282 });
 });
 
 test("breeding matches its preview, and the same seed gives the same offspring", () => {

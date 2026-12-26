@@ -78,34 +78,33 @@ export interface SummonPanelStats {
 export type SummonPanelBonuses = Partial<SummonPanelStats>;
 
 export interface SummonPanelFormulaConfig {
-  hp: { baseConstant: number; aptitudeLevelCoefficient: number; constitutionGrowthMultiplier: number };
+  hp: { baseConstant: number; aptitudeLevelCoefficient: number; aptitudeLevelSquaredCoefficient: number; constitutionGrowthMultiplier: number };
   mp: { baseConstant: number; perLevel: number };
   attack: { baseConstant: number; aptitudeLevelCoefficient: number; aptitudeGrowthCoefficient: number; strengthGrowthMultiplier: number };
   defense: { aptitudeLevelCoefficient: number; aptitudeGrowthCoefficient: number; enduranceGrowthMultiplier: number };
   spirit: { aptitudeLevelCoefficient: number; magicWeight: number; strengthWeight: number; constitutionWeight: number; enduranceWeight: number };
-  speed: { aptitudeLevelCoefficient: number; agilityWeight: number; otherAttributeWeight: number };
+  speed: { agilityWeight: number; otherAttributeWeight: number };
 }
 
 /**
- * Several attribute weights follow published player measurements of the reference game family.
- * The aptitude curve applied to all five aptitudes and the HP coefficient are WEGO settings.
+ * Estimates from historical desktop panels, not confirmed current server formulas.
+ * https://sw.17173.com/content/2017-01-26/20170126184503241.shtml
+ * https://www.cnblogs.com/dewxin/p/19466102 (screenshots and calculation sheets)
+ * The HP sheet uses 0.01008, not the text's 0.0108. It reproduces both worked results.
+ * Level-only MP is a separate WEGO setting.
  */
 export const DEFAULT_SUMMON_PANEL_FORMULA: SummonPanelFormulaConfig = {
-  // 8.7 is set so that a level 124 summon with 1550 health aptitude, 1.5 growth and no constitution points has about 2800 HP.
-  hp: { baseConstant: 50, aptitudeLevelCoefficient: 8.7, constitutionGrowthMultiplier: 5 },
+  hp: { baseConstant: 51.1, aptitudeLevelCoefficient: 6.98, aptitudeLevelSquaredCoefficient: 0.01008, constitutionGrowthMultiplier: 5 },
   mp: { baseConstant: 60, perLevel: 24 },
   attack: { baseConstant: 65.5, aptitudeLevelCoefficient: 7 / 3750, aptitudeGrowthCoefficient: 1 / 750, strengthGrowthMultiplier: 1 },
   defense: { aptitudeLevelCoefficient: 1128 / 900, aptitudeGrowthCoefficient: 760 / 900, enduranceGrowthMultiplier: 4 / 3 },
   spirit: { aptitudeLevelCoefficient: 1, magicWeight: 0.7, strengthWeight: 0.4, constitutionWeight: 0.1, enduranceWeight: 0.1 },
-  speed: { aptitudeLevelCoefficient: 0.6, agilityWeight: 0.7, otherAttributeWeight: 0.1 },
+  speed: { agilityWeight: 7, otherAttributeWeight: 1 },
 };
 
-/** WEGO setting. Preserve the catalog minimum (700 -> 0.7) and the 1700 -> 2 benchmark.
- * Each equal aptitude increment is worth more than the last, even beyond 1700.
- */
+/** Effective aptitude in thousands, including any adornment already on the snapshot. */
 export function summonAptitudeFactor(aptitude: number): number {
-  const progress = (aptitude - SUMMON_APTITUDE_MIN) / (1_700 - SUMMON_APTITUDE_MIN);
-  return 0.7 + 1.3 * progress ** 2;
+  return aptitude / 1_000;
 }
 
 export interface SummonPanelInput {
@@ -130,10 +129,11 @@ export function calculateSummonPanel(
   const bonuses = input.bonuses ?? {};
   const aptitude = (key: keyof SummonAptitudes): number => summonAptitudeFactor(input.aptitudes[key] ?? SUMMON_APTITUDE_MIN);
   const raw: SummonPanelStats = {
-    hp: formula.hp.baseConstant + level * aptitude("health") * formula.hp.aptitudeLevelCoefficient
+    hp: formula.hp.baseConstant + level * aptitude("health")
+      * (formula.hp.aptitudeLevelCoefficient + level * formula.hp.aptitudeLevelSquaredCoefficient)
       + growth * points.constitution * formula.hp.constitutionGrowthMultiplier,
     mp: formula.mp.baseConstant + level * formula.mp.perLevel,
-    attack: formula.attack.baseConstant + level * aptitude("attack") * 1_000
+    attack: formula.attack.baseConstant + level * input.aptitudes.attack
       * (formula.attack.aptitudeLevelCoefficient + growth * formula.attack.aptitudeGrowthCoefficient)
       + growth * points.strength * formula.attack.strengthGrowthMultiplier,
     defense: level * aptitude("defense")
@@ -143,11 +143,11 @@ export function calculateSummonPanel(
       points.magic * formula.spirit.magicWeight + points.strength * formula.spirit.strengthWeight
       + points.constitution * formula.spirit.constitutionWeight + points.endurance * formula.spirit.enduranceWeight
     ),
-    speed: level * aptitude("speed") * formula.speed.aptitudeLevelCoefficient + growth * (
+    speed: (
       points.agility * formula.speed.agilityWeight
-      + (points.strength + points.constitution + points.endurance) * formula.speed.otherAttributeWeight
-    ),
-    hit: points.strength * aptitude("attack") * 2 + 30 + level * SUMMON_PHYSICAL_HIT_PER_LEVEL,
+      + (points.strength + points.constitution + points.endurance + points.magic) * formula.speed.otherAttributeWeight
+    ) * input.aptitudes.speed * (1 + growth) / 20_000,
+    hit: points.strength * input.aptitudes.attack * 2 / 1_000 + 30 + level * SUMMON_PHYSICAL_HIT_PER_LEVEL,
     dodge: points.agility + 10 + level * SUMMON_PHYSICAL_DODGE_PER_LEVEL,
   };
   const rounded = (key: keyof SummonPanelStats): number => Math.floor(raw[key] + (bonuses[key] ?? 0));

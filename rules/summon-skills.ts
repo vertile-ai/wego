@@ -1,6 +1,6 @@
 import type { AbilityDefinition, BaseStats, BattleState, BattleTime, StatusInstance, UnitState } from "./types";
 import { getAbility } from "./abilities";
-import { DEFAULT_SUMMON_PANEL_FORMULA, summonAptitudeFactor } from "./summon-rules";
+import { DEFAULT_SUMMON_PANEL_FORMULA } from "./summon-rules";
 import { abilityMpCost } from "./skill-level";
 import type { BattleUnit } from "./unit";
 import { hasNascentEnhance } from "./nascent-spirit-traits";
@@ -410,9 +410,9 @@ export function masterySpiritBonus(actor: BattleUnit, abilityId?: string): numbe
   const tier = masteryTier(actor, book);
   if (!tier) return 0;
   const otherSuper = tier === 3 && Object.values(singleSpells).some(id => id !== book && masteryTier(actor, id) === 3);
-  const multiplier = tier === 1 ? 1.5 : tier === 2 ? 2 : otherSuper ? 2.6 : 2.2;
-  return Math.floor(actor.level * DEFAULT_SUMMON_PANEL_FORMULA.spirit.aptitudeLevelCoefficient
-    * (summonAptitudeFactor(aptitude * multiplier) - summonAptitudeFactor(aptitude)));
+  const bonusPercent = tier === 1 ? 50 : tier === 2 ? 100 : otherSuper ? 160 : 120;
+  // Apply the extra share of the linear aptitude term before rounding.
+  return Math.floor(actor.level * aptitude * bonusPercent * DEFAULT_SUMMON_PANEL_FORMULA.spirit.aptitudeLevelCoefficient / 100_000);
 }
 
 export function masteryFollowUps(actor: Pick<BattleUnit, "hasSummonSkill">, abilityId: string) {
