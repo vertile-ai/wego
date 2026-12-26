@@ -171,6 +171,22 @@ Limits of the native engine:
 - `server.close()` does not wait for WebSocket connections, because they no longer belong to the HTTP server; close them first (the host's `closeConnections` does).
 - gzipped route batches decode to the same rows, but the compressed bytes can differ from Node's zlib.
 
+## Tournaments
+
+Import `tournament` from `wego-engine/rules/tournament`. Pass the rules and a map of series scores keyed by fixture ID. Each score has `a`, `b` and `score: [winsA, winsB]` in draw order. Play the unfinished pairings in `next.matches` that have two entrants, then pass the updated scores back. Only completed series count. The [runnable example](examples/tournament.ts) uses eleven entrants and five first-round byes. Run it with `npx tsx examples/tournament.ts`.
+
+| Format | How it works |
+| --- | --- |
+| `single` | One series loss eliminates the entrant. The highest seeds receive byes. |
+| `double` | A loss in the upper bracket sends the entrant to the lower bracket. A win by the lower finalist in the grand final triggers a deciding series. |
+| `round-robin` | Each pair plays once. The top row wins after all series finish. |
+| `groups` | Deal entrants into balanced pools of at most `groupSize` (default 4). The top `advancePerGroup` (default 2) in each enter the knockout. |
+| `auto` | Go directly to the knockout up to and including `directKnockoutThreshold` (default 16). Above it, use groups. |
+
+These defaults are project choices. For groups and automatic draws, `knockout` can be `single` (default) or `double`. Use a single group as large as the field for a round-robin qualifier. Standings sort by points (default 3 for a win and 1 for a loss), game differential and draw order. Set `winPoints` and `lossPoints` to change the awards. Pass players in seed order or supply a draw `seed` to shuffle them deterministically.
+
+Set `bestOf` to any positive odd integer, including 1. Optional `roundBestOf` keys are `points`, the upper or single bracket size (4, 8, 16 and so on), `upperFinal`, `lower` and `final`. The last setting applies to both grand final series. For example, `bestOf: 1, roundBestOf: { 4: 3, final: 5 }` changes only the semifinals and final of a single-elimination event.
+
 ## Game rules
 
 `rules/` holds the rules as plain functions over plain data. They need no server or database. Battles and rolls take their random source as an argument, so a result can be reproduced from its seed.
