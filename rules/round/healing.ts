@@ -711,23 +711,23 @@ export function applyRevive(
   const fixedHp = effect.hpLevelFactor !== undefined
     ? reviveHpAtSkillLevel(effect.hpLevelFactor, unitSkillLevel(reviver, sourceAbilityId)) + (sourceStats.healingFlat ?? 0)
     : effect.hpAmount ?? 0;
-  const baseHpAmount = Math.min(
-    fixedHp + Math.floor(
-      target.baseStats.maxHp * clamp(effect.hpPercentBps
-        ?? (effect.hpAmount === undefined && effect.hpLevelFactor === undefined ? 5_000 : 0), 0, BASIS_POINTS) / BASIS_POINTS,
-    ),
-    effect.maximumPerTargetLevel === undefined ? Infinity : target.level * effect.maximumPerTargetLevel,
+  const baseHpAmount = fixedHp + Math.floor(
+    target.baseStats.maxHp * clamp(effect.hpPercentBps
+      ?? (effect.hpAmount === undefined && effect.hpLevelFactor === undefined ? 5_000 : 0), 0, BASIS_POINTS) / BASIS_POINTS,
   );
   const jade = passive(target, 2303);
   const bonus = jade && rollSummonChance(battle, collector, random, actionId, target.id, target.id, "sect-status", jade[0]) ? jade[1] : 0;
-  const hpAmount = Math.floor(baseHpAmount * (BASIS_POINTS + Math.max(0, healingPowerBps)) / BASIS_POINTS * (1 + bonus / BASIS_POINTS));
-  const baseInjuryAmount = Math.min(
-    (effect.injuryAmount ?? 0) + Math.floor(hpAmount * (effect.injuryHpBps ?? 0) / BASIS_POINTS) + Math.floor(
-      target.baseStats.maxHp * clamp(effect.injuryMaxHpBps ?? 0, 0, BASIS_POINTS) / BASIS_POINTS,
-    ),
+  // Apply the stated ceilings after bonuses. Otherwise a large revive forces the HP ceiling above the injury cap.
+  const hpAmount = Math.min(
+    Math.floor(baseHpAmount * (BASIS_POINTS + Math.max(0, healingPowerBps)) / BASIS_POINTS * (1 + bonus / BASIS_POINTS)),
+    effect.maximumPerTargetLevel === undefined ? Infinity : target.level * effect.maximumPerTargetLevel,
+  );
+  const baseInjuryAmount = (effect.injuryAmount ?? 0) + Math.floor(hpAmount * (effect.injuryHpBps ?? 0) / BASIS_POINTS)
+    + Math.floor(target.baseStats.maxHp * clamp(effect.injuryMaxHpBps ?? 0, 0, BASIS_POINTS) / BASIS_POINTS);
+  const injuryAmount = Math.min(
+    Math.floor(baseInjuryAmount * (BASIS_POINTS + Math.max(0, reviveHealingBonusBps)) / BASIS_POINTS),
     effect.maximumInjuryPerTargetLevel === undefined ? Infinity : target.level * effect.maximumInjuryPerTargetLevel,
   );
-  const injuryAmount = Math.floor(baseInjuryAmount * (BASIS_POINTS + Math.max(0, reviveHealingBonusBps)) / BASIS_POINTS);
 
   // Revival of Duanhun or Quzhu Yin targets by the Chanxin star burst or Lingyue Zidian II is not immediate: this action only clears
   // those statuses and records the precomputed revival values, so later actions in the round do not see an early-revived target.

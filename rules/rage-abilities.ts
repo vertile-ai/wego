@@ -94,18 +94,18 @@ const recoverySpecs: readonly RageAbilitySpec[] = [
   {
     id: "soul_recall", referenceName: "唤魂诀", rageCost: 75,
     targetSide: "ally", maximumTargets: 1, targetConditions: ["downed"],
-    description: "复活已倒地的队友，恢复150+5%的气血、恢复250+30%气血上限，但最大不超过其等级*10。",
+    description: "复活倒地队友，回复气血 150＋最大气血的 5%，恢复气血上限 250＋最大气血的 30%，两项各不超过目标等级 × 10。",
     effect: {
-      kind: "revive", hpAmount: 150, hpPercentBps: 500,
+      kind: "revive", hpAmount: 150, hpPercentBps: 500, maximumPerTargetLevel: 10,
       injuryAmount: 250, injuryMaxHpBps: 3_000, maximumInjuryPerTargetLevel: 10,
     },
   },
   {
     id: "life_return", referenceName: "回生之术", rageCost: 110,
     targetSide: "ally", maximumTargets: 1, targetConditions: ["downed"],
-    description: "复活已倒地的队友，恢复其300+15%气血和75%气血上限，但最大不超过其等级*18。",
+    description: "复活倒地队友，回复气血 300＋最大气血的 15%，恢复气血上限为最大气血的 75%，两项各不超过目标等级 × 18。",
     effect: {
-      kind: "revive", hpAmount: 300, hpPercentBps: 1_500,
+      kind: "revive", hpAmount: 300, hpPercentBps: 1_500, maximumPerTargetLevel: 18,
       injuryMaxHpBps: 7_500, maximumInjuryPerTargetLevel: 18,
     },
   },
@@ -143,12 +143,13 @@ const recoverySpecs: readonly RageAbilitySpec[] = [
   {
     id: "group_calm_mind", referenceName: "群体净心", rageCost: 145,
     targetSide: "ally", maximumTargets: ALL_ALLIES,
-    description: "解除己方全体单位的异常状态，并恢复各目标气血上限的 10%，每个目标最多恢复其等级 × 8。",
+    // Reference tables 01343 and 01344 match the observed 99/119/129 caps. The older 10% and 8x text is stale.
+    description: "解除己方全体单位的异常状态，并恢复各目标气血上限的 15%，每个目标最多恢复其等级 × 12。",
     effect: {
       kind: "sequence",
       effects: [
         { kind: "cleanse", mode: "negative" },
-        { kind: "heal", amount: 0, maxHpBps: 1_000, maximumPerTargetLevel: 8 },
+        { kind: "heal", amount: 0, maxHpBps: 1_500, maximumPerTargetLevel: 12 },
       ],
     },
   },

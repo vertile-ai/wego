@@ -285,6 +285,8 @@ Summon HP, attack, defense, spirit and speed use [historical desktop estimates](
 
 Character revival HP is derived from battle observations. The necklace follows 4 × character level + 100 across levels 99, 109, 119, 129 and 150. The feather follows 5 × character level at 99, 119 and 129. Only the level-119 feather samples have an explicit skill identifier. The other two tiers use timing and HP changes. Casting the birth blessing and triggering it use separate curves based on the caster's skill level. See [skill-level.ts](rules/skill-level.ts) for the measured points and assumptions.
 
+Healing caps use the recipient's level. Reference descriptions 01343 and 01344 list 25% of maximum HP up to 15 times level for Tianjiang Ganlin and 15% up to 12 times level for Qunti Jingxin. The latter is consistent with the [balance update](https://htz.duoyi.com/diy/newcont/tianyan/) and observed caps of 1188, 1428 and 1548 at levels 99, 119 and 129. The revival descriptions for Huanhun Jue and Huisheng Zhi Shu specify 10 and 18 times level respectively. WEGO applies the limit to both restored HP and the restored HP ceiling after bonuses. This interpretation has not been verified on a capped revival in the reference game.
+
 Blood sacrifice is a provisional estimate. Adding 15% of the target's maximum HP to the factor-6 curve reproduces one measured target and falls 70 HP short for another in the same cast. The available observations do not separate all modifiers. Deception has only one confirmed level bracket. The Lingyue curves are also estimates. None of these fits establishes the reference server's exact formula.
 
 Skill, item and unit names and their descriptions are in Chinese. Comments use the code's identifiers, or pinyin where no identifier exists.
