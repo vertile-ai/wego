@@ -27,7 +27,7 @@ type ActionKind = { label: string; abilityId: string; only?: UnitState["kind"][]
 /** One representative ability per kind of action. */
 const ACTIONS: ActionKind[] = [
   { label: "普通攻击", abilityId: "basicAttack" },
-  { label: "物理技能", abilityId: "physicalStrike" },
+  { label: "物理技能", abilityId: "physicalSweep" },
   { label: "法术（含治疗、辅助、封印）", abilityId: "mend" },
   { label: "愤怒特技", abilityId: "rage_haste", only: ["hero"] },
   { label: "法宝", abilityId: "treasure_29052", only: ["hero"] },

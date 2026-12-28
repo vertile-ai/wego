@@ -68,7 +68,7 @@ export function order(
 export function attack(
   actorId: UnitId,
   targetId: UnitId,
-  abilityId: AbilityId = "physicalStrike",
+  abilityId: AbilityId = "basicAttack",
 ): RoundOrder {
   return order(actorId, abilityId, [targetId]);
 }

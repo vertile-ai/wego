@@ -209,9 +209,9 @@ export function buildNpcSummon(context: NpcBuildContext, spec: NpcSummonSpec): S
     magicAttack: sect || spec.role === "spell" ? curve!.magicAttack : 0,
   };
 
-  // Summon monsters with neither a sect nor active skills act with physical attacks; support and sealer roles also carry the adversity special skill.
+  // Summon monsters with neither a sect nor active skills only use the basic attack; support and sealer roles also carry the adversity special skill.
   const abilityIds = assertSingleSect(spec.label, spec.sectId, [...new Set([
-    ...(sectAbilityIds ?? []), ...(spec.abilityIds ?? (sect ? [] : ["physicalStrike"])), ...carriesAdversity(spec.role, false),
+    ...(sectAbilityIds ?? []), ...(spec.abilityIds ?? []), ...carriesAdversity(spec.role, false),
   ])]);
   const config = getNpcConfig();
   return new SummonUnit({

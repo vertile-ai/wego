@@ -1009,7 +1009,7 @@ function itemOptions(state: BattleState, actor: UnitState): Option[] {
 
 function ownedAbilities(actor: UnitState): AbilityDefinition[] {
   const ids = actor.kind === "summon"
-    ? ["basicAttack", ...(actor.abilityIds ?? ["physicalStrike"])]
+    ? ["basicAttack", ...(actor.abilityIds ?? [])]
     : [...(actor.kind === "hero" ? actor.abilityIds ?? [] : []), "basicAttack"];
   // Unified lookup: besides the base skill table there are hero-dungeon and Zhenmo monster-only skills, which must also reach the candidates.
   return [...new Set(ids)].map((id) => getAbility(id)).filter((ability): ability is AbilityDefinition => Boolean(ability));

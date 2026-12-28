@@ -368,15 +368,6 @@ const universalAbilities: Record<string, AbilityDefinition> = {
       attackScope: "both",
     },
   },
-  physicalStrike: {
-    id: "physicalStrike",
-    label: "物理攻击",
-    tags: ["physical"],
-    mpCost: 0,
-    targetSide: "enemy",
-    maximumTargets: 1,
-    effect: { kind: "damage", damageKind: "physical", basePower: 280 },
-  },
   ghostBane: {
     id: "ghostBane",
     label: "驱鬼攻击",
