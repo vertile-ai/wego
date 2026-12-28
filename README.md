@@ -20,6 +20,8 @@ It also contains WEGO's complete game rules: round resolution, damage and status
 
 **Grid world.** Walkability, portals, route validation, line of sight, standable cells and a route planner over a plain grid value, plus a registry for cells blocked at runtime. `world/movement` answers where a walk timed by the server clock stands, decides where a walk or flight starts, and finds a landing cell. A client's claimed start is taken only within legal speed plus a jitter tolerance the game chooses; the lead each accepted claim gains is carried into the next check, so many small forward claims cannot add up to a speed or teleport hack.
 
+**Roaming NPCs.** `server/roaming-npcs` lets an NPC walk a closed path and stop for everyone while any player is talking to it. The server sends only when the NPC stops and walks on; clients work out the position from the path and the server clock, so every player sees it in the same place. After the last chat ends, or reaches the time limit the game sets, the NPC goes on from where it stood at its normal speed. The path, the speed and the limit belong to the game.
+
 **Persistence.** A Postgres pool with a schema you extend, and a section writer that saves only the parts of a player's state that changed.
 
 **Agent mode.** For tests and AI training the server can run with seeded randomness and a clock that only moves when told to through `POST /api/agent/clock/advance`. It is switched on from code, by passing `agent: { seed }` to `selectRuntime` (in the sample, to `startDuelServer`). `npm run example` runs in real mode.
@@ -297,7 +299,7 @@ Skill, item and unit names and their descriptions are in Chinese. Comments use t
 
 | Path | Contents |
 | --- | --- |
-| `server/` | Host, HTTP, accounts, database, section writer, area of interest, chat, battle kernel, replays, battle history, Model Context Protocol adapter, field monster drop timers |
+| `server/` | Host, HTTP, accounts, database, section writer, area of interest, chat, battle kernel, replays, battle history, Model Context Protocol adapter, field monster drop timers, roaming NPCs |
 | `battle/` | Seeded randomness, roll helpers, probability helpers, event collector, session phase helpers |
 | `rules/` | WEGO's game rules and their data tables |
 | `config/units/` | PvE monster data as YAML, one zod schema per file, `npm run check:config` |
