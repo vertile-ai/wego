@@ -58,7 +58,7 @@ export const NATIVE_NPC_RECRUIT_IDS = [
 /** Partner quality from low to high: blue, purple, red, gold. Native heroes are mostly blue, with selected later or hidden heroes purple (WEGO setting); Three Realms generals are purple, red or gold by status. */
 export type NativeCharacterQuality = "blue" | "purple" | "red" | "gold";
 export const NATIVE_CHARACTER_QUALITY_LABELS: Readonly<Record<NativeCharacterQuality, string>> = {
-  blue: "蓝色", purple: "紫色", red: "红色", gold: "金色",
+  blue: "优秀", purple: "精良", red: "史诗", gold: "传说",
 };
 const RECRUIT_QUALITY: Readonly<Record<(typeof NATIVE_NPC_RECRUIT_IDS)[number], NativeCharacterQuality>> = {
   "htz-1580": "purple", "htz-1615": "purple", "htz-1685": "purple", "htz-1710": "purple",

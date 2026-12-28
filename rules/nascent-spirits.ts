@@ -103,7 +103,7 @@ export const NASCENT_SPIRIT_GIFT = {
 /** Nascent spirit quality from low to high: blue, purple, red, gold. Quality is fixed by appearance and cannot be raised (WEGO setting). */
 export type NascentSpiritQuality = "blue" | "purple" | "red" | "gold";
 export const NASCENT_SPIRIT_QUALITIES: readonly NascentSpiritQuality[] = ["blue", "purple", "red", "gold"];
-export const NASCENT_SPIRIT_QUALITY_LABELS: Readonly<Record<NascentSpiritQuality, string>> = { blue: "蓝", purple: "紫", red: "红", gold: "金" };
+export const NASCENT_SPIRIT_QUALITY_LABELS: Readonly<Record<NascentSpiritQuality, string>> = { blue: "优秀", purple: "精良", red: "史诗", gold: "传说" };
 /** Quality bonus to the five actual aptitudes, entering the same panel formula as the nascent spirit adornment. */
 export const NASCENT_SPIRIT_QUALITY_APTITUDE_BONUS: Readonly<Record<NascentSpiritQuality, number>> = { blue: 0, purple: 30, red: 60, gold: 100 };
 /** Trait count unlocked by quality: blue 1, purple 2, red 3, gold 4. */
