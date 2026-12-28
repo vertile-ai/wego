@@ -8,7 +8,7 @@ import { assignEntryInvisibilityRolls } from "./scenario";
 import { createAutoBattleOrders, createDefaultAutoBattleRules } from "./auto-battle";
 import { createBattleUnit, skillEnergyCaps, type BattleUnit } from "./unit";
 import { resolveRound, type RandomSource } from "./resolve-round";
-import { buildHeroDungeonEnemies, buildHeroDungeonPen, buildHeroDungeonUnit, getHeroDungeonStage } from "./hero-dungeon-catalog";
+import { buildHeroDungeonEnemies, buildHeroDungeonPen, buildHeroDungeonUnit, getHeroDungeonStage, heroDungeonHelperSeat } from "./hero-dungeon-catalog";
 import { DEFAULT_FORMATION_ID } from "./formations";
 import { arrangeMonsterFormation, withMonsterPetFormation } from "./monster-formation";
 import { chooseHeroDungeonOrder, createHeroDungeonAiOrders, heroDungeonSeatFor, type HeroDungeonAiContext } from "./hero-dungeon-ai";
@@ -172,8 +172,7 @@ function enterStage(run: HeroDungeonRun, stage: number, time: BattleTime): void 
   run.penExposed = enemies.some(unit => unit.dungeonSeatId === "rewrite-pen");
   const party = run.party.map(unit => initializeLingyueBattleEntry(refillForStage(unit)));
   if (run.mode === "ordinary" && stage >= 9) {
-    const helper = buildHeroDungeonUnit({ id: "old-monk", name: "引魂长者", referenceName: "老和尚", policy: "healer", role: "support",
-      bands: { maxHp: 1, speed: 1 }, certainty: "reference-role-project-seat" }, stage, 1, run.level, run.runId);
+    const helper = buildHeroDungeonUnit(heroDungeonHelperSeat(), stage, 1, run.level, run.runId);
     // The yinhun elder stands on our side and can still be revived; enemy seats leave the field once defeated.
     const formationId = party.find(unit => unit.kind === "hero")?.teamModifiers?.formationId;
     if (formationId) helper.teamModifiers = { formationId };

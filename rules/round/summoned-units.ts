@@ -37,7 +37,7 @@ export function summonNinjaHound(
   const source = battle.getUnit(sourceId);
   if (battle.units.some((unit) => unit.id.startsWith(`${sourceId}-ninja-hound-`) && unit.isActive())) return;
   const config = getSummonedTemplates().ninjaHound;
-  const labels = config.labels ?? [config.label ?? "忍犬"];
+  const labels = config.labels;
   const rollBps = readRoll(random, { round: battle.round, actionId, sourceId, targetId: sourceId, checkId: "sect-status" });
   const label = labels[Math.min(labels.length - 1, Math.floor(rollBps * labels.length / BASIS_POINTS))];
   let index = 1;
@@ -61,7 +61,7 @@ export function summonNinjaHound(
     ...monsterLocks(source),
     statuses: [],
     traits: ["summon.conjured"],
-    ghostReviveHp: config.ghostReviveHp ?? 0,
+    ghostReviveHp: config.ghostReviveHp,
   };
   applySummonFormation(state, source);
   battle.addUnit(createBattleUnit(state, battle.mode));
@@ -336,21 +336,22 @@ export function summonXiaotianDog(
     id = `${sourceId}-xiaotian-dog-${index}`;
   }
 
+  const template = getSummonedTemplates().xiaotianDog;
   const state: UnitState = {
     id,
-    label: getSummonedTemplates().xiaotianDog.label!,
+    label: template.label,
     modelId: "1025",
     side: source.side,
     kind: "summon",
     condition: "active",
     level: 1,
-    baseStats: getSummonedTemplates().xiaotianDog.baseStats,
-    hp: getSummonedTemplates().xiaotianDog.baseStats.maxHp, mp: getSummonedTemplates().xiaotianDog.baseStats.maxMp,
+    baseStats: template.baseStats,
+    hp: template.baseStats.maxHp, mp: template.baseStats.maxMp,
     rage: 0,
     ...monsterLocks(source),
     statuses: [],
     traits: ["summon.conjured"],
-    ghostReviveHp: 1,
+    ghostReviveHp: template.ghostReviveHp,
   };
   applySummonFormation(state, source);
   battle.addUnit(createBattleUnit(state, battle.mode));
@@ -396,6 +397,7 @@ export function summonSwordGuardian(
     ...(protectionStatus === "swordSpirit" ? { availableOnRound: battle.round } : {}),
   };
 
+  const template = getSummonedTemplates()[protectionStatus];
   const state: UnitState = {
     id,
     label,
@@ -404,22 +406,14 @@ export function summonSwordGuardian(
     kind: "summon",
     condition: "active",
     level: 1,
-    baseStats: {
-      maxHp: 360,
-      maxMp: 0,
-      physicalAttack: 0,
-      physicalDefense: 60,
-      magicAttack: 0,
-      magicDefense: 54,
-      speed: 1,
-    },
-    hp: 360,
-    mp: 0,
+    baseStats: { ...template.baseStats },
+    hp: template.baseStats.maxHp,
+    mp: template.baseStats.maxMp,
     rage: 0,
     ...monsterLocks(source),
     statuses: [protectionStatusInstance],
     traits: ["summon.conjured"],
-    ghostReviveHp: 1,
+    ghostReviveHp: template.ghostReviveHp,
   };
   applySummonFormation(state, source);
   battle.addUnit(createBattleUnit(state, battle.mode));
@@ -557,22 +551,23 @@ export function summonMountainSpirit(
     id = `${sourceId}-mountain-spirit-${index}`;
   }
 
+  const template = getSummonedTemplates().mountainSpirit;
   const state: UnitState = {
     id,
-    label: "巡山灵卫",
+    label: template.label,
     modelId: "1140",
     side: source.side,
     kind: "summon",
     condition: "active",
     level: 1,
-    baseStats: getSummonedTemplates().mountainSpirit.baseStats,
-    hp: getSummonedTemplates().mountainSpirit.baseStats.maxHp,
-    mp: 0,
+    baseStats: template.baseStats,
+    hp: template.baseStats.maxHp,
+    mp: template.baseStats.maxMp,
     rage: 0,
     ...monsterLocks(source),
     statuses: [],
     traits: ["summon.conjured"],
-    ghostReviveHp: 1,
+    ghostReviveHp: template.ghostReviveHp,
   };
   applySummonFormation(state, source);
   battle.addUnit(createBattleUnit(state, battle.mode));

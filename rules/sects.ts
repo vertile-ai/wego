@@ -12,24 +12,8 @@ import type {
   UnitState,
 } from "./types";
 
-export type SectId =
-  | "tiance"
-  | "lingxiao_tiangong"
-  | "wanshou_ling"
-  | "donghai_longgong"
-  | "mowang_shan"
-  | "wuliang"
-  | "nanhai_putuo"
-  | "pansi_ling"
-  | "tianmo_li"
-  | "zhenyuan_wuzhuang"
-  | "qixing_fangcun"
-  | "wuming_gu"
-  | "youming_difu"
-  | "guigu"
-  | "lingyue";
-
-export type SectRole = "physical" | "spell" | "control" | "support";
+export type { SectId, SectRole } from "./sect-ids";
+import type { SectId, SectRole } from "./sect-ids";
 
 export interface SectSkillDefinition extends AbilityDefinition {
   id: AbilityId;

@@ -1,4 +1,8 @@
-# Zhenmo Weidao config
+# Zhenmo Weidao (镇魔卫道): six chained stages in one battle (plus hidden stage seven), 99 tiers, all monsters, no
+# recovery between stages. Tier range, stage rosters, band presets, boss round timelines and reward bases live here;
+# panels, stage bonuses, skill matching and boss scripts are computed in rules/zhenmo.ts and rules/monster-ai.ts.
+# Schema: ./zhenmo.schema.ts
+# Check: npm run check:config
 
 # Tier range
 minTier: 1
@@ -19,12 +23,28 @@ stageStatStep: 0.02
 # Monster skill level
 monsterSkillLevel: 130
 
-# Boss skill power
+# Boss skill power. Skill descriptions come from reference client data (new skill table 03529, ids 31330 to 31335);
+# cadence and target counts are observed from five recorded Zhenmo battles (tiers 32, 38, 40, 45, 59). The reference
+# game gives no damage coefficient, so power is a WEGO setting: in the recordings a single hit of an exclusive skill is
+# about as strong as the boss's own regular group spell, so it uses 240, the same as sect group spells.
 bossSpellPower: 240
+# Single-target power, equal to the single-target coefficient of lingxiao_tiangong's suoshen jue (WEGO setting).
 bossSinglePower: 320
 
-# Number of front-row battlefield positions
+# Front-row slots: monsters with a sect and no traits (not ghosts) stand in front first, up to this many; the rest stand
+# in the back row as summon-type units (ghost revival only works on back-row units).
 frontRow: 5
+
+# Zhenmo band presets: each reuses a shared preset from pve-tier-curves.yaml (`base`) with optional band overrides, and
+# maps to a team position (`role`, used for unit ids and boss detection). The main monster's HP uses the boss band.
+presets:
+  boss: { base: boss, bands: { maxHp: boss }, role: boss }
+  spellDamage: { base: spell, role: output }
+  physicalDamage: { base: physical, role: output }
+  tank: { base: tank, role: support }
+  seal: { base: control, role: seal }
+  support: { base: support, role: support }
+  slowSpellDamage: { base: slowSpell, role: output }
 
 # Boss AI round timeline config
 bossAI:
@@ -68,7 +88,11 @@ bossAI:
     evenChoice2AbilityId: "zhenmo_nupo_jiuxiao"
     evenChoiceProbability: 0.5
 
-# Stage definitions
+# Stage definitions. Bosses, minion lists, counts and models of the first six stages are observed from native offline
+# Zhenmo battles (one tier 38 battle; higher tiers may add a minion); minion sects map the sect skills observed in use to
+# WEGO sects. Minion `skills` are the skills that monster actually used and their share in percent (observed over 5
+# battles, counting the first action each round). Hidden stage seven is not documented for the reference game and
+# follows WEGO's design. Monsters whose native model is not wired up yet use a similar existing look.
 stages:
   - index: 1
     name: 冰雪初劫
@@ -424,6 +448,6 @@ stages:
         preset: support
         model: "1600"
 
-# Boss abilities are defined in zhenmo-boss-abilities.ts
-# Stat presets are defined in pve-tier-curves.ts
-# Monster AI and round timelines are in monster-ai.ts
+# Boss abilities are defined in rules/zhenmo-boss-abilities.ts.
+# Shared band presets and curves are in pve-tier-curves.yaml.
+# Monster AI that reads bossAI is in rules/monster-ai.ts.

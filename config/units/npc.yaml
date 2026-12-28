@@ -1,4 +1,6 @@
-# NPC unit config
+# Values shared by every system (monster) unit: cultivation, starting rage and two carried rage skills.
+# Schema: ./npc.schema.ts
+# Check: npm run check:config
 
 # NPC max cultivation level
 npcCultivationAtMaxLevel: 20

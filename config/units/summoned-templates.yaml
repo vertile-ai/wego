@@ -1,6 +1,9 @@
-# In-battle summoned unit template config
-# These units are summoned by skills during battle; their stats are configured here
+# Units summoned by skills during battle: labels, panels, per-level coefficients and innate skill books.
+# Clone-type summons (Xingying Xiangsui soul clone, Youming corpse mirror) copy another unit and live in code.
+# Schema: ./summoned-templates.schema.ts
+# Check: npm run check:config
 
+# Ninja hound summoned by the ninja soul formula; one of three random names.
 ninjaHound:
   labels:
     - "忍犬·疾风"
@@ -15,8 +18,8 @@ ninjaHound:
     magicDefense: 54
     speed: 100
   ghostReviveHp: 1
-  note: "忍者道·忍法召唤的忍犬，三个随机名称"
 
+# Hound summoned by the Tianshu Xiaotian dog set effect.
 xiaotianDog:
   label: "忍犬"
   baseStats:
@@ -28,10 +31,9 @@ xiaotianDog:
     magicDefense: 54
     speed: 100
   ghostReviveHp: 1
-  note: "天枢·小天狗召唤的忍犬"
 
+# Sword guardian of Jianying Shouhu; its label comes from the ability, and it carries the protection status (code).
 swordGuardian:
-  label: "剑守"
   baseStats:
     maxHp: 360
     maxMp: 0
@@ -41,11 +43,9 @@ swordGuardian:
     magicDefense: 54
     speed: 1
   ghostReviveHp: 1
-  hasProtectionStatus: true
-  note: "剑影守护召唤的剑守，带保护状态"
 
+# Sword spirit of Jianling Shouhu; like the guardian, but it can protect in the round it appears (code).
 swordSpirit:
-  label: "剑灵"
   baseStats:
     maxHp: 360
     maxMp: 0
@@ -55,11 +55,9 @@ swordSpirit:
     magicDefense: 54
     speed: 1
   ghostReviveHp: 1
-  hasProtectionStatus: true
-  availableOnRound: "current"
-  note: "剑灵守护召唤的剑灵，本回合即可触发保护"
 
 # Ox-head has high HP and low attack, horse-face high attack and low HP; each base stat = owner level x coefficient, rounded down.
+# Tongling Jue summons both at skill level 70, otherwise one at random; cultivation copies the owner; star talents add books.
 # The HP coefficient is derived from the evolution healing observed in recorded battles of the reference game; the rest are WEGO settings.
 underworldCompanions:
   oxHead:
@@ -80,8 +78,8 @@ underworldCompanions:
       magicDefense: 4
       speed: 3.2
     skillIds: ["advanced-critical"]
-  note: "通灵诀召唤牛头马面，70级召唤2只否则随机1只；修炼继承主人；星穹天赋追加技能书"
 
+# Spirit guard summoned by Xunshan Ling.
 mountainSpirit:
   label: "巡山灵卫"
   baseStats:
@@ -93,12 +91,4 @@ mountainSpirit:
     magicDefense: 46
     speed: 96
   ghostReviveHp: 1
-  note: "巡山令召唤的灵卫"
 
-soulClone:
-  note: "形影相随的分身，复制施法者属性，气血魔法全满，怒气0，状态清空"
-  cloneBehavior: true
-
-corpseMirror:
-  note: "幽冥·尸返的镜像，复制目标召唤兽属性，换到施法方，第10回合离场"
-  cloneBehavior: true

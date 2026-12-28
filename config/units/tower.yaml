@@ -1,4 +1,9 @@
-# Shenmo tower config
+# Mingta underground palace / Shenmo tower (神魔之塔): a 150-floor solo tower climb, one battle per floor with a full
+# reset before each floor. Floor catalog inputs (ten-floor tiers, lineups, mechanic sequences, first appearances, special
+# floors, seat mechanics) and monster looks and sect choices by label live here; the per-floor materialization, levels,
+# rewards and mechanic effects stay in rules/tower.ts.
+# Schema: ./tower.schema.ts
+# Check: npm run check:config
 
 # Base constants
 displayName: 神魔之塔
@@ -274,7 +279,8 @@ summonCurriculum:
     abilityIds: [summon_thunder_flash, summon_serpent_shadow_assault, summon_thunder_nine_heavens, summon_dragon_spear, summon_river_upheaval]
     traits: [summon.divineBlessing]
 
-# Monster first appearance records
+# First appearances of monsters and affixes verifiable from classic PC version guides. Only catalog labels are stored
+# here; no mechanics are implemented by these records.
 firstAppearances:
   - floor: 1
     familyId: white-bear
@@ -516,7 +522,9 @@ firstAppearances:
     affixIds: [flower-queen]
     mechanicTags: [seal-output]
 
-# Special floor definitions
+# Key lineups for 101-130 and the top floor that the sources confirm; all other floors stay explicitly marked as project
+# arrangements. `source` only describes the basis for this floor; any lineup that could not be verified from classic PC
+# version guides is project-authored, so WEGO's own tuning is never reported as a floor-by-floor copy of the reference game.
 specialFloors:
   101:
     name: 坚韧龙龟·巴蛇阵
@@ -733,3 +741,72 @@ mechanicAssignments:
     7: [rich-counterplot]
     8: [catcher-mark]
     9: [self-heal, guard-protect]
+
+# Hero seat looks used when a label matches no keyword in labelModels: the boss takes the first, followers alternate.
+heroModels: ["2010", "2014"]
+
+# Summon seat looks (seats 6-10 in order) used when a label matches no keyword in labelModels. These five existing
+# reference-pack actors each provide idle/run/cast/attack/hit in all eight directions; floor-specific labels still carry
+# the monster identity.
+summonModels: [mhxy-2076, night-rakshasa, painted-soul, heavenly-soldier, black-mountain-demon]
+
+# Boss floors that use summon skin looks instead (appearance only; name, sect and mechanics stay); models in skins.json.
+bossSkinModels:
+  10: "1565-101"   # yushi: yiren hongzhuang
+  40: "1695-101"   # huahun: zhumo guihong
+  95: "1530-101"   # jinshen luohan: fuhu luohan
+  125: "1560-101"  # jinshen luohan: fo ben wuxiang
+  135: "4010-101"  # jinshen luohan: youye xingke
+  145: "3027-101"  # jinshen luohan: zhenyou shenkai
+
+# Native looks by label keyword, first match wins: monsters of one kind share a model, and monsters with the same name
+# and kind as in Panlong use the same one.
+labelModels:
+  - [葫芦, gourd-baby]
+  - [金身罗汉, golden-arhat]
+  - [鬼将, mhxy-2076]
+  - [夜罗刹, night-rakshasa]
+  - [画魂, painted-soul]
+  - [天兵, heavenly-soldier]
+  - [白熊, white-bear]
+  - [治疗貂, "1325"]
+  - [雨师, "1565"]
+  - [蚌精, "1355"]
+  - [狂豹, "1789"]
+  - [雷鸟, "1525"]
+  - [神猿, "1085"]
+  - [猴子, "1085"]
+  - [幽莹娃娃, "1380"]
+  - [混沌兽, "1030"]
+  - [巴蛇, "1135"]
+  - [蛇魅, "1135"]
+  - [曼珠, "1310"]
+  - [妖花, "1310"]
+  - [噬天虎, "1625"]
+  - [律法女娲, "1445"]
+  - [野猪, "1010"]
+  - [龙龟, "1000"]
+  - [前锋球, "4010"]
+  - [幽魂, "1160"]
+  - [幽灵, "1160"]
+  - [和尚, golden-arhat]
+  - [塔门, "2014"]
+  - [看守, "2010"]
+
+# Sect and path of a seat by label keyword, first match wins; replaced with WEGO sects by role, without copying Fantasy
+# Westward Journey skill ids. The path only sets the monster's combat role. Seats matching no keyword use the floor
+# lineup (boss for seat 0, followers in rotation for the rest).
+labelSects:
+  - { keywords: [更夫], seat: [wuliang, recovery] }
+  - { keywords: [百姓], seat: [qixing_fangcun, talisman_guard] }
+  - { keywords: [护卫, 金身罗汉], seat: [nanhai_putuo, compassion] }
+  - { keywords: [混沌兽], seat: [mowang_shan, eruption] }
+  - { keywords: [前锋球], seat: [lingxiao_tiangong, wind_lightning] }
+  - { keywords: [蚌精], seat: [donghai_longgong, tidal_wave] }
+  - { keywords: [酒鬼, 莽夫], seat: [wanshou_ling, cleave] }
+  - { keywords: [富豪], seat: [wuliang, benediction] }
+  - { keywords: [捕快, 狂豹, 武士], seat: [tiance, breakthrough] }
+  - { keywords: [飞贼, 刺客], seat: [tianmo_li, shadow_strike] }
+  - { keywords: [葫芦], seat: [pansi_ling, silk_bind] }
+  - { keywords: [妖花, 谋士], seat: [tianmo_li, swift_seal] }
+  - { keywords: [傀儡, 雷鸟], seat: [lingxiao_tiangong, wind_lightning] }

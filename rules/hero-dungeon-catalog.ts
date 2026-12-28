@@ -2,10 +2,10 @@ import { clampPveTier, PVE_MAX_TIER, PVE_PRESETS, pveRoleStats, type PveRoleBand
 import { npcCultivationForLevel } from "./npc-units";
 import type { SystemUnitState, UnitStateBase } from "./types";
 import { getHeroDungeonConfig, type HeroDungeonSeatConfig, type HeroDungeonStageConfig } from "./config-loader";
+import type { HERO_DUNGEON_CERTAINTIES, HERO_DUNGEON_POLICIES, HERO_DUNGEON_REWRITES } from "../config/units/hero-dungeon.schema";
 
-export type HeroDungeonPolicy = "inert" | "physical" | "basic-physical" | "underworld" | "spell" | "poison" | "seal" | "healer"
-  | "swordsman" | "king" | "output-lock" | "pet-breaker" | "charged-spell" | "controller";
-export type RewriteEffect = "escape" | "convert-healer" | "convert-caster" | "convert-blessing";
+export type HeroDungeonPolicy = (typeof HERO_DUNGEON_POLICIES)[number];
+export type RewriteEffect = (typeof HERO_DUNGEON_REWRITES)[number];
 export interface HeroDungeonSeat {
   id: string;
   name: string;
@@ -19,7 +19,7 @@ export interface HeroDungeonSeat {
   ghost?: boolean;
   bandit?: boolean;
   rewrite?: RewriteEffect;
-  certainty: "reference-role-project-seat" | "project-role-project-seat";
+  certainty: (typeof HERO_DUNGEON_CERTAINTIES)[number];
 }
 export interface HeroDungeonStageDefinition {
   stage: number;
@@ -33,30 +33,25 @@ export interface HeroDungeonStageDefinition {
   controller?: string;
 }
 
-function convertSeatConfig(config: HeroDungeonSeatConfig): HeroDungeonSeat {
-  const bands: Partial<PveRoleBands> = {};
-  if (config.bands) {
-    for (const [key, value] of Object.entries(config.bands)) {
-      if (key === "speed" && typeof value === "string") {
-        bands[key] = value as "slow";
-      } else if (typeof value === "number") {
-        bands[key as keyof PveRoleBands] = value as number;
-      }
-    }
-  }
+function convertSeatConfig(config: Omit<HeroDungeonSeatConfig, "id"> & { id: string }): HeroDungeonSeat {
   return {
     id: config.id,
     name: config.name,
     referenceName: config.referenceName,
-    policy: config.policy as HeroDungeonPolicy,
+    policy: config.policy,
     role: config.role,
-    ...(Object.keys(bands).length > 0 ? { bands } : {}),
+    ...(config.bands && Object.keys(config.bands).length > 0 ? { bands: { ...config.bands } } : {}),
     ...(config.fragileHpScale !== undefined ? { fragileHpScale: config.fragileHpScale } : {}),
     ...(config.ghost ? { ghost: config.ghost } : {}),
     ...(config.bandit ? { bandit: config.bandit } : {}),
-    ...(config.rewrite ? { rewrite: config.rewrite as RewriteEffect } : {}),
-    certainty: config.certainty as "reference-role-project-seat" | "project-role-project-seat",
+    ...(config.rewrite ? { rewrite: config.rewrite } : {}),
+    certainty: config.certainty,
   };
+}
+
+/** The stage's rewrite pen: the shared pen seat with this stage's HP share. */
+function penSeat(penHpScale: number): HeroDungeonSeat {
+  return convertSeatConfig({ ...getHeroDungeonConfig().rewritePenSeat, fragileHpScale: penHpScale });
 }
 
 function convertStageConfig(config: HeroDungeonStageConfig): HeroDungeonStageDefinition {
@@ -65,7 +60,7 @@ function convertStageConfig(config: HeroDungeonStageConfig): HeroDungeonStageDef
     id: config.id,
     name: config.name,
     referenceName: config.referenceName,
-    waves: config.waves.map((wave) => wave.map(convertSeatConfig)),
+    waves: config.waves.map((wave) => wave.map((seat) => seat === "rewrite-pen" ? penSeat(config.penHpScale) : convertSeatConfig(seat))),
     penQuota: config.penQuota,
     penHpScale: config.penHpScale,
     ...(config.exposureDamageBps !== undefined ? { exposureDamageBps: config.exposureDamageBps } : {}),
@@ -121,16 +116,10 @@ function definitionController(stage: number): string | undefined {
 }
 
 export function buildHeroDungeonPen(stage: number, wave: number, level: number, runId: string): SystemUnitState {
-  const definition = getHeroDungeonStage(stage);
-  const penSeat: HeroDungeonSeat = {
-    id: "rewrite-pen",
-    name: "改命灵笔",
-    referenceName: "判官笔",
-    policy: "inert",
-    role: "physical",
-    fragileHpScale: definition.penHpScale,
-    bands: { speed: 1 },
-    certainty: "reference-role-project-seat",
-  };
-  return buildHeroDungeonUnit(penSeat, stage, wave, level, runId);
+  return buildHeroDungeonUnit(penSeat(getHeroDungeonStage(stage).penHpScale), stage, wave, level, runId);
+}
+
+/** The allied helper seat (old monk) of the ordinary branch. */
+export function heroDungeonHelperSeat(): HeroDungeonSeat {
+  return convertSeatConfig(getHeroDungeonConfig().helperSeat);
 }

@@ -8,8 +8,10 @@ export type SideId = "ours" | "enemy";
 export type UnitId = string;
 export type AttackScope = "physical" | "magic" | "both";
 /** Scope of a seal restriction; rage seals only divine skills, and neither physical nor spell seals should block divine skills. */
-export type ActionRestriction = "spell" | "physical" | "skills" | "physicalAndSpell" | "all" | "rage";
-export type CleanseMode = "positive" | "negative" | "all";
+export const ACTION_RESTRICTIONS = ["spell", "physical", "skills", "physicalAndSpell", "all", "rage"] as const;
+export type ActionRestriction = (typeof ACTION_RESTRICTIONS)[number];
+export const CLEANSE_MODES = ["positive", "negative", "all"] as const;
+export type CleanseMode = (typeof CLEANSE_MODES)[number];
 export type TargetCondition = "active" | "downed" | "ghost";
 export type NascentSpiritSlot = 1 | 2;
 export type NascentSpiritPosition = "summon-left" | "summon-right";
@@ -34,54 +36,58 @@ export type GuixuAffixId =
  * Narrow tower mechanic tags assigned to exact catalog seats. These are not a
  * general scripting system; resolve-round.ts owns their values and events.
  */
-export type TowerMechanicId =
-  | "assassin-stealth"
-  | "devout-revive"
-  | "blood-sweat"
-  | "bleeding-strike"
-  | "miracle-cleanse"
-  | "spell-critical"
-  | "warlike"
-  | "drunk-ramp"
-  | "drunk-sleep"
-  | "even-round-burst"
-  | "odd-round-spell"
-  | "soldier-ramp"
-  | "dead-man"
-  | "commoner-clone"
-  | "puppet-owner"
-  | "puppet"
-  | "guard-protect"
-  | "catcher-mark"
-  | "watchman-sleep"
-  | "watchman-cleanse"
-  | "self-heal"
-  | "physical-immune"
-  | "magic-immune"
-  | "thief-reprisal"
-  | "rich-counterplot"
-  | "bell-summon-flee"
-  | "guardian-blessing"
-  | "altar-summon"
-  | "life-link";
+export const TOWER_MECHANIC_IDS = [
+  "assassin-stealth",
+  "devout-revive",
+  "blood-sweat",
+  "bleeding-strike",
+  "miracle-cleanse",
+  "spell-critical",
+  "warlike",
+  "drunk-ramp",
+  "drunk-sleep",
+  "even-round-burst",
+  "odd-round-spell",
+  "soldier-ramp",
+  "dead-man",
+  "commoner-clone",
+  "puppet-owner",
+  "puppet",
+  "guard-protect",
+  "catcher-mark",
+  "watchman-sleep",
+  "watchman-cleanse",
+  "self-heal",
+  "physical-immune",
+  "magic-immune",
+  "thief-reprisal",
+  "rich-counterplot",
+  "bell-summon-flee",
+  "guardian-blessing",
+  "altar-summon",
+  "life-link",
+] as const;
+export type TowerMechanicId = (typeof TOWER_MECHANIC_IDS)[number];
 export interface SetLoadout {
   /** Stable WEGO set id; research names stay only in the set catalog. */
   setId: string;
   pieceCount: 3 | 4 | 5;
 }
-export type SummonTrait =
+export const SUMMON_TRAITS = [
   /** Created by a battle skill, distinct from a player's fielded pet. */
-  | "summon.conjured"
+  "summon.conjured",
   /** Shunji: when summoned onto the field, immediately makes one physical attack on a random enemy. */
-  | "summon.entryStrike"
+  "summon.entryStrike",
   /** Shunfa: when summoned onto the field, immediately casts its own single-target spell on a random enemy. */
-  | "summon.entrySpell"
-  | "summon.delayedRevive"
-  | "summon.divineBlessing"
+  "summon.entrySpell",
+  "summon.delayedRevive",
+  "summon.divineBlessing",
   /** Innate fear immunity does not count as a bravery skill for counters. */
-  | "summon.fearImmunity"
-  | "summon.divineBeast"
-  | "survival.preventDeath";
+  "summon.fearImmunity",
+  "summon.divineBeast",
+  "survival.preventDeath",
+] as const;
+export type SummonTrait = (typeof SUMMON_TRAITS)[number];
 /** Stable identity of a recruitable character, independent of sect route. */
 export type CharacterId =
   | import("./native-player-characters").NativeCharacterId
@@ -1468,12 +1474,14 @@ type StatusVariant =
     };
 
 /** Monster-exclusive tree id; exclusive trees are registered in `monster-ai.ts`. */
-export type MonsterTreeId = "star-captain" | "zhenmo-boss" | "skill-table";
+export const MONSTER_TREE_IDS = ["star-captain", "zhenmo-boss", "skill-table"] as const;
+export type MonsterTreeId = (typeof MONSTER_TREE_IDS)[number];
 /**
  * Order categories monsters may issue: skill (sect skills, monster-only skills and normal attack), special (rage skills not tied to a sect), item (medicine from its own item bar).
  * Group Jingxin from Nijing is only carried by support and seal role monsters and bosses; if carried it can be used, regardless of this limit.
  */
-export type MonsterCommand = "skill" | "special" | "item";
+export const MONSTER_COMMANDS = ["skill", "special", "item"] as const;
+export type MonsterCommand = (typeof MONSTER_COMMANDS)[number];
 /** Monster action config: exclusive tree and order permissions; unset items use defaults in `monster-ai.ts`. */
 export interface MonsterAiProfile {
   tree?: MonsterTreeId;
@@ -2095,8 +2103,14 @@ export interface BattleOutcome {
  */
 export type AbilityId = string;
 
-export type AbilityTag = "physical" | "spell" | "support" | "control" | "item" | "rage" | "character" | "hidden-weapon";
-export type TargetSide = "none" | "ally" | "enemy" | "any";
+export const ABILITY_TAGS = ["physical", "spell", "support", "control", "item", "rage", "character", "hidden-weapon"] as const;
+export type AbilityTag = (typeof ABILITY_TAGS)[number];
+export const TARGET_SIDES = ["none", "ally", "enemy", "any"] as const;
+export type TargetSide = (typeof TARGET_SIDES)[number];
+/** Target rule of group skills at actual execution (AbilityDefinition.targetSelection). */
+export const TARGET_SELECTIONS = ["all-allies", "all-enemies", "selected-plus-random", "selected-plus-lowest-hp-ratio", "lowest-hp-cap",
+  "lowest-physical-defense", "lowest-magic-defense", "lowest-defense",
+  "highest-physical-attack", "highest-magic-attack", "highest-attack", "highest-speed"] as const;
 export type DamageKind = "physical" | "magic" | "poison" | "direct";
 
 /**
@@ -2751,9 +2765,7 @@ export interface AbilityDefinition {
   /** Normal target cap; the all-allies rule covers every qualifying own unit. */
   maximumTargets: number;
   /** Target rule of group skills at actual execution. */
-  targetSelection?: "all-allies" | "all-enemies" | "selected-plus-random" | "selected-plus-lowest-hp-ratio" | "lowest-hp-cap"
-    | "lowest-physical-defense" | "lowest-magic-defense" | "lowest-defense"
-    | "highest-physical-attack" | "highest-magic-attack" | "highest-attack" | "highest-speed";
+  targetSelection?: (typeof TARGET_SELECTIONS)[number];
   /** Summon group spells: target cap while the caster is below level 30 (2 targets from level 0, 3 targets from level 30). */
   maximumTargetsBelowLevel30?: number;
   /** Jianqi Sishe hits two targets at levels 30 to 59, and uses the normal cap from level 60. */

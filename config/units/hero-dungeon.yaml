@@ -1,4 +1,7 @@
-# Hero dungeon config
+# Hero dungeon (英雄副本): ten stages of waves, dungeon-only abilities and AI thresholds.
+# Seat panels come from the shared PVE tier curves; only bands are written here.
+# Schema: ./hero-dungeon.schema.ts
+# Check: npm run check:config
 
 # Tier range
 firstStageTier: 48
@@ -11,6 +14,30 @@ bossSeatIds:
   - warden
   - monk
   - swordsman
+
+# The rewrite pen (judge's brush) seat: `rewrite-pen` entries in waves and the pen exposed mid-battle use it, with
+# fragileHpScale = the stage's penHpScale.
+rewritePenSeat:
+  id: rewrite-pen
+  name: 改命灵笔
+  referenceName: 判官笔
+  policy: inert
+  role: physical
+  bands:
+    speed: 1
+  certainty: reference-role-project-seat
+
+# Allied helper (the old monk of the reference game) that joins our side on ordinary-branch stages 9 and 10.
+helperSeat:
+  id: old-monk
+  name: 引魂长者
+  referenceName: 老和尚
+  policy: healer
+  role: support
+  bands:
+    maxHp: 1
+    speed: 1
+  certainty: reference-role-project-seat
 
 # AI policy parameters
 policyParams:
@@ -267,15 +294,7 @@ stages:
           bands:
             maxHp: 2
           certainty: reference-role-project-seat
-        - id: rewrite-pen
-          name: 改命灵笔
-          referenceName: 判官笔
-          policy: inert
-          role: physical
-          fragileHpScale: 0.08
-          bands:
-            speed: 1
-          certainty: reference-role-project-seat
+        - rewrite-pen
         - id: bull-1
           name: 蛮牛魂1
           referenceName: 牛妖
@@ -334,15 +353,7 @@ stages:
     penQuota: 9
     penHpScale: 0.012
     waves:
-      - - id: rewrite-pen
-          name: 改命灵笔
-          referenceName: 判官笔
-          policy: inert
-          role: physical
-          fragileHpScale: 0.012
-          bands:
-            speed: 1
-          certainty: reference-role-project-seat
+      - - rewrite-pen
         - id: flame-1
           name: 焰魔魂1
           referenceName: 炎魔神
@@ -414,15 +425,7 @@ stages:
     penQuota: 1
     penHpScale: 0.08
     waves:
-      - - id: rewrite-pen
-          name: 改命灵笔
-          referenceName: 判官笔
-          policy: inert
-          role: physical
-          fragileHpScale: 0.08
-          bands:
-            speed: 1
-          certainty: reference-role-project-seat
+      - - rewrite-pen
         - id: vampire-1
           name: 猎魂獠1
           referenceName: 变异吸血鬼
@@ -500,15 +503,7 @@ stages:
           bands:
             maxHp: 2
           certainty: reference-role-project-seat
-        - id: rewrite-pen
-          name: 改命灵笔
-          referenceName: 判官笔
-          policy: inert
-          role: physical
-          fragileHpScale: 0.8
-          bands:
-            speed: 1
-          certainty: reference-role-project-seat
+        - rewrite-pen
         - id: bandit-1
           name: 劫魂1
           referenceName: 土匪魂魄
@@ -584,15 +579,7 @@ stages:
           bands:
             maxHp: 2
           certainty: reference-role-project-seat
-        - id: rewrite-pen
-          name: 改命灵笔
-          referenceName: 判官笔
-          policy: inert
-          role: physical
-          fragileHpScale: 0.8
-          bands:
-            speed: 1
-          certainty: reference-role-project-seat
+        - rewrite-pen
         - id: bandit-1
           name: 劫魂1
           referenceName: 土匪魂魄
@@ -908,15 +895,7 @@ stages:
           bands:
             maxHp: 1
           certainty: reference-role-project-seat
-        - id: rewrite-pen
-          name: 改命灵笔
-          referenceName: 判官笔
-          policy: inert
-          role: physical
-          fragileHpScale: 0.08
-          bands:
-            speed: 1
-          certainty: reference-role-project-seat
+        - rewrite-pen
         - id: healer
           name: 回春魂医1
           referenceName: 药师魂魄
@@ -976,15 +955,7 @@ stages:
           bands:
             maxHp: 1
           certainty: reference-role-project-seat
-        - id: rewrite-pen
-          name: 改命灵笔
-          referenceName: 判官笔
-          policy: inert
-          role: physical
-          fragileHpScale: 0.08
-          bands:
-            speed: 1
-          certainty: reference-role-project-seat
+        - rewrite-pen
         - id: healer
           name: 回春魂医2
           referenceName: 药师魂魄

@@ -1,4 +1,6 @@
-# Yijie Taoxing config
+# Yijie Taoxing squads: five Tianxing heroes plus Dixing pets and reserves.
+# Schema: ./yijie.schema.ts
+# Check: npm run check:config
 # Five heavenly star heroes + five earthly star summons
 
 tianNames:

@@ -32,7 +32,8 @@ export function setMonsterAppearance(fn: MonsterAppearanceFn): void {
 }
 
 /** The position a system character holds in its team; used only for unit id numbering. */
-export type NpcRole = "boss" | "output" | "seal" | "support";
+export type { NpcRole } from "../config/units/common.schema";
+import type { NpcRole } from "../config/units/common.schema";
 
 /**
  * Sect monster: belongs to one sect only and has all of that sect's sect skills, with no build split.
@@ -116,13 +117,13 @@ export function npcCultivationForLevel(level: number): CultivationLevels {
  * monsters and bosses carry it; the move logic uses it only when three or more units on its side are sealed, and
  * ordinary move choice never touches it.
  */
-export const ADVERSITY_ABILITY_ID = (() => getNpcConfig().adversityAbilityId as AbilityId)();
+export const ADVERSITY_ABILITY_ID: AbilityId = getNpcConfig().adversityAbilityId;
 
 function carriesAdversity(combatRole: SectRole | undefined, boss: boolean): AbilityId[] {
   return boss || combatRole === "support" || combatRole === "control" ? [ADVERSITY_ABILITY_ID] : [];
 }
 /** Hero monsters with the support role carry the special skill jingxin shu to unseal a single sealed ally; whether it can be used is decided by the special skills in the command permissions. */
-export const SUPPORT_UNSEAL_ABILITY_ID = (() => getNpcConfig().supportUnsealAbilityId as AbilityId)();
+export const SUPPORT_UNSEAL_ABILITY_ID: AbilityId = getNpcConfig().supportUnsealAbilityId;
 
 /**
  * Sect skills of a sect monster: the skills of every build of that sect, keeping one per name.

@@ -37,23 +37,20 @@ export const ZHENMO_REWARD_TIER_STEP = zhenmoConfig.rewardTierStep;
 export const ZHENMO_STAGE_HP_STEP = zhenmoConfig.stageHpStep;
 export const ZHENMO_STAGE_STAT_STEP = zhenmoConfig.stageStatStep;
 
-/** Zhenmo reuses the role band presets shared by all modes; a single monster may set its own; the main monster's HP uses the special boss band. */
-export const ZHENMO_PRESETS = {
-  boss: { ...PVE_PRESETS.boss, maxHp: "boss" },
-  spellDamage: PVE_PRESETS.spell,
-  physicalDamage: PVE_PRESETS.physical,
-  tank: PVE_PRESETS.tank,
-  seal: PVE_PRESETS.control,
-  support: PVE_PRESETS.support,
-  slowSpellDamage: PVE_PRESETS.slowSpell,
-} as const satisfies Record<string, PveRoleBands>;
+/**
+ * Zhenmo reuses the role band presets shared by all modes; a single monster may set its own; the main monster's HP uses the special boss band.
+ * Each preset is a shared preset plus overrides (zhenmo.yaml `presets`).
+ */
+export const ZHENMO_PRESETS: Readonly<Record<string, PveRoleBands>> = Object.fromEntries(
+  Object.entries(zhenmoConfig.presets).map(([key, preset]) => [key, { ...PVE_PRESETS[preset.base], ...preset.bands }]),
+);
 
 /** Monster level: the highest level among the challenging team's fielded characters, or max level if none. */
 export function zhenmoMonsterLevel(heroes: readonly { level: number }[]): number {
   return heroes.length === 0 ? PVE_REFERENCE_LEVEL : Math.max(...heroes.map((hero) => hero.level));
 }
 
-type ZhenmoPresetId = keyof typeof ZHENMO_PRESETS;
+type ZhenmoPresetId = string;
 
 /**
  * Zhenmo is all monsters, no summons. Monsters carry all sect skills of their sect, stats follow band presets; monsters without a sect only use normal attacks.
@@ -80,12 +77,11 @@ interface ZhenmoMonsterSpec {
 }
 
 /** Number of front-row slots. */
-const ZHENMO_FRONT_ROW = 5;
+const ZHENMO_FRONT_ROW = zhenmoConfig.frontRow;
 
-const PRESET_ROLES: Readonly<Record<ZhenmoPresetId, NpcRole>> = {
-  boss: "boss", spellDamage: "output", physicalDamage: "output", tank: "support",
-  seal: "seal", support: "support", slowSpellDamage: "output",
-};
+const PRESET_ROLES: Readonly<Record<ZhenmoPresetId, NpcRole>> = Object.fromEntries(
+  Object.entries(zhenmoConfig.presets).map(([key, preset]) => [key, preset.role]),
+);
 
 /** Repeats one monster count times; with several, keys get -1, -2 suffixes in turn. `sect` null means no sect, normal attacks only. */
 function combatRoleOf(spec: ZhenmoMonsterSpec): SectRole {

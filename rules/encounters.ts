@@ -10,10 +10,10 @@ import type { MonsterAiProfile, TowerMechanicId, UnitState } from "./types";
  * System characters of wild encounters. The encounter's own level sets the level of the enemy squad.
  */
 
-const ENCOUNTER_HERO_MODELS = (() => getEncountersConfig().encounterHeroModels)();
-const ENCOUNTER_SUMMON_MODELS = (() => getEncountersConfig().encounterSummonModels)();
+const ENCOUNTER_HERO_MODELS = getEncountersConfig().encounterHeroModels;
+const ENCOUNTER_SUMMON_MODELS = getEncountersConfig().encounterSummonModels;
 /** Three native dye indexes of the zodiac chief, observed in recorded zodiac battles, chosen by the actual zodiac identity. */
-export const ZODIAC_CHIEF_DYE_COLORS: Record<string, [number, number, number]> = (() => getEncountersConfig().zodiacChiefDyeColors)();
+export const ZODIAC_CHIEF_DYE_COLORS: Record<string, [number, number, number]> = getEncountersConfig().zodiacChiefDyeColors;
 
 export interface EncounterSquadOptions {
   level: number;

@@ -3,6 +3,10 @@ import { levelCurve, type LevelCurveStat } from "./level-curve";
 import { CURVE_REFERENCE_LEVEL } from "./world/experience-curve";
 import type { SectRole } from "./sects";
 import type { BaseStats } from "./types";
+import { getPveTierCurvesConfig } from "./config-loader";
+import type { PvePresetId } from "../config/units/common.schema";
+
+const curvesConfig = getPveTierCurvesConfig();
 
 /**
  * Monster tier stat curves: the single source of every monster panel in non-player battles.
@@ -38,36 +42,19 @@ export interface PveTierCurve {
   bands: readonly [readonly [number, number], readonly [number, number], readonly [number, number], readonly [number, number], readonly [number, number]];
 }
 
-export const PVE_TIER_CURVES = {
-  maxHp: { tau: 110, bands: [[12_000, 35_000], [9_750, 28_500], [7_500, 22_000], [5_250, 15_500], [3_000, 9_000]] },
-  magicAttack: { tau: 190, bands: [[1_200, 1_600], [1_075, 1_420], [950, 1_240], [825, 1_060], [700, 880]] },
-  /** Physical attack is higher than magic attack overall: a standard fully built level-119 team has about 800 more physical defense than magic defense on average, so physical monsters need the same margin to deal similar damage. */
-  physicalAttack: { tau: 200, bands: [[2_480, 2_930], [2_285, 2_685], [2_090, 2_440], [1_895, 2_195], [1_700, 1_950]] },
-  physicalDefense: { tau: 115, bands: [[1_360, 2_080], [1_180, 1_880], [1_000, 1_680], [820, 1_480], [640, 1_280]] },
-  magicDefense: { tau: 150, bands: [[880, 1_400], [820, 1_250], [760, 1_100], [700, 950], [640, 800]] },
-  speed: { tau: 200, bands: [[600, 1_000], [560, 925], [520, 850], [480, 775], [440, 700]] },
-  /**
-   * Physical hit: band 3 at tier 48 roughly equals the hit of a same-level system character, 42 x level + 225; the higher the band (toward 1), the harder to dodge.
-   * The original values are multiplied by about 1.46 overall, which roughly halves the dodge rate of heroes and summons against monster basic attacks (WEGO setting).
-   */
-  physicalHit: { tau: 150, bands: [[5_400, 6_275], [5_100, 5_925], [4_825, 5_550], [4_525, 5_175], [4_225, 4_825]] },
-  /**
-   * Physical dodge: calibrated on the dodge rate against basic attacks of a fully built level-119 physical hero (hit about 3930); band 1 is hardest to hit.
-   * Tier 1 to tier 99: band 1 12% to 16%, band 2 10% to 14%, band 3 8% to 12%, band 4 6% to 10%, band 5 4% to 8%.
-   */
-  physicalDodge: { tau: 150, bands: [[1_775, 2_100], [1_600, 1_925], [1_425, 1_775], [1_225, 1_600], [975, 1_425]] },
-} as const satisfies Record<string, PveTierCurve>;
+/** Curve anchors per stat; data and the basis of each value live in config/units/pve-tier-curves.yaml. */
+export const PVE_TIER_CURVES: Readonly<typeof curvesConfig.curves> = curvesConfig.curves;
 
 export type PveCurveAttribute = keyof typeof PVE_TIER_CURVES;
 
 /** [tier-1 value, tier-99 value] of the slow special band, shaped like the five speed bands; it does not get slower past tier 99. */
-export const PVE_SLOW_SPEED: readonly [number, number] = [240, 110];
+export const PVE_SLOW_SPEED: readonly [number, number] = curvesConfig.slowSpeed;
 
-/** [tier-1 value, tier-99 value] (level 119) of the boss special HP band, shaped like the five HP bands (WEGO setting: main monster about 30,000 at tier 1 and 50,000-60,000 at tier 99). */
-export const PVE_BOSS_HP: readonly [number, number] = [30_000, 55_000];
+/** [tier-1 value, tier-99 value] (level 119) of the boss special HP band, shaped like the five HP bands. */
+export const PVE_BOSS_HP: readonly [number, number] = curvesConfig.bossHp;
 
-/** Hit and dodge use the middle band 3 when no band is given. */
-export const PVE_DEFAULT_HIT_DODGE_BAND: PveBand = 3;
+/** Hit and dodge use this band (3) when no band is given. */
+export const PVE_DEFAULT_HIT_DODGE_BAND: PveBand = curvesConfig.defaultHitDodgeBand;
 
 /** Bands of a monster's eight stats; hit and dodge may be omitted and then use band 3. */
 export interface PveMonsterBands {
@@ -161,32 +148,15 @@ export interface PveRoleBands {
 }
 
 /** Band of the attack type other than the main attack. */
-export const PVE_OFF_ATTACK_BAND: PveBand = 5;
+export const PVE_OFF_ATTACK_BAND: PveBand = curvesConfig.offAttackBand;
 
 /**
  * Role band sets shared by all modes. When a mode gives no bands, hero-like monster bosses use boss, others use their combat role, and summon seats use beast;
  * a single monster may override only some of them.
  */
-export const PVE_PRESETS = {
-  /** Boss: second-highest HP, highest attack, medium defense, fastest speed. */
-  boss: { maxHp: 2, attack: 1, physicalDefense: 3, magicDefense: 3, speed: 1, physicalHit: 2, physicalDodge: 2 },
-  /** Physical monster: second-highest physical attack, slightly lower defense; high hit, low dodge. */
-  physical: { maxHp: 3, attack: 2, physicalDefense: 3, magicDefense: 4, speed: 3, physicalHit: 2, physicalDodge: 4 },
-  /** Spell monster: highest magic attack and magic defense, average physical defense. */
-  spell: { maxHp: 3, attack: 1, physicalDefense: 4, magicDefense: 1, speed: 3, physicalHit: 4, physicalDodge: 3 },
-  /** Seal monster: acts first, medium attack, hard to hit. */
-  control: { maxHp: 4, attack: 3, physicalDefense: 3, magicDefense: 2, speed: 1, physicalHit: 3, physicalDodge: 2 },
-  /** Support monster: lowish attack, upper-middle defenses, slowish speed. */
-  support: { maxHp: 3, attack: 4, physicalDefense: 2, magicDefense: 2, speed: 4, physicalHit: 4, physicalDodge: 3 },
-  /** Tank monster: highest HP and physical defense, low attack and magic defense, faster than physical damage dealers. */
-  tank: { maxHp: 1, attack: 5, physicalDefense: 1, magicDefense: 5, speed: 2, physicalHit: 4, physicalDodge: 5 },
-  /** High-spell-damage slow monster: guards corpses, highest magic attack and magic defense, speed on the slow special band. */
-  slowSpell: { maxHp: 3, attack: 1, physicalDefense: 4, magicDefense: 1, speed: "slow", physicalHit: 4, physicalDodge: 3 },
-  /** Summon seats and beast followers: about one band lower than hero-like monsters of the same tier on every stat. */
-  beast: { maxHp: 4, attack: 3, physicalDefense: 4, magicDefense: 4, speed: 4, physicalHit: 3, physicalDodge: 3 },
-} as const satisfies Record<string, PveRoleBands>;
+export const PVE_PRESETS: Readonly<Record<PvePresetId, PveRoleBands>> = curvesConfig.presets;
 
-export type PvePresetId = keyof typeof PVE_PRESETS;
+export type { PvePresetId };
 
 /** Gets the panel from a role band set: the main attack maps to the one matching the combat role. */
 export function pveRoleStats(bands: PveRoleBands, tier: number, level: number, role: SectRole): BaseStats {

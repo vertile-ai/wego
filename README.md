@@ -256,7 +256,7 @@ const panel = calculateSummonPanel({
 | Ready-made line-ups and a five-on-five test battle | `compositions`, `scenario`, `test-harness` |
 | Optional second summon set | `mhxy-*` |
 
-Monster squads and dungeon floors are configured in `config/units/*.yaml` and read when the module that uses them is imported.
+PvE monster data (squads, dungeon floors, bosses and their scripts, band curves, wild species) lives in `config/units/*.yaml` and is read when the module that uses them is imported. Each YAML file has a zod schema next to it (`<name>.schema.ts`) that describes every field and rejects unknown fields and out-of-range values; references to abilities, summon skills, sect paths and boss scripts are checked in `config/units/references.ts`. Run `npm run check:config` after editing a file: it prints every problem with its file and path and exits 1 if there is any.
 
 Each system is its own module, so a game can use the ones it wants. The battle rules do not depend on the economy or reward modules.
 
@@ -300,7 +300,7 @@ Skill, item and unit names and their descriptions are in Chinese. Comments use t
 | `server/` | Host, HTTP, accounts, database, section writer, area of interest, chat, battle kernel, replays, battle history, Model Context Protocol adapter, field monster drop timers |
 | `battle/` | Seeded randomness, roll helpers, probability helpers, event collector, session phase helpers |
 | `rules/` | WEGO's game rules and their data tables |
-| `config/units/` | Monster squads, dungeon floors and bosses, as YAML |
+| `config/units/` | PvE monster data as YAML, one zod schema per file, `npm run check:config` |
 | `world/` | Grid functions, route planner, walks timed by the server clock, dynamic blocks, the chat message type |
 | `runtime.ts` | Clock, randomness, ids and timers, in real and agent mode |
 | `player-error.ts` | The error type whose message is shown to the player |

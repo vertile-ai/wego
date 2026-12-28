@@ -37,7 +37,7 @@ export const TREASURE_FRAGMENT_PRICE = 1000;
 export const TREASURE_ESSENCE_CAP = 50000;
 /** A one-level treasure is temporary and lasts this many hours. */
 export const TEMPORARY_TREASURE_HOURS = 720;
-export const TREASURE_QUALITY_LABELS = ["", "普通", "优秀", "精良", "精良·突破", "传说", "传说·突破", "史诗"];
+export const TREASURE_QUALITY_LABELS = ["", "普通", "优秀", "精良", "精良·突破", "史诗", "史诗·突破", "传说"];
 /** Upgrade cost by current rank: essence, except ranks 3 and 5, which cost fragments. */
 const COMMON_UPGRADE_COSTS = [0, 2000, 4000, 20, 8000, 40, 15000];
 const SCHOOL_UPGRADE_COSTS = [0, 3000, 6000, 40, 12000, 60, 22500];

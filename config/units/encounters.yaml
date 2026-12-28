@@ -1,4 +1,6 @@
-# Encounter config
+# Appearance defaults of encounter squads: fallback models and zodiac chief dyes.
+# Schema: ./encounters.schema.ts
+# Check: npm run check:config
 
 # Default hero models for field encounters
 encounterHeroModels:

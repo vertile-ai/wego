@@ -1,4 +1,6 @@
-# World boss Luohou config
+# World boss: borrows a Panlong floor line-up and scales player damage by level.
+# Schema: ./world-boss.schema.ts
+# Check: npm run check:config
 # Borrows the star-6 lineup of Panlong Zhenzhu floor 16 (Luohou Mojiang)
 displayName: 罗睺
 panlongFloor: 16

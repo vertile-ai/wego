@@ -1,0 +1,56 @@
+# Monster tier stat curves and the shared band presets: the single source of every monster panel in PVE battles.
+# Formulas (curve shape, extrapolation, level conversion) live in rules/pve-tier-curves.ts.
+# Schema: ./pve-tier-curves.schema.ts
+# Check: npm run check:config
+
+# Per stat: tau (curve steepness) and the [tier-1, tier-99] values (level-119 panels) of bands 1 to 5.
+curves:
+  maxHp: { tau: 110, bands: [[12000, 35000], [9750, 28500], [7500, 22000], [5250, 15500], [3000, 9000]] }
+  magicAttack: { tau: 190, bands: [[1200, 1600], [1075, 1420], [950, 1240], [825, 1060], [700, 880]] }
+  # Physical attack is higher than magic attack overall: a standard fully built level-119 team has about 800 more
+  # physical defense than magic defense on average, so physical monsters need the same margin to deal similar damage.
+  physicalAttack: { tau: 200, bands: [[2480, 2930], [2285, 2685], [2090, 2440], [1895, 2195], [1700, 1950]] }
+  physicalDefense: { tau: 115, bands: [[1360, 2080], [1180, 1880], [1000, 1680], [820, 1480], [640, 1280]] }
+  magicDefense: { tau: 150, bands: [[880, 1400], [820, 1250], [760, 1100], [700, 950], [640, 800]] }
+  speed: { tau: 200, bands: [[600, 1000], [560, 925], [520, 850], [480, 775], [440, 700]] }
+  # Physical hit: band 3 at tier 48 roughly equals the hit of a same-level system character, 42 x level + 225; the
+  # higher the band (toward 1), the harder to dodge. The original values are multiplied by about 1.46 overall, which
+  # roughly halves the dodge rate of heroes and summons against monster basic attacks (WEGO setting).
+  physicalHit: { tau: 150, bands: [[5400, 6275], [5100, 5925], [4825, 5550], [4525, 5175], [4225, 4825]] }
+  # Physical dodge: calibrated on the dodge rate against basic attacks of a fully built level-119 physical hero (hit
+  # about 3930); band 1 is hardest to hit. Tier 1 to tier 99: band 1 12% to 16%, band 2 10% to 14%, band 3 8% to 12%,
+  # band 4 6% to 10%, band 5 4% to 8%.
+  physicalDodge: { tau: 150, bands: [[1775, 2100], [1600, 1925], [1425, 1775], [1225, 1600], [975, 1425]] }
+
+# Slow special speed band, shaped like the five speed bands; it does not get slower past tier 99.
+slowSpeed: [240, 110]
+
+# Boss special HP band (level 119), shaped like the five HP bands.
+# WEGO setting: main monster about 30,000 at tier 1 and 50,000-60,000 at tier 99.
+bossHp: [30000, 55000]
+
+# Hit and dodge use the middle band 3 when no band is given.
+defaultHitDodgeBand: 3
+
+# Band of the attack type other than the main attack (used only for basic attacks).
+offAttackBand: 5
+
+# Role band sets shared by all modes. When a mode gives no bands, hero-like monster bosses use boss, others use their
+# combat role, and summon seats use beast; a single monster may override only some of them.
+presets:
+  # Boss: second-highest HP, highest attack, medium defense, fastest speed.
+  boss: { maxHp: 2, attack: 1, physicalDefense: 3, magicDefense: 3, speed: 1, physicalHit: 2, physicalDodge: 2 }
+  # Physical monster: second-highest physical attack, slightly lower defense; high hit, low dodge.
+  physical: { maxHp: 3, attack: 2, physicalDefense: 3, magicDefense: 4, speed: 3, physicalHit: 2, physicalDodge: 4 }
+  # Spell monster: highest magic attack and magic defense, average physical defense.
+  spell: { maxHp: 3, attack: 1, physicalDefense: 4, magicDefense: 1, speed: 3, physicalHit: 4, physicalDodge: 3 }
+  # Seal monster: acts first, medium attack, hard to hit.
+  control: { maxHp: 4, attack: 3, physicalDefense: 3, magicDefense: 2, speed: 1, physicalHit: 3, physicalDodge: 2 }
+  # Support monster: lowish attack, upper-middle defenses, slowish speed.
+  support: { maxHp: 3, attack: 4, physicalDefense: 2, magicDefense: 2, speed: 4, physicalHit: 4, physicalDodge: 3 }
+  # Tank monster: highest HP and physical defense, low attack and magic defense, faster than physical damage dealers.
+  tank: { maxHp: 1, attack: 5, physicalDefense: 1, magicDefense: 5, speed: 2, physicalHit: 4, physicalDodge: 5 }
+  # High-spell-damage slow monster: guards corpses, highest magic attack and magic defense, speed on the slow band.
+  slowSpell: { maxHp: 3, attack: 1, physicalDefense: 4, magicDefense: 1, speed: slow, physicalHit: 4, physicalDodge: 3 }
+  # Summon seats and beast followers: about one band lower than hero-like monsters of the same tier on every stat.
+  beast: { maxHp: 4, attack: 3, physicalDefense: 4, magicDefense: 4, speed: 4, physicalHit: 3, physicalDodge: 3 }

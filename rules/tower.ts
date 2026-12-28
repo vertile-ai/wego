@@ -65,14 +65,7 @@ export interface TowerTierDefinition {
 }
 
 /** 15 ten-floor tiers, each with one main monster and a fixed sect style. */
-export const TOWER_TIERS: readonly TowerTierDefinition[] = _config.tiers.map(tier => ({
-  maxFloor: tier.maxFloor,
-  name: tier.name,
-  bossLabel: tier.bossLabel,
-  minionLabel: tier.minionLabel,
-  boss: [tier.boss[0] as SectId, tier.boss[1]],
-  minions: tier.minions.map(m => [m[0] as SectId, m[1]] as [SectId, string]),
-}));
+export const TOWER_TIERS: readonly TowerTierDefinition[] = _config.tiers;
 
 export type TowerFloorSource = "verified-reference" | "reference-adapted" | "project-authored";
 
@@ -113,59 +106,8 @@ export interface TowerFloorDefinition {
   minions: readonly [SectId, string][];
 }
 
-/** First appearances of monsters and affixes verifiable from classic PC version guides. Only catalog labels are stored here; no mechanics are implemented. */
-export const TOWER_FIRST_APPEARANCES: readonly TowerFirstAppearance[] = [
-  { floor: 1, familyId: "white-bear", familyLabel: "白熊", affixIds: [], mechanicTags: ["physical-frontline"] },
-  { floor: 3, familyId: "heavenly-soldier", familyLabel: "天兵", affixIds: [], mechanicTags: ["physical-frontline"] },
-  { floor: 4, familyId: "healing-marten", familyLabel: "治疗貂", affixIds: [], mechanicTags: ["healer"] },
-  { floor: 5, affixIds: ["bare-clothed"], mechanicTags: ["defense-down"] },
-  { floor: 7, familyId: "rain-master", familyLabel: "雨师", affixIds: [], mechanicTags: ["seal-support"] },
-  { floor: 8, affixIds: ["resilient"], mechanicTags: ["defense-up"] },
-  { floor: 10, affixIds: ["sturdy"], mechanicTags: ["damage-up"] },
-  { floor: 12, familyId: "clam-spirit", familyLabel: "蚌精", affixIds: [], mechanicTags: ["magic-support"] },
-  { floor: 13, affixIds: ["agile"], mechanicTags: ["speed-up"] },
-  { floor: 17, affixIds: ["clever"], mechanicTags: ["magic-up"] },
-  { floor: 18, familyId: "leopard", familyLabel: "狂豹", affixIds: [], mechanicTags: ["physical-output"] },
-  { floor: 22, familyId: "thunderbird", familyLabel: "雷鸟", affixIds: [], mechanicTags: ["summon-magic"] },
-  { floor: 23, affixIds: ["devout"], mechanicTags: ["revive"] },
-  { floor: 27, affixIds: ["blood-sweat"], mechanicTags: ["round-damage"] },
-  { floor: 28, familyId: "giant-ape", familyLabel: "巨力神猿", affixIds: [], mechanicTags: ["armor-break"] },
-  { floor: 30, affixIds: ["assassin"], mechanicTags: ["stealth-output"] },
-  { floor: 32, familyId: "ghost-doll", familyLabel: "幽莹娃娃", affixIds: [], mechanicTags: ["lowest-magic-defense"] },
-  { floor: 33, affixIds: ["obese"], mechanicTags: ["health-up"] },
-  { floor: 37, affixIds: ["fearless"], mechanicTags: ["control-resist"] },
-  { floor: 38, familyId: "painting-soul", familyLabel: "画魂", affixIds: [], mechanicTags: ["fixed-damage"] },
-  { floor: 40, affixIds: ["dead-man"], mechanicTags: ["death-blast"] },
-  { floor: 42, familyId: "chaos-beast", familyLabel: "混沌兽", affixIds: [], mechanicTags: ["area-magic"] },
-  { floor: 43, affixIds: ["mad"], mechanicTags: ["unstable"] },
-  { floor: 47, affixIds: ["cunning"], mechanicTags: ["evasion"] },
-  { floor: 48, familyId: "night-rakshasa", familyLabel: "夜罗刹", affixIds: [], mechanicTags: ["area-physical"] },
-  { floor: 50, affixIds: ["tycoon"], mechanicTags: ["counter-control"] },
-  { floor: 52, familyId: "gourd-baby", familyLabel: "葫芦宝贝", affixIds: [], mechanicTags: ["summon-seal"] },
-  { floor: 53, affixIds: ["warlike"], mechanicTags: ["aggressive"] },
-  { floor: 57, affixIds: ["gambler"], mechanicTags: ["risk-reward"] },
-  { floor: 58, familyId: "snake", familyLabel: "巴蛇", affixIds: [], mechanicTags: ["lowest-defense"] },
-  { floor: 60, affixIds: ["actor"], mechanicTags: ["one-round-seal"] },
-  { floor: 61, affixIds: ["clumsy"], mechanicTags: ["speed-down"] },
-  { floor: 62, familyId: "mandala-flower", familyLabel: "曼珠", affixIds: [], mechanicTags: ["poison"] },
-  { floor: 63, affixIds: ["bloodthirsty", "self-heal"], mechanicTags: ["sustain"] },
-  { floor: 65, affixIds: ["commoner"], mechanicTags: ["clone"] },
-  { floor: 67, affixIds: ["enduring"], mechanicTags: ["odd-round-rest", "even-round-double-damage"] },
-  { floor: 68, familyId: "devouring-tiger", familyLabel: "噬天虎", affixIds: [], mechanicTags: ["physical-output"] },
-  { floor: 70, affixIds: ["soldier"], mechanicTags: ["death-ramp"] },
-  { floor: 72, familyId: "ghost-general", familyLabel: "鬼将", affixIds: [], mechanicTags: ["physical-output"] },
-  { floor: 73, affixIds: ["paranoid"], mechanicTags: ["target-focus"] },
-  { floor: 75, affixIds: ["elite"], mechanicTags: ["all-stats-up"] },
-  { floor: 77, affixIds: ["all-rounder"], mechanicTags: ["all-roles"] },
-  { floor: 78, familyId: "demon-flower", familyLabel: "妖花", affixIds: [], mechanicTags: ["control"] },
-  { floor: 80, affixIds: ["puppet"], mechanicTags: ["boss-linked"] },
-  { floor: 82, familyId: "law-woman", familyLabel: "律法女娲", affixIds: [], mechanicTags: ["high-crit"] },
-  { floor: 83, affixIds: ["nimble"], mechanicTags: ["speed-up"] },
-  { floor: 85, affixIds: ["guard"], mechanicTags: ["protect"] },
-  { floor: 87, affixIds: ["demonic"], mechanicTags: ["damage-up"] },
-  { floor: 88, familyId: "golden-arhat", familyLabel: "金身罗汉", affixIds: [], mechanicTags: ["healer-protector"] },
-  { floor: 90, affixIds: ["flower-queen"], mechanicTags: ["seal-output"] },
-];
+/** First appearances of monsters and affixes verifiable from classic PC version guides (tower.yaml). Only catalog labels are stored here; no mechanics are implemented. */
+export const TOWER_FIRST_APPEARANCES: readonly TowerFirstAppearance[] = _config.firstAppearances;
 
 interface TowerLineup {
   boss: [SectId, string];
@@ -173,14 +115,12 @@ interface TowerLineup {
 }
 
 /** Ten small lineup templates; the floor catalog rotates them deterministically by floor position so a ten-floor tier never reuses one lineup throughout. */
-const TOWER_LINEUP_VARIANTS: readonly TowerLineup[] = _config.lineupVariants.map(v => ({
-  boss: [v.boss[0] as SectId, v.boss[1]] as [SectId, string],
-  minions: v.minions.map(m => [m[0] as SectId, m[1]] as [SectId, string]),
-}));
+const TOWER_LINEUP_VARIANTS: readonly TowerLineup[] = _config.lineupVariants;
 
 interface TowerSpecialFloor {
   name: string;
-  monsterFamilies: readonly [string, ...string[]];
+  /** At least one family (the schema requires it); the first is the main family. */
+  monsterFamilies: readonly string[];
   monsterFamilyLabel: string;
   mechanicTags: readonly string[];
   referenceFacts: readonly string[];
@@ -190,7 +130,7 @@ interface TowerSpecialFloor {
 }
 
 /** Key lineups for 101-130 and the top floor that the sources confirm; all other floors stay explicitly marked as project arrangements. */
-const TOWER_SPECIAL_FLOORS: Readonly<Record<number, TowerSpecialFloor>> = _config.specialFloors as Readonly<Record<number, TowerSpecialFloor>>;
+const TOWER_SPECIAL_FLOORS: Readonly<Record<number, TowerSpecialFloor>> = _config.specialFloors;
 
 type TowerMechanicAssignments = Readonly<Record<number, readonly TowerMechanicId[]>>;
 
@@ -213,7 +153,7 @@ const TOWER_MECHANIC_ASSIGNMENTS: Readonly<Record<number, TowerMechanicAssignmen
  * cycles also raise summon skill books and active skill tiers, so the same label set is not just
  * copied over 150 floors.
  */
-const TOWER_GROUP_MECHANIC_SEQUENCES: readonly (readonly TowerMechanicId[])[] = _config.groupMechanicSequences as readonly (readonly TowerMechanicId[])[];
+const TOWER_GROUP_MECHANIC_SEQUENCES: readonly (readonly TowerMechanicId[])[] = _config.groupMechanicSequences;
 
 interface TowerSummonCurriculum {
   skillIds: readonly string[];
@@ -222,11 +162,7 @@ interface TowerSummonCurriculum {
 }
 
 /** Existing summon-book and summon-only action IDs, unlocked by ten-group tier. */
-const TOWER_SUMMON_CURRICULUM: readonly TowerSummonCurriculum[] = _config.summonCurriculum.map(c => ({
-  skillIds: c.skillIds,
-  abilityIds: c.abilityIds,
-  traits: c.traits as readonly SummonTrait[],
-}));
+const TOWER_SUMMON_CURRICULUM: readonly TowerSummonCurriculum[] = _config.summonCurriculum;
 
 function towerFiveFloorGroup(floor: number): number {
   return Math.floor((clampTowerFloor(floor) - TOWER_MIN_FLOOR) / TOWER_BOSS_FLOOR_INTERVAL);
@@ -461,37 +397,11 @@ export function towerFloorReward(floor: number): TowerFloorReward {
   };
 }
 
-const TOWER_HERO_MODELS = ["2010", "2014"];
-// These five existing reference-pack actors each provide idle/run/cast/attack/hit
-// in all eight directions. Reuse them for the playable V1 instead of the older
-// four-action enemy aliases; floor-specific labels still carry the monster identity.
-const TOWER_SUMMON_MODELS = [
-  "mhxy-2076",
-  "night-rakshasa",
-  "painted-soul",
-  "heavenly-soldier",
-  "black-mountain-demon",
-];
-
-/** Boss floors use summon skin appearances instead (appearance only; name, sect, and mechanics stay); models are in skins.json. */
-const TOWER_BOSS_SKIN_MODELS: Readonly<Record<number, string>> = {
-  10: "1565-101", // yushi: yiren hongzhuang
-  40: "1695-101", // huahun: zhumo guihong
-  95: "1530-101", // jinshen luohan: fuhu luohan
-  125: "1560-101", // jinshen luohan: fo ben wuxiang
-  135: "4010-101", // jinshen luohan: youye xingke
-  145: "3027-101", // jinshen luohan: zhenyou shenkai
-};
-
-/** Native models by name: monsters of one kind share a model, and monsters with the same name and kind as in Panlong tower use the same one. */
-const TOWER_LABEL_MODELS: readonly (readonly [keyword: string, modelId: string])[] = [
-  ["葫芦", "gourd-baby"], ["金身罗汉", "golden-arhat"], ["鬼将", "mhxy-2076"], ["夜罗刹", "night-rakshasa"],
-  ["画魂", "painted-soul"], ["天兵", "heavenly-soldier"], ["白熊", "white-bear"],
-  ["治疗貂", "1325"], ["雨师", "1565"], ["蚌精", "1355"], ["狂豹", "1789"], ["雷鸟", "1525"], ["神猿", "1085"], ["猴子", "1085"],
-  ["幽莹娃娃", "1380"], ["混沌兽", "1030"], ["巴蛇", "1135"], ["蛇魅", "1135"], ["曼珠", "1310"], ["妖花", "1310"],
-  ["噬天虎", "1625"], ["律法女娲", "1445"], ["野猪", "1010"], ["龙龟", "1000"], ["前锋球", "4010"],
-  ["幽魂", "1160"], ["幽灵", "1160"], ["和尚", "golden-arhat"], ["塔门", "2014"], ["看守", "2010"],
-];
+/** Fallback hero and summon seat looks, boss skin looks and looks by label keyword (tower.yaml). */
+const TOWER_HERO_MODELS: readonly string[] = _config.heroModels;
+const TOWER_SUMMON_MODELS: readonly string[] = _config.summonModels;
+const TOWER_BOSS_SKIN_MODELS: Readonly<Record<number, string>> = _config.bossSkinModels;
+const TOWER_LABEL_MODELS: readonly (readonly [keyword: string, modelId: string])[] = _config.labelModels;
 
 function towerModelForLabel(label: string, fallback: string): string {
   return TOWER_LABEL_MODELS.find(([keyword]) => label.includes(keyword))?.[1] ?? fallback;
@@ -501,19 +411,8 @@ function towerModelForLabel(label: string, fallback: string): string {
 /** Sect and path of a seat in the catalog; the path only sets the monster's battle role and is also shown in the per-floor list. */
 export function towerSectForSeat(definition: TowerFloorDefinition, seat: number): [SectId, string] {
   const label = definition.unitLabels[seat];
-  if (label.includes("更夫")) return ["wuliang", "recovery"];
-  if (label.includes("百姓")) return ["qixing_fangcun", "talisman_guard"];
-  if (label.includes("护卫") || label.includes("金身罗汉")) return ["nanhai_putuo", "compassion"];
-  if (label.includes("混沌兽")) return ["mowang_shan", "eruption"];
-  if (label.includes("前锋球")) return ["lingxiao_tiangong", "wind_lightning"];
-  if (label.includes("蚌精")) return ["donghai_longgong", "tidal_wave"];
-  if (label.includes("酒鬼") || label.includes("莽夫")) return ["wanshou_ling", "cleave"];
-  if (label.includes("富豪")) return ["wuliang", "benediction"];
-  if (label.includes("捕快") || label.includes("狂豹") || label.includes("武士")) return ["tiance", "breakthrough"];
-  if (label.includes("飞贼") || label.includes("刺客")) return ["tianmo_li", "shadow_strike"];
-  if (label.includes("葫芦")) return ["pansi_ling", "silk_bind"];
-  if (label.includes("妖花") || label.includes("谋士")) return ["tianmo_li", "swift_seal"];
-  if (label.includes("傀儡") || label.includes("雷鸟")) return ["lingxiao_tiangong", "wind_lightning"];
+  const byLabel = _config.labelSects.find(({ keywords }) => keywords.some((keyword) => label.includes(keyword)));
+  if (byLabel) return byLabel.seat;
   return seat === 0 ? definition.boss : definition.minions[(seat - 1) % definition.minions.length];
 }
 

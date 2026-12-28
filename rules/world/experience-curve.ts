@@ -36,8 +36,8 @@ export const CURVE_REFERENCE_LEVEL = 119;
  * Realm, following Fantasy Westward Journey: unascended max level 144; ascend at 135, dropping 15 levels with cap 150;
  * tribulation at 150 (Fantasy Westward Journey: 155), level kept, cap 159 (Fantasy Westward Journey: 175, no sainthood).
  */
-export type PlayerRealm = "mortal" | "ascended" | "tribulated";
-export const PLAYER_REALMS: readonly PlayerRealm[] = ["mortal", "ascended", "tribulated"];
+export const PLAYER_REALMS = ["mortal", "ascended", "tribulated"] as const;
+export type PlayerRealm = (typeof PLAYER_REALMS)[number];
 export const PLAYER_REALM_LABELS: Readonly<Record<PlayerRealm, string>> = { mortal: "未飞升", ascended: "已飞升", tribulated: "已渡劫" };
 const REALM_LEVEL_CAPS: Readonly<Record<PlayerRealm, number>> = { mortal: 144, ascended: 150, tribulated: MAX_LEVEL };
 export const ASCENSION_LEVEL = 135;
