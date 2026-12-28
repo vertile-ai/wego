@@ -155,9 +155,6 @@ export const MHXY_PARTNERS: readonly MhxyPartner[] = [
   p(5797, "白衣公子", "purple", "human", "公子", "medicineBps", "criticalBps", "风雅", journal, dealt("hero-dungeon"), b.mCrit),
 ];
 
-/** Tokens of the chosen MHXY partner received per origin spirit exchanged: exactly enough to unlock it and raise it to tier 2. */
-export const ORIGIN_SPIRIT_PARTNER_TOKENS = 3;
-
 export const mhxyPartnerId = (entry: Pick<MhxyPartner, "modelId">) => `htz-mhxy-${entry.modelId}` as const;
 
 export const MHXY_PARTNER_IDS: readonly `htz-${string}`[] = MHXY_PARTNERS.map(mhxyPartnerId);

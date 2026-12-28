@@ -88,7 +88,7 @@ const DESTINY_ROWS: Array<[string, string, RuneElement[], string | undefined, st
 export const RUNE_DESTINIES: RuneDestiny[] = DESTINY_ROWS.flatMap(([id, label, elements, yang, yin]) =>
   (["yang", "yin"] as const).map(polarity => ({
     id: `${id}-${polarity}`, label: `${label}·${polarity === "yang" ? "阳" : "阴"}`, elements, polarity,
-    effect: (polarity === "yang" ? yang : yin) ?? "二阶效果尚无已核对的原版资料，暂不启用；一阶五维属性可以使用。",
+    effect: (polarity === "yang" ? yang : yin) ?? "二阶效果暂未开放；一阶五维属性可以使用。",
     effectImplemented: (polarity === "yang" ? yang : yin) !== undefined,
   })));
 

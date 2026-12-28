@@ -59,7 +59,8 @@ export const SUPER_GUSHEN_PILL_ITEM_ID = "super_gushen_pill";
 export const SUMMON_POTENTIAL_BOOK_ITEM_ID = "summon_skill_book_potential";
 export const SHARK_MOUNT_ESSENCE_ITEM_ID = "shark_mount_essence";
 export const MOUNT_FLIGHT_SCROLL_ITEM_ID = "mount_flight_scroll";
-export const ORIGIN_SPIRIT_ITEM_ID = "origin_spirit";
+export const DIVINE_BEAST_SOURCE_ITEM_ID = "divine_beast_source";
+export const IMMORTAL_BEAST_SOURCE_ITEM_ID = "immortal_beast_source";
 /** Formation book: right click teaches the current leader (or a chosen character) the formation; each character keeps only one. */
 export const FORMATION_BOOK_PREFIX = "formation_book_";
 export const FORMATION_BOOK_PRICE = 12_000;
@@ -473,10 +474,16 @@ const blessingPill: InventoryItemData = {
 const itemDefinitions: InventoryItemData[] = [
   ...(MHXY_SUMMON_SKILLS_ENABLED ? [blessingPill] : []),
   {
-    entityId: 15305, id: ORIGIN_SPIRIT_ITEM_ID, referenceName: "原生之灵", label: "原生之灵",
-    category: "material", description: "梦幻伙伴兑换道具\n【作用】右键选择一名梦幻伙伴，确认后消耗1个原生之灵，获得该伙伴的信物3个，恰好够解锁并升到2阶。查看或取消不消耗。",
+    entityId: 15305, id: DIVINE_BEAST_SOURCE_ITEM_ID, referenceName: "神兽之源", label: "神兽之源",
+    category: "material", description: "神兽灵力的本源\n【作用】在长安城神兽使者处，1个直接兑换神兽（三选一），抵得上50个神兽之灵",
     referenceSources: [], mechanicsSource: "project-rule", stackable: true, iconIndex: 9,
     iconImage: "res://assets/items/icons/origin-spirit.png",
+  },
+  {
+    entityId: 15309, id: IMMORTAL_BEAST_SOURCE_ITEM_ID, referenceName: "仙兽之源", label: "仙兽之源",
+    category: "material", description: "仙兽灵气的本源\n【作用】在长安城神兽使者处，1个直接兑换仙兽翼龙，抵得上80个仙兽之灵",
+    referenceSources: [], mechanicsSource: "project-rule", stackable: true, iconIndex: 9,
+    iconImage: "res://assets/items/icons/immortal-beast-source.png",
   },
   {
     entityId: 12251, id: HIDDEN_WEAPON_ITEM_ID, referenceName: "梅花镖", label: "梅花镖",
@@ -535,7 +542,7 @@ const itemDefinitions: InventoryItemData[] = [
     description: material.description
       ? material.description.replaceAll("#r", "\n").replaceAll("#Y", "")
       : material.levelSource === "name-tier-inference"
-        ? "原生物品描述未捕获；该等级由原生名称推断。可在装备打造界面购买与使用。"
+        ? "可在装备打造界面购买与使用。"
         : "人物装备打造或宝石镶嵌材料，可在装备打造界面购买与使用。",
     referenceSources: [],
     mechanicsSource: "project-rule",
@@ -630,7 +637,7 @@ const itemDefinitions: InventoryItemData[] = [
     referenceName: "神兽之灵",
     label: "神兽之灵",
     category: "material",
-    description: "神兽材料\n【注意事项】特殊召唤兽兑换现使用原生之灵，本品不用于该兑换。",
+    description: "蕴含神兽灵力的奇物\n【作用】在长安城神兽使者处使用：50个兑换神兽（三选一），也可用于神兽换造型和进阶",
     referenceSources: ["https://htz.duoyi.com/news/news_27485.shtm"],
     mechanicsSource: "project-rule",
     stackable: true,
@@ -817,7 +824,7 @@ const itemDefinitions: InventoryItemData[] = [
   {
     entityId: 15304, id: SHARK_MOUNT_ESSENCE_ITEM_ID,
     referenceName: "幽海冥鲨元神", label: "幽海冥鲨元神", category: "material",
-    description: "高端抽奖专属坐骑元神\n【适配】幻唐大陆的 26 位原生人物；三界名将暂不可骑\n【使用方法】右键使用后永久获得幽海冥鲨坐骑，账号内人物共用\n【注意事项】已拥有该坐骑时不能使用，元神保留",
+    description: "高端抽奖专属坐骑元神\n【适配】幻唐大陆的 26 位人物；三界名将暂不可骑\n【使用方法】右键使用后永久获得幽海冥鲨坐骑，账号内人物共用\n【注意事项】已拥有该坐骑时不能使用，元神保留",
     referenceSources: [], mechanicsSource: "project-rule", stackable: true,
     iconIndex: 0, iconImage: "res://assets/items/icons/shark-mount-essence-se.png",
   },
@@ -1115,7 +1122,7 @@ const itemDefinitions: InventoryItemData[] = [
   {
     entityId: 15330, id: CHARACTER_BOND_ITEM_ID,
     referenceName: "人物缘契", label: "人物缘契", category: "material",
-    description: "与原生人物结缘的契约\n【使用方法】右键随机解锁一名尚未解锁的原生人物，解锁后可花银两招募，并能担任领队\n【来源】活动抽奖\n【注意事项】全部人物已解锁时不能使用，缘契保留",
+    description: "与幻唐人物结缘的契约\n【使用方法】右键随机解锁一名尚未解锁的幻唐人物，解锁后可花银两招募，并能担任领队\n【来源】活动抽奖\n【注意事项】全部人物已解锁时不能使用，缘契保留",
     referenceSources: [], mechanicsSource: "project-rule", stackable: true,
     iconIndex: 0, iconImage: "res://assets/ui/trade-center/ruyi-jade.tres",
   },
@@ -1131,7 +1138,7 @@ const itemDefinitions: InventoryItemData[] = [
 ];
 
 export type ItemEntryFunction =
-  | "openPartnerExchange" | "claimNascentSpirit"
+  | "claimNascentSpirit"
   | "unavailable" | "openHiddenWeaponRepair" | "useCombatItem" | "useDongmingHerb" | "openTransformationMenu" | "openSummonEquipmentWorkshop"
   | "openTeleportStone" | "digTreasureMap" | "useIncense"
   | "upgradeCharacterSpirit" | "openCharacterRunePack" | "openDragonSoulPack" | "openSealedCharacterRune" | "decomposeYunlingStone" | "exchangeFiveTreasures" | "craftDivineBeastCore" | "useDivineBeastCore" | "useLinglongFlower" | "wearSummonAdornment" | "useJiuxiaoFragment"
@@ -1159,22 +1166,24 @@ export function defineInventoryItem(item: InventoryItemData): InventoryItemDefin
   let bagRightClick = unavailable("此物品在对应玩法面板中随操作使用，不支持普通背包右键直接使用。");
   let summonUse = unavailable("此物品不能从召唤兽物品入口使用。");
   if (item.mechanicsSource !== "project-rule") {
-    bagRightClick = unavailable("此物品的使用功能尚未接入，右键不会消耗物品。");
-    summonUse = unavailable("此物品的召唤兽使用功能尚未接入，不会消耗物品。");
+    bagRightClick = unavailable("此物品暂不能使用，右键不会消耗。");
+    summonUse = unavailable("此物品暂不能给召唤兽使用，不会消耗。");
   } else if (item.id === SHARK_MOUNT_ESSENCE_ITEM_ID) {
     bagRightClick = { function: "unlockSharkMount", description: "消耗元神，永久解锁账号共用的幽海冥鲨坐骑；已拥有时不消耗。" };
   } else if (item.id === MOUNT_FLIGHT_SCROLL_ITEM_ID) {
     bagRightClick = { function: "teachMountFlight", description: "消耗腾云诀，当前骑着的坐骑永久学会飞行；未骑坐骑或已会飞时不消耗。" };
   } else if (item.id === NASCENT_SPIRIT_ESSENCE_ITEM_ID) {
     bagRightClick = { function: "claimNascentSpirit", description: `消耗1个元神之灵，获得一只外观随机的新元神；玩家未满${NASCENT_SPIRIT_UNLOCK_LEVEL}级时不消耗。` };
-  } else if (item.id === ORIGIN_SPIRIT_ITEM_ID) {
-    bagRightClick = { function: "openPartnerExchange", description: "打开梦幻伙伴列表，选定后消耗1个原生之灵，获得该伙伴信物3个；查看或取消不消耗。" };
+  } else if (item.id === DIVINE_BEAST_SOURCE_ITEM_ID) {
+    bagRightClick = unavailable("请到长安城神兽使者处，用1个神兽之源兑换神兽。");
+  } else if (item.id === IMMORTAL_BEAST_SOURCE_ITEM_ID) {
+    bagRightClick = unavailable("请到长安城神兽使者处，用1个仙兽之源兑换仙兽翼龙。");
   } else if (item.id.startsWith(FORMATION_BOOK_PREFIX)) {
     bagRightClick = { function: "learnFormation", description: "消耗阵法书，让当前领队（或指定角色）学会该阵法，覆盖原有阵法；已掌握同一阵法时不消耗。" };
   } else if (item.id === FORMATION_SKILL_BOOK_ITEM_ID) {
     bagRightClick = { function: "raiseFormationSkill", description: "消耗宝典，让当前领队（或指定角色）已学阵法的阵技提升1级；不能提升时不消耗。" };
   } else if (item.id === CHARACTER_BOND_ITEM_ID) {
-    bagRightClick = { function: "unlockRandomIdentity", description: "消耗缘契，随机解锁一名尚未解锁的原生人物；全部已解锁时不消耗。" };
+    bagRightClick = { function: "unlockRandomIdentity", description: "消耗缘契，随机解锁一名尚未解锁的幻唐人物；全部已解锁时不消耗。" };
   } else if (item.id.startsWith(PARTNER_TOKEN_PREFIX)) {
     bagRightClick = { function: "raiseIdentityTier", description: "尚未解锁该人物时消耗1个信物解锁；已解锁时按当前阶数消耗对应数量的信物升一阶；数量不足或已满阶时不消耗。" };
   } else if (item.id === SUPER_GROWTH_FRUIT_ITEM_ID) {
@@ -1268,7 +1277,7 @@ export function defineInventoryItem(item: InventoryItemData): InventoryItemDefin
       ? "战斗中通过道具指令饮用，实际增加愤怒才消耗一份并附加酒类效果。"
       : "战斗中通过道具指令选择友方目标，药效成功才消耗。复活药必须实际拉起目标。" }
     : item.id === "dongming_herb" ? { function: "useDongmingHerb", description: "选择一名敌人，查看一次当时的气血与气血上限，不占回合。每次查到消耗一株，无法使用时不消耗。" }
-    : unavailable("禁止在战斗中使用此物品。" + (item.mechanicsSource !== "project-rule" ? "战斗效果尚未接入。" : ""));
+    : unavailable("禁止在战斗中使用此物品。" + (item.mechanicsSource !== "project-rule" ? "战斗效果暂未开放。" : ""));
   const battleSummonUse = item.combatEffect?.kind === "hidden-weapon"
     ? unavailable("禁止召唤兽使用暗器；只能由人物在战斗中投掷。") : battleCharacterUse;
   return { ...item, interactions: { bagRightClick, summonUse, battleCharacterUse, battleSummonUse } };

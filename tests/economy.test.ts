@@ -3,6 +3,7 @@ import { createTradeMarket, TRADE_HOUR_MS, TRADE_STEP_MS } from "wego-engine/rul
 import { buyGood, sellGood } from "wego-engine/rules/economy/trade";
 import { createRewardPools, floatTier, rollJackpot } from "wego-engine/rules/economy/reward-pools";
 import { drawWeighted } from "wego-engine/rules/economy/draws";
+import { redeem } from "wego-engine/rules/economy/points";
 
 function sequence(values: number[]) {
   let index = 0;
@@ -68,4 +69,44 @@ test("reward pools used on their own: tiers by value, grouped slots and a floate
   expect(rollJackpot(() => 0.04, [{ chance: 0.05, win: () => "jackpot" }])).toBe("jackpot");
   expect(rollJackpot(() => 0.06, [{ chance: 0.05, win: () => "jackpot" }])).toBeUndefined();
   expect(drawWeighted([{ weight: 1, id: "a" }, { weight: 3, id: "b" }], () => 0.3).id).toBe("b");
+});
+
+test("the market stops at its hourly limits, and a premium loses a tenth in six hours", () => {
+  let now = 10 * TRADE_HOUR_MS;
+  const market = createTradeMarket(undefined, () => now);
+  // 400 purchases of +0.5 reach the limit of +200; the next one pays 1200 x 1.4.
+  const toLimit = market.quote("apple", 1_000, "buy", 400);
+  expect(toLimit).toMatchObject({ total: 440_000, endPremium: 200 });
+  expect(market.quote("apple", 1_000, "buy", 401)).toMatchObject({ total: 441_680, endPremium: 200 });
+  market.commit(toLimit);
+  expect(market.prices("apple", 1_000)).toMatchObject({ limitUp: true, buyPrice: 1_680, sellPrice: 1_140 });
+
+  // 200 sales of -0.5 reach the limit of -100; the next one gets 900 x 0.8.
+  const drop = market.quote("pear", 1_000, "sell", 200);
+  expect(market.quote("pear", 1_000, "sell", 201).total - drop.total).toBe(720);
+
+  market.commit(market.quote("plum", 1_000, "buy", 100));
+  now += 6 * TRADE_HOUR_MS;
+  expect(market.prices("plum", 1_000).premium).toBeCloseTo(45);
+});
+
+test("buying and selling straight back always loses silver", () => {
+  for (const quantity of [1, 10, 400, 999]) {
+    const market = createTradeMarket(undefined, () => 10 * TRADE_HOUR_MS);
+    const bought = market.quote("apple", 1_000, "buy", quantity);
+    market.commit(bought);
+    expect(market.quote("apple", 1_000, "sell", quantity).total).toBeLessThan(bought.total);
+  }
+});
+
+test("a full bag or a stale quote costs nothing and leaves the market alone", () => {
+  const market = createTradeMarket(undefined, () => 10 * TRADE_HOUR_MS);
+  const apple = { itemId: "apple", buyPrice: 1_000 };
+  let spent = 0;
+  const wallet = { spendSilver: (amount: number) => { spent += amount; } };
+  const full = { assertRoom: () => { throw new Error("full"); }, addItem: () => {} };
+  expect(() => buyGood(market, apple, 1, wallet, full)).toThrow("full");
+  expect(() => buyGood(market, apple, 1, wallet, { ...full, assertRoom: () => {} }, { expectedTotal: 999 })).toThrow();
+  expect(() => redeem(full, "apple", 1, () => { spent += 1; })).toThrow("full");
+  expect([spent, market.prices("apple", 1_000).premium]).toEqual([0, 0]);
 });

@@ -99,7 +99,8 @@ for (const school of catalog.schools) {
     const mpMultiplier = Number(skill.description.match(/消耗魔法值：自身等级×([\d.]+)/)?.[1] ?? 0);
     const id = `nascent_${skill.nativeId}`;
     nascentSpiritAbilityDefinitions[id] = { ...source, id, label: skill.name,
-      description: `${source.description ?? skill.description}\n【数值】采用本游戏同类技能规则。`,
+      // Numeric basis: 采用本游戏同类技能规则。
+      description: source.description ?? skill.description,
       sectId: school.id, pathId: undefined, soulFormula: false, minimumSkillLevel: skill.minimumLevel,
       requiresStatus: undefined, consumesStatus: undefined, prepareIfMissingStatus: undefined, missingStatusFallbackAbilityId: undefined,
       // Energy costs follow the matching sect spell; nascent-spirit skills without a matching spell cost no energy.

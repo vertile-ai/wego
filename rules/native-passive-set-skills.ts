@@ -20,7 +20,8 @@ export const nativePassiveSetSkills = mappings.map(([nativeId, requiresSeal, sou
   // Sets only reuse the normal effect; the original sect's passives, star talents, action resources and learning requirements are not granted with the skill.
   const ability: AbilityDefinition = {
     id: `set_native_${nativeId}`, label: source.label,
-    description: `${native.nativeDescription}\n复用现有${source.label}效果，效果数值待原生校准。`,
+    // Numeric basis: 复用来源技能的现有效果，效果数值待原生校准。
+    description: native.nativeDescription,
     tags: [...source.tags], mpCost: 0, targetSide: "enemy", maximumTargets: 1,
     ...(source.element ? { element: source.element } : {}),
     effect: structuredClone(source.effect),

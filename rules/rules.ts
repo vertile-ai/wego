@@ -500,7 +500,7 @@ export function cultivationAdjustmentFor(
   };
 }
 
-/** Scale the hit before applying result bonuses. Keep the signed flat term out of crits. */
+/** Scales the hit before result bonuses. The signed flat term is added later, before crits, so a crit multiplies it too. */
 export function scaleCultivationDamage(amount: number, adjustment: CultivationDamageAdjustment): number {
   return amount > 0 ? Math.max(1, Math.floor(amount * adjustment.multiplierBps / BASIS_POINTS)) : 0;
 }

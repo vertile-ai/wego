@@ -18,7 +18,8 @@ export const nativeActiveSetSkills = mappings.map(([nativeId, sourceAbilityId, m
   const ability: AbilityDefinition = {
     ...common, id: `set_native_${nativeId}`, mpCost: Math.round(99 * mpMultiplier),
     mpCostMultiplier: mpMultiplier, energyCost,
-    description: `${source.description}\n套装效果数值与目标数公式待原生校准。`,
+    // Numeric basis: 套装效果数值与目标数公式待原生校准。
+    description: source.description,
     effect: structuredClone(source.effect),
   };
   return { nativeId, sourceAbilityId, ability };

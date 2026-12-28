@@ -178,14 +178,14 @@ export const equipmentPassiveList: readonly EquipmentPassiveDefinition[] = [
     description: "当前不提供额外战斗效果。",
     referenceName: "永固",
     slots: ALL_SLOTS,
-    inert: "耐久只是装备元数据，参考目录也标明它没有战斗效果。",
+    inert: "只影响耐久，没有战斗效果。",
   },
   {
     id: "valuable_find",
     description: "当前不提供额外战斗效果。",
     referenceName: "奇珍",
     slots: ALL_SLOTS,
-    inert: "售价与声望属于经济系统，参考目录标明它没有战斗效果。",
+    inert: "只影响售价与声望，没有战斗效果。",
   },
   {
     id: "no_level",
@@ -416,14 +416,14 @@ export const equipmentPassiveList: readonly EquipmentPassiveDefinition[] = [
     description: "逃跑玩法尚未开放，当前不产生效果。",
     referenceName: "遁甲",
     slots: ["boots"],
-    inert: "战斗核心没有逃跑判定，参考目录也把它排除在第一刀之外。",
+    inert: "暂无战斗效果。",
   },
   {
     id: "pursuit",
     description: "逃跑玩法尚未开放，当前不产生效果。",
     referenceName: "追捕",
     slots: ["boots"],
-    inert: "战斗核心没有逃跑判定，没有可修正的对手逃跑成功率。",
+    inert: "暂无战斗效果。",
   },
   {
     id: "swiftness",
