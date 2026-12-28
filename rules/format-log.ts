@@ -543,6 +543,13 @@ function shieldText(event: Extract<HitEvent, { type: "ShieldAbsorbed" }>, label:
   return `${label(event.sourceId)}${hitName(event)} 对 ${label(event.targetId)} 的伤害被护盾吸收 ${event.amount} 点（剩余 ${event.remaining}，${provider}·${skill}）。`;
 }
 
+function blockedDamageText(event: Extract<HitEvent, { type: "DamageApplied" }>, label: UnitLabelResolver): string {
+  if (event.shieldAbsorbed || event.absorbedElement) return "";
+  const target = label(event.targetId);
+  if (event.trigger === "last-stand") return `${target} 触发坚毅，保留 1 点气血。`;
+  return `${target} 挡下了这次伤害。`;
+}
+
 function damageDetail(event: Extract<HitEvent, { type: "DamageApplied" }>): string {
   const parts: string[] = [];
   if (event.trigger === "protect" || event.trigger === "auto-protect") parts.push("保护分担");
@@ -625,6 +632,7 @@ export function formatBattleChannelEvent(
         ? line(`${labelForUnit(event.forcedTargetId)} 为 ${labelForUnit(event.requestedTargetId)} 分担伤害。`)
         : line(`${labelForUnit(event.actorId)} 的目标从 ${labelForUnit(event.requestedTargetId)} 转向 ${labelForUnit(event.forcedTargetId)}。`);
     case "DamageApplied": {
+      if (event.amount <= 0) return blockedDamageText(event, labelForUnit) || null;
       const critical = event.critical ? "暴击，" : "";
       return line(`${labelForUnit(event.sourceId)}${hitName(event)} 对 ${labelForUnit(event.targetId)} ${critical}造成 ${event.amount} 点${messages.damageKindLabel(event.damageKind)}伤害。${damageDetail(event)}`);
     }
@@ -809,6 +817,10 @@ export function formatBattleEvent(
         event.mpAfter,
       )}`;
     case "DamageApplied": {
+      if (event.amount <= 0) {
+        const blocked = blockedDamageText(event, labelForUnit);
+        return blocked ? `${prefix} ${blocked}${damageDetail(event)}` : "";
+      }
       const formula = event.attackerPower === undefined || event.defenderGuard === undefined
         ? ""
         : messages.damageFormula(event.attackerPower, event.defenderGuard, event.damageKind, event.varianceBps);

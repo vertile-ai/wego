@@ -2399,6 +2399,13 @@ export function applyDamage(
     absorbedElement = absorbSpellElement(battle, collector, { ...request, bypassMagicMitigation }, target, amount, random);
     amount -= absorbedElement;
   }
+  // WEGO rule: ordinary attacks rounded down to zero miss. Full mitigation and absorption have their own results.
+  if (amount <= 0 && isMitigated && !fixedShare && absorbedElement === 0 && damageReductionBps < BASIS_POINTS) {
+    collector.emit({ type: "DamageEvaded", trigger: request.trigger, hitIndex: request.hitIndex,
+      actionId: request.actionId, sourceId: request.sourceId, targetId: target.id,
+      damageKind: request.damageKind, probabilityBps: BASIS_POINTS });
+    return null;
+  }
   // Flower graft: avoids hidden weapon damage and restores HP by a share of the avoided amount.
   if (amount > 0 && source.side !== target.side && target.hasSummonSkill("flower-graft")
     && (isItemDamage || sourceAbilityForImmunity?.tags.includes("hidden-weapon") === true)) {
