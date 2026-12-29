@@ -18,6 +18,8 @@ const ENHANCED_ENTITY_IDS: Record<string, number> = {
 
 // Added after the level-119 cap: level 100 and 110 spirits, level 10-11 star stones and tier 11-12 gems use free id ranges; old ids do not change.
 const HIGH_SPIRIT_ENTITY_BASE = 12940;
+// Levels 120 to 150: the ids after the gems run into the summon skill books at 13000, so these use a free range.
+const TOP_SPIRIT_ENTITY_BASE = 16200;
 const HIGH_STAR_STONE_ENTITY_BASE = 12946;
 const HIGH_GEM_ENTITY_BASE = 12960;
 
@@ -29,6 +31,7 @@ function materialEntityId(itemId: string): number {
   }
   if (itemId.startsWith("spirit_")) {
     const [, slot, level] = itemId.split("_");
+    if (Number(level) >= 120) return TOP_SPIRIT_ENTITY_BASE + (Number(level) - 120) / 10 * 8 + SPIRIT_SLOTS.indexOf(slot!);
     if (Number(level) >= 100) return HIGH_SPIRIT_ENTITY_BASE + (Number(level) - 100) / 10 * 8 + SPIRIT_SLOTS.indexOf(slot!);
     return 12000 + Number(level) / 10 * 8 + SPIRIT_SLOTS.indexOf(slot!);
   }

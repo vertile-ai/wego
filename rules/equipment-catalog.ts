@@ -17,7 +17,7 @@ const PRESENTATION: Record<string, readonly { name: string; lore: string }[]> = 
  * Every catalog item is blank (no passiveIds / rageAbilityId): random effects come only from forging.
  */
 
-/** Twelve wearable equipment tiers. Existing t1/t2/t3/t4 IDs remain unchanged. */
+/** Sixteen wearable equipment tiers. Existing t1/t2/t3/t4 IDs remain unchanged. */
 export interface EquipmentTier {
   id: string;
   requiredLevel: number;
@@ -38,6 +38,10 @@ export const EQUIPMENT_TIERS: readonly EquipmentTier[] = [
   { id: "t4", requiredLevel: 90, scale: 1 },
   { id: "level100", requiredLevel: 100, scale: 13 / 12 },
   { id: "level110", requiredLevel: 110, scale: 7 / 6 },
+  { id: "level120", requiredLevel: 120, scale: 5 / 4 },
+  { id: "level130", requiredLevel: 130, scale: 4 / 3 },
+  { id: "level140", requiredLevel: 140, scale: 17 / 12 },
+  { id: "level150", requiredLevel: 150, scale: 3 / 2 },
 ];
 
 export type EquipmentLevelDefinition = EquipmentTier;
@@ -61,8 +65,12 @@ function weaponHitRange(requiredLevel: number, enhanced: boolean): EquipmentStat
 
 /**
  * The reference game's forging table `EQUIP_ATTR` (current script payload 01245, matching 02482 and
- * 03425): base stat ranges of normal and enhanced forging per slot for levels 30-110.
+ * 03425): base stat ranges of normal and enhanced forging per slot for levels 30-130.
  * Enhanced forging opens only from level 80 in the reference game, so levels 30-70 have no enhanced range.
+ *
+ * Levels 140 and 150 are not in that table. They are extrapolated here: each bound continues the average step per ten
+ * levels between 110 and 130, rounded half up. The client's top-quality thresholds for 140 and 150 (`EQUIP_ATTR_LEVEL`, e.g. weapon
+ * attack 847 and 904) all fall inside the resulting enhanced ranges.
  */
 const NATIVE_FORGE_RANGES: Record<number, Record<EquipmentSlot, NativeSlotRanges>> = {
   30: {
@@ -137,6 +145,38 @@ const NATIVE_FORGE_RANGES: Record<number, Record<EquipmentSlot, NativeSlotRanges
     belt: { normal: { physicalDefense: [70, 92], maxHp: [439, 522] }, enhanced: { physicalDefense: [78, 93], maxHp: [472, 531] } },
     boots: { normal: { physicalDefense: [70, 92], speed: [56, 73] }, enhanced: { physicalDefense: [78, 93], speed: [62, 74] } },
   },
+  120: {
+    weapon: { normal: { physicalAttack: [667, 722] }, enhanced: { physicalAttack: [694, 733] } },
+    headwear: { normal: { physicalDefense: [76, 99], maxMp: [705, 921] }, enhanced: { physicalDefense: [84, 101], maxMp: [782, 936] } },
+    armor: { normal: { physicalDefense: [246, 292] }, enhanced: { physicalDefense: [265, 299] } },
+    necklace: { normal: { spiritualPower: [175, 210] }, enhanced: { spiritualPower: [189, 214] } },
+    belt: { normal: { physicalDefense: [76, 99], maxHp: [478, 568] }, enhanced: { physicalDefense: [84, 101], maxHp: [514, 578] } },
+    boots: { normal: { physicalDefense: [76, 99], speed: [61, 79] }, enhanced: { physicalDefense: [84, 101], speed: [67, 81] } },
+  },
+  130: {
+    weapon: { normal: { physicalAttack: [721, 780] }, enhanced: { physicalAttack: [750, 793] } },
+    headwear: { normal: { physicalDefense: [82, 107], maxMp: [763, 997] }, enhanced: { physicalDefense: [91, 109], maxMp: [847, 1014] } },
+    armor: { normal: { physicalDefense: [265, 315] }, enhanced: { physicalDefense: [286, 322] } },
+    necklace: { normal: { spiritualPower: [190, 227] }, enhanced: { spiritualPower: [205, 232] } },
+    belt: { normal: { physicalDefense: [82, 107], maxHp: [517, 614] }, enhanced: { physicalDefense: [91, 109], maxHp: [556, 625] } },
+    boots: { normal: { physicalDefense: [82, 107], speed: [65, 85] }, enhanced: { physicalDefense: [91, 109], speed: [72, 87] } },
+  },
+  140: {
+    weapon: { normal: { physicalAttack: [775, 838] }, enhanced: { physicalAttack: [806, 853] } },
+    headwear: { normal: { physicalDefense: [88, 115], maxMp: [822, 1074] }, enhanced: { physicalDefense: [98, 117], maxMp: [913, 1092] } },
+    armor: { normal: { physicalDefense: [285, 338] }, enhanced: { physicalDefense: [307, 346] } },
+    necklace: { normal: { spiritualPower: [205, 244] }, enhanced: { spiritualPower: [221, 250] } },
+    belt: { normal: { physicalDefense: [88, 115], maxHp: [556, 660] }, enhanced: { physicalDefense: [98, 117], maxHp: [598, 672] } },
+    boots: { normal: { physicalDefense: [88, 115], speed: [70, 91] }, enhanced: { physicalDefense: [98, 117], speed: [77, 94] } },
+  },
+  150: {
+    weapon: { normal: { physicalAttack: [829, 896] }, enhanced: { physicalAttack: [862, 912] } },
+    headwear: { normal: { physicalDefense: [94, 122], maxMp: [880, 1150] }, enhanced: { physicalDefense: [104, 125], maxMp: [978, 1170] } },
+    armor: { normal: { physicalDefense: [304, 361] }, enhanced: { physicalDefense: [328, 369] } },
+    necklace: { normal: { spiritualPower: [219, 260] }, enhanced: { spiritualPower: [236, 267] } },
+    belt: { normal: { physicalDefense: [94, 122], maxHp: [595, 706] }, enhanced: { physicalDefense: [104, 125], maxHp: [640, 719] } },
+    boots: { normal: { physicalDefense: [94, 122], speed: [74, 97] }, enhanced: { physicalDefense: [104, 125], speed: [82, 100] } },
+  },
 };
 
 interface NativeGreenRanges { table: EquipmentStatRange; enhancement?: EquipmentStatRange }
@@ -149,6 +189,8 @@ interface NativeGreenRanges { table: EquipmentStatRange; enhancement?: Equipment
  * dual-bonus threshold varies by slot. Derived from this: single bonus uses the helmet column's
  * range for all six slots; each dual-bonus line caps at half the slot's own column cap, with a
  * floor at half the single-bonus floor.
+ *
+ * Level 140 is extrapolated like the base stats; 150 repeats 140, because the bonus thresholds of the two levels are equal.
  */
 const NATIVE_GREEN_RANGES: Record<number, Record<EquipmentSlot, NativeGreenRanges>> = {
   30: { weapon: { table: [5, 14] }, headwear: { table: [5, 12] }, armor: { table: [5, 14] }, necklace: { table: [5, 12] }, belt: { table: [5, 12] }, boots: { table: [5, 12] } },
@@ -160,6 +202,10 @@ const NATIVE_GREEN_RANGES: Record<number, Record<EquipmentSlot, NativeGreenRange
   90: { weapon: { table: [13, 36], enhancement: [7, 27] }, headwear: { table: [13, 30], enhancement: [7, 22] }, armor: { table: [13, 36], enhancement: [7, 27] }, necklace: { table: [13, 30], enhancement: [7, 22] }, belt: { table: [13, 30], enhancement: [7, 22] }, boots: { table: [13, 30], enhancement: [7, 22] } },
   100: { weapon: { table: [15, 40], enhancement: [8, 30] }, headwear: { table: [15, 32], enhancement: [8, 24] }, armor: { table: [15, 40], enhancement: [8, 30] }, necklace: { table: [15, 32], enhancement: [8, 24] }, belt: { table: [15, 32], enhancement: [8, 24] }, boots: { table: [15, 32], enhancement: [8, 24] } },
   110: { weapon: { table: [16, 44], enhancement: [9, 33] }, headwear: { table: [16, 36], enhancement: [9, 27] }, armor: { table: [16, 44], enhancement: [9, 33] }, necklace: { table: [16, 36], enhancement: [9, 27] }, belt: { table: [16, 36], enhancement: [9, 27] }, boots: { table: [16, 36], enhancement: [9, 27] } },
+  120: { weapon: { table: [18, 48], enhancement: [9, 36] }, headwear: { table: [18, 38], enhancement: [9, 28] }, armor: { table: [18, 48], enhancement: [9, 36] }, necklace: { table: [18, 38], enhancement: [9, 28] }, belt: { table: [18, 38], enhancement: [9, 28] }, boots: { table: [18, 38], enhancement: [9, 28] } },
+  130: { weapon: { table: [19, 50], enhancement: [11, 37] }, headwear: { table: [19, 42], enhancement: [11, 31] }, armor: { table: [19, 50], enhancement: [11, 37] }, necklace: { table: [19, 42], enhancement: [11, 31] }, belt: { table: [19, 42], enhancement: [11, 31] }, boots: { table: [19, 42], enhancement: [11, 31] } },
+  140: { weapon: { table: [21, 53], enhancement: [12, 39] }, headwear: { table: [21, 45], enhancement: [12, 33] }, armor: { table: [21, 53], enhancement: [12, 39] }, necklace: { table: [21, 45], enhancement: [12, 33] }, belt: { table: [21, 45], enhancement: [12, 33] }, boots: { table: [21, 45], enhancement: [12, 33] } },
+  150: { weapon: { table: [21, 53], enhancement: [12, 39] }, headwear: { table: [21, 45], enhancement: [12, 33] }, armor: { table: [21, 53], enhancement: [12, 39] }, necklace: { table: [21, 45], enhancement: [12, 33] }, belt: { table: [21, 45], enhancement: [12, 33] }, boots: { table: [21, 45], enhancement: [12, 33] } },
 };
 
 export interface EquipmentGreenRanges {

@@ -19,7 +19,7 @@ import {
 import { SUMMON_RUNE_WASH_ITEM_ID } from "./summon-runes";
 import { isPlayableSummonSpecies } from "./summons";
 import { NORMAL_ADORNMENT_APTITUDE_BONUS, SUMMON_ADORNMENT_ITEMS } from "./summon-adornments";
-import { JIUXIAO_FRAGMENT_GROWTH, JIUXIAO_FRAGMENT_ITEM_ID, JIUXIAO_FRAGMENT_MIN_LEVEL } from "./divine-beasts";
+import { DIVINE_BEASTS, JIUXIAO_FRAGMENT_GROWTH, JIUXIAO_FRAGMENT_ITEM_ID, JIUXIAO_FRAGMENT_MIN_LEVEL } from "./divine-beasts";
 import { AFFIX_REROLL_STONE_ITEM_ID, EQUIPMENT_AFFIXES_ENABLED, MAX_STAR_STONE_LEVEL, starStoneItemId } from "./equipment-affixes";
 import {
   SUMMON_EQUIPMENT_ITEM_IDS,
@@ -30,6 +30,7 @@ import {
   type SummonEquipmentSlot,
 } from "./summon-equipment";
 import { TRANSFORMATION_CARDS, transformationCardText, type TransformationCardDefinition } from "./transformation-cards";
+import { itemQuality } from "./item-quality";
 import { PlayerError } from "../player-error";
 
 export type InventoryCategory = "medicine" | "wine" | "equipment" | "material" | "transformation" | "quest";
@@ -59,7 +60,8 @@ export const SUPER_GUSHEN_PILL_ITEM_ID = "super_gushen_pill";
 export const SUMMON_POTENTIAL_BOOK_ITEM_ID = "summon_skill_book_potential";
 export const SHARK_MOUNT_ESSENCE_ITEM_ID = "shark_mount_essence";
 export const MOUNT_FLIGHT_SCROLL_ITEM_ID = "mount_flight_scroll";
-export const DIVINE_BEAST_SOURCE_ITEM_ID = "divine_beast_source";
+/** Divine beast source: one item per divine beast (suffix is the native id); redeems exactly that beast, never a three-way draw. */
+export const DIVINE_BEAST_SOURCE_PREFIX = "divine_beast_source_";
 export const IMMORTAL_BEAST_SOURCE_ITEM_ID = "immortal_beast_source";
 /** Formation book: right click teaches the current leader (or a chosen character) the formation; each character keeps only one. */
 export const FORMATION_BOOK_PREFIX = "formation_book_";
@@ -473,15 +475,19 @@ const blessingPill: InventoryItemData = {
 };
 const itemDefinitions: InventoryItemData[] = [
   ...(MHXY_SUMMON_SKILLS_ENABLED ? [blessingPill] : []),
-  {
-    entityId: 15305, id: DIVINE_BEAST_SOURCE_ITEM_ID, referenceName: "神兽之源", label: "神兽之源",
-    category: "material", description: "神兽灵力的本源\n【作用】在长安城神兽使者处，1个直接兑换神兽（三选一），抵得上50个神兽之灵",
-    referenceSources: [], mechanicsSource: "project-rule", stackable: true, iconIndex: 9,
-    iconImage: "res://assets/items/icons/origin-spirit.png",
-  },
+  ...DIVINE_BEASTS.map((beast): InventoryItemData => {
+    const label = `神兽之源·${beast.name.replace(/^神兽/, "")}`;
+    return {
+      // 15906 to 15928: keyed by native id so adding a beast never shifts the others.
+      entityId: 15900 + beast.nativeId - 3000, id: `${DIVINE_BEAST_SOURCE_PREFIX}${beast.nativeId}`, referenceName: label, label,
+      category: "material", description: `${beast.name}灵力的本源\n【品质】传说\n【作用】在长安城神兽使者处，1个直接兑换${beast.name}`,
+      referenceSources: [], mechanicsSource: "project-rule", stackable: true, iconIndex: 9,
+      iconImage: `res://assets/items/icons/divine-beast-source-${beast.nativeId}.png`,
+    };
+  }),
   {
     entityId: 15309, id: IMMORTAL_BEAST_SOURCE_ITEM_ID, referenceName: "仙兽之源", label: "仙兽之源",
-    category: "material", description: "仙兽灵气的本源\n【作用】在长安城神兽使者处，1个直接兑换仙兽翼龙，抵得上80个仙兽之灵",
+    category: "material", description: "仙兽灵气的本源\n【品质】传说\n【作用】在长安城神兽使者处，1个直接兑换仙兽翼龙，抵得上80个仙兽之灵",
     referenceSources: [], mechanicsSource: "project-rule", stackable: true, iconIndex: 9,
     iconImage: "res://assets/items/icons/immortal-beast-source.png",
   },
@@ -1174,8 +1180,8 @@ export function defineInventoryItem(item: InventoryItemData): InventoryItemDefin
     bagRightClick = { function: "teachMountFlight", description: "消耗腾云诀，当前骑着的坐骑永久学会飞行；未骑坐骑或已会飞时不消耗。" };
   } else if (item.id === NASCENT_SPIRIT_ESSENCE_ITEM_ID) {
     bagRightClick = { function: "claimNascentSpirit", description: `消耗1个元神之灵，获得一只外观随机的新元神；玩家未满${NASCENT_SPIRIT_UNLOCK_LEVEL}级时不消耗。` };
-  } else if (item.id === DIVINE_BEAST_SOURCE_ITEM_ID) {
-    bagRightClick = unavailable("请到长安城神兽使者处，用1个神兽之源兑换神兽。");
+  } else if (item.id.startsWith(DIVINE_BEAST_SOURCE_PREFIX)) {
+    bagRightClick = unavailable("请到长安城神兽使者处，用1个神兽之源兑换对应的神兽。");
   } else if (item.id === IMMORTAL_BEAST_SOURCE_ITEM_ID) {
     bagRightClick = unavailable("请到长安城神兽使者处，用1个仙兽之源兑换仙兽翼龙。");
   } else if (item.id.startsWith(FORMATION_BOOK_PREFIX)) {
@@ -1283,7 +1289,15 @@ export function defineInventoryItem(item: InventoryItemData): InventoryItemDefin
   return { ...item, interactions: { bagRightClick, summonUse, battleCharacterUse, battleSummonUse } };
 }
 
-export const inventoryItems: InventoryItemDefinition[] = itemDefinitions.map(defineInventoryItem);
+/** Writes the quality as the second description line, which is where clients read it from. */
+function withQuality(item: InventoryItemData): InventoryItemData {
+  const quality = itemQuality(item.id);
+  if (!quality || item.description.includes("【品质】")) return item;
+  const [lead, ...rest] = item.description.split("\n");
+  return { ...item, description: [lead, `【品质】${quality}`, ...rest].join("\n") };
+}
+
+export const inventoryItems: InventoryItemDefinition[] = itemDefinitions.map(item => defineInventoryItem(withQuality(item)));
 
 const itemById = new Map(inventoryItems.map((item) => [item.id, item]));
 // Keep owned books in their slots across a flag change without publishing them in the item catalog.
