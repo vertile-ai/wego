@@ -65,7 +65,7 @@ export interface EquipmentPassiveRuntime {
   luckyDigits?: number[];
   luckyDigitReductionBps?: number;
   luckyDigitHealBps?: number;
-  /** Precision / evasion: hit rate and dodge rate bonuses. */
+  /** Precision / evasion: hit rate and dodge rate bonuses, for both physical attacks and spells. */
   hitRateBonusBps?: number;
   dodgeRateBonusBps?: number;
   /** Meditation: chance for a spell to cost no mana. */
@@ -276,10 +276,11 @@ export const equipmentPassiveList: readonly EquipmentPassiveDefinition[] = [
   },
   {
     id: "precision",
-    description: "命中率提高5个百分点。",
+    description: "物理与法术命中率提高3%。",
     referenceName: "精准",
     slots: ["headwear"],
-    runtime: { hitRateBonusBps: 500 },
+    // 3% for both kinds: official forum list https://htz.bbs.duoyi.com/posts/26576880 and http://sw.yzz.cn/fb/202001-1599825.shtml
+    runtime: { hitRateBonusBps: 300 },
   },
   {
     id: "armor_penetration",
@@ -318,11 +319,11 @@ export const equipmentPassiveList: readonly EquipmentPassiveDefinition[] = [
   },
   {
     id: "evasion",
-    description: "物理躲避率提高5个百分点。",
+    description: "物理与法术躲避率提高3%。",
     referenceName: "躲避",
     slots: ["armor"],
-    // The reference catalog says physical and magic evasion; WEGO only has a physical dodge rate and does not invent the magic side.
-    runtime: { dodgeRateBonusBps: 500 },
+    // Same sources as precision.
+    runtime: { dodgeRateBonusBps: 300 },
   },
   {
     id: "spell_surge",

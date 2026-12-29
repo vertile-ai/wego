@@ -35,7 +35,7 @@ export interface FormationEffect {
   speedRollShiftBps?: number;
   physicalDodgeRateBps?: number;
   magicDodgeRateBps?: number;
-  /** Skill dodge: applies to both physical skills (except basic attack) and spells. */
+  /** Skill dodge: the reference game's newer name for spell dodge; physical skills use physical dodge only. */
   skillDodgeRateBps?: number;
   sealResistanceBps?: number;
 }

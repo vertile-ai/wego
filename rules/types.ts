@@ -1561,7 +1561,7 @@ export interface FormationCombatModifiers {
   damageTakenRangeBps?: [number, number];
   physicalMagicDamageTakenBps?: number;
   physicalMagicFlatDamageTaken?: number;
-  /** Skill dodge: applies to physical skills (except normal attack) and spells. */
+  /** Skill dodge: the reference game's newer name for spell dodge; physical skills use physical dodge only. */
   skillDodgeRateBps?: number;
   /** Shifts the whole entry speed variance range. */
   speedRollShiftBps?: number;

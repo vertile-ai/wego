@@ -18,6 +18,9 @@ const bindingLight = "sect_qixing_fangcun_talisman_guard_binding_light";
 
 function scenario(patch: (units: any) => void = () => {}) {
   const state = structuredClone(createFiveVFiveScenario("balanced", "pvp").initialState) as any;
+  // Hit over dodge of 2.5 keeps the dodge chance (12.46%) clear of its floor, so added percentage points show in full.
+  state.units[attacker].baseStats.physicalHit = 2_500;
+  state.units[defender].baseStats.physicalDodge = 1_000;
   patch(state.units);
   return state;
 }
@@ -103,11 +106,11 @@ test("healing adds the caster's and the target's bonuses", () => {
 });
 
 describe("dodge", () => {
-  test("physical dodge follows the square of the dodge-to-hit ratio, then adds percentage points", () => {
+  test("physical dodge follows one curve of hit over dodge, then adds percentage points", () => {
     const chance = (dodge: number, hitBonus = 0, dodgeBonus = 0) => calculatePhysicalDodgeChanceBps(1_000, dodge, hitBonus, dodgeBonus);
-    // Odds 1:9 at the reference ratio; doubling the ratio gives 4:9, halving it 1:36.
-    expect([chance(407.1), chance(814.2), chance(203.55)]).toEqual([1_000, 3_077, 270]);
-    expect([chance(407.1, 0, 2_000), chance(407.1, 500), chance(407.1, 9_000), chance(407.1, 0, 20_000)]).toEqual([3_000, 500, 50, 9_500]);
+    // Hit over dodge of 2.5, 1 and 0.5: 1 / (1 + e^1.95) = 12.45%, 1 / (1 + e^-0.9) = 71.09%, 1 / (1 + e^-1.85) = 86.41%.
+    expect([chance(400), chance(1_000), chance(2_000)]).toEqual([1_246, 7_109, 8_641]);
+    expect([chance(400, 0, 2_000), chance(400, 500), chance(400, 9_000), chance(400, 0, 20_000)]).toEqual([3_246, 746, 50, 9_500]);
   });
 
   test("spell dodge odds double for every 20% of dodge over hit", () => {
@@ -122,6 +125,25 @@ describe("dodge", () => {
     const snake = getFormation("snake").positions[0]!.effect;
     const formed = hit(units => { units[defender].baseStats = applyFormationStats(units[defender].baseStats, snake); });
     expect(formed.dodgeChance - dodgeChance).toBe(1_000);
+  });
+
+  test("skill dodge is spell dodge: it never helps against physical attacks, counterattacks included", () => {
+    const evasion = (request: object, patch: (unit: any) => void = () => {}) => {
+      const battle = Battle.fromState(scenario(units => patch(units[defender])));
+      const log = createEventCollector(battle);
+      applyDamage(battle, log, { actionId: "a", sourceId: attacker, targetId: defender, basePower: 0, ...request } as any,
+        (() => 9_999) as any, rules);
+      return (log.events as any[]).find(event => String(event.checkId).endsWith("-evasion")).probabilityBps as number;
+    };
+    const skillDodge = (unit: any) => { unit.teamModifiers = { skillDodgeRateBps: 1_000 }; };
+    for (const request of [{ damageKind: "physical", abilityId: "basicAttack" }, { damageKind: "physical", abilityId: "rage_mountain_rend" },
+      { damageKind: "physical", trigger: "counterattack" }]) expect(evasion(request, skillDodge)).toBe(evasion(request));
+    // Odds 1:19 x 2^(1000 / 2000) = 0.07443, or 6.93%.
+    expect([evasion({ damageKind: "magic" }), evasion({ damageKind: "magic" }, skillDodge)]).toEqual([500, 693]);
+    const evasive = (unit: any) => { unit.equipmentPassiveIds = ["evasion"]; };
+    expect(evasion({ damageKind: "physical" }, evasive) - evasion({ damageKind: "physical" })).toBe(300);
+    // 1:19 x 2^(300 / 2000) = 0.05840, or 5.52%.
+    expect(evasion({ damageKind: "magic" }, evasive)).toBe(552);
   });
 });
 

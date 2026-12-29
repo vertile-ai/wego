@@ -1099,7 +1099,7 @@ export function applyDamage(
   const ignoresNightPhysical = (unit: BattleUnit) => hasNativeStarTalent(unit, 8888) || hasNativeStarTalent(unit, 8831);
   const sourcePhysicalTime = sourceTime.isNight && ignoresNightPhysical(source) ? { ...sourceTime, isNight: false } : sourceTime;
   const targetDodgeTime = targetTime.isNight && ignoresNightPhysical(target) ? { ...targetTime, isNight: false } : targetTime;
-  // Physical dodge is first converted from both units' hit and dodge values (skills add hit by the attacker's level), then adjusted by percentage bonuses; spells still use the odds curve of opposing bonuses.
+  // Physical dodge is first converted from both units' hit and dodge values (skills carry a hidden hit value by the attacker's level), then adjusted by percentage bonuses; spells still use the odds curve of opposing bonuses.
   const phantomDodge = target.hasSummonSkill("phantom-entry") && isHidden(target) ? 1_000 : 0;
   const evasionChanceBps = request.alwaysHits === true ? 0
     : request.damageKind === "physical"
@@ -1119,13 +1119,13 @@ export function applyDamage(
           + (targetPassives.dodgeRateBonusBps ?? 0)
           + targetStarTalent.stats.physicalDodgeRateBonusBps + (target.hasStatus("flameHeart") ? 0 : targetMagicStarTalent.stats.physicalDodgeRateBonusBps)
           + targetSealStarTalent.stats.physicalDodgeRateBonusBps
-          + (request.abilityId !== "basicAttack" ? targetStarTalent.stats.skillDodgeRateBonusBps + (target.hasStatus("flameHeart") ? 0 : targetMagicStarTalent.stats.skillDodgeRateBonusBps)
-            + targetSealStarTalent.stats.skillDodgeRateBonusBps + (target.teamModifiers?.skillDodgeRateBps ?? 0) : 0)
           + fortuneDodgeBonusBps(target.baseStats.fortune),
       )
     : request.damageKind === "magic" ? calculateDodgeChanceBps(
-        (sourceStats.magicHitRateBps ?? BASIS_POINTS) - BASIS_POINTS + sourceMagicStarTalent.stats.magicHitRateBonusBps,
-        (targetStats.magicDodgeRateBps ?? 0) + phantomDodge + targetStarTalent.stats.skillDodgeRateBonusBps
+        (sourceStats.magicHitRateBps ?? BASIS_POINTS) - BASIS_POINTS + (sourcePassives.hitRateBonusBps ?? 0)
+          + sourceMagicStarTalent.stats.magicHitRateBonusBps,
+        (targetStats.magicDodgeRateBps ?? 0) + phantomDodge + (targetPassives.dodgeRateBonusBps ?? 0)
+          + targetStarTalent.stats.skillDodgeRateBonusBps
           + (target.hasStatus("flameHeart") ? 0 : targetMagicStarTalent.stats.skillDodgeRateBonusBps) + targetSealStarTalent.stats.skillDodgeRateBonusBps
           + (target.teamModifiers?.skillDodgeRateBps ?? 0),
       ) : 0;

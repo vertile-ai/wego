@@ -29,20 +29,22 @@ export function calculateDodgeChanceBps(hitBonusBps: number, dodgeBonusBps: numb
   return Math.max(MIN_DODGE_CHANCE_BPS, Math.round(BASIS_POINTS * cappedOdds / (1 + cappedOdds)));
 }
 
-/** Physical base dodge 10%: the dodge rate when the dodge-to-hit ratio equals the reference ratio, so normal attacks hit about 90%; separate from the 5% for spells (WEGO setting). */
-export const PHYSICAL_BASE_DODGE_CHANCE_BPS = 1_000;
-/** Physical hit/dodge conversion: when same-level fully equipped physical characters fight, their dodge-to-hit ratio is this value and dodge is exactly the 10% physical base. */
-export const PHYSICAL_DODGE_REFERENCE_RATIO = 0.4071;
-/** Each doubling of the dodge-to-hit ratio relative to the reference ratio multiplies dodge odds by 2 to this power. */
-export const PHYSICAL_DODGE_RATIO_EXPONENT = 2;
+/**
+ * Physical hit chance is one S-shaped curve of hit value over dodge value, shared by normal attacks and physical skills, melee or ranged:
+ * 1 / (1 + e^(2.8 - 1.9 x hit / dodge)). Level never enters; it only matters through the hit and dodge it gives. Same-level fully
+ * equipped physical characters (ratio about 2.65) land about 90% of normal attacks, and a level-40 one (hit 1333) lands about 18% on a
+ * level-159 one (dodge 1964). Spells do not use it (WEGO setting).
+ */
+export const PHYSICAL_HIT_CURVE_SLOPE = 1.9;
+export const PHYSICAL_HIT_CURVE_OFFSET = 2.8;
 export const MAX_PHYSICAL_DODGE_CHANCE_BPS = 9_500;
 /**
  * Physical skills (actions with a skill id other than normal attacks, including sect skills, special skills, summon and
- * monster skills) add a fixed hit value by the actor's level: level x 76. This is about 3.3x the hit of a same-level fully
- * equipped physical character, so a target that dodges about 10% of normal attacks dodges about 1% of skills.
- * A skill can set skillHitPerLevel to replace 76 (WEGO setting).
+ * monster skills) carry a hidden hit value by the actor's level: level x 8, added to hit before the curve above. A same-level fully
+ * equipped physical character lands about 97% of skills; levels 40, 60 and 80 land about 23%, 44% and 68% on level 159.
+ * A skill can set skillHitPerLevel to replace 8 (WEGO setting).
  */
-export const SKILL_PHYSICAL_HIT_PER_LEVEL = 76;
+export const SKILL_PHYSICAL_HIT_PER_LEVEL = 8;
 
 export function skillPhysicalHitBonus(level: number, perLevel = SKILL_PHYSICAL_HIT_PER_LEVEL): number {
   return perLevel * Math.max(0, level);
@@ -65,9 +67,7 @@ export function npcPhysicalDodge(level: number): number {
  * hitBonusBps / dodgeBonusBps total percentage sources from equipment, skills, statuses and so on; 2_000 means 20 percentage points.
  */
 export function calculatePhysicalDodgeChanceBps(hit: number, dodge: number, hitBonusBps: number, dodgeBonusBps: number): number {
-  const odds = PHYSICAL_BASE_DODGE_CHANCE_BPS / (BASIS_POINTS - PHYSICAL_BASE_DODGE_CHANCE_BPS)
-    * (dodge / Math.max(1, hit) / PHYSICAL_DODGE_REFERENCE_RATIO) ** PHYSICAL_DODGE_RATIO_EXPONENT;
-  const fromValues = BASIS_POINTS * odds / (1 + odds);
+  const fromValues = BASIS_POINTS / (1 + Math.exp(PHYSICAL_HIT_CURVE_SLOPE * hit / Math.max(1, dodge) - PHYSICAL_HIT_CURVE_OFFSET));
   return Math.round(Math.min(MAX_PHYSICAL_DODGE_CHANCE_BPS, Math.max(MIN_DODGE_CHANCE_BPS, fromValues + dodgeBonusBps - hitBonusBps)));
 }
 
