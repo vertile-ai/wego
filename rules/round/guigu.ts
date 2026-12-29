@@ -288,7 +288,8 @@ export function applyGuiguAfterAction(battle: Battle, collector: EventCollector,
     const chance = guiguComboChance(actor.toState(), ability, targets[0]?.toState(), actionId)
       + (key === "thunder_crossbow" && hasGuiguTalent(state, 9883) && !guiguSignAffects(state, "guiguPojun", key)
         && battle.unitsOn(actor.side).filter(unit => unit.toState().sectId === "guigu" && unit.toState().pathId === "stargazing").length === 1 ? 3_000 : 0);
-    const combo = guiguRoll(battle, collector, actionId, actor, random,
+    // With no original target left to hit, the chain is not rolled: the built-up chance stays and no chart or sign is granted.
+    const combo = targets.some(target => target.isTargetable()) && guiguRoll(battle, collector, actionId, actor, random,
       crossfireBurst ? "burst-combo" : "combo", crossfireBurst || key === "firefly" && chart ? 10_000 : chance);
     comboTriggered = combo;
     if (combo) {

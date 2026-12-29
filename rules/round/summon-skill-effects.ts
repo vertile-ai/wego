@@ -909,7 +909,8 @@ export function applySummonAfterAction(
         && e.damageKind === "physical" && e.abilityId === ability.id && (!e.trigger || e.trigger === "combo")).length;
       if (ability.id === "basicAttack" && actor.hasSummonSkill("victory-rush")) {
         actor.victoryHits += blows;
-        if (actor.victoryHits >= 4) {
+        // With the target already down, the count is kept for the next normal attack.
+        if (actor.victoryHits >= 4 && victim.isTargetable()) {
           actor.victoryHits -= 4;
           for (let i = 0; i < 2 && actor.isActive() && victim.isTargetable(); i++) {
             applyDamage(battle, collector, { actionId, sourceId: actor.id, targetId: victim.id, damageKind: "physical",

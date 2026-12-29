@@ -296,6 +296,20 @@ export function applyStarTalentMagicAfterAction(
   const targetWasDefeated = ability.sectId === "donghai_longgong"
     ? targets.some(defeatedByAction)
     : primary !== undefined && defeatedByAction(primary);
+  // The Shuanglong combo is rolled before the first hit. If that hit left nobody to strike again, no combo happened,
+  // so it does not block the extra cast after a knockout (9166).
+  const doubleDragonCombo = collector.events.some((event) => (
+    event.type === "ChanceRolled"
+      && event.actionId === actionId
+      && event.sourceId === actor.id
+      && event.checkId === "star-talent.9163.spell-combo"
+      && event.success
+  )) && (targets.some((target) => target.isTargetable()) || collector.events.some((event) => (
+    event.type === "DamageApplied"
+      && event.actionId === actionId
+      && event.sourceId === actor.id
+      && event.trigger === "magic-combo"
+  )));
   const actionCritical = actionDamage.some((event) => event.critical === true);
   const actorState = actor.toState();
   const friendlyOutputSectCount = friendlyOutputSectCountFor(battle, actor.side);
@@ -346,13 +360,7 @@ export function applyStarTalentMagicAfterAction(
         && state.sectId === "donghai_longgong"
         && state.pathId === actorState.pathId;
     }).length,
-    starTalent9163ComboTriggered: collector.events.some((event) => (
-      event.type === "ChanceRolled"
-        && event.actionId === actionId
-        && event.sourceId === actor.id
-        && event.checkId === "star-talent.9163.spell-combo"
-        && event.success
-    )),
+    starTalent9163ComboTriggered: doubleDragonCombo,
   });
 
   const applyFlameSoulHook = (target: BattleUnit, hook: ReturnType<typeof evaluateStarTalentMagic>["hooks"][number]): void => {
@@ -567,13 +575,7 @@ export function applyStarTalentMagicAfterAction(
     const extraDoubleDragonReady = extraDoubleDragonHook !== undefined
       && targetWasDefeated
       && (battleState.donghaiDoubleDragonExtraCooldownUntilRound ?? 0) < battle.round
-      && !collector.events.some((event) => (
-        event.type === "ChanceRolled"
-          && event.actionId === actionId
-          && event.sourceId === actor.id
-          && event.checkId === "star-talent.9163.spell-combo"
-          && event.success
-      ));
+      && !doubleDragonCombo;
     if (extraDoubleDragonReady) {
       const extraTarget = battle.unitsOn(oppositeSide(actor.side)).find(target => canSelectEnemy(actor, target, ability));
       const extraAbility = getAbility("sect_donghai_longgong_tidal_wave_piercing_wave");

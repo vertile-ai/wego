@@ -64,7 +64,8 @@ export function applyTiangongRageThunderCombo(
     || (ability.id !== "sect_lingxiao_tiangong_thunder_guard_thunder_shock"
       && ability.id !== "star_tianwei_rage_thunder_slash")
     || ability.effect === undefined
-    || targets.length === 0
+    // The first hit already rolled; with nobody left to hit, the combo does not happen and its cooldown does not start.
+    || !targets.some(target => target.isTargetable())
     || (actor.starTalentBattle.tiangongThunderSpellComboCooldownUntilRound ?? 0) >= battle.round) {
     return;
   }

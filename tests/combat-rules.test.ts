@@ -221,3 +221,85 @@ test("Huihun Ganlu, Suoluo Shuang and Yangshou Weijin revive by the skill-level 
   expect(levels.map(level => revived("soul_nanhai_putuo_sara-double", level))).toEqual([595, 660, 726, 794]);
   expect(levels.map(level => revived("sect_youming_difu_dominion_soul_reap", level))).toEqual([491, 546, 602, 660]);
 });
+
+test("Lianxing and the Nulei combo do not trigger once the first hit leaves nobody to strike", () => {
+  const cast = (abilityId: string, talentId: number, checkId: string, targetHp?: number) => {
+    const { state } = setup(units => {
+      learn(units[hero], abilityId);
+      Object.assign(units[hero], { starTalentIds: [talentId], mp: units[hero].baseStats.maxMp });
+      if (targetHp) units[enemy].hp = targetHp;
+    });
+    const result = resolveRound(state, [{ actorId: hero, abilityId, targetIds: [enemy] }] as any,
+      { random: (check: any) => check.checkId === checkId ? 0 : 9_999 } as any);
+    const events = result.events as any[];
+    return {
+      hits: events.filter(event => event.type === "DamageApplied" && event.sourceId === hero && event.targetId === enemy).length,
+      chart: events.some(event => event.type === "StatusApplied" && event.statusId === "guiguStarChart"),
+      battle: (result.nextState as any).units[hero].starTalentBattle ?? {},
+    };
+  };
+  const chain = (skill: string, hp?: number) => cast(`sect_guigu_crossfire_${skill}`, 2401, "star-talent.guigu.combo", hp);
+  expect(chain("rock_strike")).toMatchObject({ hits: 2, chart: true });
+  const emptyChain = chain("rock_strike", 1);
+  expect(emptyChain).toMatchObject({ hits: 1, chart: false });
+  expect(emptyChain.battle.guiguDefeatCount).toBe(1);
+  // A group spell still chains onto the targets that survived.
+  expect(chain("star_thunder", 1)).toMatchObject({ hits: 1, chart: true });
+
+  const nulei = (hp?: number) => cast("sect_lingxiao_tiangong_thunder_guard_thunder_shock", 8973, "star-talent.8973.spell-combo", hp);
+  const combo = nulei();
+  expect(combo.hits).toBe(2);
+  expect(combo.battle.tiangongThunderSpellComboCooldownUntilRound).toBeGreaterThan(0);
+  const emptyCombo = nulei(1);
+  expect(emptyCombo.hits).toBe(1);
+  expect(emptyCombo.battle.tiangongThunderSpellComboCooldownUntilRound).toBeUndefined();
+});
+
+test("a Shuanglong combo with nobody left to strike does not block the extra cast after a knockout", () => {
+  const spell = "sect_donghai_longgong_tidal_wave_piercing_wave", second = "enemy-support"; // the engine picks the second target
+  const cast = (targetHp: Record<string, number>, comboRoll = 0) => {
+    const { state } = setup(units => {
+      learn(units[hero], spell);
+      Object.assign(units[hero], { starTalentIds: [9163, 9166], mp: units[hero].baseStats.maxMp });
+      for (const [id, hp] of Object.entries(targetHp)) units[id].hp = hp;
+    });
+    let rolled = false;
+    const result = resolveRound(state, [{ actorId: hero, abilityId: spell, targetIds: [enemy] }] as any, { random: (check: any) => {
+      // Only the combo roll of the cast itself may succeed, not the one of the extra cast.
+      if (check.checkId !== "star-talent.9163.spell-combo" || rolled) return 9_999;
+      rolled = true;
+      return comboRoll;
+    } } as any);
+    const hits = (result.events as any[]).filter(event => event.type === "DamageApplied" && event.sourceId === hero);
+    return {
+      targets: [...new Set(hits.slice(0, 2).map(event => event.targetId))].sort(),
+      combo: hits.filter(event => event.trigger === "magic-combo").map(event => event.targetId),
+      extra: hits.slice(2).filter(event => event.trigger === undefined).length,
+      cooldown: (result.nextState as any).units[hero].starTalentBattle?.donghaiDoubleDragonExtraCooldownUntilRound,
+    };
+  };
+  const targets = [enemy, second].sort();
+  // Both targets fall to the first hit: no combo, so the extra cast follows, exactly as when the combo roll fails.
+  const cleared = cast({ [enemy]: 1, [second]: 1 });
+  expect(cleared).toMatchObject({ targets, combo: [], extra: 1 });
+  expect(cleared.cooldown).toBeGreaterThan(0);
+  expect(cast({ [enemy]: 1, [second]: 1 }, 9_999)).toEqual(cleared);
+  // One survivor: the combo strikes it and rules out the extra cast.
+  expect(cast({ [enemy]: 1 })).toEqual({ targets, combo: [second], extra: 0, cooldown: undefined });
+});
+
+test("victory rush keeps its count when the fourth hit already took the target down", () => {
+  const attack = (targetHp?: number) => {
+    const { state } = setup(units => {
+      Object.assign(units[pet], { skillIds: ["victory-rush"], victoryHits: 3 });
+      if (targetHp) units[enemy].hp = targetHp;
+    });
+    const result = resolveRound(state, [{ actorId: pet, abilityId: "basicAttack", targetIds: [enemy] }] as any, { random: () => 9_999 } as any);
+    return {
+      rushes: (result.events as any[]).filter(event => event.type === "DamageApplied" && event.trigger === "victory-rush").length,
+      count: (result.nextState as any).units[pet].victoryHits ?? 0,
+    };
+  };
+  expect(attack()).toEqual({ rushes: 2, count: 0 });
+  expect(attack(1)).toEqual({ rushes: 0, count: 4 });
+});
