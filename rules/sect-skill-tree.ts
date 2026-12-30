@@ -9,10 +9,11 @@ import type { SectId } from "./sects";
  * Slot order: 0 attack, 1 defense, 2 spirit, 3 hit and dodge are the four attribute slots; 4-6 are the other three
  * major skills (in native ID order).
  * Names, native IDs (nativeId) and attribute grouping come from the reference client sect skill description table
- * (DATA of payload 03278, IDs 1001-1151). Governed moves are first matched by name against the "related spells"
- * in the descriptions; WEGO moves the client does not list are grouped by content. Pansi ling's "ruying suixing"
- * governs no moves natively and only raises the guard-web effect by level. The major skill a lingjue skill
- * belongs to follows the spell list in 01412.
+ * (DATA of payload 03278, IDs 1001-1151). Lingyue is only listed in payload 01412 (IDs 1152-1158), whose spell
+ * lists also give the moves each of its major skills governs. For the other sects governed moves are first matched
+ * by name against the "related spells" in the descriptions; WEGO moves the client does not list are grouped by
+ * content. Pansi ling's "ruying suixing" governs no moves natively and only raises the guard-web effect by level.
+ * The major skill a lingjue skill belongs to follows the spell list in 01412.
  */
 export interface SectBigSkill {
   name: string;
@@ -140,13 +141,13 @@ export const SECT_BIG_SKILLS: Readonly<Record<SectId, readonly SectBigSkill[]>> 
     { name: "雪隐微步", nativeId: 1142, abilityIds: ["sect_wuming_gu_wind_guard_1604", "sect_wuming_gu_soul_harvest_1604", "sect_wuming_gu_wind_guard_dance_formation", "sect_wuming_gu_soul_harvest_dance_formation"] },
   ],
   lingyue: [
-    { name: "月刃诀", abilityIds: [] },
-    { name: "月华护体", abilityIds: ["sect_lingyue_flowing_light_moon-curse-guard", "sect_lingyue_clear_radiance_moon-curse-guard"] },
-    { name: "巫灵心法", abilityIds: ["sect_lingyue_flowing_light_butterfly-dance", "sect_lingyue_clear_radiance_butterfly-dance"] },
-    { name: "踏月步", abilityIds: ["sect_lingyue_flowing_light_dance-formation", "sect_lingyue_flowing_light_moon-blessing", "sect_lingyue_clear_radiance_dance-formation", "sect_lingyue_clear_radiance_moon-blessing"] },
-    { name: "兽灵庇佑", nativeId: 1153, abilityIds: ["sect_lingyue_flowing_light_3612", "sect_lingyue_clear_radiance_3612", "sect_lingyue_flowing_light_wulin-spring-dawn", "sect_lingyue_flowing_light_revive", "sect_lingyue_clear_radiance_wulin-spring-dawn", "sect_lingyue_clear_radiance_revive", "sect_lingyue_flowing_light_3615", "sect_lingyue_clear_radiance_3615"] },
-    { name: "祈灵术", abilityIds: ["sect_lingyue_flowing_light_3614", "sect_lingyue_clear_radiance_3614", "sect_lingyue_flowing_light_draw-moon-mark", "sect_lingyue_flowing_light_bai-jie", "sect_lingyue_clear_radiance_draw-moon-mark", "sect_lingyue_clear_radiance_bai-jie"] },
-    { name: "月咒", abilityIds: ["sect_lingyue_flowing_light_moon-curse-assault", "sect_lingyue_flowing_light_moon-curse-chain", "sect_lingyue_clear_radiance_moon-curse-assault", "sect_lingyue_clear_radiance_moon-curse-chain", "sect_lingyue_flowing_light_3602", "sect_lingyue_clear_radiance_3602"] },
+    { name: "翠华再生", nativeId: 1152, abilityIds: ["sect_lingyue_flowing_light_wulin-spring-dawn", "sect_lingyue_flowing_light_revive", "sect_lingyue_flowing_light_3612", "sect_lingyue_clear_radiance_wulin-spring-dawn", "sect_lingyue_clear_radiance_revive", "sect_lingyue_clear_radiance_3612"] },
+    { name: "兽血沸腾", nativeId: 1155, abilityIds: ["sect_lingyue_flowing_light_moon-curse-chain", "sect_lingyue_flowing_light_moon-blessing", "sect_lingyue_clear_radiance_moon-curse-chain", "sect_lingyue_clear_radiance_moon-blessing"] },
+    { name: "流光溢彩", nativeId: 1157, abilityIds: ["sect_lingyue_flowing_light_draw-moon-mark", "sect_lingyue_flowing_light_3602", "sect_lingyue_clear_radiance_draw-moon-mark", "sect_lingyue_clear_radiance_3602"] },
+    { name: "云林神隐", nativeId: 1158, abilityIds: [] },
+    { name: "兽灵庇佑", nativeId: 1153, abilityIds: ["sect_lingyue_flowing_light_bai-jie", "sect_lingyue_flowing_light_moon-curse-assault", "sect_lingyue_flowing_light_3615", "sect_lingyue_clear_radiance_bai-jie", "sect_lingyue_clear_radiance_moon-curse-assault", "sect_lingyue_clear_radiance_3615"] },
+    { name: "飞花古神", nativeId: 1154, abilityIds: ["sect_lingyue_flowing_light_dance-formation", "sect_lingyue_flowing_light_moon-curse-guard", "sect_lingyue_flowing_light_3614", "sect_lingyue_clear_radiance_dance-formation", "sect_lingyue_clear_radiance_moon-curse-guard", "sect_lingyue_clear_radiance_3614"] },
+    { name: "荆棘突刺", nativeId: 1156, abilityIds: ["sect_lingyue_flowing_light_butterfly-dance", "sect_lingyue_clear_radiance_butterfly-dance"] },
   ],
   guigu: [
     { name: "纵横捭阖", nativeId: 1145, abilityIds: [] },
