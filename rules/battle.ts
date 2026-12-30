@@ -185,7 +185,8 @@ export class Battle {
 
   /** Evolution of an underworld companion after it attacks only swaps this unit's stats, keeping its entry time and existing statuses. */
   /** Returns HP before and after evolution so the caller can emit events; undefined when nothing evolves. */
-  evolveUnderworldCompanion(id: UnitId): { hpBefore: number; hpAfter: number } | undefined {
+  /** Each evolution raises attack by 15% and max HP by hpBpsPerStack of the pre-evolution base, at most 4 times. */
+  evolveUnderworldCompanion(id: UnitId, hpBpsPerStack: number): { hpBefore: number; hpAfter: number } | undefined {
     const current = this.getUnit(id);
     const state = current.toState();
     if (state.kind !== "summon" || !current.isActive()) return undefined;
@@ -197,7 +198,7 @@ export class Battle {
       magicAttack: state.baseStats.magicAttack,
     };
     const nextStacks = stacks + 1;
-    const maxHp = Math.floor(base.maxHp * (10_000 + nextStacks * 1_500) / 10_000);
+    const maxHp = Math.floor(base.maxHp * (10_000 + nextStacks * hpBpsPerStack) / 10_000);
     const next = createBattleUnit({ ...state,
       baseStats: { ...state.baseStats, maxHp,
         physicalAttack: Math.floor(base.physicalAttack * (10_000 + nextStacks * 1_500) / 10_000),

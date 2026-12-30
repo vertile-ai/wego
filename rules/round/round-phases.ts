@@ -148,7 +148,7 @@ function resolvePendingStarRevives(
     }
 
     if (!pending.withoutBlessing) {
-      cleanseNonSealDebuffs(collector, actionId, pending.sourceId, target, false);
+      cleanseNonSealDebuffs(collector, actionId, pending.sourceId, target);
       give(collector, actionId, target, {
         statusId: "birthBlessing", sourceId: pending.sourceId, remainingRounds: 2, initialRounds: 2, appliedRound: battle.round, special: true,
       });

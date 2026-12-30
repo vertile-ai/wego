@@ -157,7 +157,7 @@ Limits of the native engine:
 
 ## Tournaments
 
-Import `tournament` from `wego-engine/rules/tournament`. Pass the rules and a map of series scores keyed by fixture ID. Each score has `a`, `b` and `score: [winsA, winsB]` in draw order. Play the unfinished pairings in `next.matches` that have two entrants, then pass the updated scores back. Only completed series count. The [runnable example](../examples/tournament.ts) uses eleven entrants and five first-round byes. Run it with `npx tsx examples/tournament.ts`.
+Import `tournament` from `wego-engine/rules/tournament`. Pass the rules and a map of series scores keyed by fixture ID. Each score has `a`, `b` and `score: [winsA, winsB]` in draw order. Play the unfinished pairings in `next.matches` that have two entrants, then pass the updated scores back. Only completed series count. For a pool series that neither side can play, add `doubleForfeit: true` to give both a loss. The [runnable example](../examples/tournament.ts) uses eleven entrants and five first-round byes. Run it with `npx tsx examples/tournament.ts`.
 
 | Format | How it works |
 | --- | --- |

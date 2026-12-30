@@ -6,6 +6,7 @@ import { isSealTypeStatusId, sameSkill, skillStatusAlreadyPresent } from "./roun
 import { abilityInsight, type AbilityInsight } from "./ability-insight";
 import { statusIsNegative, statusIsPositive } from "./status-classes";
 import { meetsAbilitySkillLevel, skillCurveScale, statusRoundsAtSkillLevel, unitSkillLevel } from "./skill-level";
+import { starTalentEffectId } from "./star-talents";
 import type { AbilityDefinition, AbilityEffect, BattleEvent, BattleState, SideId, UnitId, UnitState } from "./types";
 
 /**
@@ -331,7 +332,7 @@ function statusValue(context: SupportContext, actor: UnitState, ability: Ability
   }
 }
 
-/** Life breath: effective healing of 5% max HP x 3 ticks, plus wuzhuang synergies (sword intent zidian 2, chengguang 2, sword intent stack attack, qiankun biyou 2). */
+/** Life breath: effective healing of 5% max HP x 3 ticks, plus wuzhuang synergies (sword intent star force layers and zidian 2, chengguang 2, qiankun biyou 2). */
 function lifeBreathValue(context: SupportContext, state: BattleState, actor: UnitState, unit: UnitState): [number, number, number] {
   const heal = hot(context, unit, Math.max(1, Math.floor(unit.baseStats.maxHp * 0.05)), 3);
   const lacking = !unit.statuses.some((status) => status.statusId === "lifeBreath");
@@ -342,8 +343,10 @@ function lifeBreathValue(context: SupportContext, state: BattleState, actor: Uni
     if (hero.side !== actor.side || hero.condition !== "active" || hero.kind !== "hero" || hero.sectId !== WUZHUANG) continue;
     const talents = starTalents(hero);
     if (swordIntent(hero)) {
-      // Zidian 2: chuanyunzhan damage +3% per ally carrying life breath.
-      if (lacking && talents.includes(9261)) offense += damageOf(context, hero, "physical") * 0.03 * span;
+      // Star force: gaining life breath gives the hero 5 layers, each +5% tiangang jianqi / chuanyunzhan damage; zidian 2 adds 3% per layer.
+      const effects = talents.map(starTalentEffectId);
+      const perLayer = (effects.includes(1760) || effects.includes(1761) ? 0.05 : 0) + (effects.includes(9261) ? 0.03 : 0);
+      if (lacking && hero.id === unit.id) offense += damageOf(context, hero, "physical") * perLayer * 5 * span;
       // Chengguang 2 and biyou 3: chuanyunzhan attack + level when the unit itself carries life breath.
       if (lacking && hero.id === unit.id && (talents.includes(9255) || talents.includes(9272))) {
         offense += attackGain(context, hero, "physical", hero.level ?? 0) * span;
@@ -352,12 +355,6 @@ function lifeBreathValue(context: SupportContext, state: BattleState, actor: Uni
       // Qiankun biyou 2: each ally carrying life breath gives the unit +2% spell damage reduction.
       defense += (context.incoming.get(hero.id)?.magic ?? 0) * 0.02 * span;
     }
-  }
-  // Sword intent stacks: the same caster adds one more stack, keeping the per-stack attack of the existing stack (0 when applied by the skill itself, 18 when triggered by lanyu 2), at most 3 stacks.
-  const own = unit.statuses.find((status): status is Extract<UnitState["statuses"][number], { statusId: "lifeBreath" }> =>
-    status.statusId === "lifeBreath" && status.sourceId === actor.id);
-  if (own && swordIntent(unit) && own.stacks < 3 && own.attackPerStack > 0) {
-    offense += attackGain(context, unit, "physical", own.attackPerStack) * span;
   }
   return [heal, offense, defense];
 }

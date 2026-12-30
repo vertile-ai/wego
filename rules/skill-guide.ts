@@ -3,7 +3,7 @@ import { abilities } from "./abilities";
 import { flattenEffects } from "./ai-core";
 import { RUNE_DESTINIES } from "./character-runes";
 import { equipmentPassiveRuntime, getEquipmentPassive } from "./equipment-passives";
-import { allDefaultStatusLabels } from "./format-log";
+import { allDefaultStatusLabels, defaultBattleLogMessages } from "./format-log";
 import { GUAXIANG } from "./guaxiang";
 import { unavailableNative } from "./native-moves";
 import { WULIANG_GROUP_HEAL_BPS } from "./round/healing";
@@ -40,7 +40,7 @@ const restriction: Record<string, string> = {
 const statNames: Record<string, string> = {
   physicalAttack: "物攻", physicalDefense: "物防", maxHp: "气血上限", spiritualPower: "灵力", speed: "速度",
   physicalCriticalChanceBps: "物暴率", magicCriticalChanceBps: "法暴率", berserkChanceBps: "狂暴率",
-  sealHitBps: "封印命中", sealResistanceBps: "抗封", magicDefense: "法防",
+  sealHitBps: "封印命中", sealResistanceBps: "抗封", magicAttack: "法攻", magicDefense: "法防", maxMp: "魔法上限",
 };
 
 export interface SkillBuild extends SkillLevelSource {
@@ -139,6 +139,7 @@ function effectText(a: AbilityDefinition, e: AbilityEffect, level: number, build
         e.sealAlwaysHits ? "必定命中" : e.chanceBps !== undefined && "基础概率" + percent(e.chanceBps),
         e.secondaryChanceBps !== undefined && "副目标" + percent(e.secondaryChanceBps),
         !!e.amountBps && "幅度" + percent(e.amountBps), !!e.amount && "数值" + e.amount,
+        !!e.healingReceivedReductionRatio && "受到的治疗效果降低" + percent(Math.round(e.healingReceivedReductionRatio * 10_000)),
         e.requiresStatus && "要求" + statusName(e.requiresStatus));
     case "heal": {
       const scale = (value: number) => a.sectId && !a.rageCost && !a.divineSkill ? skillCurveScale(value, level) : value;
@@ -316,7 +317,7 @@ function conditions(a: AbilityDefinition, combat: CombatContext, cost: Effective
   const { actor, state, unit } = combat;
   const reason = unit.actionSkipReason(a, state.round) ?? lingyueActionSkipReason(unit, a, state.round);
   const notes = [];
-  if (reason) notes.push(reasonNames[reason] ?? reason);
+  if (reason) notes.push(reasonNames[reason] ?? defaultBattleLogMessages.skipReasonLabel(reason));
   if (unavailableNative(actor, a, state.round, state.time?.isNight ?? false, state.mode)) {
     notes.push(a.nativeSkillId === 1508 ? "仅夜间" : a.nativeSkillId === 3310 ? "仅白天" : a.nativeSkillId === 3615 ? "未进入古巫" : "当前不可用");
   }
@@ -343,6 +344,32 @@ function conditions(a: AbilityDefinition, combat: CombatContext, cost: Effective
   return notes.join("，");
 }
 
+/** Who a skill can be used on and how many targets it reaches at this level. */
+export function skillTargetText(a: AbilityDefinition, build: SkillBuild): string {
+  const level = unitSkillLevel(build, a.id);
+  const tiers = a.targetsBySkillLevel;
+  const cap = taiyiTargetCap(build, a);
+  if (cap) a = { ...a, maximumTargets: cap };
+  const count = tiers && !a.targetsBySkillLevelVsSystemOnly && !a.targetsBySkillLevelVsPveOnly
+    ? tiers.reduce((n, row) => row.skillLevel <= level ? Math.max(n, row.targets) : n, 1) : a.maximumTargets;
+  return join(a.targetSide === "none" ? "无需点选" : a.targetSide === "ally" ? "己方" : a.targetSide === "enemy" ? "敌方" : "双方",
+    cap ? "咒魂星穹最多" + cap + "个，点选不足时自动补齐可用目标" : count > 0 && "基础" + count + "个", a.targetSelection && selection[a.targetSelection], a.excludesSelf && "排除自己",
+    a.targetConditions?.includes("downed") && "可选倒地单位", a.targetKind === "hero" && "仅人物",
+    a.targetKind === "summon" && "仅召唤兽", a.canTargetHidden && "可选隐身",
+    tiers && (a.targetsBySkillLevelVsSystemOnly ? "仅系统目标 " : a.targetsBySkillLevelVsPveOnly ? "仅非玩家对战 " : "")
+      + tiers.map(row => row.skillLevel + "级起" + row.targets + "个").join("、"));
+}
+
+function effectTexts(a: AbilityDefinition, build: SkillBuild, talents?: ReturnType<typeof activeTalents>): string[] {
+  if (!a.effect) return [];
+  return flattenEffects(a.effect).flatMap(e => effectText(a, e, unitSkillLevel(build, a.id), build, talents) || []);
+}
+
+/** What a skill does at this level, in words. Empty when its description already says everything. */
+export function skillEffectText(a: AbilityDefinition, build: SkillBuild): string {
+  return effectTexts(a, build).join("；");
+}
+
 export function skillText(a: AbilityDefinition, build: SkillBuild, combat?: CombatContext) {
   const talents = combat && activeTalents(a, combat);
   if (talents?.hpOverride !== undefined) a = { ...a, minimumHpBps: talents.hpOverride };
@@ -357,18 +384,8 @@ export function skillText(a: AbilityDefinition, build: SkillBuild, combat?: Comb
     a.prepareIfMissingStatus && "缺少前置状态时先准备");
   const resources = join(cost.mpCost > 0 && "魔法" + cost.mpCost, cost.rageCost > 0 && "愤怒" + cost.rageCost,
     cost.energyCost > 0 && "能量" + cost.energyCost);
-  const tiers = a.targetsBySkillLevel;
-  const cap = taiyiTargetCap(build, a);
-  if (cap) a = { ...a, maximumTargets: cap };
-  const count = tiers && !a.targetsBySkillLevelVsSystemOnly && !a.targetsBySkillLevelVsPveOnly
-    ? tiers.reduce((n, row) => row.skillLevel <= level ? Math.max(n, row.targets) : n, 1) : a.maximumTargets;
-  const targeting = join(a.targetSide === "none" ? "无需点选" : a.targetSide === "ally" ? "己方" : a.targetSide === "enemy" ? "敌方" : "双方",
-    cap ? "咒魂星穹最多" + cap + "个，点选不足时自动补齐可用目标" : count > 0 && "基础" + count + "个", a.targetSelection && selection[a.targetSelection], a.excludesSelf && "排除自己",
-    a.targetConditions?.includes("downed") && "可选倒地单位", a.targetKind === "hero" && "仅人物",
-    a.targetKind === "summon" && "仅召唤兽", a.canTargetHidden && "可选隐身",
-    tiers && (a.targetsBySkillLevelVsSystemOnly ? "仅系统目标 " : a.targetsBySkillLevelVsPveOnly ? "仅非玩家对战 " : "")
-      + tiers.map(row => row.skillLevel + "级起" + row.targets + "个").join("、"));
-  const effects = flattenEffects(a.effect).map(e => effectText(a, e, level, build, talents)).filter(Boolean);
+  const targeting = skillTargetText(a, build);
+  const effects = effectTexts(a, build, talents);
   // These actions update the mark ledger after the action and have no direct effects.
   if (a.sectId === "lingyue") {
     const path = lingyuePathForPage(build.starTalentPageId);
@@ -397,6 +414,7 @@ function currentState(actor: UnitState, state: BattleState) {
     "stacks" in s && !!s.stacks && s.stacks + "层",
     "amountBps" in s && typeof s.amountBps === "number" && percent(s.amountBps),
     "amount" in s && typeof s.amount === "number" && "数值" + s.amount,
+    s.statusId === "healingDown" && "受到的治疗效果降低" + percent(Math.round(s.healingReceivedReductionRatio * 10_000)),
     "activeFromRound" in s && !!s.activeFromRound && s.activeFromRound > state.round && "第" + s.activeFromRound + "回合开始"));
   const time = state.time?.isNight ? "夜间" : "白天";
   return "【当前】" + join(time, state.mode === "pvp" ? "玩家对战" : "怪物对战",

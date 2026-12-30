@@ -123,14 +123,13 @@ export {
   setList,
   sets,
   SET_TRIGGER_CHANCE_BPS,
-  applyPersistentSetBonus,
-  getSetStatBonus,
+  getSetAttributePoints,
+  persistentSetAttributePoints,
   isPersistentSet,
   BEAST_GOD_FORM_ROUNDS,
-  PERSISTENT_SET_BONUS_BPS,
   WARD_SET_REDUCTION_BPS,
 } from "./sets";
-export type { SetDefinition, SetEffect, SetKind, SetCategory, SetStatBonus, SetStatSlot } from "./sets";
+export type { SetDefinition, SetEffect, SetKind, SetCategory } from "./sets";
 export { buildEncounterEnemyUnits, buildEncounterSummonEnemyUnits } from "./encounters";
 export type { EncounterSquadOptions, EncounterSummonOptions } from "./encounters";
 export { buildNpcHero, buildNpcSquad, buildNpcSummon } from "./npc-units";

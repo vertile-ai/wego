@@ -8,7 +8,7 @@ import { skillCurveScale, statusRoundsAtSkillLevel, unitSkillLevel } from "../sk
 import { statusIsSpecial, statusIsSpecialFromSource, statusIsNegative, statusIsPositive, specialStatusFamily, specialStatusStrength, statusPolarity, statusScope } from "../status-classes";
 import { isBlessingStatus, isGhostCreature, isGhostSeal, summonSkillTier, summonSkillValue } from "../summon-skills";
 import { getSect } from "../sects";
-import { evaluateStarTalentPhysical, isTianceStanceSkill, starTalentPhysicalRulesFor } from "../star-talent-physical";
+import { evaluateStarTalentPhysical, isTianceStanceSkill, LIFE_BREATH_STAR_FORCE_STACKS, starTalentPhysicalRulesFor } from "../star-talent-physical";
 import { guiguSealResistanceBps } from "../star-talent-guigu";
 import { evaluateStarTalentMagic, hasMagicStarTalent } from "../star-talent-magic";
 import { evaluateStarTalentSeal, hasSealStarSkill } from "../star-talent-seal";
@@ -26,6 +26,7 @@ import { equipmentPassivesOf } from "./equipment";
 import { lingyueBattleStateOf } from "./lingyue";
 import { applyMingwangPetCurseFromOwnerCurse } from "./sect-mingwang";
 import { type EventCollector, type RandomSource, SWORD_ARRAY_BLOCKED_STATUS_IDS, TIANGONG_SUPPRESS_ABILITY_ID, actionSkillId, actionSkillLevel, characterOf, clamp, friendlyOutputSectCountFor, oppositeSide, readRoll, spellSectCount } from "./shared";
+import { hasJianyiStarForce, hasNativeStarTalent } from "./star-talent-physical";
 import { applyStarTalentSealAfterStatus, hasSealNativeStarTalent } from "./star-talent-seal";
 import { removedSealBonusBps, suppressStreakOf } from "./star-talent-seal-nodes";
 import { hasSupportStarTalentSkill } from "./star-talent-support";
@@ -80,7 +81,8 @@ export function skillStatusAlreadyPresent(
     || statusIsSpecial({ statusId: effect.statusId })
     || statusPolarity(effect.statusId) === "internal" || STACKING_STATUS_IDS.has(effect.statusId)) return false;
   return target.statuses.some((current) => current.statusId === effect.statusId
-    && !statusIsSpecial(current)
+    // Nushou lanyu 1 turns the held kuangnu special; casting the skill again still counts as the same status.
+    && (current.statusId === "beastRage" || !statusIsSpecial(current))
     && statusScope(current as { attackScope?: string }) === statusScope(effect)
     && sameSkill(current.sourceSkillId, appliedSkillId));
 }
@@ -157,13 +159,6 @@ export function applyStatus(
   if (isSealTypeStatusId(effect.statusId) && supportSource !== undefined && supportSource.side !== target.side
     && hasSealStarSkill(supportSource, 9622)) {
     effect = { ...effect, remainingRounds: effect.remainingRounds + 1 };
-  }
-  // Tianmo Orange I: Jisu / group Jisu add an extra 2% speed on hit. The native text limits this to
-  // these two divine skills, so it does not spread to other speedUp statuses.
-  if (effect.statusId === "speedUp" && supportSource !== undefined
-    && (sourceAbility?.id === "rage_haste" || sourceAbility?.id === "rage_group_haste")
-    && (hasSealNativeStarTalent(supportSource, 8855) || hasSealNativeStarTalent(supportSource, 8868))) {
-    effect = { ...effect, amountBps: (effect.amountBps ?? 0) + 200 };
   }
   let putuoPetLotusMagicReduction = false;
   if (supportSource && sourceAbility) {
@@ -1178,6 +1173,17 @@ export function applyStatus(
   const starPowerDoubled = isSealTypeStatusId(effect.statusId) && supportSource !== undefined && supportSource.side !== target.side
     && hasSealStarSkill(supportSource, 9630) && target.statuses.some(statusIsNegative);
   const hadLifeBreath = effect.statusId === "lifeBreath" && target.hasStatus("lifeBreath");
+  // Jianyi star force: the hero holds one merged shengsheng buxi from any source. Gaining it gives
+  // max(held layers, 5), capped at 7 by the status, and keeps the longer duration.
+  if (effect.statusId === "lifeBreath" && hasJianyiStarForce(target)) {
+    const held = target.removeStatuses((current) => current.statusId === "lifeBreath")
+      .filter((current): current is Extract<StatusInstance, { statusId: "lifeBreath" }> => current.statusId === "lifeBreath");
+    effect = {
+      ...effect,
+      stacks: Math.max(LIFE_BREATH_STAR_FORCE_STACKS, ...held.map((current) => current.stacks)),
+      remainingRounds: Math.max(effect.remainingRounds, ...held.map((current) => current.remainingRounds)),
+    };
+  }
   const status = target.applyStatus(effect, sourceId, stealable, special, appliedSkillId);
   if (status.statusId === "regeneration"
     && sourceAbility?.id.endsWith("_rain_touch") === true && supportSource !== undefined
@@ -1248,8 +1254,6 @@ export function applyStatus(
       ? status.amount
     : status.statusId === "divineBlessing"
       ? status.hpPercentBps
-    : status.statusId === "lifeBreath"
-      ? status.attackPerStack
     : status.statusId === "damageReduction"
       ? status.amountBps
     : status.statusId === "danceFormation"
@@ -1414,6 +1418,17 @@ export function applyStatus(
       : {}),
     ...(restriction === undefined ? {} : { restriction }),
   });
+
+  // Anxi Zidian I: every 5 plant poisons this unit applies grant 5 rounds of poisonErosion.
+  const poisonSource = status.statusId === "poison" && status.poisonKind === "plant" ? battle.findUnit(sourceId) : undefined;
+  if (poisonSource !== undefined && poisonSource.side !== target.side && hasNativeStarTalent(poisonSource, 11300)) {
+    const count = (poisonSource.starTalentBattle.tianmoPlantPoisonCount ?? 0) + 1;
+    poisonSource.starTalentBattle.tianmoPlantPoisonCount = count;
+    if (count % 5 === 0 && poisonSource.isActive()) {
+      applyStatus(battle, collector, actionId, poisonSource.id, poisonSource,
+        { kind: "status", statusId: "poisonErosion", remainingRounds: 5 }, random, rules, undefined, "star-talent.11300");
+    }
+  }
 
   // Mingwang Orange III listens for the "self gains curse" status event; the source can be the user's own skill, an on-hit
   // trigger, or another explicit status path; do not guess the source only in the caster's post-action phase.

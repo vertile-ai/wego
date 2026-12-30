@@ -778,7 +778,7 @@ export function applyRevive(
   }
   // Chanxin star burst: on successful revival, clear non-seal debuffs and gain two rounds of Jiangsheng (same status as Jiangsheng Zhou: always revives on falling).
   if (reviverStarBurst === "wuliang/benediction") {
-    cleanseNonSealDebuffs(collector, actionId, sourceId, target, false);
+    cleanseNonSealDebuffs(collector, actionId, sourceId, target);
     give(collector, actionId, target, {
       statusId: "birthBlessing", sourceId, remainingRounds: 2, initialRounds: 2, appliedRound: battle.round, special: true,
     });
@@ -807,8 +807,8 @@ export function applyRevive(
   const greatCompassionHook = sourceSupport?.hooks.find((hook) => hook.event === "putuo-revive-greatCompassion-now");
   if (greatCompassionHook !== undefined) {
     const greatCompassionDurationBonus = sourceSupport?.hooks.some((hook) => (
-      hook.event === "putuo-great-compassion-plus-five"
-    )) === true ? 5 : 0;
+      hook.event === "putuo-great-compassion-plus-three"
+    )) === true ? 3 : 0;
     const greatCompassion: StatusInstance = {
       statusId: "greatCompassion",
       sourceId,

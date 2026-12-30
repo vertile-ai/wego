@@ -1,5 +1,6 @@
 import { systemHeroStatsForRoleAtLevel } from "./build";
 import { levelCurve, type LevelCurveStat } from "./level-curve";
+import { standardSectSkillLevel } from "./rules";
 import { CURVE_REFERENCE_LEVEL } from "./world/experience-curve";
 import type { SectRole } from "./sects";
 import type { BaseStats } from "./types";
@@ -107,18 +108,19 @@ function bandEndpoints(curve: PveTierCurve, band: number): readonly [number, num
 }
 
 /**
- * The level curve of hit and dodge follows a "standard physical hero": recommended points (all free points in strength), sect skill level = hero level + 10, carrying an average weapon of the level.
- *   reference hit(L) = strength x 2 + 30 + 10 x sect + weapon (about 4 x L + 40) = 26 x L + 210
- *   reference dodge(L) = agility + 10 + 10 x sect = 11 x L + 130
+ * The level curve of hit and dodge follows a "standard physical hero": recommended points (all free points in strength), carrying an average weapon of the level.
+ *   reference hit(L) = strength x 2 + 30 + 20 x sect + weapon (about 4 x L + 40) = 16 x L + 110 + 20 x sect, sect = standardSectSkillLevel(L)
+ *   reference dodge(L) = agility + 10 + 20 x sect = 21 x L + 230, sect = L + 10 (kept at low levels so that monsters can still hit summons)
  * Monster hit scales with the growth of reference dodge, and monster dodge with the growth of reference hit: a monster of the same band and tier
  * has the same dodge rate against a same-level standard physical hero at every level.
  */
 export function pveReferenceHeroPhysicalHit(level: number): number {
-  return 26 * clampPveLevel(level) + 210;
+  const clamped = clampPveLevel(level);
+  return 16 * clamped + 110 + 20 * standardSectSkillLevel(clamped);
 }
 
 export function pveReferenceHeroPhysicalDodge(level: number): number {
-  return 11 * clampPveLevel(level) + 130;
+  return 21 * clampPveLevel(level) + 230;
 }
 
 function clampPveLevel(level: number): number {

@@ -3,6 +3,9 @@ import { createScriptedUint32Source } from "wego-engine/battle/probability";
 import { deriveBuildStats, freeAttributePointsAtLevel, heroBaseStatsForLevel, type EquipmentDefinition } from "wego-engine/rules/build";
 import { equipmentGemModifiers, gemCap, inlayLevelOneGems, type EquipmentGem, type GemKind } from "wego-engine/rules/equipment-gems";
 import { forgeEquipment, laterPassiveChanceBps, type EquipmentForgeRequest } from "wego-engine/rules/forge";
+import { heroCombatStats } from "wego-engine/rules/hero-panel";
+import { sectPassiveStats } from "wego-engine/rules/sect-passives";
+import { persistentSetAttributePoints } from "wego-engine/rules/sets";
 import { summonGrowthTiers } from "wego-engine/rules/summon-growth";
 import { feedSummonYuanxiao, washSummon } from "wego-engine/rules/summon-progression";
 import { calculateSummonPanel, summonAttributesAtLevel } from "wego-engine/rules/summon-rules";
@@ -17,6 +20,22 @@ import { characterExperienceForNextLevel } from "wego-engine/rules/world/experie
 const ranks = (kind: GemKind, count: number): EquipmentGem[] => Array.from({ length: count }, (_, index) => ({ kind, rank: index + 1 }));
 
 describe("character", () => {
+  test("stat sets add attribute points by hero level and piece count", () => {
+    const points = (level: number) => ([3, 4, 5] as const).map(pieces => persistentSetAttributePoints(level, pieces));
+    // Level 120, five pieces: floor(120 / 15) + floor(28.8) = 36.
+    expect([points(100), points(120)]).toEqual([[16, 23, 30], [19, 28, 36]]);
+  });
+
+  test("stat set points go in before body strengthening", () => {
+    const maxHp = (setId?: string) => heroCombatStats({
+      level: 120, role: "physical", equipment: [], attributePoints: {}, supportSkills: { body_strengthening: 100 },
+      sectSkillLevels: [], starTalentResonanceStats: {}, now: 0,
+      ...(setId === undefined ? {} : { setLoadout: { setId, pieceCount: 5 } }),
+    }).maxHp;
+    // 140 vitality is 700 HP, doubled to 1400; 36 more points are 180 HP, doubled to 360.
+    expect([maxHp(), maxHp("azure_dragon"), maxHp("black_tortoise")]).toEqual([1_400, 1_760, 1_400]);
+  });
+
   const panel = (equipment: EquipmentDefinition[] = []) => deriveBuildStats({
     level: 100, baseStats: heroBaseStatsForLevel(100), attributePoints: { strength: 500 }, equipment,
   });
@@ -26,6 +45,12 @@ describe("character", () => {
     // 120 in every attribute from birth and levels, plus 500 strength.
     expect(panel()).toMatchObject({ maxHp: 600, maxMp: 800, physicalAttack: 464, physicalDefense: 180, magicAttack: 356,
       magicDefense: 356, speed: 170, physicalHit: 1_270, physicalDodge: 130 });
+  });
+
+  test("sect skills add 20 hit and 20 dodge per level in every sect", () => {
+    for (const sect of ["wuming_gu", "qixing_fangcun"]) {
+      expect(sectPassiveStats(sect, Array(7).fill(129))).toMatchObject({ physicalHit: 2_580, physicalDodge: 2_580 });
+    }
   });
 
   test("weapon attack and its gems count once, and a quarter of them goes to spell attack", () => {
@@ -95,7 +120,7 @@ describe("summons", () => {
     const attributePoints = summonAttributesAtLevel(100, { strength: 550, constitution: 0, endurance: 0, agility: 0, magic: 0 });
     const aptitudes = { attack: 1_000, defense: 1_000, health: 1_000, magic: 1_000, speed: 1_000 };
     expect(calculateSummonPanel({ level: 100, growth: 1.2, aptitudes, attributePoints }))
-      .toEqual({ hp: 1_509, mp: 2_460, attack: 1_204, defense: 402, spirit: 499, speed: 193, hit: 2_750, dodge: 1_320 });
+      .toEqual({ hp: 1_509, mp: 2_460, attack: 1_204, defense: 402, spirit: 499, speed: 193, hit: 3_750, dodge: 2_320 });
   });
 
   const wash = (rolls: { aptitude?: number; growth?: number; count?: number }) => washSummon({

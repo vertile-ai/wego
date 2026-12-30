@@ -116,9 +116,9 @@ export interface SummonPanelInput {
   bonuses?: SummonPanelBonuses;
 }
 
-/** WEGO settings: physical hit and dodge gained per level. */
-export const SUMMON_PHYSICAL_HIT_PER_LEVEL = 14;
-export const SUMMON_PHYSICAL_DODGE_PER_LEVEL = 12;
+/** WEGO settings: physical hit and dodge gained per level. Raised by 10 each together with the sect passives of characters. */
+export const SUMMON_PHYSICAL_HIT_PER_LEVEL = 24;
+export const SUMMON_PHYSICAL_DODGE_PER_LEVEL = 22;
 
 export function calculateSummonPanel(
   input: SummonPanelInput,

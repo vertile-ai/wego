@@ -280,7 +280,6 @@ export function applyWanshouSkyHuntLifecycle(
 // this keeps WEGO's integer status parameters and an explicit transform on each status gain.
 const WANSHOU_RAGE_POSITIVE_EFFECT_BPS = 9_500;
 const WANSHOU_RAGE_NEGATIVE_EFFECT_BPS = 11_000;
-const WANSHOU_RAGE_CRITICAL_MULTIPLIER_BPS = 20_000;
 const WANSHOU_RAGE_EFFECT_INCREASE_BPS = 12_000;
 
 export function applyWanshouBeastRageLifecycle(
@@ -457,34 +456,38 @@ function applyWanshouRageNodeModifiers(
   reductionTalentId: number | undefined,
   increaseTalentId: number | undefined,
 ): void {
-  const rage = actor.statuses.find((status): status is Extract<StatusInstance, { statusId: "beastRage" }> => (
+  // Kuangnu gained from another source is added as a fresh normal status next to the special one left by lanyu 1; start from the fresh one.
+  const rages = actor.statuses.filter((status): status is Extract<StatusInstance, { statusId: "beastRage" }> => (
     status.statusId === "beastRage"
   ));
+  const rage = rages.find((status) => status.special !== true) ?? rages[0];
   if (rage === undefined || (reductionTalentId === undefined && increaseTalentId === undefined)) return;
 
   const positiveMultiplierBps = (reductionTalentId === undefined ? BASIS_POINTS : WANSHOU_RAGE_POSITIVE_EFFECT_BPS)
     * (increaseTalentId === undefined ? BASIS_POINTS : WANSHOU_RAGE_EFFECT_INCREASE_BPS) / BASIS_POINTS;
   const negativeMultiplierBps = (reductionTalentId === undefined ? BASIS_POINTS : WANSHOU_RAGE_NEGATIVE_EFFECT_BPS)
     * (increaseTalentId === undefined ? BASIS_POINTS : WANSHOU_RAGE_EFFECT_INCREASE_BPS) / BASIS_POINTS;
-  const criticalMultiplierBps = (reductionTalentId === undefined ? BASIS_POINTS : WANSHOU_RAGE_CRITICAL_MULTIPLIER_BPS)
-    * (increaseTalentId === undefined ? BASIS_POINTS : WANSHOU_RAGE_EFFECT_INCREASE_BPS) / BASIS_POINTS;
   const normalizedRage = {
     ...rage,
     ...(reductionTalentId === undefined ? {} : { special: true }),
     damageBonusBps: Math.floor(rage.damageBonusBps * positiveMultiplierBps / BASIS_POINTS),
-    criticalChanceBonusBps: Math.floor(rage.criticalChanceBonusBps * criticalMultiplierBps / BASIS_POINTS),
+    criticalChanceBonusBps: Math.floor(rage.criticalChanceBonusBps * positiveMultiplierBps / BASIS_POINTS),
     incomingDamageBonusBps: Math.floor(rage.incomingDamageBonusBps * negativeMultiplierBps / BASIS_POINTS),
     sealVulnerabilityBps: Math.floor(rage.sealVulnerabilityBps * negativeMultiplierBps / BASIS_POINTS),
   };
+  // Special and normal statuses are kept apart, so the normal instance has to go before the special one is stored.
+  actor.removeStatuses((status) => status.statusId === "beastRage");
   actor.applyStatusInstance(normalizedRage);
   emitPhysicalStatusApplied(collector, actionId, actor.id, actor, normalizedRage);
 
   const attackUp = actor.statuses.find((status): status is Extract<StatusInstance, { statusId: "attackUp" }> => (
-    status.statusId === "attackUp" && (status.attackScope === "physical" || status.attackScope === "both")
+    status.statusId === "attackUp" && status.sourceSkillId === rage.sourceSkillId
   ));
   if (attackUp === undefined) return;
   const normalizedAttackUp = {
     ...attackUp,
+    // The attack bonus is part of kuangnu, so lanyu 1 makes it undispellable too.
+    ...(reductionTalentId === undefined ? {} : { dispellable: false }),
     amount: Math.floor(attackUp.amount * positiveMultiplierBps / BASIS_POINTS),
     ...(attackUp.amountBps === undefined ? {} : {
       amountBps: Math.floor(attackUp.amountBps * positiveMultiplierBps / BASIS_POINTS),

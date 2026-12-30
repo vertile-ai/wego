@@ -1,5 +1,6 @@
 import type { EquipmentSlot } from "./build";
-import type { BaseStats } from "./types";
+import type { BaseStats, SpellElement } from "./types";
+import { DIVINE_WEAPON_MAX_RANK, DIVINE_WEAPONS, divineWeaponPassiveId, divineWeaponRuntime } from "./divine-weapons";
 
 /**
  * Equipment passive (special effect) registry. The list follows the reference catalog, behavior
@@ -31,7 +32,8 @@ export type EquipmentPassiveId =
   | "companion_command" | "rage_cost_discount" | "rage_gain_surge"
   | "escape_art" | "pursuit" | "swiftness"
   | "gua_rage_discount" | "gua_spirit_bonus" | "gua_chase" | "gua_buff_extend" | "gua_mana_free" | "gua_rage_bonus"
-  | "gua_abnormal_shorten" | "gua_heal_boost";
+  | "gua_abnormal_shorten" | "gua_heal_boost"
+  | `divine_${string}`;
 
 /** Passive statuses given on entry; behavior is left to the existing status machine. */
 export type EquipmentPassiveEntry =
@@ -105,6 +107,12 @@ export interface EquipmentPassiveRuntime {
   guaAbnormalShortenChanceBps?: number;
   /** Guaxiang: healing increase in basis points for sect skills (including soul formulas). */
   guaHealBoostBps?: number;
+  /** Divine weapon: share of HP actually removed by the hero's physical damage on an enemy that heals the hero. */
+  divinePhysicalLifestealBps?: number;
+  /** Divine weapon: percentage bonus on the hero's magic damage result. */
+  divineMagicDamageBonusBps?: number;
+  /** Divine weapon: extra percentage bonus on the hero's magic damage result, by spell element. */
+  divineElementMagicDamageBonusBps?: Partial<Record<SpellElement, number>>;
 }
 
 export interface EquipmentPassiveDefinition {
@@ -449,7 +457,25 @@ const guaxiangPassiveList: readonly EquipmentPassiveDefinition[] = [
   { id: "gua_heal_boost", referenceName: "异常卦象", slots: [], runtime: { guaHealBoostBps: 2_000 } },
 ];
 
-const passiveById = new Map([...equipmentPassiveList, ...guaxiangPassiveList].map((passive) => [passive.id, passive]));
+/**
+ * Divine weapon passives are generated from the divine weapon trait table, one per weapon and rank; they are injected
+ * by the worn weapon and cannot go on equipment.
+ */
+const divineWeaponPassiveList: readonly EquipmentPassiveDefinition[] = DIVINE_WEAPONS.flatMap((weapon) => Array.from({ length: DIVINE_WEAPON_MAX_RANK }, (_, index) => index + 1).flatMap((rank) => {
+  const runtime = divineWeaponRuntime(weapon, rank);
+  return runtime ? [{
+    id: divineWeaponPassiveId(weapon.id, rank),
+    referenceName: weapon.label,
+    slots: [],
+    runtime: {
+      ...(runtime.physicalLifestealBps ? { divinePhysicalLifestealBps: runtime.physicalLifestealBps } : {}),
+      ...(runtime.magicDamageBonusBps ? { divineMagicDamageBonusBps: runtime.magicDamageBonusBps } : {}),
+      ...(runtime.elementMagicDamageBonusBps ? { divineElementMagicDamageBonusBps: runtime.elementMagicDamageBonusBps } : {}),
+    },
+  }] : [];
+}));
+
+const passiveById = new Map([...equipmentPassiveList, ...guaxiangPassiveList, ...divineWeaponPassiveList].map((passive) => [passive.id, passive]));
 
 export function getEquipmentPassive(passiveId: string): EquipmentPassiveDefinition | undefined {
   return passiveById.get(passiveId as EquipmentPassiveId);
@@ -526,12 +552,19 @@ export function equipmentPassiveRuntime(passiveIds: readonly string[] | undefine
     return {};
   }
 
-  const runtime: Record<string, number | number[]> = {};
+  const runtime: Record<string, number | number[] | Record<string, number>> = {};
   for (const [passive, count] of countPassives(passiveIds)) {
     for (const [key, value] of Object.entries(passive.runtime ?? {})) {
       if (value === undefined) continue;
       if (Array.isArray(value)) {
         runtime[key] = [...((runtime[key] as number[] | undefined) ?? []), ...value];
+        continue;
+      }
+      if (typeof value === "object") {
+        // Per-element bonuses add up key by key.
+        const merged = { ...(runtime[key] as Record<string, number> | undefined) };
+        for (const [entry, amount] of Object.entries(value as Record<string, number>)) merged[entry] = (merged[entry] ?? 0) + amount * count;
+        runtime[key] = merged;
         continue;
       }
       const previous = runtime[key] as number | undefined;

@@ -285,7 +285,7 @@ export function applyGuiguAfterAction(battle: Battle, collector: EventCollector,
     const crossfireBurst = actor.activeStarBurst(battle.round) === "guigu/crossfire"
       && !collector.events.some(event => event.type === "ChanceRolled" && event.sourceId === actor.id
         && event.checkId === "star-talent.guigu.burst-combo" && event.success);
-    const chance = guiguComboChance(actor.toState(), ability, targets[0]?.toState(), actionId)
+    const chance = guiguComboChance(actor.toState(), ability, targets[0]?.toState(), actionId, battle.mode === "pve")
       + (key === "thunder_crossbow" && hasGuiguTalent(state, 9883) && !guiguSignAffects(state, "guiguPojun", key)
         && battle.unitsOn(actor.side).filter(unit => unit.toState().sectId === "guigu" && unit.toState().pathId === "stargazing").length === 1 ? 3_000 : 0);
     // With no original target left to hit, the chain is not rolled: the built-up chance stays and no chart or sign is granted.

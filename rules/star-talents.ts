@@ -1,7 +1,7 @@
 import rawStarTalentData from "./star-talents-data.json";
 import { getSect, getSectPath, sectList, type SectId } from "./sects";
 import type { AttributeId } from "./build";
-import type { BaseStats } from "./types";
+import type { BaseStats, UnitState } from "./types";
 
 export const STAR_TALENT_MAX_RESONANCE_LEVEL = 8;
 export const STAR_TALENT_PAGE_QIONG_JADE_COST = 50;
@@ -199,12 +199,6 @@ const pages = STAR_TALENT_DATA.pages.map(page => ({
     nodes: block.nodes.map(node => ({
       ...node,
       ...PROJECT_NODE_OVERRIDES[node.nodeId],
-      // The published Blue Jade II range supersedes the conflicting offline tooltip.
-      ...(node.sourceSkillId === 9402 ? {
-        brief: node.brief.replace("90%-200%", "90%-120%"),
-        description: node.description.replace("90%-200%", "90%-120%"),
-        displayDescription: node.displayDescription.replace("90%-200%", "90%-120%"),
-      } : {}),
       pageId: page.pageId,
       nativeMenpaiId: page.nativeMenpaiId,
       pathName: page.pathName,
@@ -706,4 +700,9 @@ export function characterStarTalentPathCatalog(sectId: string, currentPathId: st
       supportedByWego: page !== undefined,
     };
   });
+}
+
+/** "Non-player target": summons and nascent spirits everywhere, and in monster battles also the character monsters, whose kind is "hero" too. */
+export function targetIsNonPlayer(target: Pick<UnitState, "kind" | "playerControlled"> | undefined, isMonsterBattle = false): boolean {
+  return target !== undefined && (target.kind !== "hero" || isMonsterBattle && target.playerControlled !== true);
 }

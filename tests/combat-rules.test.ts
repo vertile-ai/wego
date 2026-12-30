@@ -55,6 +55,22 @@ test("healing raises the injury cap before it restores HP", () => {
   expect(battle.getUnit(hero).hp).toBe(900);
 });
 
+test("Pansi's silk seal takes 30% off proportional healing but not off the flat healing stat", () => {
+  const seal = getAbility("sect_pansi_ling_silk_bind_silk_seal" as any);
+  const healed = (sealed: boolean, healingFlat: number) => {
+    const { battle, log } = setup(units => {
+      Object.assign(units[hero], { hp: 100 });
+      Object.assign(units[hero].baseStats, { maxHp: 9_000, healingPowerBps: 0, healingReceivedBps: 0, healingFlat });
+    });
+    const target = battle.getUnit(hero);
+    if (sealed) applyEffect(battle, log, "a", mage, seal.effect!, [target], (() => 0) as any, rules, seal);
+    expect(target.hasStatus("healingDown")).toBe(sealed);
+    applyHeal(battle, log, "b", hero, target, 1_000, rules, 0, (() => 9_999) as any);
+    return target.hp - 100;
+  };
+  expect([healed(false, 0), healed(true, 0), healed(false, 120), healed(true, 120)]).toEqual([1_000, 700, 1_120, 820]);
+});
+
 test("both Putuo paths' lotus guard reduces fixed damage and poison", () => {
   for (const path of ["spring_rain", "compassion"]) for (const damageKind of ["direct", "poison"]) {
     const { damage, events } = setup(units => { units[hero].statuses = [{ statusId: "damageReduction", sourceId: hero,

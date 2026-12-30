@@ -80,7 +80,7 @@ const own: Record<number, AbilityDefinition> = {
     { kind: "fixedDamage", perSkillLevel: 12 },
     { kind: "status", statusId: "speedDown", remainingRounds: 2, amount: 200 },
   ] }, "造成技能等级×12的基础固定伤害，并降低目标200点速度两回合。"), tags: ["spell"], element: "water" },
-  532: { ...basic({ kind: "status", statusId: "healingDown", remainingRounds: 3, amount: 5_000 },
+  532: { ...basic({ kind: "status", statusId: "healingDown", remainingRounds: 3, healingReceivedReductionRatio: 0.5 },
     "使目标接受治疗效果降低50%，持续三回合。"), tags: ["spell"] },
   10724: { ...basic({ kind: "sequence", effects: [
     { kind: "fixedDamage", perSkillLevel: 12 },

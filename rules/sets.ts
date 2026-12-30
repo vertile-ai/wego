@@ -1,5 +1,5 @@
-import { withPhysicalAttack } from "./build";
-import type { BaseStats, BattleState, SetLoadout } from "./types";
+import type { AttributeId } from "./build";
+import type { BattleState, SetLoadout } from "./types";
 import { PVP_ENTRY_ENERGY } from "./rules";
 import nativeSetData from "./equipment-set-native-data.json";
 import { nativePassiveSetSkills } from "./native-passive-set-skills";
@@ -56,14 +56,6 @@ export const DEATH_ENTANGLEMENT_TRIGGER_CHANCE_BPS = 1_500;
 export const DEATH_ENTANGLEMENT_SEAL_RESISTANCE_BPS = 1_500;
 export const DEATH_ENTANGLEMENT_FEAR_CHANCE_BPS = 2_500;
 export const DEATH_ENTANGLEMENT_ROUNDS = 3;
-
-/** Stat slots of persistent stat set bonuses. */
-export type SetStatSlot = "physicalAttack" | "magicAttack" | "maxHp" | "speed" | "defense";
-
-export interface SetStatBonus {
-  stat: SetStatSlot;
-  bonusByPieces: Record<3 | 4 | 5, number>;
-}
 
 export interface SetEffect {
   damageKind?: "physical" | "magic";
@@ -165,18 +157,28 @@ export interface SetDefinition {
   sourceAbilityId?: string;
   effect?: SetEffect;
   /** Persistent sets only: the stat bonus that stays active after activation. */
-  statBonus?: SetStatBonus;
+  /** Attribute raised by a stat set; the amount is persistentSetAttributePoints. */
+  attribute?: AttributeId;
 }
 
+/** Level offset, level divisor and percent of the stat set point formula by piece count. */
+const PERSISTENT_SET_POINTS = {
+  3: { levelOffset: -10, divisor: 30, percent: 15 },
+  4: { levelOffset: -5, divisor: 20, percent: 20 },
+  5: { levelOffset: 0, divisor: 15, percent: 24 },
+} as const;
+
 /**
- * Stat set bonus sizes have no public values; this is a WEGO setting table:
- * three pieces normal, four good, five best, all in basis points of base stats.
+ * Attribute points granted by white tiger, vermilion bird, azure dragon, black tortoise and qilin.
+ * Source: the reference client computes the number in its set tooltip this way from the hero level
+ * (magicdata.GetDesc2 with PERFORM_EQUIP_SKILL_DATA, identical in the 2026-10 and 2026-12-14 clients).
+ * Whether its server settles with the same formula has not been measured.
  */
-export const PERSISTENT_SET_BONUS_BPS: Record<3 | 4 | 5, number> = {
-  3: 400,
-  4: 700,
-  5: 1_000,
-};
+export function persistentSetAttributePoints(level: number, pieceCount: 3 | 4 | 5): number {
+  const { levelOffset, divisor, percent } = PERSISTENT_SET_POINTS[pieceCount];
+  const setLevel = Math.max(0, level + levelOffset);
+  return Math.floor(setLevel / divisor) + Math.floor(setLevel * percent / 100);
+}
 
 /** Published hit damage reduction of hard armor and spirit resistance. */
 export const WARD_SET_REDUCTION_BPS = 2_500;
@@ -195,16 +197,20 @@ const berserkChanceByPieces = {
   5: SET_TRIGGER_CHANCE_BPS.fivePiece,
 } as const;
 
-/** Stat sets have no trigger roll and use no energy; after activation they give a persistent bonus by piece count. */
-function persistentSet(id: string, referenceName: string, stat: SetStatSlot, description: string): SetDefinition {
+/** Stat sets have no trigger roll and use no energy; after activation they add attribute points by hero level and piece count. */
+function persistentSet(id: string, referenceName: string, attribute: AttributeId, attributeName: string): SetDefinition {
   return {
     id,
     referenceName,
-    description,
+    description: `持续增加${attributeName}点数，随人物等级提高：100级三、四、五件为${attributePointsText(100)}点，120级为${attributePointsText(120)}点。`,
     minimumPieces: 3,
     kind: "persistent",
-    statBonus: { stat, bonusByPieces: { ...PERSISTENT_SET_BONUS_BPS } },
+    attribute,
   };
+}
+
+function attributePointsText(level: number): string {
+  return ([3, 4, 5] as const).map(pieces => persistentSetAttributePoints(level, pieces)).join("/");
 }
 
 /** Implemented execution rules; native category, icon ids, and per-piece-count energy come from the static records. */
@@ -538,11 +544,11 @@ const setRules: readonly SetDefinition[] = [
       },
     },
   },
-  persistentSet("white_tiger", "白虎", "physicalAttack", "三、四、五件分别持续提高物理攻击4%、7%、10%。"),
-  persistentSet("vermilion_bird", "朱雀", "magicAttack", "三、四、五件分别持续提高法术攻击4%、7%、10%。"),
-  persistentSet("azure_dragon", "青龙", "maxHp", "三、四、五件分别持续提高气血上限4%、7%、10%。"),
-  persistentSet("black_tortoise", "玄武", "speed", "三、四、五件分别持续提高速度4%、7%、10%。"),
-  persistentSet("qilin", "麒麟", "defense", "三、四、五件分别持续提高物理与法术防御4%、7%、10%。"),
+  persistentSet("white_tiger", "白虎", "strength", "力量"),
+  persistentSet("vermilion_bird", "朱雀", "intellect", "魔力"),
+  persistentSet("azure_dragon", "青龙", "vitality", "体质"),
+  persistentSet("black_tortoise", "玄武", "agility", "敏捷"),
+  persistentSet("qilin", "麒麟", "guard", "耐力"),
 ];
 
 export const setList: readonly SetDefinition[] = setRules.map(definition => {
@@ -638,49 +644,14 @@ export function isPersistentSet(loadout: SetLoadout | undefined): boolean {
   return isValidSetLoadout(loadout, definition) && definition?.kind === "persistent";
 }
 
-/** Persistent bonus of a stat set in basis points; undefined for other sets. */
-export function getSetStatBonus(
+/** Attribute points of a stat set at a hero level; empty for other sets. */
+export function getSetAttributePoints(
   loadout: SetLoadout | undefined,
-): { stat: SetStatSlot; bonusBps: number } | undefined {
+  level: number,
+): Partial<Record<AttributeId, number>> {
   const definition = loadout === undefined ? undefined : getSet(loadout.setId);
-  if (loadout === undefined || !isValidSetLoadout(loadout, definition) || !definition.statBonus) {
-    return undefined;
+  if (loadout === undefined || !isValidSetLoadout(loadout, definition) || !definition.attribute) {
+    return {};
   }
-  return {
-    stat: definition.statBonus.stat,
-    bonusBps: definition.statBonus.bonusByPieces[loadout.pieceCount as 3 | 4 | 5],
-  };
-}
-
-/**
- * Stat sets write into the base stat snapshot once on entry, and the battle core does not
- * recompute them afterwards. Qilin raises both physical and magic defense; every other set maps
- * to one stat slot.
- */
-export function applyPersistentSetBonus(
-  baseStats: BaseStats,
-  loadout: SetLoadout | undefined,
-): BaseStats {
-  const bonus = getSetStatBonus(loadout);
-  if (!bonus || bonus.bonusBps <= 0) {
-    return baseStats;
-  }
-
-  const scale = (value: number): number => Math.floor(value * (10_000 + bonus.bonusBps) / 10_000);
-  switch (bonus.stat) {
-    case "physicalAttack":
-      return withPhysicalAttack(baseStats, scale(baseStats.physicalAttack));
-    case "magicAttack":
-      return { ...baseStats, magicAttack: scale(baseStats.magicAttack) };
-    case "maxHp":
-      return { ...baseStats, maxHp: scale(baseStats.maxHp) };
-    case "speed":
-      return { ...baseStats, speed: scale(baseStats.speed) };
-    case "defense":
-      return {
-        ...baseStats,
-        physicalDefense: scale(baseStats.physicalDefense),
-        magicDefense: scale(baseStats.magicDefense),
-      };
-  }
+  return { [definition.attribute]: persistentSetAttributePoints(level, loadout.pieceCount as 3 | 4 | 5) };
 }

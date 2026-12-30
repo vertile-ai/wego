@@ -2,7 +2,7 @@ import { treasureById } from "./treasures";
 import { clearsRageOnKnockdown } from "./damage-rules";
 import { MONSTER_RAGE_SKILL_COOLDOWN_ROUNDS, rageSkillHasCooldown } from "./rage-cost";
 import { WAR_SOUL_TRUE_BODY_ABILITY } from "./spirits";
-import { starTalentPhysicalRulesFor } from "./star-talent-physical";
+import { LIFE_BREATH_STAR_FORCE_MAX_STACKS, starTalentPhysicalRulesFor } from "./star-talent-physical";
 import { hasSealStarSkill } from "./star-talent-seal";
 import { starTalentEffectId, starTalentEnergyCost } from "./star-talents";
 import { tamingDefenseBonus } from "./beast-taming";
@@ -832,7 +832,7 @@ class AttributeSheet {
         : status.statusId === "warSoulTrueBody" && status.attribute === "vitality" ? total + status.amountBps : total, 0)
       - statuses.reduce(
       (total, status) => status.statusId === "healingDown"
-        ? total + status.amount
+        ? total + Math.round(status.healingReceivedReductionRatio * 10_000)
         : status.statusId === "hunterMark"
           ? total + status.healingReceivedPenaltyBps
           : total,
@@ -2915,8 +2915,7 @@ function createStatus(
         statusId: "lifeBreath",
         sourceId,
         remainingRounds: effect.remainingRounds,
-        stacks: Math.min(3, Math.max(1, effect.stacks ?? 1)),
-        attackPerStack: Math.max(0, effect.amount ?? 0),
+        stacks: Math.min(LIFE_BREATH_STAR_FORCE_MAX_STACKS, Math.max(1, effect.stacks ?? 1)),
       };
     case "swordIntent":
       return {
@@ -3005,7 +3004,7 @@ function createStatus(
         statusId: "healingDown",
         sourceId,
         remainingRounds: effect.remainingRounds,
-        amount: effect.amount ?? 0,
+        healingReceivedReductionRatio: effect.healingReceivedReductionRatio ?? 0,
       };
     case "healingReversal":
       return {
@@ -3181,6 +3180,10 @@ function createStatus(
         sourceId,
         remainingRounds: effect.remainingRounds,
       };
+    case "shadowAssault":
+      return { statusId: "shadowAssault", sourceId, remainingRounds: effect.remainingRounds, defenseIgnoreBps: Math.max(0, effect.amountBps ?? 0) };
+    case "poisonErosion":
+      return { statusId: "poisonErosion", sourceId, remainingRounds: effect.remainingRounds };
     case "poisonGuard":
       return { statusId: "poisonGuard", sourceId, remainingRounds: effect.remainingRounds };
     case "venomWard":

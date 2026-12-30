@@ -1,3 +1,4 @@
+import { targetIsNonPlayer } from "../star-talents";
 import { getAbility } from "../abilities";
 import { Battle } from "../battle";
 import { BASIS_POINTS, strikeScale, type CombatRulesConfig } from "../rules";
@@ -174,7 +175,7 @@ export function applyTianceHiddenEdgeWarMarchFatiguePrevention(
     return;
   }
   const defeatedNonPlayer = actionDamage.some((event) => (
-    event.hpAfter === 0 && battle.findUnit(event.targetId)?.kind !== "hero"
+    event.hpAfter === 0 && targetIsNonPlayer(battle.findUnit(event.targetId)?.toState(), battle.mode === "pve")
   ));
   if (!defeatedNonPlayer) return;
   const fatigueApplied = collector.events.some((event) => (

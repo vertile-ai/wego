@@ -43,6 +43,16 @@ it("counts only completed series and awards the pool winner without a playoff", 
   expect(finish(rules).board.table[0]).toMatchObject({ name: "P1", points: 8, diff: 4 });
 });
 
+it("gives both sides a loss when neither can play a pool series", () => {
+  const rules = { players: entrants(3), format: "round-robin", bestOf: 3 } as const;
+  const { a, b } = tournament(rules).points[0] as { a: string; b: string };
+  const board = tournament(rules, { p1: { a, b, score: [0, 0], doubleForfeit: true } });
+  expect(board.completed).toBe(1);
+  expect(board.table.filter(r => [a, b].includes(r.name)).map(r => [r.won, r.lost, r.points])).toEqual([[0, 1, 1], [0, 1, 1]]);
+  expect(() => tournament({ players: entrants(2), format: "single", bestOf: 1 },
+    { k2s1: { a: "P1", b: "P2", score: [0, 0], doubleForfeit: true } })).toThrow("pool");
+});
+
 it("qualifies each pool independently and respects stage-specific series lengths", () => {
   const { board, rounds, scores } = finish({ players: entrants(32), format: "auto", groupSize: 4, advancePerGroup: 2,
     bestOf: 1, roundBestOf: { points: 3, 8: 5, 4: 1, final: 9 } });

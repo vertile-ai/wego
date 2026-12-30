@@ -1187,11 +1187,17 @@ export function applyEffect(
       }
       return;
     }
-    case "drain":
+    case "drain": {
+      // Yingfu Orange I: Mianli Cangzhen drains 20 extra rage.
+      const source = battle.getUnit(sourceId);
+      const drain = sourceAbility?.id === "rage_rage_needle" && effect.amount !== undefined
+        && (hasSealNativeStarTalent(source, 8855) || hasSealNativeStarTalent(source, 8868))
+        ? { ...effect, amount: effect.amount + 20 } : effect;
       for (const target of targets) {
-        applyDrain(battle, collector, actionId, sourceId, target, effect, random, rules, sourceAbility);
+        applyDrain(battle, collector, actionId, sourceId, target, drain, random, rules, sourceAbility);
       }
       return;
+    }
     case "fixedDamage": {
       const source = battle.getUnit(sourceId);
       const isDragonRoar = ["soul_donghai_longgong_dragon-roar", "sect_donghai_longgong_deep_current_dragon_howl"].includes(sourceAbility?.id ?? "");

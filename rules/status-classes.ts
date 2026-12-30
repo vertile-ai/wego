@@ -39,6 +39,8 @@ const POSITIVE_STATUS_IDS: ReadonlySet<StatusId> = new Set<StatusId>([
   "nightShadow",
   "senluo",
   "breakAir",
+  "shadowAssault",
+  "poisonErosion",
   "dragonGaze",
   "qiankun",
   "sealGuard",
@@ -202,8 +204,8 @@ export function statusIsNegative(status: { statusId: StatusId }): boolean {
 }
 
 /** Statuses that dispel, transfer and purify can act on: all except internal mechanics and unremovable statuses. */
-export function statusIsDispellable(status: { statusId: StatusId; special?: boolean; setId?: string }): boolean {
-  return statusPolarity(status.statusId) !== "internal"
+export function statusIsDispellable(status: { statusId: StatusId; special?: boolean; setId?: string; dispellable?: boolean }): boolean {
+  return status.dispellable !== false && statusPolarity(status.statusId) !== "internal"
     && !UNDISPELLABLE_STATUS_IDS.has(status.statusId)
     && !statusIsSpecial(status);
 }

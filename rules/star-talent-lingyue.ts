@@ -209,7 +209,7 @@ const DESCRIPTION: Record<number, string> = {
   13052: "每个战斗回合获得1个灵印，使用物品时自身额外治疗10%且物品气血恢复提高10%",
   13038: "怪物战斗中蝶舞暴击率提高20%",
   13039: "月咒奇袭、月咒守御效果提高5%",
-  13040: "巫林春晓额外恢复武器攻击×5%×灵印数，古巫按4个灵印计算",
+  13040: "巫林春晓额外恢复武器攻击×4%×灵印数，古巫按4个灵印计算",
   13041: "舞阵持续时间增加2回合",
   13042: "回合末35%获得1个灵印",
   13043: "进入战斗获得2个相同灵印",
@@ -497,7 +497,7 @@ export function evaluateStarTalentLingyue(input: LingyueInput): LingyueEvaluatio
     }
   }
   if (has(13040) && key === "spring") {
-    result.healingWeaponAttackBps += 500 * (guwu ? 4 : markCount);
+    result.healingWeaponAttackBps += 400 * (guwu ? 4 : markCount);
   }
   if (has(13041) && key === "dance") result.statusDurationBonusRounds += 2;
   if (has(13045) && (key === "moonStrike" || key === "moonGuard")) {

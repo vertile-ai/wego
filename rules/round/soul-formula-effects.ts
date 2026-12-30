@@ -688,7 +688,7 @@ export function applySoulFormula(
     for (const target of selected) {
       if (!target.isActive()) continue;
       // Shengsheng buxi's recovery over time still uses WEGO's existing 5% HP and 1% injury settings;
-      // lifeBreath is only the native status marker that existing star-talent conditions need, with value 0.
+      // lifeBreath is the native status marker that star-talent conditions and jianyi layers read.
       applyWuzhuangLifeBreathWithRegeneration(
         battle,
         collector,
@@ -697,7 +697,6 @@ export function applySoulFormula(
         target,
         3,
         1,
-        0,
         random,
         rules,
         sourceAbility,

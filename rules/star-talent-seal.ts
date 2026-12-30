@@ -386,14 +386,14 @@ const rules: StarTalentSealRule[] = [
     [1562, 7501, "星穹之力", "direct"],
     [11419, 8917, "青冥", "direct"],
     [11420, 8918, "蓝玉一", "direct", "天罡法障写入时持续回合增加2；属性幅度沿用 sets.ts 项目值"],
-    [11421, 8919, "蓝玉二", "direct", "首回合入场写入5回合天罡法障；属性幅度沿用 sets.ts 项目值"],
+    [11421, 8919, "蓝玉二", "direct", "首回合入场写入3回合天罡法障；属性幅度沿用 sets.ts 项目值"],
     [11422, 8920, "蓝玉三", "direct"],
     [11423, 8904, "橙光一", "direct"],
     [11424, 11479, "橙光二", "direct"],
     [11425, 8922, "橙光三", "direct"],
     [11426, 11480, "碧幽一", "direct"],
     [11427, 11427, "碧幽二", "direct"],
-    [11428, 8925, "碧幽三", "direct", "降魔塔额外宠物、优先级、连续封印和PVP回合下限由resolver消费；连续降低按WEGO项目参数10个百分点"],
+    [11428, 8925, "碧幽三", "direct", "降魔塔额外宠物、优先级、对宠物封印降低、连续封印额外降低和PVP回合下限由resolver消费；固定降低与连续降低均按WEGO项目参数10个百分点"],
     [7505, 7502, "星爆", "star-burst", "星爆由 star-burst.ts 与 resolve-round.ts 接管"],
     [9908, 9908, "觉醒之力-封印成功率", "side-effect", "觉醒属性由角色成长系统接入"],
   ]),
@@ -433,10 +433,10 @@ const rules: StarTalentSealRule[] = [
   ...bindRules(1025, "100-119", "fangcun-talisman-guard", [
     [1357, 7303, "星穹之力", "direct"],
     [8750, 8700, "青冥", "direct"],
-    [8751, 8701, "蓝玉一", "direct", "封印失败后直接写入2回合技能禁用与对应属性降低；幅度沿用当前追魂/离魂基础技能值"],
+    [8751, 8701, "蓝玉一", "direct", "封印失败后40%几率写入1回合对应属性降低；幅度沿用当前追魂/离魂基础技能值"],
     [8752, 8702, "蓝玉二", "direct"],
     [8753, 8703, "蓝玉三", "direct"],
-    [8754, 8704, "橙光一", "direct", "缥缈符状态创建后持续回合改为4回合"],
+    [8754, 8704, "橙光一", "direct", "缥缈符状态创建后持续回合+1"],
     [8755, 8705, "橙光二", "direct"],
     [8756, 8763, "橙光三", "direct", "使用缥缈符后恢复人物等级×3气血"],
     [8757, 8707, "碧幽一", "direct"],
@@ -524,14 +524,14 @@ const rules: StarTalentSealRule[] = [
     [1561, 7501, "星穹之力", "direct"],
     [11406, 8917, "青冥", "direct"],
     [11407, 8918, "蓝玉一", "direct", "天罡法障写入时持续回合增加2；属性幅度沿用 sets.ts 项目值"],
-    [11408, 8919, "蓝玉二", "direct", "首回合入场写入5回合天罡法障；属性幅度沿用 sets.ts 项目值"],
+    [11408, 8919, "蓝玉二", "direct", "首回合入场写入3回合天罡法障；属性幅度沿用 sets.ts 项目值"],
     [11409, 8920, "蓝玉三", "direct"],
     [11410, 8904, "橙光一", "direct"],
     [11411, 11479, "橙光二", "direct"],
     [11412, 8922, "橙光三", "direct"],
     [11413, 11480, "碧幽一", "direct"],
     [11414, 8924, "碧幽二", "direct"],
-    [11415, 8925, "碧幽三", "direct", "额外宠物、连续封印降低和PVP回合下限由resolver消费；连续降低按WEGO项目参数10个百分点"],
+    [11415, 8925, "碧幽三", "direct", "额外宠物、对宠物封印降低、连续封印额外降低和PVP回合下限由resolver消费；固定降低与连续降低均按WEGO项目参数10个百分点"],
     [7504, 7502, "星爆", "star-burst", "星爆由 star-burst.ts 与 resolve-round.ts 接管"],
     [11416, 11481, "紫电一", "direct", "降魔塔封印成功后按原文30%写入3回合天罡法障"],
     [11417, 8927, "紫电二", "direct"],
@@ -1368,7 +1368,7 @@ export function evaluateStarTalentSeal(input: StarTalentSealInput): StarTalentSe
         break;
       case 11408:
       case 11421:
-        if (input.atBattleStart === true) pushHook(hooks, rule, "apply-status", "tiangong-battle-start-celestial-barrier", { statusId: "setCelestialBarrier", remainingRounds: 5 });
+        if (input.atBattleStart === true) pushHook(hooks, rule, "apply-status", "tiangong-battle-start-celestial-barrier", { statusId: "setCelestialBarrier", remainingRounds: 3 });
         break;
       case 11409:
       case 11422:
@@ -1396,8 +1396,9 @@ export function evaluateStarTalentSeal(input: StarTalentSealInput): StarTalentSe
       case 11415:
       case 11428:
         if (input.abilityId === TIANGONG_SUPPRESS) {
-          // The native text gives no diminishing amount for consecutive use; WEGO setting: -10 percentage points per consecutive use since last round, pets only.
-          if (input.target?.kind === "summon") stats.sealHitPenaltyBps += (input.suppressStreak ?? 0) * 1_000;
+          // The native text gives no amounts: WEGO project values of a flat -10 percentage points on pets,
+          // plus -10 percentage points per consecutive use since last round.
+          if (input.target?.kind === "summon") stats.sealHitPenaltyBps += 1_000 + (input.suppressStreak ?? 0) * 1_000;
         }
         break;
       case 11416:

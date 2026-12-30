@@ -518,7 +518,7 @@ function selectTargets(
     const extras = eligibleUnits.filter(unit => unit.id !== primary.id && unit.kind === "summon"
       && targetConditions.includes(unit.condition as TargetCondition))
       .sort((left, right) => left.hp / left.baseStats.maxHp - right.hp / right.baseStats.maxHp || left.id.localeCompare(right.id));
-    return [primary, ...extras.slice(0, 2 + nativeLotusExtra)];
+    return [primary, ...extras.slice(0, 1 + nativeLotusExtra)];
   }
   if (hasAdditionalTarget) {
     const targetId = validSelectedTargetIds[0] ?? actor.id;

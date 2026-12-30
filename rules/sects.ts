@@ -498,7 +498,7 @@ const pansiSkills: SkillSpec[] = [
     key: "silk_seal", label: "情意绵绵", shape: "seal",
     effect: { kind: "sequence", effects: [
       { kind: "status", statusId: "sealed", restriction: "physicalAndSpell", remainingRounds: 3, sealRoundsBySkillLevel: true, chanceBps: 5_000 },
-      { kind: "status", statusId: "healingDown", remainingRounds: 2, amount: 3_000, requiresStatus: "sealed" },
+      { kind: "status", statusId: "healingDown", remainingRounds: 2, healingReceivedReductionRatio: 0.3, requiresStatus: "sealed" },
     ] }, description: "同时封印物理和法术行动，并降低受疗效果。",
   },
   {
@@ -1021,7 +1021,7 @@ minimumHpBps: 1000,
             label: "舍我其谁",
             shape: "singlePhysical",
             defenseIgnoreBps: 1000,
-            effect: { kind: "sequence", effects: [{ kind: "damage", damageKind: "physical", basePower: 160, attackPowerBonusBps: 2_000 }, { kind: "status", statusId: "healingDown", remainingRounds: 3, amount: 5_000 }, { kind: "selfDamage", hpBps: 500, basis: "current" }] },
+            effect: { kind: "sequence", effects: [{ kind: "damage", damageKind: "physical", basePower: 160, attackPowerBonusBps: 2_000 }, { kind: "status", statusId: "healingDown", remainingRounds: 3, healingReceivedReductionRatio: 0.5 }, { kind: "selfDamage", hpBps: 500, basis: "current" }] },
             description: "提高攻击力并忽略目标10%物理防御进行攻击，使其三回合内受疗效果降低50%。消耗当前气血的5%。",
           },
         ],

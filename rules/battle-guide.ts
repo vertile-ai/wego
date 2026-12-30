@@ -1,16 +1,10 @@
-import { abilities, getAbility } from "./abilities";
+import { getAbility } from "./abilities";
 import type { BattleView } from "./battle-view";
-import { DRAGON_SOUL_SKILLS } from "./dragon-tripod";
 import { allDefaultStatusLabels, defaultBattleLogMessages } from "./format-log";
-import { formations, formationSkillText } from "./formations";
 import { getInventoryItem, itemAmount } from "./inventory";
 import { medicineCleanseStatusIds } from "./medicine-cleanse";
-import { sets } from "./sets";
 import { reasonNames } from "./skill-guide";
-import { soulSkillId } from "./soul-skills";
-import { starTalentDefinitionByNativeTalentId } from "./star-talents";
-import { SUMMON_SKILL_CATALOG } from "./summon-skill-catalog";
-import { treasures, treasureDescription } from "./treasures";
+import { skillSource } from "./skill-source";
 import type { AbilityDefinition, ActionRestriction, BattleState, StatusInstance, UnitState } from "./types";
 import { blockedBySeal, createBattleUnit } from "./unit";
 
@@ -171,6 +165,7 @@ const EFFECT: Partial<Record<StatusInstance["statusId"], string>> = {
   lingyueVoidGuard: "不能被敌方主动选中，群攻仍会波及",
   lingyueProtection: "不能被敌方主动选中，群攻仍会波及",
   tideVortex: "速度降低20%",
+  poisonErosion: "使用纲切伤害提高30%，用后消失",
 };
 
 const TRUE_BODY: Record<string, string> = {
@@ -216,7 +211,7 @@ function signedEffect(status: StatusInstance): string | undefined {
     case "speedDown": return "速度降低" + amount;
     case "accuracyDown": return "物理命中降低" + amount;
     case "sealWeakness": return "被封成功率提高" + amount;
-    case "healingDown": return "受到的治疗减少" + amount;
+    case "healingDown": return "受到的治疗效果降低" + percent(Math.round(status.healingReceivedReductionRatio * 10_000));
     case "shield": return "还能吸收" + amount + "点伤害";
     case "damageReduction": return "受到的" + (status.damageKind ? SCOPE[status.damageKind] : "") + "伤害降低" + amount;
     case "dodgeBoost": return (status.physicalOnly ? "物理" : "物理和法术") + "躲避提高" + amount;
@@ -241,25 +236,6 @@ function signedEffect(status: StatusInstance): string | undefined {
       status.lethalGuard && "免疫首次致命伤害", status.firstDamageRecovery && "首次受伤时恢复气血", status.seesStealth && "能攻击隐身单位"].filter(Boolean).join("，") || undefined;
     default: return undefined;
   }
-}
-
-let sources: Map<string, { label: string; description?: string }> | undefined;
-/** Name and text of the skill, set, treasure or star talent behind a `sourceSkillId`. */
-export function skillSource(id: string): { label: string; description?: string } | undefined {
-  const star = id.match(/^star-talent\.(\d+)$/);
-  if (star) {
-    const node = starTalentDefinitionByNativeTalentId(Number(star[1]));
-    return node && { label: node.name, description: node.displayDescription || node.description };
-  }
-  sources ??= new Map([
-    ...treasures.flatMap(t => t.kind === "passive" && t.skill ? [["treasure_" + t.skill, { label: t.name, description: treasureDescription(t, 1) }] as const] : []),
-    ...formations.flatMap(f => f.skill ? [["formation_skill_" + f.skill.id, { label: f.skill.name, description: formationSkillText(f, 1) }] as const] : []),
-    ...DRAGON_SOUL_SKILLS.map(s => [soulSkillId(s.id), { label: s.name, description: s.description }] as const),
-    ...Object.values(SUMMON_SKILL_CATALOG).map(s => [s.id, { label: s.label, description: s.description }] as const),
-    ...Object.entries(abilities).map(([key, a]) => [key, { label: a.label, description: a.description }] as const),
-    ...Object.values(sets).map(s => ["set_" + s.id, { label: s.referenceName, description: s.description }] as const),
-  ]);
-  return sources.get(id);
 }
 
 const clean = (text: string | undefined) => text?.replace(/#r/g, " ").replace(/#[A-Za-z]/g, "").replace(/\s+/g, " ").trim() || undefined;

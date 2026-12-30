@@ -446,16 +446,18 @@
               "empty": false,
               "name": "青冥",
               "title": "青冥",
-              "brief": "怪物对战中暴击率增加50%，且不降灵力和防御",
-              "description": "使用横扫天下时暴击率增加50%，且不降低灵力和防御力",
-              "displayDescription": "使用横扫天下时暴击率增加50%，且不降低灵力和防御力",
+              "brief": "怪物对战中暴击率增加10%，且不降灵力和防御",
+              "description": "怪物对战中，使用横扫天下时暴击率增加10%，且不降低灵力和防御力",
+              "displayDescription": "怪物对战中，使用横扫天下时暴击率增加10%，且不降低灵力和防御力",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
-                "addCannotUseTips": 0,
+                "addCannotUseTips": 1,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1101
+                ]
               }
             }
           ]
@@ -709,8 +711,8 @@
               "name": "星爆",
               "title": "天策星爆2",
               "brief": "",
-              "description": "单体物理攻击忽视目标30%防御，但自身额外消耗5%最大气血，人物等级达到飞升120级后不消耗气血#r消耗：70点星爆值",
-              "displayDescription": "单体物理攻击忽视目标30%防御，但自身额外消耗5%最大气血，人物等级达到飞升120级后不消耗气血#r消耗：70点星爆值",
+              "description": "单体物理攻击忽视目标20%防御，但自身额外消耗5%最大气血，人物等级达到飞升120级后不消耗气血#r消耗：70点星爆值",
+              "displayDescription": "单体物理攻击忽视目标20%防御，但自身额外消耗5%最大气血，人物等级达到飞升120级后不消耗气血#r消耗：70点星爆值",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -1574,16 +1576,18 @@
               "empty": false,
               "name": "青冥",
               "title": "青冥",
-              "brief": "怪物对战中暴击率增加50%，且不降灵力和防御",
-              "description": "使用横扫天下时暴击率增加50%，且不降低灵力和防御力",
-              "displayDescription": "使用横扫天下时暴击率增加50%，且不降低灵力和防御力",
+              "brief": "怪物对战中暴击率增加10%，且不降灵力和防御",
+              "description": "怪物对战中，使用横扫天下时暴击率增加10%，且不降低灵力和防御力",
+              "displayDescription": "怪物对战中，使用横扫天下时暴击率增加10%，且不降低灵力和防御力",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
-                "addCannotUseTips": 0,
+                "addCannotUseTips": 1,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1101
+                ]
               }
             }
           ]
@@ -1837,8 +1841,8 @@
               "name": "星爆",
               "title": "天策星爆2",
               "brief": "",
-              "description": "单体物理攻击忽视目标30%防御，但自身额外消耗5%最大气血，人物等级达到飞升120级后不消耗气血#r消耗：70点星爆值",
-              "displayDescription": "单体物理攻击忽视目标30%防御，但自身额外消耗5%最大气血，人物等级达到飞升120级后不消耗气血#r消耗：70点星爆值",
+              "description": "单体物理攻击忽视目标20%防御，但自身额外消耗5%最大气血，人物等级达到飞升120级后不消耗气血#r消耗：70点星爆值",
+              "displayDescription": "单体物理攻击忽视目标20%防御，但自身额外消耗5%最大气血，人物等级达到飞升120级后不消耗气血#r消耗：70点星爆值",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -2702,16 +2706,18 @@
               "empty": false,
               "name": "青冥",
               "title": "青冥",
-              "brief": "怪物对战中暴击率增加50%，且不降灵力和防御",
-              "description": "使用横扫天下时暴击率增加50%，且不降低灵力和防御力",
-              "displayDescription": "使用横扫天下时暴击率增加50%，且不降低灵力和防御力",
+              "brief": "怪物对战中暴击率增加10%，且不降灵力和防御",
+              "description": "怪物对战中，使用横扫天下时暴击率增加10%，且不降低灵力和防御力",
+              "displayDescription": "怪物对战中，使用横扫天下时暴击率增加10%，且不降低灵力和防御力",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
-                "addCannotUseTips": 0,
+                "addCannotUseTips": 1,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1101
+                ]
               }
             }
           ]
@@ -2965,8 +2971,8 @@
               "name": "星爆",
               "title": "天策星爆2",
               "brief": "",
-              "description": "单体物理攻击忽视目标30%防御，但自身额外消耗5%最大气血，人物等级达到飞升120级后不消耗气血#r消耗：70点星爆值",
-              "displayDescription": "单体物理攻击忽视目标30%防御，但自身额外消耗5%最大气血，人物等级达到飞升120级后不消耗气血#r消耗：70点星爆值",
+              "description": "单体物理攻击忽视目标20%防御，但自身额外消耗5%最大气血，人物等级达到飞升120级后不消耗气血#r消耗：70点星爆值",
+              "displayDescription": "单体物理攻击忽视目标20%防御，但自身额外消耗5%最大气血，人物等级达到飞升120级后不消耗气血#r消耗：70点星爆值",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -3830,16 +3836,18 @@
               "empty": false,
               "name": "青冥",
               "title": "青冥",
-              "brief": "怪物对战中暴击率增加50%，且不降灵力和防御",
-              "description": "使用横扫天下时暴击率增加50%，且不降低灵力和防御力",
-              "displayDescription": "使用横扫天下时暴击率增加50%，且不降低灵力和防御力",
+              "brief": "怪物对战中暴击率增加10%，且不降灵力和防御",
+              "description": "怪物对战中，使用横扫天下时暴击率增加10%，且不降低灵力和防御力",
+              "displayDescription": "怪物对战中，使用横扫天下时暴击率增加10%，且不降低灵力和防御力",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
-                "addCannotUseTips": 0,
+                "addCannotUseTips": 1,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1101
+                ]
               }
             }
           ]
@@ -4093,8 +4101,8 @@
               "name": "星爆",
               "title": "天策星爆2",
               "brief": "",
-              "description": "单体物理攻击忽视目标30%防御，但自身额外消耗5%最大气血，人物等级达到飞升120级后不消耗气血#r消耗：70点星爆值",
-              "displayDescription": "单体物理攻击忽视目标30%防御，但自身额外消耗5%最大气血，人物等级达到飞升120级后不消耗气血#r消耗：70点星爆值",
+              "description": "单体物理攻击忽视目标20%防御，但自身额外消耗5%最大气血，人物等级达到飞升120级后不消耗气血#r消耗：70点星爆值",
+              "displayDescription": "单体物理攻击忽视目标20%防御，但自身额外消耗5%最大气血，人物等级达到飞升120级后不消耗气血#r消耗：70点星爆值",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -5221,8 +5229,8 @@
               "name": "星爆",
               "title": "无量星爆2",
               "brief": "",
-              "description": "治疗类法术、复活法术效果提高50%，同时解除受治疗目标的非封系、属性异常状态以及[酒精消化度]和[药品消化度]#r#Y酒精消化度#n#r使用酒类道具恢复愤怒的效果降低#r#Y药品消化度#n#r受到药物、特技治疗时的效果降低#r消耗：90点星爆值",
-              "displayDescription": "治疗类法术、复活法术效果提高50%，同时解除受治疗目标的非封系、属性异常状态以及[酒精消化度]和[药品消化度]#r#Y酒精消化度#n#r使用酒类道具恢复愤怒的效果降低#r#Y药品消化度#n#r受到药物、特技治疗时的效果降低#r消耗：90点星爆值",
+              "description": "治疗类法术、复活法术效果提高50%，同时解除受治疗目标的非封系、属性异常状态（不包含蛇胆酒负面效果）#r消耗：90点星爆值",
+              "displayDescription": "治疗类法术、复活法术效果提高50%，同时解除受治疗目标的非封系、属性异常状态（不包含蛇胆酒负面效果）#r消耗：90点星爆值",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -6349,8 +6357,8 @@
               "name": "星爆",
               "title": "无量星爆2",
               "brief": "",
-              "description": "治疗类法术、复活法术效果提高50%，同时解除受治疗目标的非封系、属性异常状态以及[酒精消化度]和[药品消化度]#r#Y酒精消化度#n#r使用酒类道具恢复愤怒的效果降低#r#Y药品消化度#n#r受到药物、特技治疗时的效果降低#r消耗：90点星爆值",
-              "displayDescription": "治疗类法术、复活法术效果提高50%，同时解除受治疗目标的非封系、属性异常状态以及[酒精消化度]和[药品消化度]#r#Y酒精消化度#n#r使用酒类道具恢复愤怒的效果降低#r#Y药品消化度#n#r受到药物、特技治疗时的效果降低#r消耗：90点星爆值",
+              "description": "治疗类法术、复活法术效果提高50%，同时解除受治疗目标的非封系、属性异常状态（不包含蛇胆酒负面效果）#r消耗：90点星爆值",
+              "displayDescription": "治疗类法术、复活法术效果提高50%，同时解除受治疗目标的非封系、属性异常状态（不包含蛇胆酒负面效果）#r消耗：90点星爆值",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -7477,8 +7485,8 @@
               "name": "星爆",
               "title": "无量星爆2",
               "brief": "",
-              "description": "治疗类法术、复活法术效果提高50%，同时解除受治疗目标的非封系、属性异常状态以及[酒精消化度]和[药品消化度]#r#Y酒精消化度#n#r使用酒类道具恢复愤怒的效果降低#r#Y药品消化度#n#r受到药物、特技治疗时的效果降低#r消耗：90点星爆值",
-              "displayDescription": "治疗类法术、复活法术效果提高50%，同时解除受治疗目标的非封系、属性异常状态以及[酒精消化度]和[药品消化度]#r#Y酒精消化度#n#r使用酒类道具恢复愤怒的效果降低#r#Y药品消化度#n#r受到药物、特技治疗时的效果降低#r消耗：90点星爆值",
+              "description": "治疗类法术、复活法术效果提高50%，同时解除受治疗目标的非封系、属性异常状态（不包含蛇胆酒负面效果）#r消耗：90点星爆值",
+              "displayDescription": "治疗类法术、复活法术效果提高50%，同时解除受治疗目标的非封系、属性异常状态（不包含蛇胆酒负面效果）#r消耗：90点星爆值",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -8605,8 +8613,8 @@
               "name": "星爆",
               "title": "无量星爆2",
               "brief": "",
-              "description": "治疗类法术、复活法术效果提高50%，同时解除受治疗目标的非封系、属性异常状态以及[酒精消化度]和[药品消化度]#r#Y酒精消化度#n#r使用酒类道具恢复愤怒的效果降低#r#Y药品消化度#n#r受到药物、特技治疗时的效果降低#r消耗：90点星爆值",
-              "displayDescription": "治疗类法术、复活法术效果提高50%，同时解除受治疗目标的非封系、属性异常状态以及[酒精消化度]和[药品消化度]#r#Y酒精消化度#n#r使用酒类道具恢复愤怒的效果降低#r#Y药品消化度#n#r受到药物、特技治疗时的效果降低#r消耗：90点星爆值",
+              "description": "治疗类法术、复活法术效果提高50%，同时解除受治疗目标的非封系、属性异常状态（不包含蛇胆酒负面效果）#r消耗：90点星爆值",
+              "displayDescription": "治疗类法术、复活法术效果提高50%，同时解除受治疗目标的非封系、属性异常状态（不包含蛇胆酒负面效果）#r消耗：90点星爆值",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -9506,16 +9514,19 @@
               "empty": false,
               "name": "蓝玉一",
               "title": "蓝玉一",
-              "brief": "封印失败时有100%概率可令目标降低属性，持续2回合",
-              "description": "[追魂破甲]，[离魂失心]封印失败时，有100%几率令目标进入2回合的[破甲]或[失心]状态#r#Y追魂破甲#n#r禁止使用技能，防御力降低#r#Y离魂失心#n#r禁止使用技能；灵力降低#r#Y破甲#n#r物理防御力降低#r#Y失心#n#r灵力降低",
-              "displayDescription": "[追魂破甲]，[离魂失心]封印失败时，有100%几率令目标进入2回合的[破甲]或[失心]状态#r#Y追魂破甲#n#r禁止使用技能，防御力降低#r#Y离魂失心#n#r禁止使用技能；灵力降低#r#Y破甲#n#r物理防御力降低#r#Y失心#n#r灵力降低",
+              "brief": "封印失败时有40%概率可令目标降低属性",
+              "description": "[追魂破甲]，[离魂失心]封印失败时，有40%几率令目标进入1回合的[破甲]或[失心]状态#r#Y追魂破甲#n#r禁止使用技能，防御力降低#r#Y离魂失心#n#r禁止使用技能；灵力降低#r#Y破甲#n#r物理防御力降低#r#Y失心#n#r灵力降低",
+              "displayDescription": "[追魂破甲]，[离魂失心]封印失败时，有40%几率令目标进入1回合的[破甲]或[失心]状态#r#Y追魂破甲#n#r禁止使用技能，防御力降低#r#Y离魂失心#n#r禁止使用技能；灵力降低#r#Y破甲#n#r物理防御力降低#r#Y失心#n#r灵力降低",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1406,
+                  1410
+                ]
               }
             },
             {
@@ -9582,16 +9593,18 @@
               "empty": false,
               "name": "橙光一",
               "title": "橙光一",
-              "brief": "持续回合+3",
-              "description": "[缥缈符]的持续回合+3#r#Y缥缈符#n#r免疫每回合受到的首次任何攻击或诅咒",
-              "displayDescription": "[缥缈符]的持续回合+3#r#Y缥缈符#n#r免疫每回合受到的首次任何攻击或诅咒",
+              "brief": "持续回合+1",
+              "description": "[缥缈符]的持续回合+1#r#Y缥缈符#n#r免疫每回合受到的首次任何攻击或诅咒",
+              "displayDescription": "[缥缈符]的持续回合+1#r#Y缥缈符#n#r免疫每回合受到的首次任何攻击或诅咒",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1414
+                ]
               }
             },
             {
@@ -10634,16 +10647,19 @@
               "empty": false,
               "name": "蓝玉一",
               "title": "蓝玉一",
-              "brief": "封印失败时有100%概率可令目标降低属性，持续2回合",
-              "description": "[追魂破甲]，[离魂失心]封印失败时，有100%几率令目标进入2回合的[破甲]或[失心]状态#r#Y追魂破甲#n#r禁止使用技能，防御力降低#r#Y离魂失心#n#r禁止使用技能；灵力降低#r#Y破甲#n#r物理防御力降低#r#Y失心#n#r灵力降低",
-              "displayDescription": "[追魂破甲]，[离魂失心]封印失败时，有100%几率令目标进入2回合的[破甲]或[失心]状态#r#Y追魂破甲#n#r禁止使用技能，防御力降低#r#Y离魂失心#n#r禁止使用技能；灵力降低#r#Y破甲#n#r物理防御力降低#r#Y失心#n#r灵力降低",
+              "brief": "封印失败时有40%概率可令目标降低属性",
+              "description": "[追魂破甲]，[离魂失心]封印失败时，有40%几率令目标进入1回合的[破甲]或[失心]状态#r#Y追魂破甲#n#r禁止使用技能，防御力降低#r#Y离魂失心#n#r禁止使用技能；灵力降低#r#Y破甲#n#r物理防御力降低#r#Y失心#n#r灵力降低",
+              "displayDescription": "[追魂破甲]，[离魂失心]封印失败时，有40%几率令目标进入1回合的[破甲]或[失心]状态#r#Y追魂破甲#n#r禁止使用技能，防御力降低#r#Y离魂失心#n#r禁止使用技能；灵力降低#r#Y破甲#n#r物理防御力降低#r#Y失心#n#r灵力降低",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1406,
+                  1410
+                ]
               }
             },
             {
@@ -10710,16 +10726,18 @@
               "empty": false,
               "name": "橙光一",
               "title": "橙光一",
-              "brief": "持续回合+3",
-              "description": "[缥缈符]的持续回合+3#r#Y缥缈符#n#r免疫每回合受到的首次任何攻击或诅咒",
-              "displayDescription": "[缥缈符]的持续回合+3#r#Y缥缈符#n#r免疫每回合受到的首次任何攻击或诅咒",
+              "brief": "持续回合+1",
+              "description": "[缥缈符]的持续回合+1#r#Y缥缈符#n#r免疫每回合受到的首次任何攻击或诅咒",
+              "displayDescription": "[缥缈符]的持续回合+1#r#Y缥缈符#n#r免疫每回合受到的首次任何攻击或诅咒",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1414
+                ]
               }
             },
             {
@@ -11762,16 +11780,19 @@
               "empty": false,
               "name": "蓝玉一",
               "title": "蓝玉一",
-              "brief": "封印失败时有100%概率可令目标降低属性，持续2回合",
-              "description": "[追魂破甲]，[离魂失心]封印失败时，有100%几率令目标进入2回合的[破甲]或[失心]状态#r#Y追魂破甲#n#r禁止使用技能，防御力降低#r#Y离魂失心#n#r禁止使用技能；灵力降低#r#Y破甲#n#r物理防御力降低#r#Y失心#n#r灵力降低",
-              "displayDescription": "[追魂破甲]，[离魂失心]封印失败时，有100%几率令目标进入2回合的[破甲]或[失心]状态#r#Y追魂破甲#n#r禁止使用技能，防御力降低#r#Y离魂失心#n#r禁止使用技能；灵力降低#r#Y破甲#n#r物理防御力降低#r#Y失心#n#r灵力降低",
+              "brief": "封印失败时有40%概率可令目标降低属性",
+              "description": "[追魂破甲]，[离魂失心]封印失败时，有40%几率令目标进入1回合的[破甲]或[失心]状态#r#Y追魂破甲#n#r禁止使用技能，防御力降低#r#Y离魂失心#n#r禁止使用技能；灵力降低#r#Y破甲#n#r物理防御力降低#r#Y失心#n#r灵力降低",
+              "displayDescription": "[追魂破甲]，[离魂失心]封印失败时，有40%几率令目标进入1回合的[破甲]或[失心]状态#r#Y追魂破甲#n#r禁止使用技能，防御力降低#r#Y离魂失心#n#r禁止使用技能；灵力降低#r#Y破甲#n#r物理防御力降低#r#Y失心#n#r灵力降低",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1406,
+                  1410
+                ]
               }
             },
             {
@@ -11838,16 +11859,18 @@
               "empty": false,
               "name": "橙光一",
               "title": "橙光一",
-              "brief": "持续回合+3",
-              "description": "[缥缈符]的持续回合+3#r#Y缥缈符#n#r免疫每回合受到的首次任何攻击或诅咒",
-              "displayDescription": "[缥缈符]的持续回合+3#r#Y缥缈符#n#r免疫每回合受到的首次任何攻击或诅咒",
+              "brief": "持续回合+1",
+              "description": "[缥缈符]的持续回合+1#r#Y缥缈符#n#r免疫每回合受到的首次任何攻击或诅咒",
+              "displayDescription": "[缥缈符]的持续回合+1#r#Y缥缈符#n#r免疫每回合受到的首次任何攻击或诅咒",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1414
+                ]
               }
             },
             {
@@ -12890,16 +12913,19 @@
               "empty": false,
               "name": "蓝玉一",
               "title": "蓝玉一",
-              "brief": "封印失败时有100%概率可令目标降低属性，持续2回合",
-              "description": "[追魂破甲]，[离魂失心]封印失败时，有100%几率令目标进入2回合的[破甲]或[失心]状态#r#Y追魂破甲#n#r禁止使用技能，防御力降低#r#Y离魂失心#n#r禁止使用技能；灵力降低#r#Y破甲#n#r物理防御力降低#r#Y失心#n#r灵力降低",
-              "displayDescription": "[追魂破甲]，[离魂失心]封印失败时，有100%几率令目标进入2回合的[破甲]或[失心]状态#r#Y追魂破甲#n#r禁止使用技能，防御力降低#r#Y离魂失心#n#r禁止使用技能；灵力降低#r#Y破甲#n#r物理防御力降低#r#Y失心#n#r灵力降低",
+              "brief": "封印失败时有40%概率可令目标降低属性",
+              "description": "[追魂破甲]，[离魂失心]封印失败时，有40%几率令目标进入1回合的[破甲]或[失心]状态#r#Y追魂破甲#n#r禁止使用技能，防御力降低#r#Y离魂失心#n#r禁止使用技能；灵力降低#r#Y破甲#n#r物理防御力降低#r#Y失心#n#r灵力降低",
+              "displayDescription": "[追魂破甲]，[离魂失心]封印失败时，有40%几率令目标进入1回合的[破甲]或[失心]状态#r#Y追魂破甲#n#r禁止使用技能，防御力降低#r#Y离魂失心#n#r禁止使用技能；灵力降低#r#Y破甲#n#r物理防御力降低#r#Y失心#n#r灵力降低",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1406,
+                  1410
+                ]
               }
             },
             {
@@ -12966,16 +12992,18 @@
               "empty": false,
               "name": "橙光一",
               "title": "橙光一",
-              "brief": "持续回合+3",
-              "description": "[缥缈符]的持续回合+3#r#Y缥缈符#n#r免疫每回合受到的首次任何攻击或诅咒",
-              "displayDescription": "[缥缈符]的持续回合+3#r#Y缥缈符#n#r免疫每回合受到的首次任何攻击或诅咒",
+              "brief": "持续回合+1",
+              "description": "[缥缈符]的持续回合+1#r#Y缥缈符#n#r免疫每回合受到的首次任何攻击或诅咒",
+              "displayDescription": "[缥缈符]的持续回合+1#r#Y缥缈符#n#r免疫每回合受到的首次任何攻击或诅咒",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1414
+                ]
               }
             },
             {
@@ -14094,16 +14122,18 @@
               "empty": false,
               "name": "橙光一",
               "title": "橙光一",
-              "brief": "效果额外提高2%",
-              "description": "自身获得[疾速]、[群体疾速]的效果提高2%",
-              "displayDescription": "自身获得[疾速]、[群体疾速]的效果提高2%",
+              "brief": "额外降低目标20点愤怒",
+              "description": "使用绵里藏针时额外降低目标20点愤怒",
+              "displayDescription": "使用绵里藏针时额外降低目标20点愤怒",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  4018
+                ]
               }
             },
             {
@@ -14735,8 +14765,8 @@
               "name": "碧幽一",
               "title": "碧幽一",
               "brief": "",
-              "description": "使用特技攻击目标后，必定令目标进入[植物毒]状态#r#Y植物毒#n#r每回合减少一定气血",
-              "displayDescription": "使用特技攻击目标后，必定令目标进入[植物毒]状态#r#Y植物毒#n#r每回合减少一定气血",
+              "description": "使用特技后可获得[暗袭]状态3回合，该状态下攻击可忽视目标3%防御，每携带1个破甲特效，可额外忽视3%防御",
+              "displayDescription": "使用特技后可获得[暗袭]状态3回合，该状态下攻击可忽视目标3%防御，每携带1个破甲特效，可额外忽视3%防御",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -14844,16 +14874,18 @@
               "empty": false,
               "name": "紫电一",
               "title": "紫电一",
-              "brief": "",
-              "description": "攻击处于毒类状态下的目标时，造成的伤害结果增加10%，若毒类状态为[植物毒]，则增加的伤害结果额外再提高5%#r#Y植物毒#n#r每回合减少一定气血",
-              "displayDescription": "攻击处于毒类状态下的目标时，造成的伤害结果增加10%，若毒类状态为[植物毒]，则增加的伤害结果额外再提高5%#r#Y植物毒#n#r每回合减少一定气血",
+              "brief": "附加5个植物毒后，可提高纲切30%伤害",
+              "description": "每累积附加5个植物毒，自身可获得[毒蚀]状态5回合，该状态下使用纲切提高30%伤害，使用纲切后移除毒蚀状态",
+              "displayDescription": "每累积附加5个植物毒，自身可获得[毒蚀]状态5回合，该状态下使用纲切提高30%伤害，使用纲切后移除毒蚀状态",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1531
+                ]
               }
             },
             {
@@ -14994,16 +15026,18 @@
               "empty": false,
               "name": "褐晶",
               "title": "褐晶",
-              "brief": "作用目标+1，处于潜行状态下使用不受群攻规则影响",
-              "description": "#Y强化纲切#n#r纲切可攻击敌方4个目标，处于[潜行]状态下使用纲切不受群攻规则影响#r#Y潜行#n#r不会受到攻击，使用攻击指令、门派技能或酒类道具后会取消状态，可被感知识破",
-              "displayDescription": "#Y强化纲切#n#r纲切可攻击敌方4个目标，处于[潜行]状态下使用纲切不受群攻规则影响#r#Y潜行#n#r不会受到攻击，使用攻击指令、门派技能或酒类道具后会取消状态，可被感知识破",
+              "brief": "作用目标+1，处于潜行或夜影状态下使用不受群攻规则影响",
+              "description": "#Y强化纲切#n#r纲切可攻击敌方4个目标，处于[潜行]或[夜影]状态下使用纲切不受群攻规则影响，[夜影]状态下使用纲切后[夜影]消失#r#Y潜行#n#r不会受到攻击，使用攻击指令、门派技能或酒类道具后会取消状态，可被感知识破#r#Y夜影#n#r此状态下无需潜行也能使用吹矢、影风车、背刺技能，使用后清除状态。",
+              "displayDescription": "#Y强化纲切#n#r纲切可攻击敌方4个目标，处于[潜行]或[夜影]状态下使用纲切不受群攻规则影响，[夜影]状态下使用纲切后[夜影]消失#r#Y潜行#n#r不会受到攻击，使用攻击指令、门派技能或酒类道具后会取消状态，可被感知识破#r#Y夜影#n#r此状态下无需潜行也能使用吹矢、影风车、背刺技能，使用后清除状态。",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1531
+                ]
               }
             }
           ]
@@ -15222,16 +15256,18 @@
               "empty": false,
               "name": "橙光一",
               "title": "橙光一",
-              "brief": "效果额外提高2%",
-              "description": "自身获得[疾速]、[群体疾速]的效果提高2%",
-              "displayDescription": "自身获得[疾速]、[群体疾速]的效果提高2%",
+              "brief": "额外降低目标20点愤怒",
+              "description": "使用绵里藏针时额外降低目标20点愤怒",
+              "displayDescription": "使用绵里藏针时额外降低目标20点愤怒",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  4018
+                ]
               }
             },
             {
@@ -15863,8 +15899,8 @@
               "name": "碧幽一",
               "title": "碧幽一",
               "brief": "",
-              "description": "使用特技攻击目标后，必定令目标进入[植物毒]状态#r#Y植物毒#n#r每回合减少一定气血",
-              "displayDescription": "使用特技攻击目标后，必定令目标进入[植物毒]状态#r#Y植物毒#n#r每回合减少一定气血",
+              "description": "使用特技后可获得[暗袭]状态3回合，该状态下攻击可忽视目标3%防御，每携带1个破甲特效，可额外忽视3%防御",
+              "displayDescription": "使用特技后可获得[暗袭]状态3回合，该状态下攻击可忽视目标3%防御，每携带1个破甲特效，可额外忽视3%防御",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -15972,16 +16008,18 @@
               "empty": false,
               "name": "紫电一",
               "title": "紫电一",
-              "brief": "",
-              "description": "攻击处于毒类状态下的目标时，造成的伤害结果增加10%，若毒类状态为[植物毒]，则增加的伤害结果额外再提高5%#r#Y植物毒#n#r每回合减少一定气血",
-              "displayDescription": "攻击处于毒类状态下的目标时，造成的伤害结果增加10%，若毒类状态为[植物毒]，则增加的伤害结果额外再提高5%#r#Y植物毒#n#r每回合减少一定气血",
+              "brief": "附加5个植物毒后，可提高纲切30%伤害",
+              "description": "每累积附加5个植物毒，自身可获得[毒蚀]状态5回合，该状态下使用纲切提高30%伤害，使用纲切后移除毒蚀状态",
+              "displayDescription": "每累积附加5个植物毒，自身可获得[毒蚀]状态5回合，该状态下使用纲切提高30%伤害，使用纲切后移除毒蚀状态",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1531
+                ]
               }
             },
             {
@@ -16350,16 +16388,18 @@
               "empty": false,
               "name": "橙光一",
               "title": "橙光一",
-              "brief": "效果额外提高2%",
-              "description": "自身获得[疾速]、[群体疾速]的效果提高2%",
-              "displayDescription": "自身获得[疾速]、[群体疾速]的效果提高2%",
+              "brief": "额外降低目标20点愤怒",
+              "description": "使用绵里藏针时额外降低目标20点愤怒",
+              "displayDescription": "使用绵里藏针时额外降低目标20点愤怒",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  4018
+                ]
               }
             },
             {
@@ -16991,8 +17031,8 @@
               "name": "碧幽一",
               "title": "碧幽一",
               "brief": "",
-              "description": "使用特技攻击目标后，必定令目标进入[植物毒]状态#r#Y植物毒#n#r每回合减少一定气血",
-              "displayDescription": "使用特技攻击目标后，必定令目标进入[植物毒]状态#r#Y植物毒#n#r每回合减少一定气血",
+              "description": "使用特技后可获得[暗袭]状态3回合，该状态下攻击可忽视目标3%防御，每携带1个破甲特效，可额外忽视3%防御",
+              "displayDescription": "使用特技后可获得[暗袭]状态3回合，该状态下攻击可忽视目标3%防御，每携带1个破甲特效，可额外忽视3%防御",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -17100,16 +17140,18 @@
               "empty": false,
               "name": "紫电一",
               "title": "紫电一",
-              "brief": "",
-              "description": "攻击处于毒类状态下的目标时，造成的伤害结果增加10%，若毒类状态为[植物毒]，则增加的伤害结果额外再提高5%#r#Y植物毒#n#r每回合减少一定气血",
-              "displayDescription": "攻击处于毒类状态下的目标时，造成的伤害结果增加10%，若毒类状态为[植物毒]，则增加的伤害结果额外再提高5%#r#Y植物毒#n#r每回合减少一定气血",
+              "brief": "附加5个植物毒后，可提高纲切30%伤害",
+              "description": "每累积附加5个植物毒，自身可获得[毒蚀]状态5回合，该状态下使用纲切提高30%伤害，使用纲切后移除毒蚀状态",
+              "displayDescription": "每累积附加5个植物毒，自身可获得[毒蚀]状态5回合，该状态下使用纲切提高30%伤害，使用纲切后移除毒蚀状态",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1531
+                ]
               }
             },
             {
@@ -17478,16 +17520,18 @@
               "empty": false,
               "name": "橙光一",
               "title": "橙光一",
-              "brief": "效果额外提高2%",
-              "description": "自身获得[疾速]、[群体疾速]的效果提高2%",
-              "displayDescription": "自身获得[疾速]、[群体疾速]的效果提高2%",
+              "brief": "额外降低目标20点愤怒",
+              "description": "使用绵里藏针时额外降低目标20点愤怒",
+              "displayDescription": "使用绵里藏针时额外降低目标20点愤怒",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  4018
+                ]
               }
             },
             {
@@ -18119,8 +18163,8 @@
               "name": "碧幽一",
               "title": "碧幽一",
               "brief": "",
-              "description": "使用特技攻击目标后，必定令目标进入[植物毒]状态#r#Y植物毒#n#r每回合减少一定气血",
-              "displayDescription": "使用特技攻击目标后，必定令目标进入[植物毒]状态#r#Y植物毒#n#r每回合减少一定气血",
+              "description": "使用特技后可获得[暗袭]状态3回合，该状态下攻击可忽视目标3%防御，每携带1个破甲特效，可额外忽视3%防御",
+              "displayDescription": "使用特技后可获得[暗袭]状态3回合，该状态下攻击可忽视目标3%防御，每携带1个破甲特效，可额外忽视3%防御",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -19114,16 +19158,18 @@
               "empty": false,
               "name": "蓝玉二",
               "title": "蓝玉二",
-              "brief": "进入战斗时获得5回合的天罡法障状态",
-              "description": "进入战斗时获得5回合的[天罡法障]状态#r#Y天罡法障#n#r提高法术防御力和抗封率",
-              "displayDescription": "进入战斗时获得5回合的[天罡法障]状态#r#Y天罡法障#n#r提高法术防御力和抗封率",
+              "brief": "进入战斗时获得3回合的天罡法障状态",
+              "description": "进入战斗时获得3回合的[天罡法障]状态#r#Y天罡法障#n#r提高法术防御力和抗封率",
+              "displayDescription": "进入战斗时获得3回合的[天罡法障]状态#r#Y天罡法障#n#r提高法术防御力和抗封率",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2115
+                ]
               }
             },
             {
@@ -19286,16 +19332,18 @@
               "empty": false,
               "name": "碧幽三",
               "title": "碧幽三",
-              "brief": "额外作用1个宠物单位，且仅持续1回合，连续使用时封印宠物的成功率降低，且玩家对战中主目标封印回合数-1，最多降低至2回合",
-              "description": "使用降魔塔时可额外作用1个宠物单位，优先作用力量或魔力点较高的宠物，且额外附加的[降魔]状态仅持续1回合，连续使用时封印宠物的成功率降低，玩家对战中主目标封印回合数-1，最多降低至2回合#r#Y降魔#n#r无法使用技能",
-              "displayDescription": "使用降魔塔时可额外作用1个宠物单位，优先作用力量或魔力点较高的宠物，且额外附加的[降魔]状态仅持续1回合，连续使用时封印宠物的成功率降低，玩家对战中主目标封印回合数-1，最多降低至2回合#r#Y降魔#n#r无法使用技能",
+              "brief": "额外作用1个宠物单位，封印宠物成功率降低，且仅持续1回合，且连续使用时成功率额外降低，且玩家对战中主目标封印回合数-1，最多降低至2回合",
+              "description": "使用降魔塔时可额外作用1个宠物单位，优先作用力量或魔力点较高的宠物，且额外附加的[降魔]状态仅持续1回合，封印宠物成功率降低，且连续使用时额外降低，玩家对战中主目标封印回合数-1，最多降低至2回合#r#Y降魔#n#r无法使用技能",
+              "displayDescription": "使用降魔塔时可额外作用1个宠物单位，优先作用力量或魔力点较高的宠物，且额外附加的[降魔]状态仅持续1回合，封印宠物成功率降低，且连续使用时额外降低，玩家对战中主目标封印回合数-1，最多降低至2回合#r#Y降魔#n#r无法使用技能",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2111
+                ]
               }
             }
           ]
@@ -19810,16 +19858,18 @@
               "empty": false,
               "name": "碧幽一",
               "title": "碧幽一",
-              "brief": "己方仅有1个风雷流派天宫弟子时攻击非玩家目标时无视其50%伤害减免、法术吸收和法术免疫效果且不受非阵法克制类伤害加成效果影响",
-              "description": "己方仅有1个风雷流派天宫弟子时，使用疾风雷攻击非玩家目标无视其50%伤害减免、法术吸收和法术免疫效果，但不受非阵法克制类伤害加成效果影响",
-              "displayDescription": "己方仅有1个风雷流派天宫弟子时，使用疾风雷攻击非玩家目标无视其50%伤害减免、法术吸收和法术免疫效果，但不受非阵法克制类伤害加成效果影响",
+              "brief": "己方仅有1个风雷流派天宫弟子时攻击非玩家目标时无视其50%伤害减免、法术吸收和法术免疫效果且不受非阵法克制类伤害加成效果影响，每携带一个法术缭乱特效，提高15%效果",
+              "description": "己方仅有1个风雷流派天宫弟子时，使用疾风雷攻击非玩家目标无视其50%伤害减免、法术吸收和法术免疫效果，每携带一个法术缭乱特效，提高15%效果，但不受非阵法克制类伤害加成效果影响",
+              "displayDescription": "己方仅有1个风雷流派天宫弟子时，使用疾风雷攻击非玩家目标无视其50%伤害减免、法术吸收和法术免疫效果，每携带一个法术缭乱特效，提高15%效果，但不受非阵法克制类伤害加成效果影响",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2511
+                ]
               }
             },
             {
@@ -20806,16 +20856,18 @@
               "empty": false,
               "name": "蓝玉二",
               "title": "蓝玉二",
-              "brief": "进入战斗时获得5回合的天罡法障状态",
-              "description": "进入战斗时获得5回合的[天罡法障]状态#r#Y天罡法障#n#r提高法术防御力和抗封率",
-              "displayDescription": "进入战斗时获得5回合的[天罡法障]状态#r#Y天罡法障#n#r提高法术防御力和抗封率",
+              "brief": "进入战斗时获得3回合的天罡法障状态",
+              "description": "进入战斗时获得3回合的[天罡法障]状态#r#Y天罡法障#n#r提高法术防御力和抗封率",
+              "displayDescription": "进入战斗时获得3回合的[天罡法障]状态#r#Y天罡法障#n#r提高法术防御力和抗封率",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2115
+                ]
               }
             },
             {
@@ -20978,16 +21030,18 @@
               "empty": false,
               "name": "碧幽三",
               "title": "碧幽三",
-              "brief": "额外作用1个宠物单位，且仅持续1回合，连续使用时封印宠物的成功率降低，且玩家对战中主目标封印回合数-1，最多降低至2回合",
-              "description": "使用降魔塔时可额外作用1个宠物单位，优先作用力量或魔力点较高的宠物，且额外附加的[降魔]状态仅持续1回合，连续使用时封印宠物的成功率降低，玩家对战中主目标封印回合数-1，最多降低至2回合#r#Y降魔#n#r无法使用技能",
-              "displayDescription": "使用降魔塔时可额外作用1个宠物单位，优先作用力量或魔力点较高的宠物，且额外附加的[降魔]状态仅持续1回合，连续使用时封印宠物的成功率降低，玩家对战中主目标封印回合数-1，最多降低至2回合#r#Y降魔#n#r无法使用技能",
+              "brief": "额外作用1个宠物单位，封印宠物成功率降低，且仅持续1回合，且连续使用时成功率额外降低，且玩家对战中主目标封印回合数-1，最多降低至2回合",
+              "description": "使用降魔塔时可额外作用1个宠物单位，优先作用力量或魔力点较高的宠物，且额外附加的[降魔]状态仅持续1回合，封印宠物成功率降低，且连续使用时额外降低，玩家对战中主目标封印回合数-1，最多降低至2回合#r#Y降魔#n#r无法使用技能",
+              "displayDescription": "使用降魔塔时可额外作用1个宠物单位，优先作用力量或魔力点较高的宠物，且额外附加的[降魔]状态仅持续1回合，封印宠物成功率降低，且连续使用时额外降低，玩家对战中主目标封印回合数-1，最多降低至2回合#r#Y降魔#n#r无法使用技能",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2111
+                ]
               }
             }
           ]
@@ -21502,16 +21556,18 @@
               "empty": false,
               "name": "碧幽一",
               "title": "碧幽一",
-              "brief": "己方仅有1个风雷流派天宫弟子时攻击非玩家目标时无视其50%伤害减免、法术吸收和法术免疫效果且不受非阵法克制类伤害加成效果影响",
-              "description": "己方仅有1个风雷流派天宫弟子时，使用疾风雷攻击非玩家目标无视其50%伤害减免、法术吸收和法术免疫效果，但不受非阵法克制类伤害加成效果影响",
-              "displayDescription": "己方仅有1个风雷流派天宫弟子时，使用疾风雷攻击非玩家目标无视其50%伤害减免、法术吸收和法术免疫效果，但不受非阵法克制类伤害加成效果影响",
+              "brief": "己方仅有1个风雷流派天宫弟子时攻击非玩家目标时无视其50%伤害减免、法术吸收和法术免疫效果且不受非阵法克制类伤害加成效果影响，每携带一个法术缭乱特效，提高15%效果",
+              "description": "己方仅有1个风雷流派天宫弟子时，使用疾风雷攻击非玩家目标无视其50%伤害减免、法术吸收和法术免疫效果，每携带一个法术缭乱特效，提高15%效果，但不受非阵法克制类伤害加成效果影响",
+              "displayDescription": "己方仅有1个风雷流派天宫弟子时，使用疾风雷攻击非玩家目标无视其50%伤害减免、法术吸收和法术免疫效果，每携带一个法术缭乱特效，提高15%效果，但不受非阵法克制类伤害加成效果影响",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2511
+                ]
               }
             },
             {
@@ -22498,16 +22554,18 @@
               "empty": false,
               "name": "蓝玉二",
               "title": "蓝玉二",
-              "brief": "进入战斗时获得5回合的天罡法障状态",
-              "description": "进入战斗时获得5回合的[天罡法障]状态#r#Y天罡法障#n#r提高法术防御力和抗封率",
-              "displayDescription": "进入战斗时获得5回合的[天罡法障]状态#r#Y天罡法障#n#r提高法术防御力和抗封率",
+              "brief": "进入战斗时获得3回合的天罡法障状态",
+              "description": "进入战斗时获得3回合的[天罡法障]状态#r#Y天罡法障#n#r提高法术防御力和抗封率",
+              "displayDescription": "进入战斗时获得3回合的[天罡法障]状态#r#Y天罡法障#n#r提高法术防御力和抗封率",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2115
+                ]
               }
             },
             {
@@ -22670,16 +22728,18 @@
               "empty": false,
               "name": "碧幽三",
               "title": "碧幽三",
-              "brief": "额外作用1个宠物单位，且仅持续1回合，连续使用时封印宠物的成功率降低，且玩家对战中主目标封印回合数-1，最多降低至2回合",
-              "description": "使用降魔塔时可额外作用1个宠物单位，优先作用力量或魔力点较高的宠物，且额外附加的[降魔]状态仅持续1回合，连续使用时封印宠物的成功率降低，玩家对战中主目标封印回合数-1，最多降低至2回合#r#Y降魔#n#r无法使用技能",
-              "displayDescription": "使用降魔塔时可额外作用1个宠物单位，优先作用力量或魔力点较高的宠物，且额外附加的[降魔]状态仅持续1回合，连续使用时封印宠物的成功率降低，玩家对战中主目标封印回合数-1，最多降低至2回合#r#Y降魔#n#r无法使用技能",
+              "brief": "额外作用1个宠物单位，封印宠物成功率降低，且仅持续1回合，且连续使用时成功率额外降低，且玩家对战中主目标封印回合数-1，最多降低至2回合",
+              "description": "使用降魔塔时可额外作用1个宠物单位，优先作用力量或魔力点较高的宠物，且额外附加的[降魔]状态仅持续1回合，封印宠物成功率降低，且连续使用时额外降低，玩家对战中主目标封印回合数-1，最多降低至2回合#r#Y降魔#n#r无法使用技能",
+              "displayDescription": "使用降魔塔时可额外作用1个宠物单位，优先作用力量或魔力点较高的宠物，且额外附加的[降魔]状态仅持续1回合，封印宠物成功率降低，且连续使用时额外降低，玩家对战中主目标封印回合数-1，最多降低至2回合#r#Y降魔#n#r无法使用技能",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2111
+                ]
               }
             }
           ]
@@ -23194,16 +23254,18 @@
               "empty": false,
               "name": "碧幽一",
               "title": "碧幽一",
-              "brief": "己方仅有1个风雷流派天宫弟子时攻击非玩家目标时无视其50%伤害减免、法术吸收和法术免疫效果且不受非阵法克制类伤害加成效果影响",
-              "description": "己方仅有1个风雷流派天宫弟子时，使用疾风雷攻击非玩家目标无视其50%伤害减免、法术吸收和法术免疫效果，但不受非阵法克制类伤害加成效果影响",
-              "displayDescription": "己方仅有1个风雷流派天宫弟子时，使用疾风雷攻击非玩家目标无视其50%伤害减免、法术吸收和法术免疫效果，但不受非阵法克制类伤害加成效果影响",
+              "brief": "己方仅有1个风雷流派天宫弟子时攻击非玩家目标时无视其50%伤害减免、法术吸收和法术免疫效果且不受非阵法克制类伤害加成效果影响，每携带一个法术缭乱特效，提高15%效果",
+              "description": "己方仅有1个风雷流派天宫弟子时，使用疾风雷攻击非玩家目标无视其50%伤害减免、法术吸收和法术免疫效果，每携带一个法术缭乱特效，提高15%效果，但不受非阵法克制类伤害加成效果影响",
+              "displayDescription": "己方仅有1个风雷流派天宫弟子时，使用疾风雷攻击非玩家目标无视其50%伤害减免、法术吸收和法术免疫效果，每携带一个法术缭乱特效，提高15%效果，但不受非阵法克制类伤害加成效果影响",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2511
+                ]
               }
             },
             {
@@ -24210,16 +24272,19 @@
               "empty": false,
               "name": "蓝玉三",
               "title": "蓝玉三",
-              "brief": "对宠物使用时，额外作用2个宠物",
-              "description": "对宠物使用莲华度世时可额外作用2个宠物#r#Y莲华度世#n#r每回合恢复一定气血和伤势",
-              "displayDescription": "对宠物使用莲华度世时可额外作用2个宠物#r#Y莲华度世#n#r每回合恢复一定气血和伤势",
+              "brief": "对宠物使用时，额外作用1个宠物",
+              "description": "对宠物使用莲华度世时可额外作用1个宠物#r#Y莲华度世#n#r每回合恢复一定气血和伤势",
+              "displayDescription": "对宠物使用莲华度世时可额外作用1个宠物#r#Y莲华度世#n#r每回合恢复一定气血和伤势",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2201,
+                  6026
+                ]
               }
             }
           ]
@@ -24266,16 +24331,18 @@
               "empty": false,
               "name": "橙光二",
               "title": "橙光二",
-              "brief": "持续回合+5",
-              "description": "[大悲咒]状态持续回合增加5回合#r#Y大悲咒#n#r接受技能治疗和复活恢复效果增加",
-              "displayDescription": "[大悲咒]状态持续回合增加5回合#r#Y大悲咒#n#r接受技能治疗和复活恢复效果增加",
+              "brief": "持续回合+3",
+              "description": "[大悲咒]状态持续回合增加3回合#r#Y大悲咒#n#r接受技能治疗和复活恢复效果增加",
+              "displayDescription": "[大悲咒]状态持续回合增加3回合#r#Y大悲咒#n#r接受技能治疗和复活恢复效果增加",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2215
+                ]
               }
             },
             {
@@ -25338,16 +25405,19 @@
               "empty": false,
               "name": "蓝玉三",
               "title": "蓝玉三",
-              "brief": "对宠物使用时，额外作用2个宠物",
-              "description": "对宠物使用莲华度世时可额外作用2个宠物#r#Y莲华度世#n#r每回合恢复一定气血和伤势",
-              "displayDescription": "对宠物使用莲华度世时可额外作用2个宠物#r#Y莲华度世#n#r每回合恢复一定气血和伤势",
+              "brief": "对宠物使用时，额外作用1个宠物",
+              "description": "对宠物使用莲华度世时可额外作用1个宠物#r#Y莲华度世#n#r每回合恢复一定气血和伤势",
+              "displayDescription": "对宠物使用莲华度世时可额外作用1个宠物#r#Y莲华度世#n#r每回合恢复一定气血和伤势",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2201,
+                  6026
+                ]
               }
             }
           ]
@@ -25394,16 +25464,18 @@
               "empty": false,
               "name": "橙光二",
               "title": "橙光二",
-              "brief": "持续回合+5",
-              "description": "[大悲咒]状态持续回合增加5回合#r#Y大悲咒#n#r接受技能治疗和复活恢复效果增加",
-              "displayDescription": "[大悲咒]状态持续回合增加5回合#r#Y大悲咒#n#r接受技能治疗和复活恢复效果增加",
+              "brief": "持续回合+3",
+              "description": "[大悲咒]状态持续回合增加3回合#r#Y大悲咒#n#r接受技能治疗和复活恢复效果增加",
+              "displayDescription": "[大悲咒]状态持续回合增加3回合#r#Y大悲咒#n#r接受技能治疗和复活恢复效果增加",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2215
+                ]
               }
             },
             {
@@ -26466,16 +26538,19 @@
               "empty": false,
               "name": "蓝玉三",
               "title": "蓝玉三",
-              "brief": "对宠物使用时，额外作用2个宠物",
-              "description": "对宠物使用莲华度世时可额外作用2个宠物#r#Y莲华度世#n#r每回合恢复一定气血和伤势",
-              "displayDescription": "对宠物使用莲华度世时可额外作用2个宠物#r#Y莲华度世#n#r每回合恢复一定气血和伤势",
+              "brief": "对宠物使用时，额外作用1个宠物",
+              "description": "对宠物使用莲华度世时可额外作用1个宠物#r#Y莲华度世#n#r每回合恢复一定气血和伤势",
+              "displayDescription": "对宠物使用莲华度世时可额外作用1个宠物#r#Y莲华度世#n#r每回合恢复一定气血和伤势",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2201,
+                  6026
+                ]
               }
             }
           ]
@@ -26522,16 +26597,18 @@
               "empty": false,
               "name": "橙光二",
               "title": "橙光二",
-              "brief": "持续回合+5",
-              "description": "[大悲咒]状态持续回合增加5回合#r#Y大悲咒#n#r接受技能治疗和复活恢复效果增加",
-              "displayDescription": "[大悲咒]状态持续回合增加5回合#r#Y大悲咒#n#r接受技能治疗和复活恢复效果增加",
+              "brief": "持续回合+3",
+              "description": "[大悲咒]状态持续回合增加3回合#r#Y大悲咒#n#r接受技能治疗和复活恢复效果增加",
+              "displayDescription": "[大悲咒]状态持续回合增加3回合#r#Y大悲咒#n#r接受技能治疗和复活恢复效果增加",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2215
+                ]
               }
             },
             {
@@ -27594,16 +27671,19 @@
               "empty": false,
               "name": "蓝玉三",
               "title": "蓝玉三",
-              "brief": "对宠物使用时，额外作用2个宠物",
-              "description": "对宠物使用莲华度世时可额外作用2个宠物#r#Y莲华度世#n#r每回合恢复一定气血和伤势",
-              "displayDescription": "对宠物使用莲华度世时可额外作用2个宠物#r#Y莲华度世#n#r每回合恢复一定气血和伤势",
+              "brief": "对宠物使用时，额外作用1个宠物",
+              "description": "对宠物使用莲华度世时可额外作用1个宠物#r#Y莲华度世#n#r每回合恢复一定气血和伤势",
+              "displayDescription": "对宠物使用莲华度世时可额外作用1个宠物#r#Y莲华度世#n#r每回合恢复一定气血和伤势",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2201,
+                  6026
+                ]
               }
             }
           ]
@@ -27650,16 +27730,18 @@
               "empty": false,
               "name": "橙光二",
               "title": "橙光二",
-              "brief": "持续回合+5",
-              "description": "[大悲咒]状态持续回合增加5回合#r#Y大悲咒#n#r接受技能治疗和复活恢复效果增加",
-              "displayDescription": "[大悲咒]状态持续回合增加5回合#r#Y大悲咒#n#r接受技能治疗和复活恢复效果增加",
+              "brief": "持续回合+3",
+              "description": "[大悲咒]状态持续回合增加3回合#r#Y大悲咒#n#r接受技能治疗和复活恢复效果增加",
+              "displayDescription": "[大悲咒]状态持续回合增加3回合#r#Y大悲咒#n#r接受技能治疗和复活恢复效果增加",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2215
+                ]
               }
             },
             {
@@ -28702,16 +28784,18 @@
               "empty": false,
               "name": "蓝玉二",
               "title": "蓝玉二",
-              "brief": "进入战斗时获得5回合的天罡法障状态",
-              "description": "进入战斗时获得5回合的[天罡法障]状态#r#Y天罡法障#n#r提高法术防御力和抗封率",
-              "displayDescription": "进入战斗时获得5回合的[天罡法障]状态#r#Y天罡法障#n#r提高法术防御力和抗封率",
+              "brief": "进入战斗时获得3回合的天罡法障状态",
+              "description": "进入战斗时获得3回合的[天罡法障]状态#r#Y天罡法障#n#r提高法术防御力和抗封率",
+              "displayDescription": "进入战斗时获得3回合的[天罡法障]状态#r#Y天罡法障#n#r提高法术防御力和抗封率",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2115
+                ]
               }
             },
             {
@@ -28874,16 +28958,18 @@
               "empty": false,
               "name": "碧幽三",
               "title": "碧幽三",
-              "brief": "额外作用1个宠物单位，且仅持续1回合，连续使用时封印宠物的成功率降低，且玩家对战中主目标封印回合数-1，最多降低至2回合",
-              "description": "使用降魔塔时可额外作用1个宠物单位，优先作用力量或魔力点较高的宠物，且额外附加的[降魔]状态仅持续1回合，连续使用时封印宠物的成功率降低，玩家对战中主目标封印回合数-1，最多降低至2回合#r#Y降魔#n#r无法使用技能",
-              "displayDescription": "使用降魔塔时可额外作用1个宠物单位，优先作用力量或魔力点较高的宠物，且额外附加的[降魔]状态仅持续1回合，连续使用时封印宠物的成功率降低，玩家对战中主目标封印回合数-1，最多降低至2回合#r#Y降魔#n#r无法使用技能",
+              "brief": "额外作用1个宠物单位，封印宠物成功率降低，且仅持续1回合，且连续使用时成功率额外降低，且玩家对战中主目标封印回合数-1，最多降低至2回合",
+              "description": "使用降魔塔时可额外作用1个宠物单位，优先作用力量或魔力点较高的宠物，且额外附加的[降魔]状态仅持续1回合，封印宠物成功率降低，且连续使用时额外降低，玩家对战中主目标封印回合数-1，最多降低至2回合#r#Y降魔#n#r无法使用技能",
+              "displayDescription": "使用降魔塔时可额外作用1个宠物单位，优先作用力量或魔力点较高的宠物，且额外附加的[降魔]状态仅持续1回合，封印宠物成功率降低，且连续使用时额外降低，玩家对战中主目标封印回合数-1，最多降低至2回合#r#Y降魔#n#r无法使用技能",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2111
+                ]
               }
             }
           ]
@@ -29927,15 +30013,19 @@
               "name": "橙光三",
               "title": "橙光三",
               "brief": "触发星穹之力可增加疾风骤雨的伤害结果和忽视灵力效果",
-              "description": "每触发一次星穹之力，提升疾风骤雨1.5%忽视灵力和3%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
-              "displayDescription": "每触发一次星穹之力，提升疾风骤雨1.5%忽视灵力和3%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
+              "description": "每触发一次星穹之力，提升疾风骤雨2%忽视灵力和4%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
+              "displayDescription": "每触发一次星穹之力，提升疾风骤雨2%忽视灵力和4%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2303,
+                  2318,
+                  2319
+                ]
               }
             }
           ]
@@ -30092,16 +30182,20 @@
               "empty": false,
               "name": "紫电二",
               "title": "紫电二",
-              "brief": "己方仅有一名东海龙宫弟子时，忽视目标15%法术伤害减免效果，触发星穹之力时效果翻倍",
-              "description": "己方仅有一名东海龙宫弟子时，疾风骤雨忽视目标15%法术伤害减免效果,触发星穹之力后提高为30%",
-              "displayDescription": "己方仅有一名东海龙宫弟子时，疾风骤雨忽视目标15%法术伤害减免效果,触发星穹之力后提高为30%",
+              "brief": "己方仅有一名东海龙宫弟子时，忽视目标15%法术伤害减免效果，且每触发1次星穹之力时提高5%，最多提高至50%",
+              "description": "己方仅有一名东海龙宫弟子时，疾风骤雨忽视目标15%法术伤害减免效果，且每触发1次星穹之力后提高5%，最多提高至50%",
+              "displayDescription": "己方仅有一名东海龙宫弟子时，疾风骤雨忽视目标15%法术伤害减免效果，且每触发1次星穹之力后提高5%，最多提高至50%",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2303,
+                  2318,
+                  2319
+                ]
               }
             },
             {
@@ -30491,15 +30585,19 @@
               "name": "橙光三",
               "title": "橙光三",
               "brief": "触发星穹之力可增加疾风骤雨的伤害结果和忽视灵力效果",
-              "description": "每触发一次星穹之力，提升疾风骤雨1.5%忽视灵力和3%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
-              "displayDescription": "每触发一次星穹之力，提升疾风骤雨1.5%忽视灵力和3%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
+              "description": "每触发一次星穹之力，提升疾风骤雨2%忽视灵力和4%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
+              "displayDescription": "每触发一次星穹之力，提升疾风骤雨2%忽视灵力和4%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2303,
+                  2318,
+                  2319
+                ]
               }
             }
           ]
@@ -31055,15 +31153,19 @@
               "name": "橙光三",
               "title": "橙光三",
               "brief": "触发星穹之力可增加疾风骤雨的伤害结果和忽视灵力效果",
-              "description": "每触发一次星穹之力，提升疾风骤雨1.5%忽视灵力和3%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
-              "displayDescription": "每触发一次星穹之力，提升疾风骤雨1.5%忽视灵力和3%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
+              "description": "每触发一次星穹之力，提升疾风骤雨2%忽视灵力和4%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
+              "displayDescription": "每触发一次星穹之力，提升疾风骤雨2%忽视灵力和4%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2303,
+                  2318,
+                  2319
+                ]
               }
             }
           ]
@@ -31220,16 +31322,20 @@
               "empty": false,
               "name": "紫电二",
               "title": "紫电二",
-              "brief": "己方仅有一名东海龙宫弟子时，忽视目标15%法术伤害减免效果，触发星穹之力时效果翻倍",
-              "description": "己方仅有一名东海龙宫弟子时，疾风骤雨忽视目标15%法术伤害减免效果,触发星穹之力后提高为30%",
-              "displayDescription": "己方仅有一名东海龙宫弟子时，疾风骤雨忽视目标15%法术伤害减免效果,触发星穹之力后提高为30%",
+              "brief": "己方仅有一名东海龙宫弟子时，忽视目标15%法术伤害减免效果，且每触发1次星穹之力时提高5%，最多提高至50%",
+              "description": "己方仅有一名东海龙宫弟子时，疾风骤雨忽视目标15%法术伤害减免效果，且每触发1次星穹之力后提高5%，最多提高至50%",
+              "displayDescription": "己方仅有一名东海龙宫弟子时，疾风骤雨忽视目标15%法术伤害减免效果，且每触发1次星穹之力后提高5%，最多提高至50%",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2303,
+                  2318,
+                  2319
+                ]
               }
             },
             {
@@ -31619,15 +31725,19 @@
               "name": "橙光三",
               "title": "橙光三",
               "brief": "触发星穹之力可增加疾风骤雨的伤害结果和忽视灵力效果",
-              "description": "每触发一次星穹之力，提升疾风骤雨1.5%忽视灵力和3%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
-              "displayDescription": "每触发一次星穹之力，提升疾风骤雨1.5%忽视灵力和3%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
+              "description": "每触发一次星穹之力，提升疾风骤雨2%忽视灵力和4%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
+              "displayDescription": "每触发一次星穹之力，提升疾风骤雨2%忽视灵力和4%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2303,
+                  2318,
+                  2319
+                ]
               }
             }
           ]
@@ -32183,15 +32293,19 @@
               "name": "橙光三",
               "title": "橙光三",
               "brief": "触发星穹之力可增加疾风骤雨的伤害结果和忽视灵力效果",
-              "description": "每触发一次星穹之力，提升疾风骤雨1.5%忽视灵力和3%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
-              "displayDescription": "每触发一次星穹之力，提升疾风骤雨1.5%忽视灵力和3%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
+              "description": "每触发一次星穹之力，提升疾风骤雨2%忽视灵力和4%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
+              "displayDescription": "每触发一次星穹之力，提升疾风骤雨2%忽视灵力和4%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2303,
+                  2318,
+                  2319
+                ]
               }
             }
           ]
@@ -32348,16 +32462,20 @@
               "empty": false,
               "name": "紫电二",
               "title": "紫电二",
-              "brief": "己方仅有一名东海龙宫弟子时，忽视目标15%法术伤害减免效果，触发星穹之力时效果翻倍",
-              "description": "己方仅有一名东海龙宫弟子时，疾风骤雨忽视目标15%法术伤害减免效果,触发星穹之力后提高为30%",
-              "displayDescription": "己方仅有一名东海龙宫弟子时，疾风骤雨忽视目标15%法术伤害减免效果,触发星穹之力后提高为30%",
+              "brief": "己方仅有一名东海龙宫弟子时，忽视目标15%法术伤害减免效果，且每触发1次星穹之力时提高5%，最多提高至50%",
+              "description": "己方仅有一名东海龙宫弟子时，疾风骤雨忽视目标15%法术伤害减免效果，且每触发1次星穹之力后提高5%，最多提高至50%",
+              "displayDescription": "己方仅有一名东海龙宫弟子时，疾风骤雨忽视目标15%法术伤害减免效果，且每触发1次星穹之力后提高5%，最多提高至50%",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2303,
+                  2318,
+                  2319
+                ]
               }
             },
             {
@@ -32747,15 +32865,19 @@
               "name": "橙光三",
               "title": "橙光三",
               "brief": "触发星穹之力可增加疾风骤雨的伤害结果和忽视灵力效果",
-              "description": "每触发一次星穹之力，提升疾风骤雨1.5%忽视灵力和3%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
-              "displayDescription": "每触发一次星穹之力，提升疾风骤雨1.5%忽视灵力和3%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
+              "description": "每触发一次星穹之力，提升疾风骤雨2%忽视灵力和4%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
+              "displayDescription": "每触发一次星穹之力，提升疾风骤雨2%忽视灵力和4%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2303,
+                  2318,
+                  2319
+                ]
               }
             }
           ]
@@ -33311,15 +33433,19 @@
               "name": "橙光三",
               "title": "橙光三",
               "brief": "触发星穹之力可增加疾风骤雨的伤害结果和忽视灵力效果",
-              "description": "每触发一次星穹之力，提升疾风骤雨1.5%忽视灵力和3%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
-              "displayDescription": "每触发一次星穹之力，提升疾风骤雨1.5%忽视灵力和3%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
+              "description": "每触发一次星穹之力，提升疾风骤雨2%忽视灵力和4%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
+              "displayDescription": "每触发一次星穹之力，提升疾风骤雨2%忽视灵力和4%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2303,
+                  2318,
+                  2319
+                ]
               }
             }
           ]
@@ -33759,15 +33885,17 @@
               "name": "蓝玉一",
               "title": "蓝玉一",
               "brief": "增加伤害结果",
-              "description": "疾风骤雨对目标造成的伤害增加等级×1",
-              "displayDescription": "疾风骤雨对目标造成的伤害增加等级×1",
+              "description": "疾风骤雨对目标造成的伤害增加等级×0.8+30",
+              "displayDescription": "疾风骤雨对目标造成的伤害增加等级×0.8+30",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2303
+                ]
               }
             },
             {
@@ -33875,15 +34003,19 @@
               "name": "橙光三",
               "title": "橙光三",
               "brief": "触发星穹之力可增加疾风骤雨的伤害结果和忽视灵力效果",
-              "description": "每触发一次星穹之力，提升疾风骤雨1.5%忽视灵力和3%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
-              "displayDescription": "每触发一次星穹之力，提升疾风骤雨1.5%忽视灵力和3%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
+              "description": "每触发一次星穹之力，提升疾风骤雨2%忽视灵力和4%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
+              "displayDescription": "每触发一次星穹之力，提升疾风骤雨2%忽视灵力和4%伤害结果，最高30%，持续到战斗结束，每回合最多叠加1次",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2303,
+                  2318,
+                  2319
+                ]
               }
             }
           ]
@@ -34248,13 +34380,13 @@
               "nodeId": "native:8:剑意:0:0",
               "slot": 0,
               "sourceTalentId": 1801,
-              "sourceSkillId": 7801,
+              "sourceSkillId": 7800,
               "empty": false,
               "name": "星穹之力",
               "title": "五庄星穹之力",
               "brief": "",
-              "description": "受到的所有负面技能减少1回合（最低减少到2回合）",
-              "displayDescription": "受到的所有负面技能减少1回合（最低减少到2回合）",
+              "description": "受到的所有负面法术减少1回合（最低减少到2回合），获得生生不息状态时拥有5层（最高为7层），每层生生不息提高天罡剑气、穿云斩5%的伤害，使用天罡剑气和穿云斩后层数-1（最低为1层），击倒目标时层数+2",
+              "displayDescription": "受到的所有负面法术减少1回合（最低减少到2回合），获得生生不息状态时拥有5层（最高为7层），每层生生不息提高天罡剑气、穿云斩5%的伤害，使用天罡剑气和穿云斩后层数-1（最低为1层），击倒目标时层数+2",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -34342,16 +34474,21 @@
               "empty": false,
               "name": "蓝玉二",
               "title": "蓝玉二",
-              "brief": "使用后有30%几率给自身和己方1个单位附加[生生不息]状态，若自身已处于该状态下，则延长其2回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）",
-              "description": "使用天罡剑气、穿云斩后，有30%几率给自身和己方1个单位附加[生生不息]状态3回合，若自身已处于[生生不息]状态下，则延长其2回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）#r#Y生生不息#n#r一定回合内恢复气血",
-              "displayDescription": "使用天罡剑气、穿云斩后，有30%几率给自身和己方1个单位附加[生生不息]状态3回合，若自身已处于[生生不息]状态下，则延长其2回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）#r#Y生生不息#n#r一定回合内恢复气血",
+              "brief": "使用后有30%几率给自身附加3回合5层[生生不息]状态，若自身已处于该状态下，则提高2层并延长1回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）",
+              "description": "使用天罡剑气、穿云斩后，有30%几率给自身附加5层[生生不息]状态3回合，若自身已处于[生生不息]状态下，则提高2层并延长1回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）#r#Y生生不息#n#r一定回合内恢复气血",
+              "displayDescription": "使用天罡剑气、穿云斩后，有30%几率给自身附加5层[生生不息]状态3回合，若自身已处于[生生不息]状态下，则提高2层并延长1回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）#r#Y生生不息#n#r一定回合内恢复气血",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2401,
+                  2413,
+                  2420,
+                  2421
+                ]
               }
             },
             {
@@ -34363,8 +34500,8 @@
               "name": "蓝玉三",
               "title": "蓝玉三",
               "brief": "",
-              "description": "进入战斗时为自身附加4回合的[生生不息]状态#r#Y生生不息#n#r一定回合内恢复气血",
-              "displayDescription": "进入战斗时为自身附加4回合的[生生不息]状态#r#Y生生不息#n#r一定回合内恢复气血",
+              "description": "进入战斗时为自身附加5层的4回合[生生不息]状态#r#Y生生不息#n#r一定回合内恢复气血",
+              "displayDescription": "进入战斗时为自身附加5层的4回合[生生不息]状态#r#Y生生不息#n#r一定回合内恢复气血",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -34474,16 +34611,20 @@
               "empty": false,
               "name": "碧幽一",
               "title": "碧幽一",
-              "brief": "生生不息状态下50%几率无视目标50%的伤害减免",
-              "description": "自身处于[生生不息]状态下，使用穿云斩、玉石俱焚时有50%几率忽视其50%伤害减免#r#Y生生不息#n#r一定回合内恢复气血",
-              "displayDescription": "自身处于[生生不息]状态下，使用穿云斩、玉石俱焚时有50%几率忽视其50%伤害减免#r#Y生生不息#n#r一定回合内恢复气血",
+              "brief": "生生不息状态下50%几率攻击目标无视自身生生不息层数×10%+15%的伤害减免",
+              "description": "自身处于[生生不息]状态下，使用穿云斩、玉石俱焚时有50%几率忽视自身生生不息层数×10%+15%的伤害减免#r#Y生生不息#n#r一定回合内恢复气血",
+              "displayDescription": "自身处于[生生不息]状态下，使用穿云斩、玉石俱焚时有50%几率忽视自身生生不息层数×10%+15%的伤害减免#r#Y生生不息#n#r一定回合内恢复气血",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2401,
+                  2420,
+                  6033
+                ]
               }
             },
             {
@@ -34604,16 +34745,21 @@
               "empty": false,
               "name": "紫电二",
               "title": "紫电二",
-              "brief": "根据己方处于生生不息状态下的目标数量，每个增加3%伤害结果",
-              "description": "穿云斩的伤害结果增加=己方场上[生生不息]状态的数量×3%，若目标为宠物，则效果提高为×5%#r#Y生生不息#n#r一定回合内恢复气血",
-              "displayDescription": "穿云斩的伤害结果增加=己方场上[生生不息]状态的数量×3%，若目标为宠物，则效果提高为×5%#r#Y生生不息#n#r一定回合内恢复气血",
+              "brief": "根据自身生生不息状态层数，每层增加3%伤害结果，对宠物则提高为5%",
+              "description": "天罡剑气、穿云斩的伤害结果增加=自身[生生不息]状态层数的数量×3%，若目标为宠物，则效果提高为×5%#r#Y生生不息#n#r一定回合内恢复气血",
+              "displayDescription": "天罡剑气、穿云斩的伤害结果增加=自身[生生不息]状态层数的数量×3%，若目标为宠物，则效果提高为×5%#r#Y生生不息#n#r一定回合内恢复气血",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2401,
+                  2413,
+                  2421,
+                  2420
+                ]
               }
             },
             {
@@ -34735,8 +34881,8 @@
               "name": "褐晶",
               "title": "褐晶",
               "brief": "",
-              "description": "#Y星穹技能·逍遥剑意#n#r（1）使用天罡剑气攻击敌方5个目标#r（2）自身拥有生生不息时，伤害结果增加40%，且有50%几率忽视目标30%伤害减免效果；#r（3）伤害结果额外增加=己方其他生生不息数量×20%，且有50%几率忽视目标己方其他生生不息数量×15%的伤害减免效果#r#Y生生不息#n#r一定回合内恢复气血#r所需能量：8",
-              "displayDescription": "#Y星穹技能·逍遥剑意#n#r（1）使用天罡剑气攻击敌方5个目标#r（2）自身拥有生生不息时，伤害结果增加40%，且有50%几率忽视目标30%伤害减免效果；#r（3）伤害结果额外增加=己方其他生生不息数量×20%，且有50%几率忽视目标己方其他生生不息数量×15%的伤害减免效果#r#Y生生不息#n#r一定回合内恢复气血#r所需能量：8",
+              "description": "#Y星穹技能·逍遥剑意#n#r（1）使用天罡剑气攻击敌方5个目标#r（2）自身拥有生生不息时，伤害结果增加40%，且有50%几率忽视目标30%伤害减免效果；#r（3）伤害结果额外增加=自身生生不息状态层数×20%，且有生生不息层数×20%几率忽视生生不息状态层数×15%的伤害减免效果#r#Y生生不息#n#r一定回合内恢复气血#r所需能量：8",
+              "displayDescription": "#Y星穹技能·逍遥剑意#n#r（1）使用天罡剑气攻击敌方5个目标#r（2）自身拥有生生不息时，伤害结果增加40%，且有50%几率忽视目标30%伤害减免效果；#r（3）伤害结果额外增加=自身生生不息状态层数×20%，且有生生不息层数×20%几率忽视生生不息状态层数×15%的伤害减免效果#r#Y生生不息#n#r一定回合内恢复气血#r所需能量：8",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -35376,13 +35522,13 @@
               "nodeId": "native:8:剑意:0:0",
               "slot": 0,
               "sourceTalentId": 1759,
-              "sourceSkillId": 7801,
+              "sourceSkillId": 7800,
               "empty": false,
               "name": "星穹之力",
               "title": "五庄星穹之力",
               "brief": "",
-              "description": "受到的所有负面技能减少1回合（最低减少到2回合）",
-              "displayDescription": "受到的所有负面技能减少1回合（最低减少到2回合）",
+              "description": "受到的所有负面法术减少1回合（最低减少到2回合），获得生生不息状态时拥有5层（最高为7层），每层生生不息提高天罡剑气、穿云斩5%的伤害，使用天罡剑气和穿云斩后层数-1（最低为1层），击倒目标时层数+2",
+              "displayDescription": "受到的所有负面法术减少1回合（最低减少到2回合），获得生生不息状态时拥有5层（最高为7层），每层生生不息提高天罡剑气、穿云斩5%的伤害，使用天罡剑气和穿云斩后层数-1（最低为1层），击倒目标时层数+2",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -35470,16 +35616,21 @@
               "empty": false,
               "name": "蓝玉二",
               "title": "蓝玉二",
-              "brief": "使用后有30%几率给自身和己方1个单位附加[生生不息]状态，若自身已处于该状态下，则延长其2回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）",
-              "description": "使用天罡剑气、穿云斩后，有30%几率给自身和己方1个单位附加[生生不息]状态3回合，若自身已处于[生生不息]状态下，则延长其2回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）#r#Y生生不息#n#r一定回合内恢复气血",
-              "displayDescription": "使用天罡剑气、穿云斩后，有30%几率给自身和己方1个单位附加[生生不息]状态3回合，若自身已处于[生生不息]状态下，则延长其2回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）#r#Y生生不息#n#r一定回合内恢复气血",
+              "brief": "使用后有30%几率给自身附加3回合5层[生生不息]状态，若自身已处于该状态下，则提高2层并延长1回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）",
+              "description": "使用天罡剑气、穿云斩后，有30%几率给自身附加5层[生生不息]状态3回合，若自身已处于[生生不息]状态下，则提高2层并延长1回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）#r#Y生生不息#n#r一定回合内恢复气血",
+              "displayDescription": "使用天罡剑气、穿云斩后，有30%几率给自身附加5层[生生不息]状态3回合，若自身已处于[生生不息]状态下，则提高2层并延长1回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）#r#Y生生不息#n#r一定回合内恢复气血",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2401,
+                  2413,
+                  2420,
+                  2421
+                ]
               }
             },
             {
@@ -35491,8 +35642,8 @@
               "name": "蓝玉三",
               "title": "蓝玉三",
               "brief": "",
-              "description": "进入战斗时为自身附加4回合的[生生不息]状态#r#Y生生不息#n#r一定回合内恢复气血",
-              "displayDescription": "进入战斗时为自身附加4回合的[生生不息]状态#r#Y生生不息#n#r一定回合内恢复气血",
+              "description": "进入战斗时为自身附加5层的4回合[生生不息]状态#r#Y生生不息#n#r一定回合内恢复气血",
+              "displayDescription": "进入战斗时为自身附加5层的4回合[生生不息]状态#r#Y生生不息#n#r一定回合内恢复气血",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -35602,16 +35753,20 @@
               "empty": false,
               "name": "碧幽一",
               "title": "碧幽一",
-              "brief": "生生不息状态下50%几率无视目标50%的伤害减免",
-              "description": "自身处于[生生不息]状态下，使用穿云斩、玉石俱焚时有50%几率忽视其50%伤害减免#r#Y生生不息#n#r一定回合内恢复气血",
-              "displayDescription": "自身处于[生生不息]状态下，使用穿云斩、玉石俱焚时有50%几率忽视其50%伤害减免#r#Y生生不息#n#r一定回合内恢复气血",
+              "brief": "生生不息状态下50%几率攻击目标无视自身生生不息层数×10%+15%的伤害减免",
+              "description": "自身处于[生生不息]状态下，使用穿云斩、玉石俱焚时有50%几率忽视自身生生不息层数×10%+15%的伤害减免#r#Y生生不息#n#r一定回合内恢复气血",
+              "displayDescription": "自身处于[生生不息]状态下，使用穿云斩、玉石俱焚时有50%几率忽视自身生生不息层数×10%+15%的伤害减免#r#Y生生不息#n#r一定回合内恢复气血",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2401,
+                  2420,
+                  6033
+                ]
               }
             },
             {
@@ -35732,16 +35887,21 @@
               "empty": false,
               "name": "紫电二",
               "title": "紫电二",
-              "brief": "根据己方处于生生不息状态下的目标数量，每个增加3%伤害结果",
-              "description": "穿云斩的伤害结果增加=己方场上[生生不息]状态的数量×3%，若目标为宠物，则效果提高为×5%#r#Y生生不息#n#r一定回合内恢复气血",
-              "displayDescription": "穿云斩的伤害结果增加=己方场上[生生不息]状态的数量×3%，若目标为宠物，则效果提高为×5%#r#Y生生不息#n#r一定回合内恢复气血",
+              "brief": "根据自身生生不息状态层数，每层增加3%伤害结果，对宠物则提高为5%",
+              "description": "天罡剑气、穿云斩的伤害结果增加=自身[生生不息]状态层数的数量×3%，若目标为宠物，则效果提高为×5%#r#Y生生不息#n#r一定回合内恢复气血",
+              "displayDescription": "天罡剑气、穿云斩的伤害结果增加=自身[生生不息]状态层数的数量×3%，若目标为宠物，则效果提高为×5%#r#Y生生不息#n#r一定回合内恢复气血",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2401,
+                  2413,
+                  2421,
+                  2420
+                ]
               }
             },
             {
@@ -36504,13 +36664,13 @@
               "nodeId": "native:8:剑意:0:0",
               "slot": 0,
               "sourceTalentId": 1760,
-              "sourceSkillId": 7801,
+              "sourceSkillId": 7800,
               "empty": false,
               "name": "星穹之力",
               "title": "五庄星穹之力",
               "brief": "",
-              "description": "受到的所有负面技能减少1回合（最低减少到2回合）",
-              "displayDescription": "受到的所有负面技能减少1回合（最低减少到2回合）",
+              "description": "受到的所有负面法术减少1回合（最低减少到2回合），获得生生不息状态时拥有5层（最高为7层），每层生生不息提高天罡剑气、穿云斩5%的伤害，使用天罡剑气和穿云斩后层数-1（最低为1层），击倒目标时层数+2",
+              "displayDescription": "受到的所有负面法术减少1回合（最低减少到2回合），获得生生不息状态时拥有5层（最高为7层），每层生生不息提高天罡剑气、穿云斩5%的伤害，使用天罡剑气和穿云斩后层数-1（最低为1层），击倒目标时层数+2",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -36598,16 +36758,21 @@
               "empty": false,
               "name": "蓝玉二",
               "title": "蓝玉二",
-              "brief": "使用后有30%几率给自身和己方1个单位附加[生生不息]状态，若自身已处于该状态下，则延长其2回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）",
-              "description": "使用天罡剑气、穿云斩后，有30%几率给自身和己方1个单位附加[生生不息]状态3回合，若自身已处于[生生不息]状态下，则延长其2回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）#r#Y生生不息#n#r一定回合内恢复气血",
-              "displayDescription": "使用天罡剑气、穿云斩后，有30%几率给自身和己方1个单位附加[生生不息]状态3回合，若自身已处于[生生不息]状态下，则延长其2回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）#r#Y生生不息#n#r一定回合内恢复气血",
+              "brief": "使用后有30%几率给自身附加3回合5层[生生不息]状态，若自身已处于该状态下，则提高2层并延长1回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）",
+              "description": "使用天罡剑气、穿云斩后，有30%几率给自身附加5层[生生不息]状态3回合，若自身已处于[生生不息]状态下，则提高2层并延长1回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）#r#Y生生不息#n#r一定回合内恢复气血",
+              "displayDescription": "使用天罡剑气、穿云斩后，有30%几率给自身附加5层[生生不息]状态3回合，若自身已处于[生生不息]状态下，则提高2层并延长1回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）#r#Y生生不息#n#r一定回合内恢复气血",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2401,
+                  2413,
+                  2420,
+                  2421
+                ]
               }
             },
             {
@@ -36619,8 +36784,8 @@
               "name": "蓝玉三",
               "title": "蓝玉三",
               "brief": "",
-              "description": "进入战斗时为自身附加4回合的[生生不息]状态#r#Y生生不息#n#r一定回合内恢复气血",
-              "displayDescription": "进入战斗时为自身附加4回合的[生生不息]状态#r#Y生生不息#n#r一定回合内恢复气血",
+              "description": "进入战斗时为自身附加5层的4回合[生生不息]状态#r#Y生生不息#n#r一定回合内恢复气血",
+              "displayDescription": "进入战斗时为自身附加5层的4回合[生生不息]状态#r#Y生生不息#n#r一定回合内恢复气血",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -36730,16 +36895,20 @@
               "empty": false,
               "name": "碧幽一",
               "title": "碧幽一",
-              "brief": "生生不息状态下50%几率无视目标50%的伤害减免",
-              "description": "自身处于[生生不息]状态下，使用穿云斩、玉石俱焚时有50%几率忽视其50%伤害减免#r#Y生生不息#n#r一定回合内恢复气血",
-              "displayDescription": "自身处于[生生不息]状态下，使用穿云斩、玉石俱焚时有50%几率忽视其50%伤害减免#r#Y生生不息#n#r一定回合内恢复气血",
+              "brief": "生生不息状态下50%几率攻击目标无视自身生生不息层数×10%+15%的伤害减免",
+              "description": "自身处于[生生不息]状态下，使用穿云斩、玉石俱焚时有50%几率忽视自身生生不息层数×10%+15%的伤害减免#r#Y生生不息#n#r一定回合内恢复气血",
+              "displayDescription": "自身处于[生生不息]状态下，使用穿云斩、玉石俱焚时有50%几率忽视自身生生不息层数×10%+15%的伤害减免#r#Y生生不息#n#r一定回合内恢复气血",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2401,
+                  2420,
+                  6033
+                ]
               }
             },
             {
@@ -36860,16 +37029,21 @@
               "empty": false,
               "name": "紫电二",
               "title": "紫电二",
-              "brief": "根据己方处于生生不息状态下的目标数量，每个增加3%伤害结果",
-              "description": "穿云斩的伤害结果增加=己方场上[生生不息]状态的数量×3%，若目标为宠物，则效果提高为×5%#r#Y生生不息#n#r一定回合内恢复气血",
-              "displayDescription": "穿云斩的伤害结果增加=己方场上[生生不息]状态的数量×3%，若目标为宠物，则效果提高为×5%#r#Y生生不息#n#r一定回合内恢复气血",
+              "brief": "根据自身生生不息状态层数，每层增加3%伤害结果，对宠物则提高为5%",
+              "description": "天罡剑气、穿云斩的伤害结果增加=自身[生生不息]状态层数的数量×3%，若目标为宠物，则效果提高为×5%#r#Y生生不息#n#r一定回合内恢复气血",
+              "displayDescription": "天罡剑气、穿云斩的伤害结果增加=自身[生生不息]状态层数的数量×3%，若目标为宠物，则效果提高为×5%#r#Y生生不息#n#r一定回合内恢复气血",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2401,
+                  2413,
+                  2421,
+                  2420
+                ]
               }
             },
             {
@@ -37632,13 +37806,13 @@
               "nodeId": "native:8:剑意:0:0",
               "slot": 0,
               "sourceTalentId": 1761,
-              "sourceSkillId": 7801,
+              "sourceSkillId": 7800,
               "empty": false,
               "name": "星穹之力",
               "title": "五庄星穹之力",
               "brief": "",
-              "description": "受到的所有负面技能减少1回合（最低减少到2回合）",
-              "displayDescription": "受到的所有负面技能减少1回合（最低减少到2回合）",
+              "description": "受到的所有负面法术减少1回合（最低减少到2回合），获得生生不息状态时拥有5层（最高为7层），每层生生不息提高天罡剑气、穿云斩5%的伤害，使用天罡剑气和穿云斩后层数-1（最低为1层），击倒目标时层数+2",
+              "displayDescription": "受到的所有负面法术减少1回合（最低减少到2回合），获得生生不息状态时拥有5层（最高为7层），每层生生不息提高天罡剑气、穿云斩5%的伤害，使用天罡剑气和穿云斩后层数-1（最低为1层），击倒目标时层数+2",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -37726,16 +37900,21 @@
               "empty": false,
               "name": "蓝玉二",
               "title": "蓝玉二",
-              "brief": "使用后有30%几率给自身和己方1个单位附加[生生不息]状态，若自身已处于该状态下，则延长其2回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）",
-              "description": "使用天罡剑气、穿云斩后，有30%几率给自身和己方1个单位附加[生生不息]状态3回合，若自身已处于[生生不息]状态下，则延长其2回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）#r#Y生生不息#n#r一定回合内恢复气血",
-              "displayDescription": "使用天罡剑气、穿云斩后，有30%几率给自身和己方1个单位附加[生生不息]状态3回合，若自身已处于[生生不息]状态下，则延长其2回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）#r#Y生生不息#n#r一定回合内恢复气血",
+              "brief": "使用后有30%几率给自身附加3回合5层[生生不息]状态，若自身已处于该状态下，则提高2层并延长1回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）",
+              "description": "使用天罡剑气、穿云斩后，有30%几率给自身附加5层[生生不息]状态3回合，若自身已处于[生生不息]状态下，则提高2层并延长1回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）#r#Y生生不息#n#r一定回合内恢复气血",
+              "displayDescription": "使用天罡剑气、穿云斩后，有30%几率给自身附加5层[生生不息]状态3回合，若自身已处于[生生不息]状态下，则提高2层并延长1回合，若本次攻击击倒过目标，则必定触发（每回合只能触发1次）#r#Y生生不息#n#r一定回合内恢复气血",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2401,
+                  2413,
+                  2420,
+                  2421
+                ]
               }
             },
             {
@@ -37747,8 +37926,8 @@
               "name": "蓝玉三",
               "title": "蓝玉三",
               "brief": "",
-              "description": "进入战斗时为自身附加4回合的[生生不息]状态#r#Y生生不息#n#r一定回合内恢复气血",
-              "displayDescription": "进入战斗时为自身附加4回合的[生生不息]状态#r#Y生生不息#n#r一定回合内恢复气血",
+              "description": "进入战斗时为自身附加5层的4回合[生生不息]状态#r#Y生生不息#n#r一定回合内恢复气血",
+              "displayDescription": "进入战斗时为自身附加5层的4回合[生生不息]状态#r#Y生生不息#n#r一定回合内恢复气血",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -37858,16 +38037,20 @@
               "empty": false,
               "name": "碧幽一",
               "title": "碧幽一",
-              "brief": "生生不息状态下50%几率无视目标50%的伤害减免",
-              "description": "自身处于[生生不息]状态下，使用穿云斩、玉石俱焚时有50%几率忽视其50%伤害减免#r#Y生生不息#n#r一定回合内恢复气血",
-              "displayDescription": "自身处于[生生不息]状态下，使用穿云斩、玉石俱焚时有50%几率忽视其50%伤害减免#r#Y生生不息#n#r一定回合内恢复气血",
+              "brief": "生生不息状态下50%几率攻击目标无视自身生生不息层数×10%+15%的伤害减免",
+              "description": "自身处于[生生不息]状态下，使用穿云斩、玉石俱焚时有50%几率忽视自身生生不息层数×10%+15%的伤害减免#r#Y生生不息#n#r一定回合内恢复气血",
+              "displayDescription": "自身处于[生生不息]状态下，使用穿云斩、玉石俱焚时有50%几率忽视自身生生不息层数×10%+15%的伤害减免#r#Y生生不息#n#r一定回合内恢复气血",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  2401,
+                  2420,
+                  6033
+                ]
               }
             },
             {
@@ -39398,16 +39581,18 @@
               "empty": false,
               "name": "蓝玉一",
               "title": "蓝玉一",
-              "brief": "无法被驱散，但获得正面效果降低5%，负面效果提高10%，暴击提高100%",
-              "description": "[兽神狂怒]调整为特殊类状态，无法被驱散，但获得正面效果降低5%，负面效果提高10%，暴击提高100%#r#Y兽神狂怒#n#r提高攻击力和狂暴几率，受到任何伤害结果增加，受封印成功率提高",
-              "displayDescription": "[兽神狂怒]调整为特殊类状态，无法被驱散，但获得正面效果降低5%，负面效果提高10%，暴击提高100%#r#Y兽神狂怒#n#r提高攻击力和狂暴几率，受到任何伤害结果增加，受封印成功率提高",
+              "brief": "无法被驱散，但获得正面效果降低5%，负面效果提高10%",
+              "description": "[兽神狂怒]调整为特殊类状态，无法被驱散，但获得正面效果降低5%，负面效果提高10%#r#Y兽神狂怒#n#r提高攻击力和狂暴几率，受到任何伤害结果增加，受封印成功率提高",
+              "displayDescription": "[兽神狂怒]调整为特殊类状态，无法被驱散，但获得正面效果降低5%，负面效果提高10%#r#Y兽神狂怒#n#r提高攻击力和狂暴几率，受到任何伤害结果增加，受封印成功率提高",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3112
+                ]
               }
             },
             {
@@ -39474,16 +39659,19 @@
               "empty": false,
               "name": "橙光一",
               "title": "橙光一",
-              "brief": "攻击时必定触发狂暴",
-              "description": "使用飞击时，必定触发狂暴",
-              "displayDescription": "使用飞击时，必定触发狂暴",
+              "brief": "攻击时临时增加人物等级×1的攻击力",
+              "description": "使用飞击时增加人物等级×1的攻击力",
+              "displayDescription": "使用飞击时增加人物等级×1的攻击力",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3102,
+                  3117
+                ]
               }
             },
             {
@@ -40526,16 +40714,18 @@
               "empty": false,
               "name": "蓝玉一",
               "title": "蓝玉一",
-              "brief": "无法被驱散，但获得正面效果降低5%，负面效果提高10%，暴击提高100%",
-              "description": "[兽神狂怒]调整为特殊类状态，无法被驱散，但获得正面效果降低5%，负面效果提高10%，暴击提高100%#r#Y兽神狂怒#n#r提高攻击力和狂暴几率，受到任何伤害结果增加，受封印成功率提高",
-              "displayDescription": "[兽神狂怒]调整为特殊类状态，无法被驱散，但获得正面效果降低5%，负面效果提高10%，暴击提高100%#r#Y兽神狂怒#n#r提高攻击力和狂暴几率，受到任何伤害结果增加，受封印成功率提高",
+              "brief": "无法被驱散，但获得正面效果降低5%，负面效果提高10%",
+              "description": "[兽神狂怒]调整为特殊类状态，无法被驱散，但获得正面效果降低5%，负面效果提高10%#r#Y兽神狂怒#n#r提高攻击力和狂暴几率，受到任何伤害结果增加，受封印成功率提高",
+              "displayDescription": "[兽神狂怒]调整为特殊类状态，无法被驱散，但获得正面效果降低5%，负面效果提高10%#r#Y兽神狂怒#n#r提高攻击力和狂暴几率，受到任何伤害结果增加，受封印成功率提高",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3112
+                ]
               }
             },
             {
@@ -40602,16 +40792,19 @@
               "empty": false,
               "name": "橙光一",
               "title": "橙光一",
-              "brief": "攻击时必定触发狂暴",
-              "description": "使用飞击时，必定触发狂暴",
-              "displayDescription": "使用飞击时，必定触发狂暴",
+              "brief": "攻击时临时增加人物等级×1的攻击力",
+              "description": "使用飞击时增加人物等级×1的攻击力",
+              "displayDescription": "使用飞击时增加人物等级×1的攻击力",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3102,
+                  3117
+                ]
               }
             },
             {
@@ -41654,16 +41847,18 @@
               "empty": false,
               "name": "蓝玉一",
               "title": "蓝玉一",
-              "brief": "无法被驱散，但获得正面效果降低5%，负面效果提高10%，暴击提高100%",
-              "description": "[兽神狂怒]调整为特殊类状态，无法被驱散，但获得正面效果降低5%，负面效果提高10%，暴击提高100%#r#Y兽神狂怒#n#r提高攻击力和狂暴几率，受到任何伤害结果增加，受封印成功率提高",
-              "displayDescription": "[兽神狂怒]调整为特殊类状态，无法被驱散，但获得正面效果降低5%，负面效果提高10%，暴击提高100%#r#Y兽神狂怒#n#r提高攻击力和狂暴几率，受到任何伤害结果增加，受封印成功率提高",
+              "brief": "无法被驱散，但获得正面效果降低5%，负面效果提高10%",
+              "description": "[兽神狂怒]调整为特殊类状态，无法被驱散，但获得正面效果降低5%，负面效果提高10%#r#Y兽神狂怒#n#r提高攻击力和狂暴几率，受到任何伤害结果增加，受封印成功率提高",
+              "displayDescription": "[兽神狂怒]调整为特殊类状态，无法被驱散，但获得正面效果降低5%，负面效果提高10%#r#Y兽神狂怒#n#r提高攻击力和狂暴几率，受到任何伤害结果增加，受封印成功率提高",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3112
+                ]
               }
             },
             {
@@ -41730,16 +41925,19 @@
               "empty": false,
               "name": "橙光一",
               "title": "橙光一",
-              "brief": "攻击时必定触发狂暴",
-              "description": "使用飞击时，必定触发狂暴",
-              "displayDescription": "使用飞击时，必定触发狂暴",
+              "brief": "攻击时临时增加人物等级×1的攻击力",
+              "description": "使用飞击时增加人物等级×1的攻击力",
+              "displayDescription": "使用飞击时增加人物等级×1的攻击力",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3102,
+                  3117
+                ]
               }
             },
             {
@@ -42782,16 +42980,18 @@
               "empty": false,
               "name": "蓝玉一",
               "title": "蓝玉一",
-              "brief": "无法被驱散，但获得正面效果降低5%，负面效果提高10%，暴击提高100%",
-              "description": "[兽神狂怒]调整为特殊类状态，无法被驱散，但获得正面效果降低5%，负面效果提高10%，暴击提高100%#r#Y兽神狂怒#n#r提高攻击力和狂暴几率，受到任何伤害结果增加，受封印成功率提高",
-              "displayDescription": "[兽神狂怒]调整为特殊类状态，无法被驱散，但获得正面效果降低5%，负面效果提高10%，暴击提高100%#r#Y兽神狂怒#n#r提高攻击力和狂暴几率，受到任何伤害结果增加，受封印成功率提高",
+              "brief": "无法被驱散，但获得正面效果降低5%，负面效果提高10%",
+              "description": "[兽神狂怒]调整为特殊类状态，无法被驱散，但获得正面效果降低5%，负面效果提高10%#r#Y兽神狂怒#n#r提高攻击力和狂暴几率，受到任何伤害结果增加，受封印成功率提高",
+              "displayDescription": "[兽神狂怒]调整为特殊类状态，无法被驱散，但获得正面效果降低5%，负面效果提高10%#r#Y兽神狂怒#n#r提高攻击力和狂暴几率，受到任何伤害结果增加，受封印成功率提高",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3112
+                ]
               }
             },
             {
@@ -42858,16 +43058,19 @@
               "empty": false,
               "name": "橙光一",
               "title": "橙光一",
-              "brief": "攻击时必定触发狂暴",
-              "description": "使用飞击时，必定触发狂暴",
-              "displayDescription": "使用飞击时，必定触发狂暴",
+              "brief": "攻击时临时增加人物等级×1的攻击力",
+              "description": "使用飞击时增加人物等级×1的攻击力",
+              "displayDescription": "使用飞击时增加人物等级×1的攻击力",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3102,
+                  3117
+                ]
               }
             },
             {
@@ -43366,16 +43569,20 @@
               "empty": false,
               "name": "蓝玉二",
               "title": "蓝玉二",
-              "brief": "伤害结果波动90%-200%，暴击伤害波动90%-130%",
-              "description": "魔王真火、漫天狂沙伤害结果波动90%-200%，暴击伤害波动90%-130%",
-              "displayDescription": "魔王真火、漫天狂沙伤害结果波动90%-200%，暴击伤害波动90%-130%",
+              "brief": "伤害结果波动90%-120%，暴击伤害波动90%-130%",
+              "description": "魔王真火、漫天狂沙伤害结果波动90%-120%，暴击伤害波动90%-130%",
+              "displayDescription": "魔王真火、漫天狂沙伤害结果波动90%-120%，暴击伤害波动90%-130%",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3203,
+                  3204,
+                  3218
+                ]
               }
             },
             {
@@ -43442,16 +43649,18 @@
               "empty": false,
               "name": "橙光二",
               "title": "橙光二",
-              "brief": "己方仅存在1名怒炎流派的魔王山时，门派法术可无视目标的免疫暴击的效果",
-              "description": "己方仅存在1名怒炎流派的魔王山时，处于[元神怒意]或[魔神附体]状态时，使用门派法术可无视目标的免疫暴击的效果触发法术暴击#r#Y元神怒意#n#r使用门派法术时法术伤害和暴击率提高，但受到的伤害结果和被封印成功率也会提高#r#Y魔神附体#n#r使用门派法术对敌方造成的攻击不会增加愤怒值，并且增加伤害结果与暴击率，但自身受到伤害结果和被封印成功率提高",
-              "displayDescription": "己方仅存在1名怒炎流派的魔王山时，处于[元神怒意]或[魔神附体]状态时，使用门派法术可无视目标的免疫暴击的效果触发法术暴击#r#Y元神怒意#n#r使用门派法术时法术伤害和暴击率提高，但受到的伤害结果和被封印成功率也会提高#r#Y魔神附体#n#r使用门派法术对敌方造成的攻击不会增加愤怒值，并且增加伤害结果与暴击率，但自身受到伤害结果和被封印成功率提高",
+              "brief": "己方仅存在1名怒炎流派的魔王山弟子时，门派法术可无视目标的免疫暴击的效果",
+              "description": "己方仅存在1名怒炎流派的魔王山弟子时，处于[魔神附体]状态时，使用门派法术可无视目标的免疫暴击的效果触发法术暴击#r#Y魔神附体#n#r使用门派法术对敌方造成的攻击不会增加愤怒值，并且增加伤害结果与暴击率，但自身受到伤害结果和被封印成功率提高",
+              "displayDescription": "己方仅存在1名怒炎流派的魔王山弟子时，处于[魔神附体]状态时，使用门派法术可无视目标的免疫暴击的效果触发法术暴击#r#Y魔神附体#n#r使用门派法术对敌方造成的攻击不会增加愤怒值，并且增加伤害结果与暴击率，但自身受到伤害结果和被封印成功率提高",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3215
+                ]
               }
             },
             {
@@ -43930,16 +44139,20 @@
               "empty": false,
               "name": "蓝玉二",
               "title": "蓝玉二",
-              "brief": "伤害结果波动90%-200%，暴击伤害波动90%-130%",
-              "description": "魔王真火、漫天狂沙伤害结果波动90%-200%，暴击伤害波动90%-130%",
-              "displayDescription": "魔王真火、漫天狂沙伤害结果波动90%-200%，暴击伤害波动90%-130%",
+              "brief": "伤害结果波动90%-120%，暴击伤害波动90%-130%",
+              "description": "魔王真火、漫天狂沙伤害结果波动90%-120%，暴击伤害波动90%-130%",
+              "displayDescription": "魔王真火、漫天狂沙伤害结果波动90%-120%，暴击伤害波动90%-130%",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3203,
+                  3204,
+                  3218
+                ]
               }
             },
             {
@@ -43987,8 +44200,8 @@
               "name": "橙光一",
               "title": "橙光一",
               "brief": "",
-              "description": "自身附加[魔法毒]时，有100%几率获得20点愤怒，每回合最多触发1次#r#Y魔法毒#n#r急性剧毒，每回合减少目标气血递增，减少的气血值受太阳石、神秘石段数影响",
-              "displayDescription": "自身附加[魔法毒]时，有100%几率获得20点愤怒，每回合最多触发1次#r#Y魔法毒#n#r急性剧毒，每回合减少目标气血递增，减少的气血值受太阳石、神秘石段数影响",
+              "description": "自身附加[魔法毒]时，有50%几率获得5点愤怒，每回合最多触发1次#r#Y魔法毒#n#r急性剧毒，每回合减少目标气血递增，减少的气血值受太阳石、神秘石段数影响",
+              "displayDescription": "自身附加[魔法毒]时，有50%几率获得5点愤怒，每回合最多触发1次#r#Y魔法毒#n#r急性剧毒，每回合减少目标气血递增，减少的气血值受太阳石、神秘石段数影响",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -44494,16 +44707,20 @@
               "empty": false,
               "name": "蓝玉二",
               "title": "蓝玉二",
-              "brief": "伤害结果波动90%-200%，暴击伤害波动90%-130%",
-              "description": "魔王真火、漫天狂沙伤害结果波动90%-200%，暴击伤害波动90%-130%",
-              "displayDescription": "魔王真火、漫天狂沙伤害结果波动90%-200%，暴击伤害波动90%-130%",
+              "brief": "伤害结果波动90%-120%，暴击伤害波动90%-130%",
+              "description": "魔王真火、漫天狂沙伤害结果波动90%-120%，暴击伤害波动90%-130%",
+              "displayDescription": "魔王真火、漫天狂沙伤害结果波动90%-120%，暴击伤害波动90%-130%",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3203,
+                  3204,
+                  3218
+                ]
               }
             },
             {
@@ -44570,16 +44787,18 @@
               "empty": false,
               "name": "橙光二",
               "title": "橙光二",
-              "brief": "己方仅存在1名怒炎流派的魔王山时，门派法术可无视目标的免疫暴击的效果",
-              "description": "己方仅存在1名怒炎流派的魔王山时，处于[元神怒意]或[魔神附体]状态时，使用门派法术可无视目标的免疫暴击的效果触发法术暴击#r#Y元神怒意#n#r使用门派法术时法术伤害和暴击率提高，但受到的伤害结果和被封印成功率也会提高#r#Y魔神附体#n#r使用门派法术对敌方造成的攻击不会增加愤怒值，并且增加伤害结果与暴击率，但自身受到伤害结果和被封印成功率提高",
-              "displayDescription": "己方仅存在1名怒炎流派的魔王山时，处于[元神怒意]或[魔神附体]状态时，使用门派法术可无视目标的免疫暴击的效果触发法术暴击#r#Y元神怒意#n#r使用门派法术时法术伤害和暴击率提高，但受到的伤害结果和被封印成功率也会提高#r#Y魔神附体#n#r使用门派法术对敌方造成的攻击不会增加愤怒值，并且增加伤害结果与暴击率，但自身受到伤害结果和被封印成功率提高",
+              "brief": "己方仅存在1名怒炎流派的魔王山弟子时，门派法术可无视目标的免疫暴击的效果",
+              "description": "己方仅存在1名怒炎流派的魔王山弟子时，处于[魔神附体]状态时，使用门派法术可无视目标的免疫暴击的效果触发法术暴击#r#Y魔神附体#n#r使用门派法术对敌方造成的攻击不会增加愤怒值，并且增加伤害结果与暴击率，但自身受到伤害结果和被封印成功率提高",
+              "displayDescription": "己方仅存在1名怒炎流派的魔王山弟子时，处于[魔神附体]状态时，使用门派法术可无视目标的免疫暴击的效果触发法术暴击#r#Y魔神附体#n#r使用门派法术对敌方造成的攻击不会增加愤怒值，并且增加伤害结果与暴击率，但自身受到伤害结果和被封印成功率提高",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3215
+                ]
               }
             },
             {
@@ -45058,16 +45277,20 @@
               "empty": false,
               "name": "蓝玉二",
               "title": "蓝玉二",
-              "brief": "伤害结果波动90%-200%，暴击伤害波动90%-130%",
-              "description": "魔王真火、漫天狂沙伤害结果波动90%-200%，暴击伤害波动90%-130%",
-              "displayDescription": "魔王真火、漫天狂沙伤害结果波动90%-200%，暴击伤害波动90%-130%",
+              "brief": "伤害结果波动90%-120%，暴击伤害波动90%-130%",
+              "description": "魔王真火、漫天狂沙伤害结果波动90%-120%，暴击伤害波动90%-130%",
+              "displayDescription": "魔王真火、漫天狂沙伤害结果波动90%-120%，暴击伤害波动90%-130%",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3203,
+                  3204,
+                  3218
+                ]
               }
             },
             {
@@ -45115,8 +45338,8 @@
               "name": "橙光一",
               "title": "橙光一",
               "brief": "",
-              "description": "自身附加[魔法毒]时，有100%几率获得20点愤怒，每回合最多触发1次#r#Y魔法毒#n#r急性剧毒，每回合减少目标气血递增，减少的气血值受太阳石、神秘石段数影响",
-              "displayDescription": "自身附加[魔法毒]时，有100%几率获得20点愤怒，每回合最多触发1次#r#Y魔法毒#n#r急性剧毒，每回合减少目标气血递增，减少的气血值受太阳石、神秘石段数影响",
+              "description": "自身附加[魔法毒]时，有50%几率获得5点愤怒，每回合最多触发1次#r#Y魔法毒#n#r急性剧毒，每回合减少目标气血递增，减少的气血值受太阳石、神秘石段数影响",
+              "displayDescription": "自身附加[魔法毒]时，有50%几率获得5点愤怒，每回合最多触发1次#r#Y魔法毒#n#r急性剧毒，每回合减少目标气血递增，减少的气血值受太阳石、神秘石段数影响",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -45622,16 +45845,20 @@
               "empty": false,
               "name": "蓝玉二",
               "title": "蓝玉二",
-              "brief": "伤害结果波动90%-200%，暴击伤害波动90%-130%",
-              "description": "魔王真火、漫天狂沙伤害结果波动90%-200%，暴击伤害波动90%-130%",
-              "displayDescription": "魔王真火、漫天狂沙伤害结果波动90%-200%，暴击伤害波动90%-130%",
+              "brief": "伤害结果波动90%-120%，暴击伤害波动90%-130%",
+              "description": "魔王真火、漫天狂沙伤害结果波动90%-120%，暴击伤害波动90%-130%",
+              "displayDescription": "魔王真火、漫天狂沙伤害结果波动90%-120%，暴击伤害波动90%-130%",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3203,
+                  3204,
+                  3218
+                ]
               }
             },
             {
@@ -46186,16 +46413,20 @@
               "empty": false,
               "name": "蓝玉二",
               "title": "蓝玉二",
-              "brief": "伤害结果波动90%-200%，暴击伤害波动90%-130%",
-              "description": "魔王真火、漫天狂沙伤害结果波动90%-200%，暴击伤害波动90%-130%",
-              "displayDescription": "魔王真火、漫天狂沙伤害结果波动90%-200%，暴击伤害波动90%-130%",
+              "brief": "伤害结果波动90%-120%，暴击伤害波动90%-130%",
+              "description": "魔王真火、漫天狂沙伤害结果波动90%-120%，暴击伤害波动90%-130%",
+              "displayDescription": "魔王真火、漫天狂沙伤害结果波动90%-120%，暴击伤害波动90%-130%",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3203,
+                  3204,
+                  3218
+                ]
               }
             },
             {
@@ -46243,8 +46474,8 @@
               "name": "橙光一",
               "title": "橙光一",
               "brief": "",
-              "description": "自身附加[魔法毒]时，有100%几率获得20点愤怒，每回合最多触发1次#r#Y魔法毒#n#r急性剧毒，每回合减少目标气血递增，减少的气血值受太阳石、神秘石段数影响",
-              "displayDescription": "自身附加[魔法毒]时，有100%几率获得20点愤怒，每回合最多触发1次#r#Y魔法毒#n#r急性剧毒，每回合减少目标气血递增，减少的气血值受太阳石、神秘石段数影响",
+              "description": "自身附加[魔法毒]时，有50%几率获得5点愤怒，每回合最多触发1次#r#Y魔法毒#n#r急性剧毒，每回合减少目标气血递增，减少的气血值受太阳石、神秘石段数影响",
+              "displayDescription": "自身附加[魔法毒]时，有50%几率获得5点愤怒，每回合最多触发1次#r#Y魔法毒#n#r急性剧毒，每回合减少目标气血递增，减少的气血值受太阳石、神秘石段数影响",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -46750,16 +46981,20 @@
               "empty": false,
               "name": "蓝玉二",
               "title": "蓝玉二",
-              "brief": "伤害结果波动90%-200%，暴击伤害波动90%-130%",
-              "description": "魔王真火、漫天狂沙伤害结果波动90%-200%，暴击伤害波动90%-130%",
-              "displayDescription": "魔王真火、漫天狂沙伤害结果波动90%-200%，暴击伤害波动90%-130%",
+              "brief": "伤害结果波动90%-120%，暴击伤害波动90%-130%",
+              "description": "魔王真火、漫天狂沙伤害结果波动90%-120%，暴击伤害波动90%-130%",
+              "displayDescription": "魔王真火、漫天狂沙伤害结果波动90%-120%，暴击伤害波动90%-130%",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3203,
+                  3204,
+                  3218
+                ]
               }
             },
             {
@@ -47314,16 +47549,20 @@
               "empty": false,
               "name": "蓝玉二",
               "title": "蓝玉二",
-              "brief": "伤害结果波动90%-200%，暴击伤害波动90%-130%",
-              "description": "魔王真火、漫天狂沙伤害结果波动90%-200%，暴击伤害波动90%-130%",
-              "displayDescription": "魔王真火、漫天狂沙伤害结果波动90%-200%，暴击伤害波动90%-130%",
+              "brief": "伤害结果波动90%-120%，暴击伤害波动90%-130%",
+              "description": "魔王真火、漫天狂沙伤害结果波动90%-120%，暴击伤害波动90%-130%",
+              "displayDescription": "魔王真火、漫天狂沙伤害结果波动90%-120%，暴击伤害波动90%-130%",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3203,
+                  3204,
+                  3218
+                ]
               }
             },
             {
@@ -47371,8 +47610,8 @@
               "name": "橙光一",
               "title": "橙光一",
               "brief": "",
-              "description": "自身附加[魔法毒]时，有100%几率获得20点愤怒，每回合最多触发1次#r#Y魔法毒#n#r急性剧毒，每回合减少目标气血递增，减少的气血值受太阳石、神秘石段数影响",
-              "displayDescription": "自身附加[魔法毒]时，有100%几率获得20点愤怒，每回合最多触发1次#r#Y魔法毒#n#r急性剧毒，每回合减少目标气血递增，减少的气血值受太阳石、神秘石段数影响",
+              "description": "自身附加[魔法毒]时，有50%几率获得5点愤怒，每回合最多触发1次#r#Y魔法毒#n#r急性剧毒，每回合减少目标气血递增，减少的气血值受太阳石、神秘石段数影响",
+              "displayDescription": "自身附加[魔法毒]时，有50%几率获得5点愤怒，每回合最多触发1次#r#Y魔法毒#n#r急性剧毒，每回合减少目标气血递增，减少的气血值受太阳石、神秘石段数影响",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -48950,16 +49189,18 @@
               "empty": false,
               "name": "青冥",
               "title": "青冥",
-              "brief": "作用目标固定为2",
-              "description": "#Y星穹技能·通灵#n#r（1）使用后可召唤牵魂牛头、拘魂马面出战#r（2）黑暗光环的作用目标固定为2#r（3）怪物对战中，进入战斗时随机召唤牛头或马面参战",
-              "displayDescription": "#Y星穹技能·通灵#n#r（1）使用后可召唤牵魂牛头、拘魂马面出战#r（2）黑暗光环的作用目标固定为2#r（3）怪物对战中，进入战斗时随机召唤牛头或马面参战",
+              "brief": "作用目标固定为2，命中率降低10%",
+              "description": "#Y星穹技能·通灵#n#r（1）使用后可召唤牵魂牛头、拘魂马面出战#r（2）黑暗光环的作用目标固定为2，命中率降低10%#r（3）怪物对战中，进入战斗时随机召唤牛头或马面参战",
+              "displayDescription": "#Y星穹技能·通灵#n#r（1）使用后可召唤牵魂牛头、拘魂马面出战#r（2）黑暗光环的作用目标固定为2，命中率降低10%#r（3）怪物对战中，进入战斗时随机召唤牛头或马面参战",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 3322,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3314
+                ]
               }
             }
           ]
@@ -49154,7 +49395,7 @@
               "nodeId": "native:11:通灵:4:1",
               "slot": 1,
               "sourceTalentId": 9539,
-              "sourceSkillId": 9539,
+              "sourceSkillId": 9547,
               "empty": false,
               "name": "碧幽二",
               "title": "碧幽二",
@@ -50642,16 +50883,18 @@
               "empty": false,
               "name": "青冥",
               "title": "青冥",
-              "brief": "作用目标固定为2",
-              "description": "#Y星穹技能·通灵#n#r（1）使用后可召唤牵魂牛头、拘魂马面出战#r（2）黑暗光环的作用目标固定为2#r（3）怪物对战中，进入战斗时随机召唤牛头或马面参战",
-              "displayDescription": "#Y星穹技能·通灵#n#r（1）使用后可召唤牵魂牛头、拘魂马面出战#r（2）黑暗光环的作用目标固定为2#r（3）怪物对战中，进入战斗时随机召唤牛头或马面参战",
+              "brief": "作用目标固定为2，命中率降低10%",
+              "description": "#Y星穹技能·通灵#n#r（1）使用后可召唤牵魂牛头、拘魂马面出战#r（2）黑暗光环的作用目标固定为2，命中率降低10%#r（3）怪物对战中，进入战斗时随机召唤牛头或马面参战",
+              "displayDescription": "#Y星穹技能·通灵#n#r（1）使用后可召唤牵魂牛头、拘魂马面出战#r（2）黑暗光环的作用目标固定为2，命中率降低10%#r（3）怪物对战中，进入战斗时随机召唤牛头或马面参战",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 3322,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3314
+                ]
               }
             }
           ]
@@ -50851,8 +51094,8 @@
               "name": "碧幽二",
               "title": "碧幽二",
               "brief": "",
-              "description": "通灵物攻击后将会进化，每次进化提高15%的攻击和气血，最多可进化4次",
-              "displayDescription": "通灵物攻击后将会进化，每次进化提高15%的攻击和气血，最多可进化4次",
+              "description": "通灵物攻击后将会进化，每次进化提高15%的攻击和10%的气血，最多可进化4次",
+              "displayDescription": "通灵物攻击后将会进化，每次进化提高15%的攻击和10%的气血，最多可进化4次",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -52334,16 +52577,18 @@
               "empty": false,
               "name": "青冥",
               "title": "青冥",
-              "brief": "作用目标固定为2",
-              "description": "#Y星穹技能·通灵#n#r（1）使用后可召唤牵魂牛头、拘魂马面出战#r（2）黑暗光环的作用目标固定为2#r（3）怪物对战中，进入战斗时随机召唤牛头或马面参战",
-              "displayDescription": "#Y星穹技能·通灵#n#r（1）使用后可召唤牵魂牛头、拘魂马面出战#r（2）黑暗光环的作用目标固定为2#r（3）怪物对战中，进入战斗时随机召唤牛头或马面参战",
+              "brief": "作用目标固定为2，命中率降低10%",
+              "description": "#Y星穹技能·通灵#n#r（1）使用后可召唤牵魂牛头、拘魂马面出战#r（2）黑暗光环的作用目标固定为2，命中率降低10%#r（3）怪物对战中，进入战斗时随机召唤牛头或马面参战",
+              "displayDescription": "#Y星穹技能·通灵#n#r（1）使用后可召唤牵魂牛头、拘魂马面出战#r（2）黑暗光环的作用目标固定为2，命中率降低10%#r（3）怪物对战中，进入战斗时随机召唤牛头或马面参战",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 3322,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3314
+                ]
               }
             }
           ]
@@ -52543,8 +52788,8 @@
               "name": "碧幽二",
               "title": "碧幽二",
               "brief": "",
-              "description": "通灵物攻击后将会进化，每次进化提高15%的攻击和气血，最多可进化4次",
-              "displayDescription": "通灵物攻击后将会进化，每次进化提高15%的攻击和气血，最多可进化4次",
+              "description": "通灵物攻击后将会进化，每次进化提高15%的攻击和10%的气血，最多可进化4次",
+              "displayDescription": "通灵物攻击后将会进化，每次进化提高15%的攻击和10%的气血，最多可进化4次",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -58538,16 +58783,18 @@
               "empty": false,
               "name": "青冥",
               "title": "青冥",
-              "brief": "作用目标固定为2",
-              "description": "#Y星穹技能·通灵#n#r（1）使用后可召唤牵魂牛头、拘魂马面出战#r（2）黑暗光环的作用目标固定为2#r（3）怪物对战中，进入战斗时随机召唤牛头或马面参战",
-              "displayDescription": "#Y星穹技能·通灵#n#r（1）使用后可召唤牵魂牛头、拘魂马面出战#r（2）黑暗光环的作用目标固定为2#r（3）怪物对战中，进入战斗时随机召唤牛头或马面参战",
+              "brief": "作用目标固定为2，命中率降低10%",
+              "description": "#Y星穹技能·通灵#n#r（1）使用后可召唤牵魂牛头、拘魂马面出战#r（2）黑暗光环的作用目标固定为2，命中率降低10%#r（3）怪物对战中，进入战斗时随机召唤牛头或马面参战",
+              "displayDescription": "#Y星穹技能·通灵#n#r（1）使用后可召唤牵魂牛头、拘魂马面出战#r（2）黑暗光环的作用目标固定为2，命中率降低10%#r（3）怪物对战中，进入战斗时随机召唤牛头或马面参战",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 3322,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3314
+                ]
               }
             }
           ]
@@ -58747,8 +58994,8 @@
               "name": "碧幽二",
               "title": "碧幽二",
               "brief": "",
-              "description": "通灵物攻击后将会进化，每次进化提高15%的攻击和气血，最多可进化4次",
-              "displayDescription": "通灵物攻击后将会进化，每次进化提高15%的攻击和气血，最多可进化4次",
+              "description": "通灵物攻击后将会进化，每次进化提高15%的攻击和10%的气血，最多可进化4次",
+              "displayDescription": "通灵物攻击后将会进化，每次进化提高15%的攻击和10%的气血，最多可进化4次",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -63581,8 +63828,8 @@
               "name": "星穹之力",
               "title": "鬼谷星穹之力",
               "brief": "",
-              "description": "1、连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率提高1%，最高5%（触发后重置几率），伤害为正常伤害的50%#r2、星图：触发连星后可获得星图状态4回合（已处于星图状态的回合无法获得），该状态下使用特定技能将消耗星图状态并触发技能的星图效果",
-              "displayDescription": "1、连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率提高1%，最高5%（触发后重置几率），伤害为正常伤害的50%#r2、星图：触发连星后可获得星图状态4回合（已处于星图状态的回合无法获得），该状态下使用特定技能将消耗星图状态并触发技能的星图效果",
+              "description": "1、连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率提高1%，最高5%（触发后重置几率），伤害为正常伤害的50%；星雷贯日额外增加5%几率#r2、星图：触发连星后可获得星图状态4回合（已处于星图状态的回合无法获得），该状态下使用特定技能将消耗星图状态并触发技能的星图效果",
+              "displayDescription": "1、连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率提高1%，最高5%（触发后重置几率），伤害为正常伤害的50%；星雷贯日额外增加5%几率#r2、星图：触发连星后可获得星图状态4回合（已处于星图状态的回合无法获得），该状态下使用特定技能将消耗星图状态并触发技能的星图效果",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -63932,16 +64179,18 @@
               "empty": false,
               "name": "紫电二",
               "title": "紫电二",
-              "brief": "对非人物目标造成的伤害结果增加10%",
-              "description": "星雷贯日对非人物目标造成的伤害结果增加10%",
-              "displayDescription": "星雷贯日对非人物目标造成的伤害结果增加10%",
+              "brief": "对非人物目标造成的伤害结果增加10%，处于星图状态时额外提高10%，且对人物目标也生效",
+              "description": "星雷贯日对非人物目标造成的伤害结果增加10%，处于星图状态时额外提高10%，且对人物目标也生效",
+              "displayDescription": "星雷贯日对非人物目标造成的伤害结果增加10%，处于星图状态时额外提高10%，且对人物目标也生效",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1704
+                ]
               }
             },
             {
@@ -64145,8 +64394,8 @@
               "name": "星穹之力",
               "title": "鬼谷33",
               "brief": "",
-              "description": "（1）连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率增加1%，最高5%，伤害为正常伤害的50%，触发后重置#r（2）进入战斗时获得1种星象状态，触发连星时获得1种星象状态（星象状态无回合限制），同一种星象状态无法叠加，不同星象状态可以叠加#r贪狼：纵岩伤害结果增加30%#r破军：星雷贯日触发连星的几率增加30%，伤害结果增加10%#r七杀：星图法术有30%几率触发星图效果，使用星蚀必然触发星图效果",
-              "displayDescription": "（1）连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率增加1%，最高5%，伤害为正常伤害的50%，触发后重置#r（2）进入战斗时获得1种星象状态，触发连星时获得1种星象状态（星象状态无回合限制），同一种星象状态无法叠加，不同星象状态可以叠加#r贪狼：纵岩伤害结果增加30%#r破军：星雷贯日触发连星的几率增加30%，伤害结果增加10%#r七杀：星图法术有30%几率触发星图效果，使用星蚀必然触发星图效果",
+              "description": "（1）连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率增加1%，最高5%，伤害为正常伤害的50%，触发后重置；星雷贯日额外增加5%几率#r（2）进入战斗时获得1种星象状态，触发连星时获得1种星象状态（星象状态无回合限制），同一种星象状态无法叠加，不同星象状态可以叠加#r贪狼：纵岩伤害结果增加30%#r破军：星雷贯日触发连星的几率增加30%，伤害结果增加10%#r七杀：星图法术有30%几率触发星图效果，使用星蚀必然触发星图效果",
+              "displayDescription": "（1）连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率增加1%，最高5%，伤害为正常伤害的50%，触发后重置；星雷贯日额外增加5%几率#r（2）进入战斗时获得1种星象状态，触发连星时获得1种星象状态（星象状态无回合限制），同一种星象状态无法叠加，不同星象状态可以叠加#r贪狼：纵岩伤害结果增加30%#r破军：星雷贯日触发连星的几率增加30%，伤害结果增加10%#r七杀：星图法术有30%几率触发星图效果，使用星蚀必然触发星图效果",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -64476,16 +64725,19 @@
               "empty": false,
               "name": "紫电一",
               "title": "紫电一",
-              "brief": "根据星象数量，每种增加伤害结果5%",
-              "description": "每种星象状态，增加星雷贯日和纵岩5%法术伤害",
-              "displayDescription": "每种星象状态，增加星雷贯日和纵岩5%法术伤害",
+              "brief": "根据星象数量，每种增加伤害结果10%",
+              "description": "每种星象状态，增加星雷贯日和纵岩10%法术伤害",
+              "displayDescription": "每种星象状态，增加星雷贯日和纵岩10%法术伤害",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1704,
+                  1705
+                ]
               }
             },
             {
@@ -64709,8 +64961,8 @@
               "name": "星穹之力",
               "title": "鬼谷星穹之力",
               "brief": "",
-              "description": "1、连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率提高1%，最高5%（触发后重置几率），伤害为正常伤害的50%#r2、星图：触发连星后可获得星图状态4回合（已处于星图状态的回合无法获得），该状态下使用特定技能将消耗星图状态并触发技能的星图效果",
-              "displayDescription": "1、连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率提高1%，最高5%（触发后重置几率），伤害为正常伤害的50%#r2、星图：触发连星后可获得星图状态4回合（已处于星图状态的回合无法获得），该状态下使用特定技能将消耗星图状态并触发技能的星图效果",
+              "description": "1、连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率提高1%，最高5%（触发后重置几率），伤害为正常伤害的50%；星雷贯日额外增加5%几率#r2、星图：触发连星后可获得星图状态4回合（已处于星图状态的回合无法获得），该状态下使用特定技能将消耗星图状态并触发技能的星图效果",
+              "displayDescription": "1、连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率提高1%，最高5%（触发后重置几率），伤害为正常伤害的50%；星雷贯日额外增加5%几率#r2、星图：触发连星后可获得星图状态4回合（已处于星图状态的回合无法获得），该状态下使用特定技能将消耗星图状态并触发技能的星图效果",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -65080,16 +65332,18 @@
               "empty": false,
               "name": "紫电三",
               "title": "紫电二",
-              "brief": "对非人物目标造成的伤害结果增加10%",
-              "description": "星雷贯日对非人物目标造成的伤害结果增加10%",
-              "displayDescription": "星雷贯日对非人物目标造成的伤害结果增加10%",
+              "brief": "对非人物目标造成的伤害结果增加10%，处于星图状态时额外提高10%，且对人物目标也生效",
+              "description": "星雷贯日对非人物目标造成的伤害结果增加10%，处于星图状态时额外提高10%，且对人物目标也生效",
+              "displayDescription": "星雷贯日对非人物目标造成的伤害结果增加10%，处于星图状态时额外提高10%，且对人物目标也生效",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1704
+                ]
               }
             }
           ]
@@ -65273,8 +65527,8 @@
               "name": "星穹之力",
               "title": "鬼谷33",
               "brief": "",
-              "description": "（1）连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率增加1%，最高5%，伤害为正常伤害的50%，触发后重置#r（2）进入战斗时获得1种星象状态，触发连星时获得1种星象状态（星象状态无回合限制），同一种星象状态无法叠加，不同星象状态可以叠加#r贪狼：纵岩伤害结果增加30%#r破军：星雷贯日触发连星的几率增加30%，伤害结果增加10%#r七杀：星图法术有30%几率触发星图效果，使用星蚀必然触发星图效果",
-              "displayDescription": "（1）连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率增加1%，最高5%，伤害为正常伤害的50%，触发后重置#r（2）进入战斗时获得1种星象状态，触发连星时获得1种星象状态（星象状态无回合限制），同一种星象状态无法叠加，不同星象状态可以叠加#r贪狼：纵岩伤害结果增加30%#r破军：星雷贯日触发连星的几率增加30%，伤害结果增加10%#r七杀：星图法术有30%几率触发星图效果，使用星蚀必然触发星图效果",
+              "description": "（1）连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率增加1%，最高5%，伤害为正常伤害的50%，触发后重置；星雷贯日额外增加5%几率#r（2）进入战斗时获得1种星象状态，触发连星时获得1种星象状态（星象状态无回合限制），同一种星象状态无法叠加，不同星象状态可以叠加#r贪狼：纵岩伤害结果增加30%#r破军：星雷贯日触发连星的几率增加30%，伤害结果增加10%#r七杀：星图法术有30%几率触发星图效果，使用星蚀必然触发星图效果",
+              "displayDescription": "（1）连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率增加1%，最高5%，伤害为正常伤害的50%，触发后重置；星雷贯日额外增加5%几率#r（2）进入战斗时获得1种星象状态，触发连星时获得1种星象状态（星象状态无回合限制），同一种星象状态无法叠加，不同星象状态可以叠加#r贪狼：纵岩伤害结果增加30%#r破军：星雷贯日触发连星的几率增加30%，伤害结果增加10%#r七杀：星图法术有30%几率触发星图效果，使用星蚀必然触发星图效果",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -65604,16 +65858,19 @@
               "empty": false,
               "name": "紫电一",
               "title": "紫电一",
-              "brief": "根据星象数量，每种增加伤害结果5%",
-              "description": "每种星象状态，增加星雷贯日和纵岩5%法术伤害",
-              "displayDescription": "每种星象状态，增加星雷贯日和纵岩5%法术伤害",
+              "brief": "根据星象数量，每种增加伤害结果10%",
+              "description": "每种星象状态，增加星雷贯日和纵岩10%法术伤害",
+              "displayDescription": "每种星象状态，增加星雷贯日和纵岩10%法术伤害",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1704,
+                  1705
+                ]
               }
             },
             {
@@ -65837,8 +66094,8 @@
               "name": "星穹之力",
               "title": "鬼谷星穹之力",
               "brief": "",
-              "description": "1、连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率提高1%，最高5%（触发后重置几率），伤害为正常伤害的50%#r2、星图：触发连星后可获得星图状态4回合（已处于星图状态的回合无法获得），该状态下使用特定技能将消耗星图状态并触发技能的星图效果",
-              "displayDescription": "1、连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率提高1%，最高5%（触发后重置几率），伤害为正常伤害的50%#r2、星图：触发连星后可获得星图状态4回合（已处于星图状态的回合无法获得），该状态下使用特定技能将消耗星图状态并触发技能的星图效果",
+              "description": "1、连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率提高1%，最高5%（触发后重置几率），伤害为正常伤害的50%；星雷贯日额外增加5%几率#r2、星图：触发连星后可获得星图状态4回合（已处于星图状态的回合无法获得），该状态下使用特定技能将消耗星图状态并触发技能的星图效果",
+              "displayDescription": "1、连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率提高1%，最高5%（触发后重置几率），伤害为正常伤害的50%；星雷贯日额外增加5%几率#r2、星图：触发连星后可获得星图状态4回合（已处于星图状态的回合无法获得），该状态下使用特定技能将消耗星图状态并触发技能的星图效果",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -66208,16 +66465,18 @@
               "empty": false,
               "name": "紫电三",
               "title": "紫电二",
-              "brief": "对非人物目标造成的伤害结果增加10%",
-              "description": "星雷贯日对非人物目标造成的伤害结果增加10%",
-              "displayDescription": "星雷贯日对非人物目标造成的伤害结果增加10%",
+              "brief": "对非人物目标造成的伤害结果增加10%，处于星图状态时额外提高10%，且对人物目标也生效",
+              "description": "星雷贯日对非人物目标造成的伤害结果增加10%，处于星图状态时额外提高10%，且对人物目标也生效",
+              "displayDescription": "星雷贯日对非人物目标造成的伤害结果增加10%，处于星图状态时额外提高10%，且对人物目标也生效",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1704
+                ]
               }
             }
           ]
@@ -66401,8 +66660,8 @@
               "name": "星穹之力",
               "title": "鬼谷33",
               "brief": "",
-              "description": "（1）连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率增加1%，最高5%，伤害为正常伤害的50%，触发后重置#r（2）进入战斗时获得1种星象状态，触发连星时获得1种星象状态（星象状态无回合限制），同一种星象状态无法叠加，不同星象状态可以叠加#r贪狼：纵岩伤害结果增加30%#r破军：星雷贯日触发连星的几率增加30%，伤害结果增加10%#r七杀：星图法术有30%几率触发星图效果，使用星蚀必然触发星图效果",
-              "displayDescription": "（1）连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率增加1%，最高5%，伤害为正常伤害的50%，触发后重置#r（2）进入战斗时获得1种星象状态，触发连星时获得1种星象状态（星象状态无回合限制），同一种星象状态无法叠加，不同星象状态可以叠加#r贪狼：纵岩伤害结果增加30%#r破军：星雷贯日触发连星的几率增加30%，伤害结果增加10%#r七杀：星图法术有30%几率触发星图效果，使用星蚀必然触发星图效果",
+              "description": "（1）连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率增加1%，最高5%，伤害为正常伤害的50%，触发后重置；星雷贯日额外增加5%几率#r（2）进入战斗时获得1种星象状态，触发连星时获得1种星象状态（星象状态无回合限制），同一种星象状态无法叠加，不同星象状态可以叠加#r贪狼：纵岩伤害结果增加30%#r破军：星雷贯日触发连星的几率增加30%，伤害结果增加10%#r七杀：星图法术有30%几率触发星图效果，使用星蚀必然触发星图效果",
+              "displayDescription": "（1）连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率增加1%，最高5%，伤害为正常伤害的50%，触发后重置；星雷贯日额外增加5%几率#r（2）进入战斗时获得1种星象状态，触发连星时获得1种星象状态（星象状态无回合限制），同一种星象状态无法叠加，不同星象状态可以叠加#r贪狼：纵岩伤害结果增加30%#r破军：星雷贯日触发连星的几率增加30%，伤害结果增加10%#r七杀：星图法术有30%几率触发星图效果，使用星蚀必然触发星图效果",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -66732,16 +66991,19 @@
               "empty": false,
               "name": "紫电一",
               "title": "紫电一",
-              "brief": "根据星象数量，每种增加伤害结果5%",
-              "description": "每种星象状态，增加星雷贯日和纵岩5%法术伤害",
-              "displayDescription": "每种星象状态，增加星雷贯日和纵岩5%法术伤害",
+              "brief": "根据星象数量，每种增加伤害结果10%",
+              "description": "每种星象状态，增加星雷贯日和纵岩10%法术伤害",
+              "displayDescription": "每种星象状态，增加星雷贯日和纵岩10%法术伤害",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1704,
+                  1705
+                ]
               }
             },
             {
@@ -66965,8 +67227,8 @@
               "name": "星穹之力",
               "title": "鬼谷星穹之力",
               "brief": "",
-              "description": "1、连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率提高1%，最高5%（触发后重置几率），伤害为正常伤害的50%#r2、星图：触发连星后可获得星图状态4回合（已处于星图状态的回合无法获得），该状态下使用特定技能将消耗星图状态并触发技能的星图效果",
-              "displayDescription": "1、连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率提高1%，最高5%（触发后重置几率），伤害为正常伤害的50%#r2、星图：触发连星后可获得星图状态4回合（已处于星图状态的回合无法获得），该状态下使用特定技能将消耗星图状态并触发技能的星图效果",
+              "description": "1、连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率提高1%，最高5%（触发后重置几率），伤害为正常伤害的50%；星雷贯日额外增加5%几率#r2、星图：触发连星后可获得星图状态4回合（已处于星图状态的回合无法获得），该状态下使用特定技能将消耗星图状态并触发技能的星图效果",
+              "displayDescription": "1、连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率提高1%，最高5%（触发后重置几率），伤害为正常伤害的50%；星雷贯日额外增加5%几率#r2、星图：触发连星后可获得星图状态4回合（已处于星图状态的回合无法获得），该状态下使用特定技能将消耗星图状态并触发技能的星图效果",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -67034,16 +67296,18 @@
               "empty": false,
               "name": "蓝玉一",
               "title": "蓝玉一",
-              "brief": "造成的伤害增加等级×1",
-              "description": "星雷贯日对目标造成的伤害增加等级×1",
-              "displayDescription": "星雷贯日对目标造成的伤害增加等级×1",
+              "brief": "增加伤害结果",
+              "description": "星雷贯日对目标造成的伤害增加等级×0.8+30",
+              "displayDescription": "星雷贯日对目标造成的伤害增加等级×0.8+30",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  1704
+                ]
               }
             },
             {
@@ -67529,8 +67793,8 @@
               "name": "星穹之力",
               "title": "鬼谷33",
               "brief": "",
-              "description": "（1）连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率增加1%，最高5%，伤害为正常伤害的50%，触发后重置#r（2）进入战斗时获得1种星象状态，触发连星时获得1种星象状态（星象状态无回合限制），同一种星象状态无法叠加，不同星象状态可以叠加#r贪狼：纵岩伤害结果增加30%#r破军：星雷贯日触发连星的几率增加30%，伤害结果增加10%#r七杀：星图法术有30%几率触发星图效果，使用星蚀必然触发星图效果",
-              "displayDescription": "（1）连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率增加1%，最高5%，伤害为正常伤害的50%，触发后重置#r（2）进入战斗时获得1种星象状态，触发连星时获得1种星象状态（星象状态无回合限制），同一种星象状态无法叠加，不同星象状态可以叠加#r贪狼：纵岩伤害结果增加30%#r破军：星雷贯日触发连星的几率增加30%，伤害结果增加10%#r七杀：星图法术有30%几率触发星图效果，使用星蚀必然触发星图效果",
+              "description": "（1）连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率增加1%，最高5%，伤害为正常伤害的50%，触发后重置；星雷贯日额外增加5%几率#r（2）进入战斗时获得1种星象状态，触发连星时获得1种星象状态（星象状态无回合限制），同一种星象状态无法叠加，不同星象状态可以叠加#r贪狼：纵岩伤害结果增加30%#r破军：星雷贯日触发连星的几率增加30%，伤害结果增加10%#r七杀：星图法术有30%几率触发星图效果，使用星蚀必然触发星图效果",
+              "displayDescription": "（1）连星：门派法术攻击时，有2%几率造成法术连击，每击倒一个目标几率增加1%，最高5%，伤害为正常伤害的50%，触发后重置；星雷贯日额外增加5%几率#r（2）进入战斗时获得1种星象状态，触发连星时获得1种星象状态（星象状态无回合限制），同一种星象状态无法叠加，不同星象状态可以叠加#r贪狼：纵岩伤害结果增加30%#r破军：星雷贯日触发连星的几率增加30%，伤害结果增加10%#r七杀：星图法术有30%几率触发星图效果，使用星蚀必然触发星图效果",
               "description2": "",
               "description3": "",
               "sourceParams": {
@@ -68182,16 +68446,18 @@
               "empty": false,
               "name": "蓝玉二",
               "title": "蓝玉二",
-              "brief": "效果增加=武器攻击×5%×灵印数量，古巫状态视为拥有4个灵印",
-              "description": "巫林春晓的治疗效果增加武器攻击×5%×当前灵印数量，处于古巫状态下视为拥有4个灵印",
-              "displayDescription": "巫林春晓的治疗效果增加武器攻击×5%×当前灵印数量，处于古巫状态下视为拥有4个灵印",
+              "brief": "效果增加=武器攻击×4%×灵印数量，古巫状态视为拥有4个灵印",
+              "description": "巫林春晓恢复的气血效果增加武器攻击×4%×当前灵印数量，处于古巫状态下视为拥有4个灵印",
+              "displayDescription": "巫林春晓恢复的气血效果增加武器攻击×4%×当前灵印数量，处于古巫状态下视为拥有4个灵印",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3605
+                ]
               }
             },
             {
@@ -68746,16 +69012,18 @@
               "empty": false,
               "name": "蓝玉二",
               "title": "蓝玉二",
-              "brief": "效果增加=武器攻击×5%×灵印数量，古巫状态视为拥有4个灵印",
-              "description": "巫林春晓的恢复的气血效果增加武器攻击×5%×当前灵印数量，处于古巫状态下视为拥有4个灵印",
-              "displayDescription": "巫林春晓的恢复的气血效果增加武器攻击×5%×当前灵印数量，处于古巫状态下视为拥有4个灵印",
+              "brief": "效果增加=武器攻击×4%×灵印数量，古巫状态视为拥有4个灵印",
+              "description": "巫林春晓恢复的气血效果增加武器攻击×4%×当前灵印数量，处于古巫状态下视为拥有4个灵印",
+              "displayDescription": "巫林春晓恢复的气血效果增加武器攻击×4%×当前灵印数量，处于古巫状态下视为拥有4个灵印",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3605
+                ]
               }
             },
             {
@@ -69310,16 +69578,18 @@
               "empty": false,
               "name": "蓝玉二",
               "title": "蓝玉二",
-              "brief": "效果增加=武器攻击×5%×灵印数量，古巫状态视为拥有4个灵印",
-              "description": "巫林春晓的恢复的气血效果增加武器攻击×5%×当前灵印数量，处于古巫状态下视为拥有4个灵印",
-              "displayDescription": "巫林春晓的恢复的气血效果增加武器攻击×5%×当前灵印数量，处于古巫状态下视为拥有4个灵印",
+              "brief": "效果增加=武器攻击×4%×灵印数量，古巫状态视为拥有4个灵印",
+              "description": "巫林春晓恢复的气血效果增加武器攻击×4%×当前灵印数量，处于古巫状态下视为拥有4个灵印",
+              "displayDescription": "巫林春晓恢复的气血效果增加武器攻击×4%×当前灵印数量，处于古巫状态下视为拥有4个灵印",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3605
+                ]
               }
             },
             {
@@ -69874,16 +70144,18 @@
               "empty": false,
               "name": "蓝玉二",
               "title": "蓝玉二",
-              "brief": "效果增加=武器攻击×5%×灵印数量，古巫状态视为拥有4个灵印",
-              "description": "巫林春晓的恢复的气血效果增加武器攻击×5%×当前灵印数量，处于古巫状态下视为拥有4个灵印",
-              "displayDescription": "巫林春晓的恢复的气血效果增加武器攻击×5%×当前灵印数量，处于古巫状态下视为拥有4个灵印",
+              "brief": "效果增加=武器攻击×4%×灵印数量，古巫状态视为拥有4个灵印",
+              "description": "巫林春晓恢复的气血效果增加武器攻击×4%×当前灵印数量，处于古巫状态下视为拥有4个灵印",
+              "displayDescription": "巫林春晓恢复的气血效果增加武器攻击×4%×当前灵印数量，处于古巫状态下视为拥有4个灵印",
               "description2": "",
               "description3": "",
               "sourceParams": {
                 "magicId": 0,
                 "addCannotUseTips": 0,
                 "effects": [],
-                "relatedSkills": []
+                "relatedSkills": [
+                  3605
+                ]
               }
             },
             {

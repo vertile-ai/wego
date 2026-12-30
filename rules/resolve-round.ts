@@ -523,10 +523,10 @@ export function resolveRound(
       };
     }
     applyShadowStrikeStarBurst(battle, collector, actionId, actor, ability);
-    // Ambush (anxi) Hejing enhances Gangqie: from 3 targets to 4, and while stealthed it ignores group attack rules.
+    // Ambush (anxi) Hejing enhances Gangqie: from 3 targets to 4, and while stealthed or under nightShadow it ignores group attack rules.
     if (ability.id === "sect_tianmo_li_shadow_strike_silent_kill" && hasNativeStarTalent(actor, 8833)) {
       ability = { ...ability, additionalTargetCount: (ability.additionalTargetCount ?? 0) + 1,
-        ...(actor.hasStatus("stealthed") ? { ignoresGroupAttackRule: true } : {}) };
+        ...(actor.hasStatus("stealthed") || actor.hasStatus("nightShadow") ? { ignoresGroupAttackRule: true } : {}) };
     }
     ability = abilityWithSupportStarRage({ ...actor.toState(), starTalentBattle: actor.starTalentBattle }, ability, battle.round);
     // Awaken can target downed units only with Wange Lanyu III learned.

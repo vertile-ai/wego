@@ -55,6 +55,8 @@ export interface NpcHeroSpec {
   aiProfile?: MonsterAiProfile;
   /** Panel the mode has already computed from the curves (Zhenmo also applies a per-stage bonus); when set, profiles are not used. */
   baseStats?: BaseStats;
+  /** Weapon look that replaces the one the host appearance gives (a story boss holding a named weapon); drops the light-weapon flag. */
+  nativeWeaponAppearanceId?: string;
 }
 
 export interface NpcSummonSpec {
@@ -191,7 +193,7 @@ export function buildNpcHero(
     role: spec.combatRole,
     abilityIds,
     modelId: spec.modelId,
-    ...monsterAppearance(spec.modelId, context.tier, { boss: spec.role === "boss", fixedDye: spec.nativeDyeColors }),
+    ...heroAppearance(spec, context.tier),
     ...aiProfileFor(spec.aiProfile ?? context.aiProfile),
   }, "pve").toState();
 }
@@ -238,6 +240,14 @@ export function buildNpcSummon(context: NpcBuildContext, spec: NpcSummonSpec): S
     ...monsterAppearance(spec.modelId, context.tier, { boss: false, fixedDye: spec.nativeDyeColors }),
     ...aiProfileFor(context.aiProfile),
   }, "pve").toState();
+}
+
+/** Host appearance of a hero monster; an explicit weapon look replaces the host weapon and its light-weapon flag. */
+function heroAppearance(spec: NpcHeroSpec, tier: number): MonsterAppearanceFields {
+  const appearance = { ...monsterAppearance(spec.modelId, tier, { boss: spec.role === "boss", fixedDye: spec.nativeDyeColors }) };
+  if (spec.nativeWeaponAppearanceId === undefined) return appearance;
+  delete appearance.nativeAdorned;
+  return { ...appearance, nativeWeaponAppearanceId: spec.nativeWeaponAppearanceId };
 }
 
 function aiProfileFor(profile: MonsterAiProfile | undefined): { aiProfile?: MonsterAiProfile } {

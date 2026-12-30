@@ -13,14 +13,14 @@ curves:
   physicalDefense: { tau: 115, bands: [[1360, 2080], [1180, 1880], [1000, 1680], [820, 1480], [640, 1280]] }
   magicDefense: { tau: 150, bands: [[880, 1400], [820, 1250], [760, 1100], [700, 950], [640, 800]] }
   speed: { tau: 200, bands: [[600, 1000], [560, 925], [520, 850], [480, 775], [440, 700]] }
-  # Physical hit: band 3 at tier 48 roughly equals the hit of a same-level system character, 42 x level + 225; the
-  # higher the band (toward 1), the harder to dodge. The original values are multiplied by about 1.46 overall, which
-  # roughly halves the dodge rate of heroes and summons against monster basic attacks (WEGO setting).
-  physicalHit: { tau: 150, bands: [[5400, 6275], [5100, 5925], [4825, 5550], [4525, 5175], [4225, 4825]] }
+  # Physical hit: calibrated on how often monster basic attacks land on a fully built level-119 physical hero (dodge
+  # 2880): about 93% for band 5 at tier 1, 97% or more for bands 1 to 3. The higher the band (toward 1), the harder
+  # to dodge (WEGO setting).
+  physicalHit: { tau: 150, bands: [[7075, 8250], [6675, 7775], [6300, 7275], [5900, 6775], [5500, 6300]] }
   # Physical dodge: calibrated on the dodge rate against basic attacks of a fully built level-119 physical hero (hit
-  # about 3930); band 1 is hardest to hit. Tier 1 to tier 99: band 1 12% to 16%, band 2 10% to 14%, band 3 8% to 12%,
+  # about 5220); band 1 is hardest to hit. Tier 1 to tier 99: band 1 12% to 16%, band 2 10% to 14%, band 3 8% to 12%,
   # band 4 6% to 10%, band 5 4% to 8%.
-  physicalDodge: { tau: 150, bands: [[1550, 1675], [1500, 1625], [1425, 1550], [1350, 1500], [1250, 1425]] }
+  physicalDodge: { tau: 150, bands: [[2900, 3050], [2875, 3000], [2775, 2900], [2675, 2875], [2525, 2775]] }
 
 # Slow special speed band, shaped like the five speed bands; it does not get slower past tier 99.
 slowSpeed: [240, 110]

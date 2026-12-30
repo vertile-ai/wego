@@ -9,7 +9,7 @@ import { applyLingyueStarBurst } from "./lingyue";
 import type { AbilityDefinition, AbilityEffect, BattleEvent, RoundOrders, StatusInstance, UnitId } from "../types";
 import { applyDamage } from "./damage";
 import { isWumingHaoming } from "./sect-wuming";
-import { ALCOHOL_ONLY_STATUS_IDS, type EventCollector, type RandomSource, WUMING_WIND_GUARD_HAOMING_SKILL_ID, oppositeSide, readRoll } from "./shared";
+import { type EventCollector, type RandomSource, WUMING_WIND_GUARD_HAOMING_SKILL_ID, oppositeSide, readRoll } from "./shared";
 import { applyStatus, isSealTypeStatusId } from "./status";
 import { summonUnderworldCompanions } from "./summoned-units";
 import { canSelectEnemy, removeStealth } from "./targets";
@@ -29,17 +29,15 @@ export function starBurstTargetBonus(starBurst: string | undefined, ability: Abi
   return 0;
 }
 
-/** Clears non-seal debuffs; the xuanhu star burst also clears alcohol and medicine digestion. */
+/** Clears non-seal debuffs; special statuses such as alcohol and medicine digestion and the snake gall wine penalty stay. */
 export function cleanseNonSealDebuffs(
   collector: EventCollector,
   actionId: string,
   sourceId: UnitId,
   target: BattleUnit,
-  includeAlcohol: boolean,
 ): void {
   const removed = target.removeStatuses((status) => (
-    (statusIsNegative(status) && statusIsDispellable(status) && !isSealTypeStatusId(status.statusId))
-    || (includeAlcohol && ALCOHOL_ONLY_STATUS_IDS.has(status.statusId))
+    statusIsNegative(status) && statusIsDispellable(status) && !isSealTypeStatusId(status.statusId)
   ));
   for (const status of removed) {
             collector.emit({
@@ -242,10 +240,10 @@ export function applyStarBurstAfterAction(
       }
       return;
     case "wuliang/recovery":
-      // Healed targets lose non-seal debuffs as well as alcohol and medicine digestion.
+      // Healed targets lose non-seal debuffs; digestion and the snake gall wine penalty are not cleared.
       for (const target of targets) {
         if (collector.events.some((event) => event.type === "HealApplied" && event.actionId === actionId && event.targetId === target.id)) {
-          cleanseNonSealDebuffs(collector, actionId, actor.id, target, true);
+          cleanseNonSealDebuffs(collector, actionId, actor.id, target);
         }
       }
       return;

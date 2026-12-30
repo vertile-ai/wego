@@ -814,13 +814,13 @@ export function applyStarTalentSealAfterAction(
     });
   }
 
-  // Two follow-up effects of Piaomiao Fu: Chengguang I adds 3 rounds of duration (Piaomiao Fu added by star talents keeps its own native round count and is not extended),
+  // Two follow-up effects of Piaomiao Fu: Chengguang I adds 1 round of duration (Piaomiao Fu added by star talents keeps its own native round count and is not extended),
   // and 8756 restores 3 per hero level. The restore value is explicit in the native text and uses the shared healing entry.
   if (ability.id === "sect_qixing_fangcun_talisman_guard_heavenly_seal") {
     const current = actor.statuses.find((status) => status.statusId === "firstAttackImmune" && status.sourceSkillId === ability.id);
     if (current !== undefined && hasSealStarSkill(actor, 8704)) {
       actor.removeStatusInstance(current);
-      const extended = { ...current, remainingRounds: current.remainingRounds + 3 };
+      const extended = { ...current, remainingRounds: current.remainingRounds + 1 };
       actor.applyStatusInstance(extended);
       emitStarTalentStatusApplied(collector, actionId, actor.id, actor, extended);
     }
@@ -1016,12 +1016,13 @@ export function applyStarTalentSealAfterStatus(
     starTalentEffectId(rule.nativeTalentId) === nativeTalentId
   ));
 
-  // After a failed Zhuihun Pojia / Lihun Shixin seal, the native text still always leaves the matching two-round
+  // After a failed Zhuihun Pojia / Lihun Shixin seal, a 40% chance leaves the matching one-round
   // "armor break / mind loss": it only lowers defense or spirit, and does not forbid skills. Amount reuses the fixed 200 of both skills on a successful seal.
   const failureStatusTalentId = [8751, 8764].find(sourceHasTalent);
   if (!sealed && failureStatusTalentId !== undefined
     && (sourceAbility?.id === "sect_qixing_fangcun_talisman_guard_armor_break"
-      || sourceAbility?.id === "sect_qixing_fangcun_talisman_guard_returning_seal")) {
+      || sourceAbility?.id === "sect_qixing_fangcun_talisman_guard_returning_seal")
+    && starTalentRoll(battle, collector, random, actionId, source.id, target.id, failureStatusTalentId, "failure-status", 4_000)) {
     const sourceSkillId = `star-talent.${failureStatusTalentId}`;
     applyStatus(
       battle,
@@ -1030,8 +1031,8 @@ export function applyStarTalentSealAfterStatus(
       source.id,
       target,
       sourceAbility.id.endsWith("armor_break")
-        ? { kind: "status", statusId: "defenseDown", remainingRounds: 2, amount: 200, defenseScope: "physical" }
-        : { kind: "status", statusId: "attackDown", remainingRounds: 2, amount: 200, attackScope: "magic" },
+        ? { kind: "status", statusId: "defenseDown", remainingRounds: 1, amount: 200, defenseScope: "physical" }
+        : { kind: "status", statusId: "attackDown", remainingRounds: 1, amount: 200, attackScope: "magic" },
       random,
       rules,
       undefined,

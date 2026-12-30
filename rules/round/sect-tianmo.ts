@@ -155,16 +155,6 @@ export function applyTianmoPlantPoisonLifecycle(
     }
   }
 
-  // biyou 1: a rage skill that hits always applies plant poison. Rage skills are identified by their stable rage_* ids,
-  // never by Chinese names; each target actually hit gets it once.
-  if ((hasTalent(8897) || hasTalent(11310))
-    && (ability.tags.includes("rage") || isRageAbilityId(ability.id))) {
-    const nativeTalentId = hasTalent(8897) ? 8897 : 11310;
-    for (const target of hitTargets.values()) {
-      applyPlantPoison(target, nativeTalentId, TIANMO_PLANT_POISON_ROUNDS);
-    }
-  }
-
   // biyou 2: cold-cherry-snow's frost is replaced by 4 rounds of plant poison. First remove the slow this skill applied,
   // then apply the replacement. The poison amount uses the WEGO setting above.
   if (hasTalent(11311) && ability.id === "soul_tianmo_li_cold-cherry-snow") {
@@ -187,6 +177,25 @@ export function applyTianmoPlantPoisonLifecycle(
       applyPlantPoison(target, 11311, TIANMO_COLD_CHERRY_PLANT_POISON_ROUNDS);
     }
   }
+}
+
+/**
+ * Anxi Biyou I: using a rage skill (stable rage_* ids, never Chinese names) grants 3 rounds of [anxi]:
+ * attacks ignore 3% defense, plus 3% per carried armor-penetration equipment effect.
+ */
+export function applyTianmoShadowAssault(
+  battle: Battle, collector: EventCollector, actionId: string, actor: BattleUnit, ability: AbilityDefinition,
+  random: RandomSource, rules: CombatRulesConfig, hasTalent: (nativeTalentId: number) => boolean,
+): void {
+  const nativeTalentId = [8897, 11310].find(hasTalent);
+  if (nativeTalentId === undefined || !actor.isActive()
+    || !(ability.tags.includes("rage") || isRageAbilityId(ability.id))) return;
+  const state = actor.toState();
+  const armorPenetrationCount = (state.kind === "hero" ? state.equipmentPassiveIds ?? [] : [])
+    .filter(id => id === "armor_penetration").length;
+  applyStatus(battle, collector, actionId, actor.id, actor,
+    { kind: "status", statusId: "shadowAssault", remainingRounds: 3, amountBps: 300 + armorPenetrationCount * 300 },
+    random, rules, ability, `star-talent.${nativeTalentId}`);
 }
 
 /** Shadow-assault knockout nodes: stealth, damage bonus after a plant-poison knockout, and battle-long marks. */
@@ -225,7 +234,9 @@ export function applyTianmoNightShadowLifecycle(
   hasNativeTalent: (nativeTalentId: number) => boolean,
 ): void {
   // After any of the three native skills resolves, first remove one old nightShadow; stealth itself is still handled by the existing reveal logic.
-  if (TIANMO_NIGHT_SHADOW_SKILL_IDS.has(ability.id)) {
+  // Anxi Hejing: Gangqie used under nightShadow also consumes it.
+  if (TIANMO_NIGHT_SHADOW_SKILL_IDS.has(ability.id)
+    || ability.id === "sect_tianmo_li_shadow_strike_silent_kill" && hasNativeTalent(8833)) {
     const removed = actor.removeStatuses((status) => status.statusId === "nightShadow", 1);
     for (const status of removed) {
       collector.emit({

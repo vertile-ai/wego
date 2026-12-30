@@ -47,6 +47,8 @@ export interface EncounterBattleOptions {
   };
   /** Special rules of a story battle; seats follow the order the enemies are built (0 is the leader). */
   questRules?: EncounterQuestRules;
+  /** Weapon look of the leader only (a story boss holding a named weapon). */
+  leaderWeaponAppearanceId?: string;
 }
 
 /** Builds the enemy squad of an encounter; Yijie Taoxing also brings reserve Dixing. Shared by battle start and later stages. */
@@ -91,6 +93,7 @@ export function buildEncounterOpponents(
       ...(encounter.leaderModelId === undefined ? {} : { leaderModelId: encounter.leaderModelId }),
       ...(encounter.aiProfile === undefined ? {} : { aiProfile: encounter.aiProfile }),
       ...(encounter.leaderAiProfile === undefined ? {} : { leaderAiProfile: encounter.leaderAiProfile }),
+      ...(encounter.leaderWeaponAppearanceId === undefined ? {} : { leaderWeaponAppearanceId: encounter.leaderWeaponAppearanceId }),
       ...(encounter.squadTemplateId === undefined ? {} : { squadTemplateId: encounter.squadTemplateId, templateSeed: seed }),
     });
   const escortUnits = (encounter.escorts ?? []).flatMap((loadout, index) => buildEncounterSummonEnemyUnits({

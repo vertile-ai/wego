@@ -4,6 +4,7 @@ import { applyDamage } from "wego-engine/rules/round/damage";
 import { Battle } from "wego-engine/rules/battle";
 import { HERO_BASE_PHYSICAL_CRITICAL_CHANCE_BPS } from "wego-engine/rules/build";
 import { applyFormationStats, formationRestraintBps, getFormation } from "wego-engine/rules/formations";
+import { PVE_PRESETS, pveRoleStats } from "wego-engine/rules/pve-tier-curves";
 import { resolveRound } from "wego-engine/rules/resolve-round";
 import { createFiveVFiveScenario } from "wego-engine/rules/scenario";
 import {
@@ -18,8 +19,8 @@ const bindingLight = "sect_qixing_fangcun_talisman_guard_binding_light";
 
 function scenario(patch: (units: any) => void = () => {}) {
   const state = structuredClone(createFiveVFiveScenario("balanced", "pvp").initialState) as any;
-  // Hit over dodge of 2.5 keeps the dodge chance (12.46%) clear of its floor, so added percentage points show in full.
-  state.units[attacker].baseStats.physicalHit = 2_500;
+  // Hit over dodge of 2 keeps the dodge chance (5.22%) clear of its floor, so added percentage points show in full.
+  state.units[attacker].baseStats.physicalHit = 2_000;
   state.units[defender].baseStats.physicalDodge = 1_000;
   patch(state.units);
   return state;
@@ -108,9 +109,16 @@ test("healing adds the caster's and the target's bonuses", () => {
 describe("dodge", () => {
   test("physical dodge follows one curve of hit over dodge, then adds percentage points", () => {
     const chance = (dodge: number, hitBonus = 0, dodgeBonus = 0) => calculatePhysicalDodgeChanceBps(1_000, dodge, hitBonus, dodgeBonus);
-    // Hit over dodge of 2.5, 1 and 0.5: 1 / (1 + e^1.95) = 12.45%, 1 / (1 + e^-0.9) = 71.09%, 1 / (1 + e^-1.85) = 86.41%.
-    expect([chance(400), chance(1_000), chance(2_000)]).toEqual([1_246, 7_109, 8_641]);
-    expect([chance(400, 0, 2_000), chance(400, 500), chance(400, 9_000), chance(400, 0, 20_000)]).toEqual([3_246, 746, 50, 9_500]);
+    // Hit over dodge of 2, 1.6 and 1.25: 1 / (1 + e^2.898), 1 / (1 + e^1.218) and 1 / (1 + e^-0.252).
+    expect([chance(500), chance(625), chance(800)]).toEqual([523, 2_283, 5_627]);
+    expect([chance(500, 0, 2_000), chance(500, 200), chance(500, 9_000), chance(500, 0, 20_000)]).toEqual([2_523, 323, 50, 9_500]);
+  });
+
+  test("a sectless level 10 hero with every point in strength lands four in five normal attacks on a same-level monster", () => {
+    // Hit: 80 strength x 2 + 30 + an average weapon's 80 = 270. Dodge: band 3 at tier 1 is 2775 at level 119, times 270 / 4594.
+    const { physicalDodge } = pveRoleStats({ ...PVE_PRESETS.spell, physicalDodge: 3 }, 1, 10, "spell");
+    expect(physicalDodge).toBe(163);
+    expect(calculatePhysicalDodgeChanceBps(270, physicalDodge!, 0, 0)).toBe(1_892);
   });
 
   test("spell dodge odds double for every 20% of dodge over hit", () => {

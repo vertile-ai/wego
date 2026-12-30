@@ -25,6 +25,8 @@ export interface SeriesScore {
   a: string;
   b: string;
   score: [number, number];
+  /** Neither side could play. Both take a loss and nobody wins. Pool series only. */
+  doubleForfeit?: boolean;
 }
 
 interface Match {
@@ -34,6 +36,7 @@ interface Match {
   group?: number;
   score?: [number, number];
   winner?: string | null;
+  doubleForfeit?: boolean;
   bye?: boolean;
 }
 
@@ -119,10 +122,13 @@ export function tournament(rules: TournamentRules, scores: Record<string, Series
     const result = scores[key];
     if (!result) return { key, a, b };
     if (!a || !b || result.a !== a || result.b !== b) throw Error("Score does not match draw: " + key);
-    return { key, a, b, score: result.score, winner: seriesWinner(result, bo) };
+    const winner = seriesWinner(result, bo);
+    if (!result.doubleForfeit) return { key, a, b, score: result.score, winner };
+    if (winner || !key.startsWith("p")) throw Error("Double forfeit needs an undecided pool series: " + key);
+    return { key, a, b, score: result.score, winner, doubleForfeit: true };
   }
   function schedule(round: TournamentRound) {
-    if (!next && round.matches.some(m => !m.bye && !m.winner && m.a && m.b)) next = round;
+    if (!next && round.matches.some(m => !m.bye && !m.winner && !m.doubleForfeit && m.a && m.b)) next = round;
     return round;
   }
 
@@ -145,8 +151,15 @@ export function tournament(rules: TournamentRules, scores: Record<string, Series
         const match = record(key, a, b, pointsBo);
         if (groups > 1) match.group = group;
         points.push(match);
-        if (!match.winner) continue;
+        if (!match.winner && !match.doubleForfeit) continue;
         completed++;
+        if (match.doubleForfeit) {
+          for (const row of [left, right]) {
+            row.lost++;
+            row.points += lossPoints;
+          }
+          continue;
+        }
         const [winner, loser] = match.winner === a ? [left, right] : [right, left];
         winner.won++;
         winner.points += winPoints;

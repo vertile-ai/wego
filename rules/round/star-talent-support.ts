@@ -439,9 +439,11 @@ export function applyUnderworldCompanionStarTalents(
       applyHeal(battle, collector, actionId, actor.id, pet, Math.max(pet.level * 2, Math.floor(damage * 0.3)), rules, 0, random);
     }
   }
-  if (hasSupportStarTalentSkill(owner, 9539)) {
+  // Tongling Biyou II: the 150 page (9547) adds 15% HP per evolution, the lower pages (9539) 10%.
+  const evolutionHpBps = hasSupportStarTalentSkill(owner, 9547) ? 1_500 : hasSupportStarTalentSkill(owner, 9539) ? 1_000 : undefined;
+  if (evolutionHpBps !== undefined) {
     // Evolution raises current HP by the max HP increase; max HP and attack sync with the situation, and the HP change is recorded as a heal event.
-    const evolved = battle.evolveUnderworldCompanion(actor.id);
+    const evolved = battle.evolveUnderworldCompanion(actor.id, evolutionHpBps);
     if (evolved && evolved.hpAfter > evolved.hpBefore) {
       collector.emit({ type: "HealApplied", actionId, sourceId: owner.id, targetId: actor.id,
         amount: evolved.hpAfter - evolved.hpBefore, hpBefore: evolved.hpBefore, hpAfter: evolved.hpAfter });

@@ -256,7 +256,7 @@ const starMoves: Record<number, StarMove> = {
   9129: { sectId: "donghai_longgong", pathId: "tidal_wave", label: "潜龙闹海", targetSide: "enemy", tags: ["spell"], maximumTargets: 5, energyCost: 8, element: "water", targetSelection: "selected-plus-random",
     effect: spell(), description: "使用疾风骤雨并增加伤害结果攻击敌方5个目标，令场上进入潜龙闹海领域：己方龙宫触发星穹之力的几率翻倍" },
   9216: { sectId: "zhenyuan_wuzhuang", pathId: "sword_intent", label: "逍遥剑意", targetSide: "enemy", tags: ["physical"], maximumTargets: 5, energyCost: 8, targetSelection: "selected-plus-random",
-    effect: physical(10_000, 0), description: "使用天罡剑气攻击敌方5个目标；自身生生不息时伤害结果增加40%，且有50%几率忽视目标30%伤害减免；己方其他每个生生不息使伤害结果再增加20%，且有50%几率忽视目标15%×数量的伤害减免" },
+    effect: physical(10_000, 0), description: "使用天罡剑气攻击敌方5个目标；自身拥有生生不息时伤害结果增加40%，且有50%几率忽视目标30%伤害减免；伤害结果额外增加自身生生不息层数×20%，且有层数×20%几率忽视层数×15%的伤害减免" },
   // Qiankun's Sixiang Tonggui targets allies; Jianyi Chixiao III grants the enemy-target version, with cost and learn level taken from the original skill.
   11717: { sectId: "zhenyuan_wuzhuang", pathId: "sword_intent", label: "四象同归", targetSide: "enemy", tags: ["physical"], maximumTargets: 1,
     minimumSkillLevel: 130, mpCostMultiplier: 3.5, energyCost: 4,

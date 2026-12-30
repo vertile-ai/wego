@@ -13,6 +13,9 @@ import { getInventoryItem } from "./inventory";
 import { getCharacterIdentity } from "./character-skills";
 import { SUMMON_SKILL_NAMES, type SummonSkillId } from "./summon-skill-catalog";
 import { formations } from "./formations";
+import { BEAST_TAMING_CATALOG } from "./beast-taming";
+import { skillSource } from "./skill-source";
+import { starTalentDefinitionByNativeTalentId } from "./star-talents";
 
 function formationSkillName(skillId: number): string {
   return formations.find(formation => formation.skill?.id === skillId)?.skill?.name ?? "阵技";
@@ -242,7 +245,7 @@ const defaultStatusLabels: Record<StatusId, string> = {
   lifeGuard: "护生",
   divineBlessing: "神佑",
   swordGuardian: "仙剑护持",
-  lifeBreath: "生息",
+  lifeBreath: "生生不息",
   swordIntent: "剑意",
   danceFormation: "舞阵",
   lingyueMoonWind: "月咒乘风",
@@ -283,6 +286,8 @@ const defaultStatusLabels: Record<StatusId, string> = {
   nightShadow: "夜影",
   senluo: "森罗",
   breakAir: "破空",
+  shadowAssault: "暗袭",
+  poisonErosion: "毒蚀",
   towerMarked: "搜查标记",
   towerCloneUsed: "分身已用",
   towerThiefPermit: "飞贼反击许可",
@@ -415,8 +420,45 @@ const defaultChanceLabels: Record<string, string> = {
   "sect-extra-target": "门派追加目标",
   "sect-status": "门派状态触发",
   "set-healing": "狂化生息倍率",
-  "cleanse-status": "驱散状态",
+  "cleanse-status": "驱散状态", "cleanse-selection": "驱散选择",
+  "auto-protect": "自动保护", "spell-evasion": "法术闪避", "speed-roll": "速度浮动", "damage-variance": "伤害浮动", "skill-injury": "技能致伤",
+  "status-replacement": "状态替换", "healing-redirect": "治疗转移", "invisibility-rounds": "隐身回合数", "sect-multi-hit": "门派连击段数",
+  "group-target": "群体选目标", "confused-target": "迷乱选目标", "frenzy-target": "疯狂选目标",
+  "retarget-defeated": "目标倒地后改选目标", "retarget-hidden": "目标隐身后改选目标", "retarget-status-present": "目标已有状态后改选目标",
+  "flee-trigger": "残血逃跑触发", "flee-success-rate": "逃跑成功率", "flee-success": "逃跑成功", "wine-frenzy-duration": "酒后疯狂回合数",
+  "guaxiang.mana-free": "卦象免魔法消耗", "guaxiang.chase": "攻击卦象追击", "guaxiang.buff-extend": "卦象延长增益", "guaxiang.abnormal-shorten": "卦象缩短异常",
+  "equipment.follow-up": "追捕", "equipment.block": "格挡", "equipment.meditation": "冥想", "equipment.splash": "伤害溅射", "equipment.knockback": "击退",
+  "equipment.healing-bloom": "回春", "equipment.energy-preservation": "急速冷却", "equipment.berserk-strike": "狂暴",
+  "tower.devout-revive": "信徒复活", "tower.catcher-mark": "捕快标记", "tower.bell-summon-flee": "铃声惊逃召唤兽",
+  "difu.life-death-judgment": "生死判", "lingxiao.thunder-tribulation": "雷劫天降", "trait.specialty-rounds": "特性延长回合",
 };
+
+/** A check without a name of its own is named by the kind of effect it belongs to, so the log never prints its code. */
+const chanceGroupLabels: Record<string, string> = {
+  "star-talent": "星穹", star: "星穹", summon: "召唤兽技能", taming: "驭兽", soul: "魂技", nascent: "元神", equipment: "装备特效", guaxiang: "卦象",
+  formation: "阵法", tower: "镇魔机制", zhenmo: "镇魔首领", guixu: "归墟", set: "套装", rage: "特技", trait: "特性",
+};
+
+export function chanceLabel(checkId: string): string {
+  if (defaultChanceLabels[checkId]) return defaultChanceLabels[checkId];
+  if (checkId.startsWith("star-talent.lingyue")) return "灵印";
+  if (checkId.startsWith("summon.rune.")) return "召唤兽符石";
+  const [group = "", key = ""] = checkId.split(".");
+  if (group === "star-talent") {
+    const node = starTalentDefinitionByNativeTalentId(Number(key));
+    if (node) return "星穹·" + node.name;
+  }
+  if (group === "taming") {
+    const skill = BEAST_TAMING_CATALOG.find(entry => entry.id === key);
+    if (skill) return "驭兽·" + skill.name;
+  }
+  // "puppet-chase-pick" is a step of the skill "puppet-chase".
+  if (group === "summon") for (let id = key; id; id = id.slice(0, Math.max(0, id.lastIndexOf("-")))) {
+    const name = SUMMON_SKILL_NAMES[id as SummonSkillId] ?? SUMMON_SKILL_NAMES["advanced-" + id as SummonSkillId];
+    if (name) return name;
+  }
+  return chanceGroupLabels[group] ?? chanceGroupLabels[group.split("-")[0]!] ?? "其他";
+}
 
 /** Chinese name table for every status; the client looks up names by status ID and must get every status, not only those in one round's snapshot. */
 export function allDefaultStatusLabels(): Record<string, string> {
@@ -474,13 +516,13 @@ export const defaultBattleLogMessages: BattleLogMessages = {
     `${source} 将 ${target} 的${status}转移到 ${transferredTarget}（剩余 ${remainingRounds} 回合）。`,
   soulDamageBonus: (amount) => `魂印使本次伤害结果额外增加 ${amount}。`,
   chanceRolled: (checkId, source, target, probabilityBps, rollBps, success) =>
-    `${source} 对 ${target} 进行${defaultChanceLabels[checkId] ?? checkId}判定（${probabilityBps / 100}% / 随机值 ${rollBps}，${success ? "成功" : "失败"}）。`,
+    `${source} 对 ${target} 进行${chanceLabel(checkId)}判定（${probabilityBps / 100}% / 随机值 ${rollBps / 100}%，${success ? "成功" : "失败"}）。`,
   statusResisted: (source, target, status, probabilityBps) =>
     `${source} 对 ${target} 施加${status}失败（命中率 ${probabilityBps / 100}%）。`,
   statusExpired: (target, status) => `${target} 的${status}结束。`,
   consumableUsed: (actor, item, slot, remaining) => `${actor} 使用 ${item}（药品格 ${slot + 1}，剩余 ${remaining}）。`,
   energyRestored: (source, target, item, amount, before, after) => `${source} 对 ${target} 使用 ${item}，能量 +${amount}（${before} → ${after}）。`,
-  energyRegenerated: (target, amount, before, after, condition) => `${target} 回合结束恢复能量 +${amount}（${before} → ${after}，${condition}）。`,
+  energyRegenerated: (target, amount, before, after, condition) => `${target} 回合结束恢复能量 +${amount}（${before} → ${after}${condition === "active" ? "" : condition === "downed" ? "，倒地中" : "，已离场"}）。`,
   energyDrained: (source, target, ability, amount, before, after) => `${source} 使 ${target} 的 ${ability} 能量 -${amount}（${before} → ${after}）。`,
   energyRegenerationBlocked: (target, ability, preventedAmount, before, after, condition) => `${target} 的 ${ability} 被能量禁制，本回合末未获得 ${preventedAmount} 点能量（${before} → ${after}，${condition}）。`,
   setTriggered: (source, pieceCount, before, after) => before === after
@@ -522,7 +564,7 @@ function effectName(id: string): string {
   const ability = getAbility(id);
   if (ability?.label) return ability.label;
   if (id.startsWith("变身卡·")) return "变身卡·" + effectName(id.slice(4));
-  return SUMMON_SKILL_NAMES[id as SummonSkillId] ?? defaultStatusLabels[id as StatusId] ?? id;
+  return SUMMON_SKILL_NAMES[id as SummonSkillId] ?? defaultStatusLabels[id as StatusId] ?? skillSource(id)?.label ?? id;
 }
 
 function hitName(event: HitEvent): string {
@@ -588,6 +630,30 @@ export function formatBattleLog(
   messages: BattleLogMessages = defaultBattleLogMessages,
 ): string[] {
   return events.map(event => formatBattleEvent(event, labelForUnit, messages)).filter(Boolean);
+}
+
+/** Damage lines without a skill of their own are named after the action that caused them. */
+function withActionSkill(events: readonly BattleEvent[]): BattleEvent[] {
+  const actions = new Map<string, Extract<BattleEvent, { type: "ActionStarted" }>>();
+  return events.map(event => {
+    if (event.type === "ActionStarted") actions.set(event.actionId, event);
+    if ((event.type === "DamageApplied" || event.type === "ShieldAbsorbed" || event.type === "DamageAbsorbed")
+      && !event.abilityId && event.actionId && event.actionId !== "round-end") {
+      const action = actions.get(event.actionId);
+      if (action?.actorId === event.sourceId && (event.type !== "DamageApplied"
+        || event.trigger === "protect" || event.trigger === "auto-protect" || event.trigger === "guixu-link")) {
+        return { ...event, abilityId: action.abilityId };
+      }
+    }
+    return event;
+  });
+}
+
+/** The battle report a player reads: visible results only, or with `full` every check and formula step. */
+export function battleReport(events: readonly BattleEvent[], labelForUnit: UnitLabelResolver, full = false): string[] {
+  const named = withActionSkill(events);
+  if (full) return formatBattleLog(named, labelForUnit);
+  return named.flatMap(event => formatBattleChannelEvent(event, labelForUnit) || []);
 }
 
 /**

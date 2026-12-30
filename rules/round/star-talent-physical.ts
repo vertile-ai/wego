@@ -1,21 +1,21 @@
 import { starTalentEffectId } from "../star-talents";
 import { Battle } from "../battle";
 import { STAR_MOON_SKILL_ID } from "../skill-level";
-import { evaluateStarTalentPhysical, starTalentPhysicalRulesFor } from "../star-talent-physical";
+import { evaluateStarTalentPhysical, LIFE_BREATH_STAR_FORCE_STACKS, starTalentPhysicalRulesFor } from "../star-talent-physical";
 import { CELESTIAL_BARRIER_MAGIC_DEFENSE_BONUS_BPS, CELESTIAL_BARRIER_SEAL_RESISTANCE_BPS, SILKWORM_COCOON_PHYSICAL_DEFENSE_BONUS_BPS, SILKWORM_COCOON_SEAL_RESISTANCE_BPS } from "../sets";
 import { BASIS_POINTS, type CombatRulesConfig } from "../rules";
 import { BattleUnit } from "../unit";
 import type { AbilityDefinition, BattleEvent, StatusInstance, UnitId } from "../types";
 import { applyDamageRecovery, applyTianceExtraHpCost, applyTianceHiddenEdgeFatigueAvoidance, applyTianceHiddenEdgeFollowUp, applyTianceHiddenEdgeWarMarchFatiguePrevention, applyTianceSweepPetFollowUp, hasTianceAmbush } from "./sect-tiance";
 import { applyTiangongRageThunderCombo, applyTiangongThunderProgression, applyTiangongThunderShock, applyTiangongTianweiAfterAction } from "./sect-tiangong";
-import { applyTianmoColdCherrySlowBonus, applyTianmoDefeatRewards, applyTianmoLowHpExecute, applyTianmoPlantPoisonLifecycle, applyTianmoStealthDamageReduction } from "./sect-tianmo";
+import { applyTianmoColdCherrySlowBonus, applyTianmoDefeatRewards, applyTianmoLowHpExecute, applyTianmoPlantPoisonLifecycle, applyTianmoShadowAssault, applyTianmoStealthDamageReduction } from "./sect-tianmo";
 import { applyWanshouBeastRageLifecycle, applyWanshouBreakAirLifecycle, applyWanshouCleaveAfterAction, applyWanshouRampageAfterAction, applyWanshouRestSuppression, applyWanshouSkyHuntLifecycle, extendWanshouBeastForm, extendWanshouBeastRage, extendWanshouBeastFormAtRoundEnd, extendWanshouBeastFormOnAcquire } from "./sect-wanshou";
 import { applyWumingStarForceRecovery, applyWumingWindGuardLifecycle, isWumingExtendableBuff } from "./sect-wuming";
 import { applyStarTalentLifeBreath, applyWuzhuangExtraAttack, applyWuzhuangLifeBreathLifecycle, consumeWuzhuangSwordIntentAfterCritical } from "./sect-wuzhuang";
 import { gainRage } from "./character-skills";
 import { type EventCollector, type RandomSource, type StarTalentDamageEvent, readRoll } from "./shared";
 import { emitStarTalentStatusApplied, hasSealNativeStarTalent } from "./star-talent-seal";
-import { applyStatus, hasSealTypeStatus, isSealTypeStatusId } from "./status";
+import { applyStatus, emitStatusRemovals, hasSealTypeStatus, isSealTypeStatusId } from "./status";
 
 /**
  * Entry statuses from physical star talents are created only once, in the first round. The node text gives the
@@ -51,6 +51,7 @@ export function resolveStarTalentPhysicalAtRoundStart(
         status.statusId === "lifeBreath"
           && status.sourceSkillId === `star-talent.${lifeBreathTalentId}`
       ))) {
+      // Lanyu 3: 5 layers for 4 rounds.
       applyStarTalentLifeBreath(
         battle,
         collector,
@@ -61,6 +62,8 @@ export function resolveStarTalentPhysicalAtRoundStart(
         4,
         random,
         rules,
+        undefined,
+        LIFE_BREATH_STAR_FORCE_STACKS,
       );
     }
 
@@ -227,6 +230,12 @@ export function applyStarTalentPhysicalAfterAction(
     applyStarTalentPhysicalAfterIncomingDamage(battle, collector, incomingDamage, random, rules);
   }
 
+  // Anxi Zidian I: Gangqie consumes poisonErosion, before the plant poisons of this action can grant a new one.
+  if (hasTalent(11300) && ability.id === "sect_tianmo_li_shadow_strike_silent_kill") {
+    emitStatusRemovals(collector, actionId, actor.id, actor.id,
+      actor.removeStatuses((status) => status.statusId === "poisonErosion"));
+  }
+
   // Tianmo star-talent plant poison and the hanying sixue replacement are consumed after physical damage completes; placed before the yeying clear
   // so the yeying status still active at the start of this attack can be observed.
   applyTianmoPlantPoisonLifecycle(
@@ -242,6 +251,7 @@ export function applyStarTalentPhysicalAfterAction(
   );
 
   applyTianmoDefeatRewards(battle, collector, actionId, actor, ability, actionDamage, random, rules);
+  applyTianmoShadowAssault(battle, collector, actionId, actor, ability, random, rules, hasTalent);
   applyTiangongTianweiAfterAction(battle, collector, actionId, actor, ability, random);
 
   // Tianwei chengguang 3: after nulei's first hit, check the spell combo only once; on success, it cannot trigger again
@@ -576,6 +586,11 @@ export function hasNativeStarTalent(unit: BattleUnit, nativeTalentId: number): b
     .some((rule) => starTalentEffectId(rule.nativeTalentId) === nativeTalentId);
 }
 
+/** Jianyi star force (all four level pages): shengsheng buxi becomes a 5-7 layer status. */
+export function hasJianyiStarForce(unit: BattleUnit): boolean {
+  return hasNativeStarTalent(unit, 1760) || hasNativeStarTalent(unit, 1761);
+}
+
 export function starEventBelongsToAction(
   event: BattleEvent,
   collector: EventCollector,
@@ -638,10 +653,7 @@ export function emitPhysicalStatusApplied(
     statusId: status.statusId,
     sourceSkillId: status.sourceSkillId,
     remainingRounds: status.remainingRounds,
-    ...(status.statusId === "lifeBreath" ? {
-      amount: status.attackPerStack,
-      stacks: status.stacks,
-    } : {}),
+    ...(status.statusId === "lifeBreath" ? { stacks: status.stacks } : {}),
     ...(status.statusId === "attackUp" ? {
       amount: status.amount,
       ...(status.amountBps === undefined ? {} : { amountBps: status.amountBps }),

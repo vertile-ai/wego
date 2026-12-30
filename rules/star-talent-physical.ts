@@ -1,6 +1,6 @@
 import { isStarMoonStatus } from "./skill-level";
 import { statusIsPositive } from "./status-classes";
-import { indexStarRules, nativeStarTalentDefinition, starTalentEffectId } from "./star-talents";
+import { indexStarRules, nativeStarTalentDefinition, starTalentEffectId, targetIsNonPlayer } from "./star-talents";
 import type { AbilityDefinition, StatusInstance, UnitState } from "./types";
 
 /** Static evidence file of the offline star-talent node text. At runtime, binding is by native ID only; text is never parsed. */
@@ -84,8 +84,6 @@ export interface StarTalentPhysicalInput {
   isCritical?: boolean;
   /** Whether this frenzy combo knocked out its target, for wanshou 9394/11821. */
   targetWasDefeated?: boolean;
-  /** For wuzhuang 9261 the caller can directly provide the number of units on the field with shengsheng buxi. */
-  lifeBreathStatusCount?: number;
   /** Changkong chixiao 3: whether the unit's own pet is on the field (a downed ghost does not count). */
   ownSummonActive?: boolean;
   /** Whether the target has already acted this round, for wumingu 9761. */
@@ -141,7 +139,6 @@ export interface StarTalentPhysicalDamageChanges {
   extraAttackTriggered?: boolean;
   berserkChanceBonusBps: number;
   berserkEffectBonusBps: number;
-  guaranteedBerserk: boolean;
   targetPriorityChanceBps: number;
   targetPriorityTriggered?: boolean;
   targetPriorityKind?: "summon";
@@ -309,7 +306,7 @@ const rules: StarTalentPhysicalRule[] = [
     [7555, 7551, "星爆", "star-burst", "星爆状态与星爆值由 star-burst.ts 与 resolve-round.ts 接管"],
   ]),
   ...bindRules(1075, "100-119", "zhenyuan-wuzhuang-sword-intent", [
-    [1760, 7801, "星穹之力", "direct"],
+    [1760, 7800, "星穹之力", "direct"],
     [9250, 9200, "青冥", "direct"],
     [9251, 9201, "蓝玉一", "direct"],
     [9252, 9202, "蓝玉二", "direct"],
@@ -326,7 +323,7 @@ const rules: StarTalentPhysicalRule[] = [
     [9262, 9210, "紫电三", "direct"],
   ]),
   ...bindRules(1077, "0-99", "zhenyuan-wuzhuang-sword-intent", [
-    [1761, 7801, "星穹之力", "direct"],
+    [1761, 7800, "星穹之力", "direct"],
     [9263, 9200, "青冥", "direct"],
     [9264, 9201, "蓝玉一", "direct"],
     [9265, 9202, "蓝玉二", "direct"],
@@ -800,10 +797,6 @@ function targetIsSummon(target: UnitState | undefined): boolean {
   return target?.kind === "summon";
 }
 
-function targetIsNonPlayer(target: UnitState | undefined): boolean {
-  return target !== undefined && target.kind !== "hero";
-}
-
 function poisonStatuses(target: UnitState | undefined): Extract<StatusInstance, { statusId: "poison" }>[] {
   return target?.statuses.filter((status): status is Extract<StatusInstance, { statusId: "poison" }> => (
     status.statusId === "poison"
@@ -823,15 +816,15 @@ function levelOf(unit: UnitState): number {
   return unit.level ?? 0;
 }
 
-function lifeBreathCount(input: StarTalentPhysicalInput): number {
-  if (input.lifeBreathStatusCount !== undefined) return Math.max(0, input.lifeBreathStatusCount);
-  const units = [input.actor, ...(input.allies ?? [])];
-  const seen = new Set<string>();
-  return units.filter(unit => {
-    if (seen.has(unit.id)) return false;
-    seen.add(unit.id);
-    return hasStatus(unit, "lifeBreath");
-  }).length;
+/** Jianyi star force: gaining shengsheng buxi gives at least 5 layers, at most 7. */
+export const LIFE_BREATH_STAR_FORCE_STACKS = 5;
+export const LIFE_BREATH_STAR_FORCE_MAX_STACKS = 7;
+
+/** The unit's effective shengsheng buxi layers; a hero with jianyi star force holds one merged entry. */
+export function lifeBreathLayers(unit: Pick<UnitState, "statuses">): number {
+  return unit.statuses.reduce((layers, status) => (
+    status.statusId === "lifeBreath" ? Math.max(layers, status.stacks) : layers
+  ), 0);
 }
 
 function addChance(
@@ -883,7 +876,6 @@ function emptyDamageChanges(): StarTalentPhysicalDamageChanges {
     extraAttackChanceBps: 0,
     berserkChanceBonusBps: 0,
     berserkEffectBonusBps: 0,
-    guaranteedBerserk: false,
     targetPriorityChanceBps: 0,
     splashChanceBonusBps: 0,
     knockbackChanceBonusBps: 0,
@@ -920,6 +912,7 @@ export function evaluateStarTalentPhysical(input: StarTalentPhysicalInput): Star
   const singlePhysical = isSinglePhysical(input);
   const actorHasBeastRage = hasStatus(input.actor, "beastRage");
   const actorHasLifeBreath = hasStatus(input.actor, "lifeBreath");
+  const actorLifeBreathLayers = lifeBreathLayers(input.actor);
   const actorHasTianceStance = input.actor.statuses.some(isTianceStanceStatus);
   const starBattle = input.actor.starTalentBattle;
   const round = input.roundNumber;
@@ -943,7 +936,7 @@ export function evaluateStarTalentPhysical(input: StarTalentPhysicalInput): Star
         break;
       case 8554:
       case 8567:
-        if (input.abilityId === TIANCE_WAR_MARCH) damage.criticalChanceBonusBps += 5_000;
+        if (input.isMonsterBattle === true && input.abilityId === TIANCE_WAR_MARCH) damage.criticalChanceBonusBps += 1_000;
         break;
       case 8555:
       case 8568:
@@ -1091,7 +1084,7 @@ export function evaluateStarTalentPhysical(input: StarTalentPhysicalInput): Star
         break;
       case 8965:
       case 8914:
-        if (input.abilityId !== "" && targetIsNonPlayer(input.target)
+        if (input.abilityId !== "" && targetIsNonPlayer(input.target, input.isMonsterBattle)
           && addChance(chances, input, rule, `star-talent.${rule.nativeTalentId}.ignore-reduction`, 3_000) === true) {
           damage.damageIgnoreReductionBps += 10_000;
         }
@@ -1142,7 +1135,7 @@ export function evaluateStarTalentPhysical(input: StarTalentPhysicalInput): Star
         }
         break;
       case 8974:
-        if (input.abilityId === TIANGONG_THUNDER_CUT && targetIsNonPlayer(input.target)) damage.damageBonusBps += 1_500;
+        if (input.abilityId === TIANGONG_THUNDER_CUT && targetIsNonPlayer(input.target, input.isMonsterBattle)) damage.damageBonusBps += 1_500;
         break;
       case 8975:
       case 8988:
@@ -1190,6 +1183,8 @@ export function evaluateStarTalentPhysical(input: StarTalentPhysicalInput): Star
       case 1761:
         stats.negativeStatusDurationReductionRounds = Math.max(stats.negativeStatusDurationReductionRounds, 1);
         stats.negativeStatusDurationMinimumRounds = 2;
+        // Each shengsheng buxi layer: tiangang jianqi and chuanyun zhan +5% damage. Layer changes are settled after the action.
+        if (WUZHUANG_SWORD_ATTACKS.has(input.abilityId)) damage.damageBonusBps += actorLifeBreathLayers * 500;
         break;
       case 9250:
       case 9263:
@@ -1201,7 +1196,7 @@ export function evaluateStarTalentPhysical(input: StarTalentPhysicalInput): Star
         break;
       case 9251:
       case 9264:
-        if (WUZHUANG_SWORD_ATTACKS.has(input.abilityId) && targetIsNonPlayer(input.target)) damage.damageFlat += level * 0.7;
+        if (WUZHUANG_SWORD_ATTACKS.has(input.abilityId) && targetIsNonPlayer(input.target, input.isMonsterBattle)) damage.damageFlat += level * 0.7;
         break;
       case 9254:
       case 9267:
@@ -1223,7 +1218,7 @@ export function evaluateStarTalentPhysical(input: StarTalentPhysicalInput): Star
         if (actorHasLifeBreath && (input.abilityId === WUZHUANG_SWORD_POINT || input.abilityId === WUZHUANG_JADE_BURNS)) {
           const success = addChance(chances, input, rule, `star-talent.${rule.nativeTalentId}.ignore-reduction`, 5_000);
           damage.damageIgnoreReductionTriggered = success;
-          if (success === true) damage.damageIgnoreReductionBps += 5_000;
+          if (success === true) damage.damageIgnoreReductionBps += actorLifeBreathLayers * 1_000 + 1_500;
         }
         break;
       case 9260:
@@ -1233,9 +1228,8 @@ export function evaluateStarTalentPhysical(input: StarTalentPhysicalInput): Star
         }
         break;
       case 9261:
-        if (input.abilityId === WUZHUANG_SWORD_POINT) {
-          const count = lifeBreathCount(input);
-          damage.damageBonusBps += count * (targetIsSummon(input.target) ? 500 : 300);
+        if (WUZHUANG_SWORD_ATTACKS.has(input.abilityId)) {
+          damage.damageBonusBps += actorLifeBreathLayers * (targetIsSummon(input.target) ? 500 : 300);
         }
         break;
       case 9262:
@@ -1278,16 +1272,15 @@ export function evaluateStarTalentPhysical(input: StarTalentPhysicalInput): Star
         if (input.abilityId === WUZHUANG_SWORD_POINT && actorHasLifeBreath) damage.attackPowerBonusFlat += level * 1.5;
         break;
       case 9216: {
-        if (input.abilityId !== WUZHUANG_CAREFREE_SWORD) break;
-        const others = lifeBreathCount(input) - Number(actorHasLifeBreath);
-        damage.damageBonusBps += (actorHasLifeBreath ? 4_000 : 0) + others * 2_000;
-        if (actorHasLifeBreath
-          && addChance(chances, input, rule, "star-talent.9216.own-ignore-reduction", 5_000) === true) {
+        if (input.abilityId !== WUZHUANG_CAREFREE_SWORD || !actorHasLifeBreath) break;
+        // The damage path caps the summed reduction ignore at 100%.
+        damage.damageBonusBps += 4_000 + actorLifeBreathLayers * 2_000;
+        if (addChance(chances, input, rule, "star-talent.9216.own-ignore-reduction", 5_000) === true) {
           damage.damageIgnoreReductionBps += 3_000;
         }
-        if (others > 0
-          && addChance(chances, input, rule, "star-talent.9216.ally-ignore-reduction", 5_000) === true) {
-          damage.damageIgnoreReductionBps += others * 1_500;
+        if (addChance(chances, input, rule, "star-talent.9216.layer-ignore-reduction",
+          Math.min(10_000, actorLifeBreathLayers * 2_000)) === true) {
+          damage.damageIgnoreReductionBps += actorLifeBreathLayers * 1_500;
         }
         break;
       }
@@ -1359,7 +1352,7 @@ export function evaluateStarTalentPhysical(input: StarTalentPhysicalInput): Star
         break;
       case 9389:
       case 11818:
-        if (input.abilityId === WANSHOU_RAMPAGE_SKY_HUNT) damage.guaranteedBerserk = true;
+        if (input.abilityId === WANSHOU_RAMPAGE_SKY_HUNT) damage.attackPowerBonusFlat += level;
         break;
       case 9390:
       case 11819: {
@@ -1436,14 +1429,17 @@ export function evaluateStarTalentPhysical(input: StarTalentPhysicalInput): Star
           damage.attackPowerBonusFlat += Math.min(actorSpeed * 0.03, level * 0.3);
         }
         break;
-      case 11300: {
-        const poisons = poisonStatuses(input.target);
-        if (physical && poisons.length > 0) {
-          damage.damageBonusBps += 1_000;
-          if (poisons.some(poison => poison.poisonKind === "plant")) damage.damageBonusBps += 500;
+      case 11300:
+        if (input.abilityId === TIANMO_SILENT_KILL && hasStatus(input.actor, "poisonErosion")) damage.damageBonusBps += 3_000;
+        break;
+      case 8897:
+      case 11310:
+        if (physical) {
+          damage.defenseIgnoreBonusBps += input.actor.statuses.reduce((total, status) => (
+            status.statusId === "shadowAssault" ? Math.max(total, status.defenseIgnoreBps) : total
+          ), 0);
         }
         break;
-      }
       case 11301:
         if (physical && hasStatus(input.actor, "stealthed")) damage.damageBonusBps += 2_000;
         break;

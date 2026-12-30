@@ -17,11 +17,12 @@ export interface SectPassiveRates {
 }
 
 /**
- * Every sect gains 10 physical hit and 10 physical dodge (values) per sect skill level. Hit was 14 before weapons carried hit;
- * the difference is what a top weapon now gives (level 119: 129 x 4 = 516 against at most 538), so total hit stays about the same.
+ * Every sect gains 20 physical hit and 20 physical dodge (values) per sect skill level, so that sect skill level, not attribute points,
+ * is the main source of both. At 10 a level-119 seal hero out-dodged a same-level physical hero by more (709, all from agility) than
+ * a physical hero gained from level 99 to 159 (624); at 20 the level gain is 1134. The hit curve in rules.ts is fitted to this (WEGO setting).
  */
-export const SECT_PASSIVE_PHYSICAL_HIT_PER_LEVEL = 10;
-export const SECT_PASSIVE_PHYSICAL_DODGE_PER_LEVEL = 10;
+export const SECT_PASSIVE_PHYSICAL_HIT_PER_LEVEL = 20;
+export const SECT_PASSIVE_PHYSICAL_DODGE_PER_LEVEL = 20;
 
 // Physical sect attack rates are derived from player reports (public material). A reference-game guide says tiance shows the
 // highest attack bonus in the sect skill panel, and an ascended level-135 tiance has ninety-odd more attack than wanshou_ling;

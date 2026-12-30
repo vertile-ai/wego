@@ -656,6 +656,11 @@ export function applyStarTalentMagicAfterAction(
       continue;
     }
 
+    if (hook.event === "qianlong-star-power-trigger-count") {
+      battleState.donghaiStarPowerTriggerCount = (battleState.donghaiStarPowerTriggerCount ?? 0) + 1;
+      continue;
+    }
+
     if (hook.event === "tidal-wave-star-talent-stack") {
       // Orange light III adds at most one stack per round; kept across rounds until battle end.
       if (battleState.dragonTidalStarTalentStackRound === battle.round) continue;
@@ -883,6 +888,7 @@ function applyMowangStarTalentAfterAction(
     let poisonTicked = false;
     for (const hook of evaluate({
       actorAppliedMagicPoison: poisonApplied,
+      poisonAppliedRageGainedThisRound: battleState.mowangRageThisRound?.poisonApplied === true,
       poisonedHitRageGainedThisRound: battleState.mowangRageThisRound?.poisonedHit === true,
     }).hooks) {
       switch (hook.event) {
@@ -896,10 +902,10 @@ function applyMowangStarTalentAfterAction(
         case "poison-kill-damage-stack":
           battleState.mowangPoisonKillDamageStacks = Math.min(4, (battleState.mowangPoisonKillDamageStacks ?? 0) + 1);
           break;
-        case "self-magic-poison-plus-twenty-rage":
+        case "self-magic-poison-plus-five-rage":
           if (battleState.mowangRageThisRound?.poisonApplied) break;
           rageThisRound().poisonApplied = true;
-          gainRage(collector, actor, actor.id, hook.amount ?? 20, actionId);
+          gainRage(collector, actor, actor.id, hook.amount ?? 5, actionId);
           break;
         case "kill-plus-five-rage":
           if ((battleState.mowangRageThisRound?.kills ?? 0) >= 2) break;

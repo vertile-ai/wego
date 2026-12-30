@@ -5,6 +5,7 @@ import {
   isEquipmentPassiveId,
   passiveFitsSlot,
 } from "./equipment-passives";
+import { divineWeaponPanelContribution } from "./divine-weapons";
 import type { SectRole } from "./sects";
 import { BALANCE_REFERENCE_LEVEL, MAX_LEVEL, MIN_LEVEL } from "./world/experience-curve";
 import { MEDITATION_LEVEL_LEAD, supportSkillMaxMp, supportSkillMultipliersBps, type SupportSkillLevels } from "./world/support-skills";
@@ -81,6 +82,10 @@ export interface CharacterBuild {
   equipment: readonly EquipmentDefinition[];
   /** The two life support skill levels; like equipment, out-of-battle growth folded into the panel. */
   supportSkills?: Partial<SupportSkillLevels>;
+  /** Worn divine weapon; its panel traits fold in with the equipment passives below. */
+  divineWeaponId?: string;
+  /** Rank of the worn divine weapon; rank 9 when omitted. */
+  divineWeaponRank?: number;
 }
 
 /** Each level grants five free points; each of the five attributes also gains one automatic point per level. */
@@ -195,7 +200,14 @@ export function deriveBuildStats(build: CharacterBuild): BaseStats {
   const passiveIds = build.equipment.flatMap((equipment) => equipment.passiveIds ?? []);
   const passiveContribution = equipmentPassivePanelContribution(passiveIds);
   applyModifiers(stats, passiveContribution.stats);
-  for (const [stat, bonusBps] of Object.entries(passiveContribution.multipliersBps) as Array<[
+  // Divine weapon panel traits: flat stats beside the passive stats, percentages summed with "swiftness" / "vitality" on the same base.
+  const divineContribution = divineWeaponPanelContribution(build.divineWeaponId, build.divineWeaponRank);
+  applyModifiers(stats, divineContribution.stats);
+  const multipliersBps: Partial<Record<"maxHp" | "speed", number>> = { ...passiveContribution.multipliersBps };
+  for (const [stat, bonusBps] of Object.entries(divineContribution.multipliersBps) as Array<["maxHp" | "speed", number]>) {
+    multipliersBps[stat] = (multipliersBps[stat] ?? 0) + bonusBps;
+  }
+  for (const [stat, bonusBps] of Object.entries(multipliersBps) as Array<[
     "maxHp" | "speed",
     number | undefined,
   ]>) {
@@ -357,6 +369,8 @@ export function heroStatsForRoleAtLevel(
   transformationAttributes?: CharacterBuild["transformationAttributes"],
   temporaryEnchantmentStats?: CharacterBuild["temporaryEnchantmentStats"],
   sectPassiveStats?: CharacterBuild["sectPassiveStats"],
+  divineWeaponId?: CharacterBuild["divineWeaponId"],
+  divineWeaponRank?: CharacterBuild["divineWeaponRank"],
 ): BaseStats {
   const clampedLevel = Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, Math.floor(level)));
   const attributePoints = allocatedPoints ?? recommendedAttributePoints(clampedLevel, role);
@@ -371,6 +385,8 @@ export function heroStatsForRoleAtLevel(
     ...(temporaryEnchantmentStats === undefined ? {} : { temporaryEnchantmentStats }),
     ...(sectPassiveStats === undefined ? {} : { sectPassiveStats }),
     ...(supportSkills === undefined ? {} : { supportSkills }),
+    ...(divineWeaponId === undefined ? {} : { divineWeaponId }),
+    ...(divineWeaponRank === undefined ? {} : { divineWeaponRank }),
   });
 }
 

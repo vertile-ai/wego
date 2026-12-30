@@ -1,4 +1,4 @@
-import { starEffectSkillId, nativeStarTalentDefinition, STAR_TALENT_DATA } from "./star-talents";
+import { starEffectSkillId, nativeStarTalentDefinition, STAR_TALENT_DATA, targetIsNonPlayer } from "./star-talents";
 import type { AbilityDefinition, UnitState } from "./types";
 
 /** guigu nodes bind only by the native skill id on the current page; rules are never inferred from the Chinese effect text. */
@@ -38,9 +38,9 @@ export function guiguSealResistanceBps(actor: UnitState): number {
   return hasGuiguTalent(actor, 9812) ? guiguSignCount(actor) * 100 : 0;
 }
 
-/** Talent 9863 (zongheng lanyu 1): star_thunder deals extra damage equal to level x 1. */
+/** Talent 9863 (zongheng lanyu 1): star_thunder deals extra damage equal to level x 0.8 + 30. */
 export function guiguDamageFlat(actor: UnitState, abilityId: string): number {
-  return guiguSkillKey(abilityId) === "star_thunder" && hasGuiguTalent(actor, 9863) ? actor.level ?? 0 : 0;
+  return guiguSkillKey(abilityId) === "star_thunder" && hasGuiguTalent(actor, 9863) ? (actor.level ?? 0) * 0.8 + 30 : 0;
 }
 
 export function guiguSkillKey(abilityId: string, effect?: AbilityDefinition["effect"]): string | undefined {
@@ -57,13 +57,15 @@ export function guiguHasStarForce(actor: UnitState): boolean {
   return hasGuiguTalent(actor, 8401) || hasGuiguTalent(actor, 9832);
 }
 
-export function guiguComboChance(actor: UnitState, ability: AbilityDefinition, target: UnitState | undefined, actionId?: string): number {
+export function guiguComboChance(actor: UnitState, ability: AbilityDefinition, target: UnitState | undefined, actionId?: string, isMonsterBattle = false): number {
   if (!guiguHasStarForce(actor) || !isGuiguSpell(ability)) return 0;
   const key = guiguSkillKey(ability.id, ability.effect);
   const signs = guiguSignCount(actor);
   let chance = Math.min(500, 200 + (actor.starTalentBattle?.guiguDefeatCount ?? 0) * 100);
+  // Star force: star_thunder gets 5 more percentage points, outside the 5% cap.
+  if (key === "star_thunder") chance += 500;
   if (key === "star_thunder" && hasGuiguTalent(actor, 9820)) chance += 500;
-  if (key === "rock_strike" && target?.kind !== "hero" && hasGuiguTalent(actor, 9821)) chance += 2_000;
+  if (key === "rock_strike" && targetIsNonPlayer(target, isMonsterBattle) && hasGuiguTalent(actor, 9821)) chance += 2_000;
   if (actor.statuses.some(status => status.statusId === "guiguStarChart")
     || actionId !== undefined && actor.starTalentBattle?.guiguHadChartActionId === actionId) {
     if (ability.maximumTargets > 1 && hasGuiguTalent(actor, 9822)) chance += 500;
@@ -92,7 +94,8 @@ export function guiguDamageBonusBps(actor: UnitState, abilityId: string, target:
   if (isMonsterBattle && key === "star_thunder" && hasGuiguTalent(actor, 9800)) bonus += 1_500;
   if (hadChart && hasGuiguTalent(actor, 9818)) bonus += 1_000;
   if (key === "thunder_crossbow" && target.kind === "summon" && hasGuiguTalent(actor, 9839)) bonus += 1_500;
-  if (key === "star_thunder" && target.kind !== "hero" && hasGuiguTalent(actor, 9827)) bonus += 1_000;
+  // 9827: +10% against non-heroes; with the star chart another +10%, which also applies to heroes.
+  if (key === "star_thunder" && hasGuiguTalent(actor, 9827)) bonus += (target.kind !== "hero" ? 1_000 : 0) + (hadChart ? 1_000 : 0);
   if (key === "star_thunder" && actor.starTalentBattle?.guiguThunderReady && hasGuiguTalent(actor, 9825)) bonus += 2_500;
   if (key === "star_thunder" && hasGuiguTalent(actor, 9826) && target.statuses.some(status =>
     status.statusId === "healingBlocked" && status.sourceSkillId?.includes("guigu"))) bonus += 2_500;
@@ -101,7 +104,7 @@ export function guiguDamageBonusBps(actor: UnitState, abilityId: string, target:
   const pojunAffects = guiguSignAffects(actor, "guiguPojun", key);
   if (pojunAffects) bonus += 1_000;
   if (key === "rock_strike" && target.kind === "summon" && (hasGuiguTalent(actor, 9804) || hasGuiguTalent(actor, 9878))) bonus += 3_000;
-  if (hasGuiguTalent(actor, 9811) && (key === "star_thunder" || key === "rock_strike")) bonus += signs * 500;
+  if (hasGuiguTalent(actor, 9811) && (key === "star_thunder" || key === "rock_strike")) bonus += signs * 1_000;
   if (key === "thunder_crossbow" && hasGuiguTalent(actor, 9883) && friendlyStargazerCount === 1) {
     // thunder_crossbow gets both the chaining and the damage parts of pojun; the bonus against summons still requires actually holding pojun.
     if (!pojunAffects) bonus += 1_000;

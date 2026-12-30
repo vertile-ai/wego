@@ -355,7 +355,7 @@ export function applyDamage(
   const bypassMagicMitigation = request.bypassMagicMitigation === true
     || (request.damageKind === "magic" && magicBypassSource !== undefined
       && evaluateStarTalentMagic({ actor: magicBypassSource.toState(), abilityId: request.abilityId ?? "",
-        ability: magicBypassAbility, target: target.toState(),
+        ability: magicBypassAbility, target: target.toState(), isMonsterBattle: battle.mode === "pve",
         friendlyWindLightningPathMemberCount: countHeroesOnPath(battle, magicBypassSource.side, "lingxiao_tiangong", "wind_lightning"),
         targetHasFlameSoul: target.statuses.some(status => status.statusId === "flameSoul" && status.sourceId === magicBypassSource.id),
       }).damage.bypassMagicMitigation);
@@ -718,7 +718,6 @@ export function applyDamage(
     abilityId: starDirectAttack ? request.abilityId ?? "" : "",
     ability: starDirectAttack ? starAbility : undefined,
     equipmentPassiveIds: sourceState.kind === "hero" ? sourceState.equipmentPassiveIds : undefined,
-    lifeBreathStatusCount: sourceAllies.filter(unit => unit.hasStatus("lifeBreath")).length,
     isMonsterBattle: battle.mode === "pve",
     actorSpeed: source.effectiveStats().speed,
     ownSummonActive: battle.unitsOn(source.side).some(unit => unit.kind === "summon" && unit.summonOwnerId === source.id && unit.isActive()),
@@ -769,6 +768,7 @@ export function applyDamage(
     actorHasPaintDragonEye: (source.starTalentBattle.paintDragonEyeUntilRound ?? 0) >= battle.round,
     dragonAbyssTalentAttackBonusFlat: source.starTalentBattle.dragonAbyssTalentAttackBonusFlat ?? 0,
     dragonAbyssStackCountThisRound: source.starTalentBattle.dragonTidalStarTalentStacks ?? 0,
+    donghaiStarPowerTriggerCount: source.starTalentBattle.donghaiStarPowerTriggerCount ?? 0,
     donghaiTidalPierceDamageStacks: source.starTalentBattle.donghaiTidalPierceDamageStacks ?? 0,
     donghaiThunderHammerStarTriggerUsesRemaining: source.starTalentBattle.donghaiThunderHammerStarTriggerUsesRemaining ?? 0,
     mowangGroupNonCriticalStacks: source.starTalentBattle.mowangGroupNonCriticalStacks ?? 0,
@@ -821,8 +821,6 @@ export function applyDamage(
   });
   const targetStarTalent = evaluateStarTalentPhysical({
     actor: targetState, abilityId: "",
-    lifeBreathStatusCount: Number(targetState.statuses.some(status => status.statusId === "lifeBreath"))
-      + battle.unitsOn(target.side).filter(unit => unit.id !== target.id && unit.hasStatus("lifeBreath")).length,
     isMonsterBattle: battle.mode === "pve",
   });
   const targetMagicStarTalent = evaluateStarTalentMagic({ actor: targetState, abilityId: "" });
@@ -960,14 +958,6 @@ export function applyDamage(
   const isAttackingTauntGuardSource = source.statuses.some((status) => (
     status.statusId === "taunted" && status.sourceId === target.id
   ));
-  const lifeBreathAttackBonus = sourceState.sectId === "zhenyuan_wuzhuang"
-    && sourceState.pathId === "sword_intent"
-    ? source.statuses.reduce((total, status) => (
-        status.statusId === "lifeBreath"
-          ? total + status.stacks * status.attackPerStack
-          : total
-      ), 0)
-    : 0;
   const rawSourceStats = request.sourceStatsSnapshot ?? source.effectiveStats();
   const copiedDouturnAbility = source.starTalentBattle.wumingStarShiftCopiedAbility;
   const hasCopiedDouturnAbility = copiedDouturnAbility !== undefined
@@ -980,12 +970,7 @@ export function applyDamage(
         magicAttack: copiedDouturnAbility.spiritualPower,
       }
     : rawSourceStats;
-  const sourceStats = lifeBreathAttackBonus === 0
-    ? baseSourceStats
-    : {
-        ...baseSourceStats,
-        physicalAttack: baseSourceStats.physicalAttack + lifeBreathAttackBonus,
-      };
+  const sourceStats = baseSourceStats;
   const targetStats = target.effectiveStats();
   const sourceSummonRuneEffects: SummonRuneEffects | undefined = source.kind === "summon"
     ? decodeSummonRuneEffects(sourceStats)
@@ -1516,10 +1501,9 @@ export function applyDamage(
   const surgeChanceBps = !isMitigated || targetSealStarTalent.stats.criticalImmune
     ? 0
     : request.damageKind === "physical"
-      ? sourceStarTalent.damage.guaranteedBerserk ? BASIS_POINTS
-        : clamp((sourcePassives.berserkChanceBps ?? 0) + (sourceStats.berserkChanceBps ?? 0)
-          + sourceStarTalent.damage.berserkChanceBonusBps
-          + Math.floor(source.rage / 10) * (traitOf(source).berserkPerTenRageBps ?? 0), 0, BASIS_POINTS)
+      ? clamp((sourcePassives.berserkChanceBps ?? 0) + (sourceStats.berserkChanceBps ?? 0)
+        + sourceStarTalent.damage.berserkChanceBonusBps
+        + Math.floor(source.rage / 10) * (traitOf(source).berserkPerTenRageBps ?? 0), 0, BASIS_POINTS)
       : sourcePassives.spellSurgeChanceBps ? clamp(sourcePassives.spellSurgeChanceBps +
         (passive(target, 2303) ? 0 : passive(source, 2102)?.[0] ?? 0), 0, BASIS_POINTS) : 0;
   const surgeCheckId = request.damageKind === "physical"
@@ -1642,12 +1626,12 @@ export function applyDamage(
   const awl = passive(source, 2103);
   const armor = passive(target, 2203);
   if (armorPenetrationBps && awl && !armor && treasureRoll(source, awl[0])) armorPenetrationBps *= 2;
-  // Pojun star burst: single-target physical attacks ignore 30% defense; qianlong star burst: longgong group spells ignore an extra 10% spirit.
+  // Pojun star burst: single-target physical attacks ignore 20% defense; qianlong star burst: longgong group spells ignore an extra 10% spirit.
   const sourceStarBurst = request.actionId !== undefined && request.trigger === undefined
     ? source.activeStarBurst(battle.round) : undefined;
   const starBurstDefenseIgnoreBps = sourceStarBurst === "tiance/breakthrough"
     && request.damageKind === "physical" && (request.targetCount ?? 1) <= 1
-    ? 3_000
+    ? 2_000
     : sourceStarBurst === "donghai_longgong/tidal_wave" && request.damageKind === "magic" && request.isDonghaiGroupSpell === true
       ? 1_000 : 0;
   let summonRuneFireDefenseIgnoreBps = 0;
@@ -2011,6 +1995,9 @@ export function applyDamage(
     && (hasSealNativeStarTalent(source, 8851) || hasSealNativeStarTalent(source, 8864))
     ? 1_500
     : 0;
+  // Fenglei Biyou I drops the bonus side of every percentage pool; penalties, cultivation, crits and flat values stay.
+  const restraintBonusOnly = isMitigated && sourceMagicStarTalent.damage.onlyFormationRestraintBonus;
+  const withoutBonus = (bps: number): number => restraintBonusOnly ? Math.min(0, bps) : bps;
   const outgoingDamageReductionBps = isMitigated && !request.bypassMagicMitigation
     ? Math.min(
         BASIS_POINTS,
@@ -2097,6 +2084,7 @@ export function applyDamage(
     if (target.hasStatus("graveWound") || target.statuses.some(s => s.statusId === "stealthed" && s.sourceSkillId?.endsWith("_1508"))) nativeOutput += 2000;
     if (target.hasStatus("fiendForm")) nativeOutput += 2500;
   }
+  nativeOutput = BASIS_POINTS + withoutBonus(nativeOutput - BASIS_POINTS);
   const damageMultiplierBps = isMitigated
     ? Math.floor(Math.max(0, request.damageMultiplierBps ?? BASIS_POINTS) * hiddenWeaponPenalty * soulEntryBps / BASIS_POINTS * (nativeOutput / BASIS_POINTS))
     : BASIS_POINTS;
@@ -2113,10 +2101,13 @@ export function applyDamage(
     && event.actorId === target.id && getAbility(event.abilityId).targetSide === "enemy");
   const opportunistBonusBps = tamingAttack && target.kind === "summon" && hasTaming(source, "opportunist")
     && !targetUsedHostileAction ? 3_000 : 0;
-  const resultDamageBonusBps = Math.max(-BASIS_POINTS, summonResultDamageBonusBps + dragonBonusBps + opportunistBonusBps
+  const resultDamageBonusBps = Math.max(-BASIS_POINTS, withoutBonus(summonResultDamageBonusBps + dragonBonusBps + opportunistBonusBps
     + nascentSectResultBonusBps(collector, request, source, target, targetTime)
     + (isMitigated ? soulDamageResultBonusBps(battle, request, source, target) : 0)
     + primaryTargetDamageBonusBps + nonCriticalFirstHitBonusBps + judgmentDamageBonusBps + summonBaneBps
+    // Divine weapon: magic damage result bonus, plus the extra bonus for the spell's element.
+    + (request.damageKind === "magic" ? (sourcePassives.divineMagicDamageBonusBps ?? 0)
+      + (request.element === undefined ? 0 : sourcePassives.divineElementMagicDamageBonusBps?.[request.element] ?? 0) : 0)
     // Jiayushu and wuzhen only raise physical and magic damage against enemies; poison, fixed damage, and damage to allies (including self-damage) are unaffected.
     + (isMitigated && source.side !== target.side
       ? (petCommandStatus?.damageBonusBps ?? 0) + (danceFormationStatus?.damageBonusBps ?? 0) : 0)
@@ -2124,7 +2115,7 @@ export function applyDamage(
     + (isMitigated && battle.mode === "pve" && !target.isPlayerCharacter() && target.toState().isBoss !== true
       && sourceAbilityForImmunity?.label === "神霄雷法" ? 2_000 : 0)
     + (isMitigated && battle.mode === "pvp" && target.kind !== "system" && isHidden(target)
-      && source.statuses.some(status => status.statusId === "perception" && status.sourceSkillId?.endsWith("_ghost_step")) ? 2_000 : 0));
+      && source.statuses.some(status => status.statusId === "perception" && status.sourceSkillId?.endsWith("_ghost_step")) ? 2_000 : 0)));
   const criticalTaming = request.damageKind === "physical"
     ? "precision"
     : request.damageKind === "magic" ? "magic-heart" : undefined;
@@ -2174,9 +2165,9 @@ export function applyDamage(
   const spellAdjustedAmount = Math.floor(cultivationAdjustedAmount * Math.max(0, spellRate) / BASIS_POINTS);
   // Stage C: outgoing battle effects share a pool; target vulnerability and protection follow independently.
   const battleDamageBonusBps = isMitigated ? Math.max(-BASIS_POINTS,
-    setDamageBonusBps + swordIntentAbnormalDamageBonusBps
+    withoutBonus(setDamageBonusBps + swordIntentAbnormalDamageBonusBps
       + tianmoStealthDamageBonusBps + qixingCurseDamageBonusBps + tianCeRushingDamageBonusBps
-      + mowangWillDamageBonusBps + towerDamageBonusBps + characterModifiers.outgoing - outgoingDamageReductionBps
+      + mowangWillDamageBonusBps + towerDamageBonusBps + characterModifiers.outgoing
       + guixuOutgoingDamageBonusBps(battle, source, target)
       + sourceStarTalent.damage.damageBonusBps
       + tianceTeamDamageBonusBps(battle, source)
@@ -2202,7 +2193,8 @@ export function applyDamage(
       + (critical ? evaluateStarTalentPhysical({ ...starInput, isCritical: true, roll: undefined }).damage.damageBonusBps
         - evaluateStarTalentPhysical({ ...starInput, roll: undefined }).damage.damageBonusBps
         + evaluateStarTalentMagic({ ...magicStarInput, isCritical: true, roll: undefined }).damage.damageBonusBps
-        - evaluateStarTalentMagic({ ...magicStarInput, roll: undefined }).damage.damageBonusBps : 0),
+        - evaluateStarTalentMagic({ ...magicStarInput, roll: undefined }).damage.damageBonusBps : 0))
+      - outgoingDamageReductionBps,
   ) : 0;
   const battleAdjustedAmount = Math.floor(spellAdjustedAmount * (BASIS_POINTS + battleDamageBonusBps) / BASIS_POINTS);
   const mowangWillIncomingDamageBonusBps = isMitigated ? targetMowangWillStatus?.incomingDamageBonusBps ?? 0 : 0;
@@ -2219,7 +2211,7 @@ export function applyDamage(
       || status.statusId === "waterEarthWeak" && (request.element === "water" || request.element === "earth")))
     : undefined;
   const incomingDamageBonusBps = isMitigated
-    ? summonIncomingDamageBonusBps(target, request.damageKind, request.element,
+    ? withoutBonus(summonIncomingDamageBonusBps(target, request.damageKind, request.element,
       request.abilityId !== undefined && getAbility(request.abilityId).maximumTargets > 1 ? 2 : request.targetCount ?? 1)
       + (elementWeakness?.amountBps ?? 0)
       + (request.damageKind === "physical" && target.hasStatus("lotusSanctuary") ? 2_000 : 0)
@@ -2227,7 +2219,7 @@ export function applyDamage(
       + isolatedIncomingDamageBonusBps
       + guixuIncomingDamageBonusBps(battle, source, target)
       + (targetMoonChainStatus?.incomingDamageBonusBps ?? 0)
-      + characterModifiers.incoming : 0;
+      + characterModifiers.incoming) : 0;
   const incomingDamageBoostedAmount = Math.floor(battleAdjustedAmount * (BASIS_POINTS + incomingDamageBonusBps) / BASIS_POINTS);
   const shield = tamingOf(target);
   const tamingShield = tamingAttack && hasTaming(target, "shield") && shield?.shieldRound !== battle.round
@@ -2343,7 +2335,7 @@ export function applyDamage(
     allianceBonus = superAlliance ? Math.floor(incomingAmount * 2 * count ** 2 / 100) + Math.floor(source.level * count / 4)
       : Math.floor(source.level * count * summonSkillValue(source, "alliance", 18, 25) / 100);
   }
-  const teamAdjustedAmount = applyTeamDamageModifiers(battle, source, target, request, incomingAmount + allianceBonus, random);
+  const teamAdjustedAmount = applyTeamDamageModifiers(battle, source, target, request, incomingAmount + allianceBonus, random, withoutBonus);
   const dungeonAdjustedAmount = Math.floor(teamAdjustedAmount
     * (battle.lifecycle?.damageMultiplierBps?.(battle, source.id, target.id, request.damageKind) ?? BASIS_POINTS) / BASIS_POINTS);
   const ignoresFaith = source.hasSummonSkill("mhxy-super-faith-denial");
@@ -2352,7 +2344,7 @@ export function applyDamage(
     { ...request, bypassMagicMitigation }, target, dungeonAdjustedAmount, random);
   let amount = dungeonAdjustedAmount - absorbedElement;
   if (amount > 0 && source.side !== target.side) {
-    amount = Math.floor(amount * (BASIS_POINTS + warSoulDamageBonusBps(source, request.damageKind)
+    amount = Math.floor(amount * (BASIS_POINTS + withoutBonus(warSoulDamageBonusBps(source, request.damageKind))
       - warSoulDamageReductionBps(target)) / BASIS_POINTS);
   }
   // Items and damage shares already carry their final amount.
@@ -3794,8 +3786,13 @@ export function applyDamage(
   const explicitSourceHealBps = resolution.transition
     ? request.sourceHealOnDefeatBps ?? request.sourceHealBps
     : request.sourceHealBps;
-  const sourceHealBps = explicitSourceHealBps ?? summonLifestealBps;
-  const healSource = explicitSourceHealBps === undefined && summonLifestealBps !== undefined
+  // Divine weapon drain: hero physical damage on an enemy; adds to transformation-card lifesteal, never to a skill's own drain.
+  const divineLifestealBps = source.kind === "hero" && source.side !== target.side && request.damageKind === "physical"
+    ? sourcePassives.divinePhysicalLifestealBps : undefined;
+  const lifestealBps = summonLifestealBps === undefined && divineLifestealBps === undefined
+    ? undefined : (summonLifestealBps ?? 0) + (divineLifestealBps ?? 0);
+  const sourceHealBps = explicitSourceHealBps ?? lifestealBps;
+  const healSource = explicitSourceHealBps === undefined && lifestealBps !== undefined
     ? "lifesteal" as const
     : undefined;
   // Ghost spirit: attacking a ghost creature cannot lifesteal.
@@ -3939,6 +3936,7 @@ function applyTeamDamageModifiers(
   request: DamageRequest,
   amount: number,
   random: RandomSource,
+  withoutBonus: (bps: number) => number,
 ): number {
   if (source.side === target.side) return amount;
   const sourceTeam = source.teamModifiers;
@@ -3957,8 +3955,8 @@ function applyTeamDamageModifiers(
     // WEGO interpolation. The official description only specifies the direction.
     return gap > 0 ? Math.min(rest.speedGapCapBps, Math.floor(gap * BASIS_POINTS / faster)) : 0;
   };
-  const bps = BASIS_POINTS
-    + speedGapBonus(source, target) - speedGapBonus(target, source)
+  const bps = BASIS_POINTS + withoutBonus(
+    speedGapBonus(source, target) - speedGapBonus(target, source)
     + (sourceTeam?.damageDealtBps ?? 0) + roll(sourceTeam?.damageDealtRangeBps, "formation.damage-dealt")
     + (physicalMagic ? sourceTeam?.physicalMagicDamageBps ?? 0 : 0)
     + (request.damageKind === "physical" ? (sourceTeam?.physicalDamageBps ?? 0) + (targetTeam?.physicalDamageTakenBps ?? 0) : 0)
@@ -3967,7 +3965,7 @@ function applyTeamDamageModifiers(
     + (request.damageKind === "direct" && damageOriginOf(request) === "active" ? sourceTeam?.fixedDamageBps ?? 0 : 0)
     + (targetTeam?.damageTakenBps ?? 0) + roll(targetTeam?.damageTakenRangeBps, "formation.damage-taken")
     + (physicalMagic ? targetTeam?.physicalMagicDamageTakenBps ?? 0 : 0)
-    + statusBps(source, "damageDealtBps") + statusBps(target, "damageTakenBps")
+    + statusBps(source, "damageDealtBps") + statusBps(target, "damageTakenBps"))
     + formationRestraintBps(sourceTeam?.formationId, targetTeam?.formationId);
   const flat = physicalMagic && amount > 0
     ? (sourceTeam?.physicalMagicFlatDamage ?? 0) + (targetTeam?.physicalMagicFlatDamageTaken ?? 0) : 0;

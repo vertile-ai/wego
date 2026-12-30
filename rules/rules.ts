@@ -31,17 +31,17 @@ export function calculateDodgeChanceBps(hitBonusBps: number, dodgeBonusBps: numb
 
 /**
  * Physical hit chance is one S-shaped curve of hit value over dodge value, shared by normal attacks and physical skills, melee or ranged:
- * 1 / (1 + e^(2.8 - 1.9 x hit / dodge)). Level never enters; it only matters through the hit and dodge it gives. Same-level fully
- * equipped physical characters (ratio about 2.65) land about 90% of normal attacks, and a level-40 one (hit 1333) lands about 18% on a
- * level-159 one (dodge 1964). Spells do not use it (WEGO setting).
+ * 1 / (1 + e^(4.2 x (1.31 - hit / dodge))), so hit at 1.31 times dodge lands half. Level never enters; it only matters through the hit
+ * and dodge it gives. Fully equipped physical characters: level 99 (hit 4675) lands about 93%, 79%, 60% and 50% of normal attacks on
+ * level 99, 119, 129 ascended and 159 tribulated (dodge 2430, 2880, 3314, 3564). Spells do not use it (WEGO setting).
  */
-export const PHYSICAL_HIT_CURVE_SLOPE = 1.9;
-export const PHYSICAL_HIT_CURVE_OFFSET = 2.8;
+export const PHYSICAL_HIT_CURVE_SLOPE = 4.2;
+export const PHYSICAL_HIT_CURVE_MIDPOINT = 1.31;
 export const MAX_PHYSICAL_DODGE_CHANCE_BPS = 9_500;
 /**
  * Physical skills (actions with a skill id other than normal attacks, including sect skills, special skills, summon and
- * monster skills) carry a hidden hit value by the actor's level: level x 8, added to hit before the curve above. A same-level fully
- * equipped physical character lands about 97% of skills; levels 40, 60 and 80 land about 23%, 44% and 68% on level 159.
+ * monster skills) carry a hidden hit value by the actor's level: level x 8, added to hit before the curve above. A fully equipped
+ * level-99 physical character lands about 98%, 92%, 81% and 72% of skills on level 99, 119, 129 ascended and 159 tribulated.
  * A skill can set skillHitPerLevel to replace 8 (WEGO setting).
  */
 export const SKILL_PHYSICAL_HIT_PER_LEVEL = 8;
@@ -51,15 +51,24 @@ export function skillPhysicalHitBonus(level: number, perLevel = SKILL_PHYSICAL_H
 }
 
 /**
- * Non-player units without hit and dodge panels: dodge uses the same scale as sect passives, hit is 42 x level + 225,
- * the former 29 x level + 155 multiplied by about 1.46, roughly halving dodge against monster normal attacks on characters (WEGO setting).
+ * Sect skill level a player is expected to have at a character level, used to scale monster dodge. Sects open at level 15 and their
+ * skills start at 0, so it is 0 before that and catches up with the cap (level + 10) at level 40 (WEGO setting).
+ */
+export function standardSectSkillLevel(level: number): number {
+  return Math.max(0, Math.min(level + 10, 2 * (level - 15)));
+}
+
+/**
+ * Non-player units without hit and dodge panels: dodge is 20 x level + 10, less before level 30 while players have few sect skill levels;
+ * hit is 52 x level + 325.
+ * Hit rose by 10 x (level + 10), the same as sect passives give a character, so these units hit characters about as often as before (WEGO setting).
  */
 export function npcPhysicalHit(level: number): number {
-  return 42 * level + 225;
+  return 52 * level + 325;
 }
 
 export function npcPhysicalDodge(level: number): number {
-  return 10 * level + 10;
+  return 10 * level + 10 + 10 * Math.min(level, standardSectSkillLevel(level));
 }
 
 /**
@@ -67,7 +76,7 @@ export function npcPhysicalDodge(level: number): number {
  * hitBonusBps / dodgeBonusBps total percentage sources from equipment, skills, statuses and so on; 2_000 means 20 percentage points.
  */
 export function calculatePhysicalDodgeChanceBps(hit: number, dodge: number, hitBonusBps: number, dodgeBonusBps: number): number {
-  const fromValues = BASIS_POINTS / (1 + Math.exp(PHYSICAL_HIT_CURVE_SLOPE * hit / Math.max(1, dodge) - PHYSICAL_HIT_CURVE_OFFSET));
+  const fromValues = BASIS_POINTS / (1 + Math.exp(PHYSICAL_HIT_CURVE_SLOPE * (hit / Math.max(1, dodge) - PHYSICAL_HIT_CURVE_MIDPOINT)));
   return Math.round(Math.min(MAX_PHYSICAL_DODGE_CHANCE_BPS, Math.max(MIN_DODGE_CHANCE_BPS, fromValues + dodgeBonusBps - hitBonusBps)));
 }
 

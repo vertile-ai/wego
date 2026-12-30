@@ -328,6 +328,7 @@ const RULE_TUPLES: readonly RuleTuple[] = [
   [9538, "youming-difu-spirit-link", "橙光三", "direct"],
   [9540, "youming-difu-spirit-link", "碧幽一", "direct"],
   [9539, "youming-difu-spirit-link", "碧幽二", "direct"],
+  [9547, "youming-difu-spirit-link", "碧幽二", "direct"],
   [9541, "youming-difu-spirit-link", "碧幽三", "direct"],
   [9542, "youming-difu-spirit-link", "紫电一", "direct"],
   [12085, "youming-difu-spirit-link", "赤霄二", "direct"],
@@ -833,7 +834,7 @@ export function evaluateStarTalentSupport(input: StarTalentSupportInput): StarTa
         if (hasAbility(input.abilityId, PUTUO_LOTUS) && input.isFirstUse === true) stats.healingWeaponAttackBps += 1_200;
         break;
       case 9003:
-        if (hasAbility(input.abilityId, PUTUO_LOTUS) && input.targetIsPet === true) ability.additionalTargetCount += 2;
+        if (hasAbility(input.abilityId, PUTUO_LOTUS) && input.targetIsPet === true) ability.additionalTargetCount += 1;
         break;
       case 9030:
         if (input.targetWasDefeated === true && input.targetHasLotus === true) {
@@ -843,7 +844,7 @@ export function evaluateStarTalentSupport(input: StarTalentSupportInput): StarTa
         }
         break;
       case 9005:
-        if (input.statusIdToApply === "greatCompassion") pushHook(hooks, rule, "extend-status", "putuo-great-compassion-plus-five", { statusId: "greatCompassion", remainingRounds: 5 });
+        if (input.statusIdToApply === "greatCompassion") pushHook(hooks, rule, "extend-status", "putuo-great-compassion-plus-three", { statusId: "greatCompassion", remainingRounds: 3 });
         break;
       case 9006:
         if (hasAbility(input.abilityId, PUTUO_LOTUS) || hasAbility(input.abilityId, PUTUO_LOTUS_CASHOUT)
@@ -1025,7 +1026,11 @@ export function evaluateStarTalentSupport(input: StarTalentSupportInput): StarTa
         }
         break;
       case 9532:
-        if (hasAbility(input.abilityId, DIFY_DARK_AURA)) ability.fixedTargetCount = 2;
+        // Dark aura hits exactly 2 targets, with hit chance -10 percentage points.
+        if (hasAbility(input.abilityId, DIFY_DARK_AURA)) {
+          ability.fixedTargetCount = 2;
+          stats.statusApplicationChanceBonusBps -= 1_000;
+        }
         break;
       case 9538:
         if (input.twoUnderworldCompanions === true && input.target?.kind !== "hero") stats.damageBonusBps += 2_000;

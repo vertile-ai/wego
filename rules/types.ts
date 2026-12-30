@@ -342,7 +342,7 @@ export interface BattleTime {
 export interface StatusMeta {
   treasureRank?: number;
   initialRounds?: number;
-  /** Ordinary dispel eligibility for the visible status instance. */
+  /** Ordinary dispel eligibility for the visible status instance; false on an applied status forbids dispelling it. */
   dispellable?: boolean;
   /** Id of the skill, special skill or set skill that actually applied the status, used for name and skill icon. */
   sourceSkillId?: string;
@@ -981,12 +981,11 @@ type StatusVariant =
       availableOnRound?: number;
     }
   | {
-      /** Shengxi stacks of the Jianyi route; each stack gives fixed attack. */
+      /** Shengsheng Buxi; with Jianyi star force its layers (5 on gain, at most 7) raise sword attack damage. */
       statusId: "lifeBreath";
       sourceId: UnitId;
       remainingRounds: number;
       stacks: number;
-      attackPerStack: number;
     }
   | {
       /** Wuzhuang 11715: Jianyi gained on knockout, consumed after the first crit. */
@@ -1057,7 +1056,8 @@ type StatusVariant =
       statusId: "healingDown";
       sourceId: UnitId;
       remainingRounds: number;
-      amount: number;
+      /** Share taken off healing received: 0.3 means 30% less. Not a flat healing amount. */
+      healingReceivedReductionRatio: number;
     }
   | {
       statusId: "healingReversal";
@@ -1275,6 +1275,19 @@ type StatusVariant =
   | {
       /** Wanshou Changkong: the next Feiji hits one extra target. */
       statusId: "breakAir";
+      sourceId: UnitId;
+      remainingRounds: number;
+    }
+  | {
+      /** Anxi Biyou I: gained after using a rage skill; attacks ignore part of the target's defense. */
+      statusId: "shadowAssault";
+      sourceId: UnitId;
+      remainingRounds: number;
+      defenseIgnoreBps: number;
+    }
+  | {
+      /** Anxi Zidian I: gained every 5 plant poisons applied; Gangqie deals 30% more damage and consumes it. */
+      statusId: "poisonErosion";
       sourceId: UnitId;
       remainingRounds: number;
     }
@@ -1695,6 +1708,8 @@ export interface UnitStateBase {
     dragonAbyssTalentAttackBonusFlat?: number;
     dragonTidalStarTalentStacks?: number;
     dragonTidalStarTalentStackRound?: number;
+    /** Qianlong Zidian II: star power triggers so far this battle (9170). */
+    donghaiStarPowerTriggerCount?: number;
     dragonHeartUntilRound?: number;
     /** One-shot chance bonus for the next star talent trigger after Jifeng Zhouyu knocks out a target (9161/9174). */
     donghaiNextStarTalentTriggerBonusBps?: number;
@@ -1756,6 +1771,8 @@ export interface UnitStateBase {
     wanshouPetFuryUntilRound?: number;
     /** Anxi: end round of physical damage bonus after knocking out a plant-poisoned target (8830). */
     tianmoPoisonKillUntilRound?: number;
+    /** Anxi: plant poisons this unit has applied this battle, for poisonErosion every 5 (11300). */
+    tianmoPlantPoisonCount?: number;
     /** Anxi: targets knocked out by Lianyou Zhan or Beici (8832). */
     tianmoMarkedTargetIds?: UnitId[];
     /** Jianyi: cooldown end round of gaining Xingyue at round end (9247/9213). */
@@ -2512,6 +2529,8 @@ export type AbilityEffect =
         | "nightShadow"
         | "senluo"
         | "breakAir"
+        | "shadowAssault"
+        | "poisonErosion"
         | "venomWard"
         | "damageReduction"
         | "danceFormation"
@@ -2579,6 +2598,8 @@ export type AbilityEffect =
       requiresStatus?: StatusInstance["statusId"];
       amount?: number;
       amountBps?: number;
+      /** healingDown: share taken off healing received, 0.3 means 30% less. */
+      healingReceivedReductionRatio?: number;
       /** Injury restored by regeneration each round. */
       injuryAmount?: number;
       /** Actual application round of the heal-over-time status. */

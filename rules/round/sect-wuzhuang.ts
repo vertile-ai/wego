@@ -1,14 +1,18 @@
 import { starTalentEffectId } from "../star-talents";
 import { Battle } from "../battle";
-import { evaluateStarTalentPhysical, WUZHUANG_SWORD_ATTACKS } from "../star-talent-physical";
+import { evaluateStarTalentPhysical, LIFE_BREATH_STAR_FORCE_MAX_STACKS, LIFE_BREATH_STAR_FORCE_STACKS, WUZHUANG_SWORD_ATTACKS } from "../star-talent-physical";
 import { BASIS_POINTS, type CombatRulesConfig } from "../rules";
 import { BattleUnit } from "../unit";
 import type { AbilityDefinition, BattleEvent, StatusInstance, UnitId } from "../types";
 import { applyDamage } from "./damage";
-import { type EventCollector, type RandomSource, type StarTalentDamageEvent, readRoll } from "./shared";
-import { emitPhysicalStatusApplied, hasNativeStarTalent, hasStarTalentRoundMarker, starTalentRoll } from "./star-talent-physical";
+import { type EventCollector, type RandomSource, type StarTalentDamageEvent } from "./shared";
+import { emitPhysicalStatusApplied, hasJianyiStarForce, hasNativeStarTalent, hasStarTalentRoundMarker, starTalentRoll } from "./star-talent-physical";
 import { applyStatus, emitStatusRemovals } from "./status";
 
+/**
+ * Changes the held shengsheng buxi in place: adds rounds and layers (at least 1; at most 7 with jianyi star force, else 3).
+ * The entry is replaced rather than re-applied, so the same-source stacking merge does not add its layers twice.
+ */
 function extendWuzhuangLifeBreath(
   battle: Battle,
   collector: EventCollector,
@@ -18,14 +22,22 @@ function extendWuzhuangLifeBreath(
   random: RandomSource,
   rules: CombatRulesConfig,
   sourceAbility: AbilityDefinition,
+  addedStacks = 0,
 ): boolean {
   const current = actor.statuses.find((status): status is Extract<StatusInstance, { statusId: "lifeBreath" }> => (
     status.statusId === "lifeBreath"
   ));
-  if (current === undefined || rounds <= 0) return false;
-  const extended = { ...current, remainingRounds: current.remainingRounds + rounds };
+  if (current === undefined || rounds < 0 || rounds === 0 && addedStacks === 0) return false;
+  const maximumStacks = hasJianyiStarForce(actor) ? LIFE_BREATH_STAR_FORCE_MAX_STACKS : 3;
+  const extended = {
+    ...current,
+    remainingRounds: current.remainingRounds + rounds,
+    stacks: Math.min(maximumStacks, Math.max(1, current.stacks + addedStacks)),
+  };
+  actor.removeStatusInstance(current);
   actor.applyStatusInstance(extended);
   emitPhysicalStatusApplied(collector, actionId, actor.id, actor, extended);
+  if (rounds === 0) return true;
   applyWuzhuangLifeBreathRegeneration(
     battle,
     collector,
@@ -72,23 +84,16 @@ export function applyWuzhuangLifeBreathWithRegeneration(
   target: BattleUnit,
   remainingRounds: number,
   stacks: number,
-  attackPerStack: number,
   random: RandomSource,
   rules: CombatRulesConfig,
   sourceAbility?: AbilityDefinition,
 ): void {
   if (!target.isActive()) return;
-  const existing = target.statuses.find((status): status is Extract<StatusInstance, { statusId: "lifeBreath" }> => (
-    status.statusId === "lifeBreath" && status.sourceId === sourceId
-  ));
-  // The native Shengsheng Buxi marker uses 0; an existing Sword Intent lifeBreath keeps its original attack parameter.
-  const amount = existing?.attackPerStack ?? attackPerStack;
   applyStatus(battle, collector, actionId, sourceId, target, {
     kind: "status",
     statusId: "lifeBreath",
     remainingRounds,
     stacks: Math.max(1, stacks),
-    amount,
   }, random, rules, sourceAbility);
   const current = target.statuses.find((status): status is Extract<StatusInstance, { statusId: "lifeBreath" }> => (
     status.statusId === "lifeBreath" && status.sourceId === sourceId
@@ -119,6 +124,7 @@ export function applyStarTalentLifeBreath(
   random: RandomSource,
   rules: CombatRulesConfig,
   sourceAbility?: AbilityDefinition,
+  stacks = 1,
 ): void {
   if (!target.isActive()) return;
   const sourceSkillId = `star-talent.${nativeTalentId}`;
@@ -132,8 +138,7 @@ export function applyStarTalentLifeBreath(
       kind: "status",
       statusId: "lifeBreath",
       remainingRounds,
-      stacks: 1,
-      amount: 0,
+      stacks,
     },
     random,
     rules,
@@ -306,6 +311,14 @@ export function applyWuzhuangLifeBreathLifecycle(
     }
   }
 
+  // Jianyi star force, in order after the action: a tiangang jianqi / chuanyun zhan use costs 1 layer (minimum 1),
+  // then each enemy knocked out by this action adds 2 layers (maximum 7); lanyu 2 runs last.
+  if (actor.isActive() && actor.hasStatus("lifeBreath") && hasJianyiStarForce(actor)) {
+    if (swordAttack) extendWuzhuangLifeBreath(battle, collector, actionId, actor, 0, random, rules, ability, -1);
+    const knockouts = new Set(actionDamage.filter((event) => event.hpAfter === 0).map((event) => event.targetId)).size;
+    if (knockouts > 0) extendWuzhuangLifeBreath(battle, collector, actionId, actor, 0, random, rules, ability, knockouts * 2);
+  }
+
   const talentId = hasNativeStarTalent(actor, 9252) ? 9252
     : hasNativeStarTalent(actor, 9265) ? 9265 : undefined;
   if (!swordAttack || talentId === undefined || !actor.isActive()) return;
@@ -338,9 +351,8 @@ export function applyWuzhuangLifeBreathLifecycle(
   }
   if (!triggered) return;
 
-  // The current WEGO lifeBreath status rides on the existing Sword Intent stack model, +18 attack per stack;
-  // the native text gives no new lifeBreath value, so the existing WEGO status parameters are reused.
-  if (!extendWuzhuangLifeBreath(battle, collector, actionId, actor, 2, random, rules, ability)) {
+  // Lanyu 2: already holding shengsheng buxi gives +2 layers and +1 round; otherwise 5 layers for 3 rounds, on the hero only.
+  if (!extendWuzhuangLifeBreath(battle, collector, actionId, actor, 1, random, rules, ability, 2)) {
     applyWuzhuangLifeBreathWithRegeneration(
       battle,
       collector,
@@ -348,37 +360,10 @@ export function applyWuzhuangLifeBreathLifecycle(
       actor.id,
       actor,
       3,
-      1,
-      18,
+      LIFE_BREATH_STAR_FORCE_STACKS,
       random,
       rules,
       ability,
     );
   }
-  const allies = battle.unitsOn(actor.side)
-    .filter((unit) => unit.id !== actor.id && unit.isActive())
-    .sort((left, right) => left.id.localeCompare(right.id));
-  if (allies.length === 0) return;
-  const rollBps = readRoll(random, {
-    round: battle.round,
-    actionId,
-    sourceId: actor.id,
-    targetId: actor.id,
-    checkId: `star-talent.${talentId}.life-breath-target`,
-  });
-  const ally = allies[Math.min(allies.length - 1, Math.floor(rollBps * allies.length / BASIS_POINTS))];
-  if (ally === undefined) return;
-  applyWuzhuangLifeBreathWithRegeneration(
-    battle,
-    collector,
-    actionId,
-    actor.id,
-    ally,
-    3,
-    1,
-    18,
-    random,
-    rules,
-    ability,
-  );
 }

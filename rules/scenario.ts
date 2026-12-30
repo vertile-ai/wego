@@ -7,7 +7,7 @@ import { HeroUnit, SummonUnit } from "./unit";
 import { equipmentPassiveEntries } from "./equipment-passives";
 import { heroStatsForRoleAtLevel, systemHeroStatsForRoleAtLevel, withPhysicalAttack } from "./build";
 import { getComposition, getCompositionPath, type CompositionId, type CompositionMember, type CompositionSlot } from "./compositions";
-import { applyPersistentSetBonus, getSetAbilityId } from "./sets";
+import { getSetAbilityId } from "./sets";
 import { characterAbilityIdFor } from "./character-skills";
 import { nativeTraitEffects } from "./native-character-traits";
 import { getAbility } from "./abilities";
@@ -316,7 +316,7 @@ function buildInitialUnits(
     if (loadout.combatItemSourceIndices) state.combatItemsFromBackpack = true;
     state.rage = loadout.initialRage ?? 0;
     if (loadout.transformationBaseStats) {
-      state.transformationBaseStats = applyPersistentSetBonus(loadout.transformationBaseStats, loadout.setLoadout ?? setLoadouts[id]);
+      state.transformationBaseStats = loadout.transformationBaseStats;
       state.transformationBaseModelId = loadout.transformationBaseModelId;
     }
     if (loadout.attributePoints) state.attributePoints = { ...loadout.attributePoints };
@@ -575,10 +575,9 @@ function hero(
     ...statOverrides,
   };
 
-  const equippedStats = applyPersistentSetBonus(baseStats, setLoadout);
   // The panel part of transformation card skills is written once at scenario entry; the skills' conditional effects are still
   // handled by the existing summon skill resolver through HeroUnit.skillIds, so character and summon rules do not drift apart.
-  const transformedStats = applyTransformationSkillStats(equippedStats, skillIds ?? [], level);
+  const transformedStats = applyTransformationSkillStats(baseStats, skillIds ?? [], level);
   const setAbilityId = getSetAbilityId(setLoadout);
   const skillLevels = sectSkillLevelFields(sectSkillLevels);
   const abilityIds = member

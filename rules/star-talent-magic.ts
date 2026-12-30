@@ -1,4 +1,4 @@
-import { indexStarRules, nativeStarTalentDefinition, starTalentEffectId } from "./star-talents";
+import { indexStarRules, nativeStarTalentDefinition, starTalentEffectId, targetIsNonPlayer } from "./star-talents";
 import type { AbilityDefinition, StatusInstance, UnitState } from "./types";
 
 /** Star talent nodes come from static reference client data; at runtime they bind only by native id and never parse the text. */
@@ -133,6 +133,8 @@ export interface StarTalentMagicInput {
   /** Temporary magic attack already on the Dragon Abyss (longyuan) star talent stacks; a new trigger adds to it through a hook. */
   dragonAbyssTalentAttackBonusFlat?: number;
   dragonAbyssStackCountThisRound?: number;
+  /** Qianlong Zidian II: star power triggers in earlier actions this battle (9170). */
+  donghaiStarPowerTriggerCount?: number;
   /** Permanent spell damage stacks after Shuanglong Xizhu (11608). */
   donghaiTidalPierceDamageStacks?: number;
   /** Qianlong Biyou III: remaining casts in the Thunder God Hammer star window triggered by a soul formula. */
@@ -150,6 +152,8 @@ export interface StarTalentMagicInput {
   enemyMagicPoisonUnitCount?: number;
   /** The caller has confirmed this action applied magic poison to the target. */
   actorAppliedMagicPoison?: boolean;
+  /** Chihuo Orange I already granted rage for applying magic poison this round (9495/11908). */
+  poisonAppliedRageGainedThisRound?: boolean;
   /** Chengguang III restores rage at most once per round; only post-action resolution passes it, and the damage entry does not roll. */
   poisonedHitRageGainedThisRound?: boolean;
   /** Whether the target has magic poison; defaults to reading poisonKind of the poison status. */
@@ -212,6 +216,8 @@ export interface StarTalentMagicDamageChanges {
   damageIgnoreReductionBps: number;
   /** Only for Fenglei nodes whose native text explicitly bypasses spell absorption / immunity; consumed by the damage entry. */
   bypassMagicMitigation: boolean;
+  /** Fenglei Biyou I: percentage damage bonuses do not apply, except formation restraint. */
+  onlyFormationRestraintBonus: boolean;
   spellComboChanceBps: number;
   spellComboTriggered?: boolean;
   extraTargetChanceBps: number;
@@ -640,10 +646,6 @@ function skillLevelOf(input: StarTalentMagicInput): number {
   return input.skillLevel ?? levelOf(input.actor) + 10;
 }
 
-function targetIsNonPlayer(target: UnitState | undefined): boolean {
-  return target !== undefined && target.kind !== "hero";
-}
-
 function currentTargetMpBps(input: StarTalentMagicInput): number | undefined {
   if (input.targetCurrentMpBps !== undefined) return input.targetCurrentMpBps;
   if (!input.target || input.target.baseStats.maxMp <= 0) return undefined;
@@ -756,6 +758,7 @@ function emptyDamageChanges(): StarTalentMagicDamageChanges {
     defenseIgnoreBonusBps: 0,
     damageIgnoreReductionBps: 0,
     bypassMagicMitigation: false,
+    onlyFormationRestraintBonus: false,
     spellComboChanceBps: 0,
     extraTargetChanceBps: 0,
     maxHpDamageBps: 0,
@@ -883,13 +886,14 @@ export function evaluateStarTalentMagic(input: StarTalentMagicInput): StarTalent
       case 9165:
       case 11617:
       case 11604:
-        // Every spell that triggers star power adds a stack; accumulated stacks apply to every later Jifeng Zhouyu.
+        // Every spell that triggers star power adds a stack (2% spirit ignore, 4% damage result, each at most 30%);
+        // accumulated stacks apply to every later Jifeng Zhouyu.
         if (input.starTalentTriggered === true) {
-          pushHook(hooks, rule, "persistent-stack", "tidal-wave-star-talent-stack", { amountBps: 300, maxAmountBps: 3_000, maxStacks: 10 });
+          pushHook(hooks, rule, "persistent-stack", "tidal-wave-star-talent-stack", { amountBps: 400, maxAmountBps: 3_000, maxStacks: 15 });
         }
         if (input.abilityId === DONGHAI_TIDAL_RISING || input.abilityId === DONGHAI_DEEP_BARRAGE) {
-          damage.defenseIgnoreBonusBps += Math.min(3_000, Math.max(0, input.dragonAbyssStackCountThisRound ?? 0) * 150);
-          damage.damageBonusBps += Math.min(3_000, Math.max(0, input.dragonAbyssStackCountThisRound ?? 0) * 300);
+          damage.defenseIgnoreBonusBps += Math.min(3_000, Math.max(0, input.dragonAbyssStackCountThisRound ?? 0) * 200);
+          damage.damageBonusBps += Math.min(3_000, Math.max(0, input.dragonAbyssStackCountThisRound ?? 0) * 400);
         }
         break;
       case 9179:
@@ -900,18 +904,26 @@ export function evaluateStarTalentMagic(input: StarTalentMagicInput): StarTalent
         }
         break;
       case 9180:
-      case 9170:
         if (input.abilityId === DONGHAI_TIDAL_RISING && input.friendlyDonghaiMemberCount === 1) {
           damage.damageIgnoreReductionBps += input.starTalentTriggered === true ? 3_000 : 1_500;
         }
         break;
+      case 9170: {
+        // 15% reduction ignore, +5% after each star power trigger (this action's trigger included), at most 50%.
+        const starPowerTriggers = (input.donghaiStarPowerTriggerCount ?? 0) + (input.starTalentTriggered === true ? 1 : 0);
+        if (input.abilityId === DONGHAI_TIDAL_RISING && input.friendlyDonghaiMemberCount === 1) {
+          damage.damageIgnoreReductionBps += Math.min(5_000, 1_500 + starPowerTriggers * 500);
+        }
+        if (input.starTalentTriggered === true) pushHook(hooks, rule, "persistent-stack", "qianlong-star-power-trigger-count");
+        break;
+      }
       case 9181:
         if (input.abilityId === DONGHAI_SOUL_THUNDER_HAMMER) {
           // Thunder God Hammer reuses the two Qianlong Chengguang III effects already on the battle snapshot;
           // it adds no stacks and only consumes the currently confirmed Chengguang III stack count.
-          const orangeThreeStacks = Math.min(10, Math.max(0, input.dragonAbyssStackCountThisRound ?? 0));
-          damage.damageBonusBps += Math.min(3_000, orangeThreeStacks * 300);
-          damage.defenseIgnoreBonusBps += Math.min(3_000, orangeThreeStacks * 150);
+          const orangeThreeStacks = Math.min(15, Math.max(0, input.dragonAbyssStackCountThisRound ?? 0));
+          damage.damageBonusBps += Math.min(3_000, orangeThreeStacks * 400);
+          damage.defenseIgnoreBonusBps += Math.min(3_000, orangeThreeStacks * 200);
         }
         if ((input.donghaiThunderHammerStarTriggerUsesRemaining ?? 0) > 0) ability.additionalTargetChanceBps += 2_000;
         if (DONGHAI_SOUL_FORMULAS.has(input.abilityId)) {
@@ -929,7 +941,7 @@ export function evaluateStarTalentMagic(input: StarTalentMagicInput): StarTalent
         }
         break;
       case 9168:
-        if (input.abilityId === DONGHAI_TIDAL_RISING && targetIsNonPlayer(input.target)) {
+        if (input.abilityId === DONGHAI_TIDAL_RISING && targetIsNonPlayer(input.target, input.isMonsterBattle)) {
           damage.damageBonusBps += actorHasDragonAbyss ? 2_000 : 1_000;
         }
         break;
@@ -983,7 +995,7 @@ export function evaluateStarTalentMagic(input: StarTalentMagicInput): StarTalent
 
       // East Sea Dragon Palace: Nuhai
       case 11612:
-        if (input.abilityId === DONGHAI_DEEP_BARRAGE) damage.damageFlat += level;
+        if (input.abilityId === DONGHAI_DEEP_BARRAGE) damage.damageFlat += level * 0.8 + 30;
         break;
       case 9199:
         if (input.abilityId === DONGHAI_DEEP_BARRAGE || DONGHAI_DOUBLE_DRAGONS.has(input.abilityId)) {
@@ -1064,12 +1076,12 @@ export function evaluateStarTalentMagic(input: StarTalentMagicInput): StarTalent
         }
         break;
       case 11610:
-        if (input.abilityId === DONGHAI_DEEP_BARRAGE && targetIsNonPlayer(input.target)) {
+        if (input.abilityId === DONGHAI_DEEP_BARRAGE && targetIsNonPlayer(input.target, input.isMonsterBattle)) {
           damage.damageBonusBps += actorHasDragonAbyss ? 2_000 : 1_000;
         }
         break;
       case 9142:
-        if (input.abilityId === DONGHAI_DEEP_BARRAGE && targetIsNonPlayer(input.target)) {
+        if (input.abilityId === DONGHAI_DEEP_BARRAGE && targetIsNonPlayer(input.target, input.isMonsterBattle)) {
           damage.damageBonusBps += (input.target?.entryRound ?? 1) > 1 ? 2_000 : 1_000;
         }
         break;
@@ -1186,10 +1198,14 @@ export function evaluateStarTalentMagic(input: StarTalentMagicInput): StarTalent
         break;
       case 11452:
         if (input.abilityId === LINGXIAO_WIND_CALL
-          && targetIsNonPlayer(input.target)
+          && targetIsNonPlayer(input.target, input.isMonsterBattle)
           && input.friendlyWindLightningPathMemberCount === 1) {
           damage.bypassMagicMitigation = true;
-          damage.damageIgnoreReductionBps += 5_000;
+          damage.onlyFormationRestraintBonus = true;
+          // 50% reduction ignore, +15 percentage points per carried spell surge equipment effect, at most 100%.
+          const spellSurgeCount = (input.actor.kind === "hero" ? input.actor.equipmentPassiveIds ?? [] : [])
+            .filter(id => id === "spell_surge").length;
+          damage.damageIgnoreReductionBps += Math.min(10_000, 5_000 + spellSurgeCount * 1_500);
         }
         break;
       case 11453:
@@ -1288,7 +1304,7 @@ export function evaluateStarTalentMagic(input: StarTalentMagicInput): StarTalent
         break;
       case 9441:
       case 9421:
-        if (input.friendlyMowangPathMemberCount === 1 && (actorHasMowangWill || actorHasFiendForm) && magicSpell) damage.forceCriticalAgainstImmune = true;
+        if (input.friendlyMowangPathMemberCount === 1 && actorHasFiendForm && magicSpell) damage.forceCriticalAgainstImmune = true;
         break;
       case 9449:
       case 9429:
@@ -1298,7 +1314,7 @@ export function evaluateStarTalentMagic(input: StarTalentMagicInput): StarTalent
       case 9450:
       case 9430:
         // WEGO setting: the native text only gives a minimum of 5% and a maximum of 30%; in between it rises linearly with own lost HP ratio.
-        if (targetIsNonPlayer(input.target)) {
+        if (targetIsNonPlayer(input.target, input.isMonsterBattle)) {
           damage.criticalChanceBonusBps += Math.floor(500 + 2_500 * (1 - input.actor.hp / Math.max(1, input.actor.baseStats.maxHp)));
         }
         break;
@@ -1344,7 +1360,7 @@ export function evaluateStarTalentMagic(input: StarTalentMagicInput): StarTalent
         break;
       case 9464:
         if (input.abilityId === MOWANG_ERUPTION_LANCE || input.abilityId === MOWANG_ERUPTION_SAND) {
-          damage.damageBonusBps += targetIsNonPlayer(input.target) ? 1_500 : 0;
+          damage.damageBonusBps += targetIsNonPlayer(input.target, input.isMonsterBattle) ? 1_500 : 0;
         }
         break;
 
@@ -1374,7 +1390,11 @@ export function evaluateStarTalentMagic(input: StarTalentMagicInput): StarTalent
         break;
       case 11908:
       case 9495:
-        if (input.actorAppliedMagicPoison === true) pushHook(hooks, rule, "rage-gain", "self-magic-poison-plus-twenty-rage", { amount: 20 });
+        // At most once per round: after it triggers, later poisons this round do not roll again.
+        if (input.actorAppliedMagicPoison === true && input.poisonAppliedRageGainedThisRound !== true
+          && addChance(chances, input, rule, `star-talent.${rule.nativeTalentId}.poison-rage`, 5_000) === true) {
+          pushHook(hooks, rule, "rage-gain", "self-magic-poison-plus-five-rage", { amount: 5 });
+        }
         break;
       case 11909:
       case 9496:
