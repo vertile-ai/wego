@@ -22,6 +22,7 @@ import { evaluateStarTalentSupport, WULIANG_GROUP_HEALS } from "./star-talent-su
 import type { AbilityDefinition, AbilityEffect, BattleState, UnitState } from "./types";
 import { createBattleUnit, type BattleUnit } from "./unit";
 import type { BattleView, EffectiveAbilityCost } from "./battle-view";
+import { WHOLE_BATTLE_ROUNDS } from "./rage-abilities";
 
 /** Skill text with this unit's real numbers: conditions, costs, targets and effects at its level and build. */
 
@@ -58,7 +59,8 @@ export interface SkillBuild extends SkillLevelSource {
 export function skillBuildText(build: SkillBuild) {
   const stars = (build.starTalentIds ?? []).flatMap(id => {
     const node = starTalentDefinitionByNativeTalentId(id, build.starTalentPageId);
-    return node ? [node.name + "  " + clean(node.displayDescription || node.description || node.brief)] : [];
+    // Type 3 is the awakening node; its bonus is the resonance line below.
+    return node && node.type !== 3 ? [node.name + "  " + clean(node.displayDescription || node.description || node.brief)] : [];
   });
   const resonance = starTalentResonanceStats(build.starTalentResonanceEffectId, build.starTalentResonanceLevel);
   const stats = Object.entries(resonance).map(([key, v]) => (statNames[key] ?? key) + "+" + (key.endsWith("Bps") ? percent(v) : v));
@@ -135,7 +137,8 @@ function effectText(a: AbilityDefinition, e: AbilityEffect, level: number, build
     }
     case "status":
       return join((e.applyTo === "source" ? "自身" : e.primaryOnly ? "仅首目标" : e.secondaryOnly ? "仅副目标" : "") + statusName(e.statusId),
-        e.restriction && restriction[e.restriction], (statusRoundsAtSkillLevel(e, level) + (e.sealRoundsBySkillLevel && level >= SEAL_FOURTH_ROUND_SKILL_LEVEL ? 1 : 0)) + "回合",
+        e.restriction && restriction[e.restriction], e.remainingRounds >= WHOLE_BATTLE_ROUNDS ? "持续到战斗结束"
+          : (statusRoundsAtSkillLevel(e, level) + (e.sealRoundsBySkillLevel && level >= SEAL_FOURTH_ROUND_SKILL_LEVEL ? 1 : 0)) + "回合",
         e.sealAlwaysHits ? "必定命中" : e.chanceBps !== undefined && "基础概率" + percent(e.chanceBps),
         e.secondaryChanceBps !== undefined && "副目标" + percent(e.secondaryChanceBps),
         !!e.amountBps && "幅度" + percent(e.amountBps), !!e.amount && "数值" + e.amount,
@@ -409,7 +412,7 @@ function currentState(actor: UnitState, state: BattleState) {
   const book = actor.starTalentBattle;
   const lingyue = book?.lingyue;
   const remaining = (until?: number) => Math.max(0, (until ?? 0) - state.round + 1);
-  const statuses = actor.statuses.map(s => join(statusName(s.statusId) + " " + s.remainingRounds + "回合",
+  const statuses = actor.statuses.map(s => join(statusName(s.statusId) + " " + (s.remainingRounds >= WHOLE_BATTLE_ROUNDS ? "持续到战斗结束" : s.remainingRounds + "回合"),
     s.statusId === "sealed" && restriction[s.restriction ?? "spell"],
     "stacks" in s && !!s.stacks && s.stacks + "层",
     "amountBps" in s && typeof s.amountBps === "number" && percent(s.amountBps),

@@ -988,8 +988,8 @@ const universalAbilities: Record<string, AbilityDefinition> = {
   // Purple gourd is usable only in the round after jiandang heshan; power and MP cost are WEGO settings.
   summon_purple_gourd: {
     id: "summon_purple_gourd", label: "紫金葫芦",
-    description: "剑荡河山后一回合内可用：远程物理攻击一个敌人，对召唤兽造成一定伤害后使其2回合无法行动。消耗自身等级×2.5魔法。",
-    tags: ["physical"], physicalRange: "ranged", summonOnly: true, mpCost: 248, mpCostMultiplier: 2.5,
+    description: "剑荡河山后一回合内可用：近战物理攻击一个敌人，对召唤兽造成一定伤害后使其2回合无法行动。消耗自身等级×2.5魔法。",
+    tags: ["physical"], physicalRange: "melee", summonOnly: true, mpCost: 248, mpCostMultiplier: 2.5,
     targetSide: "enemy", maximumTargets: 1,
     requiresStatus: "purpleGourd", consumesStatus: "purpleGourd",
     effect: { kind: "damage", damageKind: "physical", basePower: 0 },

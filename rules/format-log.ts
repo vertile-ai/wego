@@ -16,6 +16,7 @@ import { formations } from "./formations";
 import { BEAST_TAMING_CATALOG } from "./beast-taming";
 import { skillSource } from "./skill-source";
 import { starTalentDefinitionByNativeTalentId } from "./star-talents";
+import { WHOLE_BATTLE_ROUNDS } from "./rage-abilities";
 
 function formationSkillName(skillId: number): string {
   return formations.find(formation => formation.skill?.id === skillId)?.skill?.name ?? "阵技";
@@ -71,7 +72,7 @@ export interface BattleLogMessages {
     target: string,
     status: string,
     remainingRounds: number,
-    amount: number | undefined,
+    amount: number | string | undefined,
     stacks?: number,
   ) => string;
   statusTransferred: (
@@ -511,9 +512,9 @@ export const defaultBattleLogMessages: BattleLogMessages = {
   healRedirected: (source, target, redirectedTarget, intendedAmount, amount, redirectBps) =>
     `${source} 对 ${target} 的 ${intendedAmount} 点治疗被阴阳逆转，${amount} 点转移给 ${redirectedTarget}（${redirectBps / 100}%）。`,
   statusApplied: (source, target, status, remainingRounds, amount, stacks) =>
-    `${source} 使 ${target} 获得${status}（${remainingRounds} 回合${stacks === undefined ? (amount === undefined ? "" : `，数值 ${amount}`) : `，${stacks} 层`}）。`,
+    `${source} 使 ${target} 获得${status}（${remainingRounds >= WHOLE_BATTLE_ROUNDS ? "持续到战斗结束" : `${remainingRounds} 回合`}${stacks === undefined ? (amount === undefined ? "" : `，数值 ${amount}`) : `，${stacks} 层`}）。`,
   statusTransferred: (source, target, transferredTarget, status, remainingRounds) =>
-    `${source} 将 ${target} 的${status}转移到 ${transferredTarget}（剩余 ${remainingRounds} 回合）。`,
+    `${source} 将 ${target} 的${status}转移到 ${transferredTarget}（${remainingRounds >= WHOLE_BATTLE_ROUNDS ? "持续到战斗结束" : `剩余 ${remainingRounds} 回合`}）。`,
   soulDamageBonus: (amount) => `魂印使本次伤害结果额外增加 ${amount}。`,
   chanceRolled: (checkId, source, target, probabilityBps, rollBps, success) =>
     `${source} 对 ${target} 进行${chanceLabel(checkId)}判定（${probabilityBps / 100}% / 随机值 ${rollBps / 100}%，${success ? "成功" : "失败"}）。`,
@@ -559,6 +560,14 @@ function statusBlockedText(
 }
 
 type HitEvent = Extract<BattleEvent, { type: "DamageApplied" | "ShieldAbsorbed" | "DamageAbsorbed" }>;
+
+const RATE_STATUSES = new Set<string>(["rushing", "dragonAbyss", "mowangWill", "petCommand", "rageSuppressed", "divineBlessing",
+  "damageReduction", "danceFormation", "towerMarked"]);
+/** `amount` is a plain value on most events; on these it is a rate in basis points and must be shown as a percentage. */
+export function amountIsRate(event: { type?: unknown; amount?: unknown; statusId?: unknown; mechanicId?: unknown }): boolean {
+  return typeof event.amount === "number" && (event.type === "StatusApplied" && RATE_STATUSES.has(String(event.statusId))
+    || event.type === "TowerMechanicTriggered" && event.mechanicId === "catcher-mark");
+}
 
 function effectName(id: string): string {
   const ability = getAbility(id);
@@ -1001,7 +1010,7 @@ export function formatBattleEvent(
         labelForUnit(event.targetId),
         messages.statusLabel(event.statusId),
         event.remainingRounds,
-        event.amount,
+        amountIsRate(event) ? event.amount! / 100 + "%" : event.amount,
         event.stacks,
       )}`;
     case "StatusRemoved":

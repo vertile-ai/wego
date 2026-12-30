@@ -1,5 +1,6 @@
 import { remove, give, randomUnit } from "./native-helpers";
 import { featherRevivalHp } from "../skill-level";
+import { isWholeBattleRageStatus } from "../rage-abilities";
 import { passive, treasureBySkill, treasureById } from "../treasures";
 import type { Battle } from "../battle";
 import type { CombatRulesConfig } from "../rules";
@@ -256,7 +257,8 @@ export function treasureCleanses(battle: Battle, collector: EventCollector, even
     const source = event.statusSourceId && battle.findUnit(event.statusSourceId);
     if (!source || source.starTalentBattle.reverseRound === battle.round) continue;
     const reverse = passive(source, 23001);
-    const buffs = target.statuses.filter(s => statusIsPositive(s) && s.remainingRounds > 1);
+    const buffs = target.statuses.filter(s => statusIsPositive(s) && s.remainingRounds > 1
+      && !isWholeBattleRageStatus(s.sourceSkillId, s.remainingRounds));
     if (reverse && buffs.length && rollSummonChance(battle, collector, random, event.actionId, source.id, target.id, "sect-status", reverse[0])) {
       const buff = buffs[0];
       give(collector, event.actionId, target, { ...buff, remainingRounds: buff.remainingRounds - 1 });

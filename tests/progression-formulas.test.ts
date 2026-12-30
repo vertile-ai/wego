@@ -9,6 +9,7 @@ import { persistentSetAttributePoints } from "wego-engine/rules/sets";
 import { summonGrowthTiers } from "wego-engine/rules/summon-growth";
 import { feedSummonYuanxiao, washSummon } from "wego-engine/rules/summon-progression";
 import { calculateSummonPanel, summonAttributesAtLevel } from "wego-engine/rules/summon-rules";
+import { transformationStatModifiers } from "wego-engine/rules/transformation-cards";
 import {
   cultivationExperienceAfterPills, cultivationExperienceForNextLevel, cultivationMaximumLevelForPlayerLevel,
   cultivationProgressFromExperience, totalCultivationExperience,
@@ -34,6 +35,18 @@ describe("character", () => {
     }).maxHp;
     // 140 vitality is 700 HP, doubled to 1400; 36 more points are 180 HP, doubled to 360.
     expect([maxHp(), maxHp("azure_dragon"), maxHp("black_tortoise")]).toEqual([1_400, 1_760, 1_400]);
+  });
+
+  test("HP percentages add together on base HP, and a card's HP percentage counts base HP only", () => {
+    const armor = { id: "a", slot: "armor", requiredLevel: 100, statModifiers: {}, passiveIds: ["vitality"] } as EquipmentDefinition;
+    const stats = heroCombatStats({
+      level: 120, role: "physical", equipment: [armor], attributePoints: {}, supportSkills: { body_strengthening: 100 },
+      sectSkillLevels: [], starTalentResonanceStats: {}, now: 0,
+    });
+    // 700 base HP; body strengthening 100% plus the "strong" passive 5% is 205%, not 2 x 1.05.
+    expect(stats).toMatchObject({ baseMaxHp: 700, maxHp: 1_435 });
+    // A 15% card adds 15% of 700.
+    expect(transformationStatModifiers({ statModifiers: {}, statPercentBps: { maxHp: 1_500 } }, stats).maxHp).toBe(105);
   });
 
   const panel = (equipment: EquipmentDefinition[] = []) => deriveBuildStats({

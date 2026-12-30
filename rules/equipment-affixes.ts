@@ -17,6 +17,8 @@ export type EquipmentAffixId =
   | "pierce"
   | "accuracy"
   | "physical_critical_resistance"
+  | "magic_critical_resistance"
+  | "physical_block"
   | "physical_defense";
 
 export type EquipmentAffixGrade = 1 | 2 | 3;
@@ -36,7 +38,7 @@ export interface EquipmentAffix extends EquipmentAffixLine {
 type AffixStat = Extract<keyof BaseStats,
   | "maxHp" | "physicalAttack" | "magicAttack" | "healingFlat" | "fixedDamage"
   | "physicalCriticalChanceBps" | "magicCriticalChanceBps" | "sealHitBps" | "sealResistanceBps"
-  | "physicalDefenseIgnoreBps" | "physicalHitRateBps" | "physicalDefense" | "physicalCriticalResistanceBps">;
+  | "physicalDefenseIgnoreBps" | "physicalHitRateBps" | "physicalDefense" | "physicalCriticalResistanceBps" | "magicCriticalResistanceBps" | "physicalBlock">;
 
 export interface EquipmentAffixDefinition {
   id: EquipmentAffixId;
@@ -89,6 +91,8 @@ export const equipmentAffixList: readonly EquipmentAffixDefinition[] = [
   },
   { id: "physical_defense", label: "防御", stat: "physicalDefense", gradeValues: [30, 40, 60], perStarStoneLevel: 8 },
   { id: "physical_critical_resistance", label: "抗物理暴击", stat: "physicalCriticalResistanceBps", gradeValues: [15, 20, 30], perStarStoneLevel: 4, rating: true },
+  { id: "magic_critical_resistance", label: "抗法术暴击", stat: "magicCriticalResistanceBps", gradeValues: [15, 20, 30], perStarStoneLevel: 4, rating: true },
+  { id: "physical_block", label: "格挡值", stat: "physicalBlock", gradeValues: [30, 40, 60], perStarStoneLevel: 8 },
   { id: "accuracy", label: "命中", stat: "physicalHitRateBps", gradeValues: [150, 200, 300], perStarStoneLevel: 40 },
 ];
 
@@ -119,7 +123,7 @@ export const AFFIX_COUNT_POOL: readonly WeightedOption<2 | 3>[] = [
 export const RATING_TO_BPS = 10;
 export const REROLL_AFFIX_IDS: readonly EquipmentAffixId[] = [
   "max_hp", "physical_damage", "magic_damage", "fixed_damage",
-  "physical_critical", "magic_critical", "physical_critical_resistance", "physical_defense",
+  "physical_critical", "magic_critical", "physical_critical_resistance", "magic_critical_resistance", "physical_defense", "physical_block",
 ];
 export const AFFIX_SLOT_ORDER: readonly EquipmentSlot[] = ["weapon", "headwear", "armor", "belt", "necklace", "boots"];
 

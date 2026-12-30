@@ -169,7 +169,7 @@ const EFFECT: Partial<Record<StatusInstance["statusId"], string>> = {
 };
 
 const TRUE_BODY: Record<string, string> = {
-  strength: "物理伤害提高", intellect: "法术伤害提高", guard: "受到的伤害降低", agility: "抗封率提高", vitality: "受到的治疗提高",
+  strength: "物理伤害与物理暴击率提高", intellect: "法术伤害与法术暴击率提高", guard: "受到的伤害降低、抗物理与法术暴击提高", agility: "速度、封印命中、抗封、命中与躲避提高", vitality: "受到的治疗提高",
 };
 const SCOPE: Record<string, string> = { physical: "物理", magic: "法术", both: "物理和法术" };
 const POISON: Record<string, string> = { summon: "召唤兽毒", plant: "植物毒", animal: "动物毒", magic: "魔法毒", gu: "蚀心蛊" };

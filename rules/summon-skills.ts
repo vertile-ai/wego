@@ -31,6 +31,11 @@ export function summonSkillValue(unit: Pick<BattleUnit, "hasSummonSkill">, famil
   return tier === 2 ? advanced : tier === 1 ? normal : 0;
 }
 
+/** Share of melee physical damage a normal or advanced lifesteal book turns into the attacker's own HP. */
+export function meleeLifestealBps(unit: Pick<BattleUnit, "hasSummonSkill">): number {
+  return summonSkillValue(unit, "lifesteal", 2_000, 3_000);
+}
+
 export function hasAnySummonSkill(unit: BattleUnit, skillIds: readonly string[]): boolean {
   return skillIds.some((skillId) => unit.hasSummonSkill(skillId));
 }

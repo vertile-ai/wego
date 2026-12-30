@@ -229,6 +229,8 @@ export type DamageTag = "ghost-bane" | "judgment" | "summon-bane" | "revive-igno
 
 export interface BaseStats {
   maxHp: number;
+  /** Hero max HP before percentage bonuses (body strengthening, the "strong" passive, divine weapon); transformation card HP percentages use it. Unset for units without a build. */
+  baseMaxHp?: number;
   maxMp: number;
   physicalAttack: number;
   physicalDefense: number;
@@ -279,6 +281,10 @@ export interface BaseStats {
   /** Spell crit rate and crit multiplier; sect battle config may still provide defaults. */
   magicCriticalChanceBps?: number;
   magicCriticalMultiplierBps?: number;
+  /** Spell crit resistance, offsetting the attacker's final spell crit rate. */
+  magicCriticalResistanceBps?: number;
+  /** Block value: flat amount taken off each enemy physical hit after its crit, halved while defending. */
+  physicalBlock?: number;
   /** Character berserk chance from star resonance awakening power, stored in basis points. */
   berserkChanceBps?: number;
   /** Summon magic and agility points: Advanced Bingshuang, Mata Xiangyun and Hulu Xianfa scale their effects by allocated points. */
@@ -3195,7 +3201,7 @@ export type BattleEventInput =
       basePower?: number;
       healingPowerBps?: number;
       healingReceivedBps?: number;
-      /** Written only for recovery actually converted by physical lifesteal; normal healing does not set it. */
+      /** Written only for recovery actually converted by lifesteal (physical, or a divine weapon's magic one); normal healing does not set it. */
       healSource?: "lifesteal";
     }
   | {

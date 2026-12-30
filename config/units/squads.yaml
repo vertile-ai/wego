@@ -170,6 +170,28 @@ squads:
     - { position: output, title: 诡法, roles: [spell], preset: spell, bands: { spell: { maxHp: 2, speed: 7 } }, summon: true }
     - { position: seal, title: 神封, roles: [control], preset: control, bands: { control: { maxHp: 3, speed: -2 } }, summon: true }
     - { position: support, title: 长生, roles: [support], preset: support, bands: { support: { maxHp: 2, speed: 2 } }, summon: true }
+  # Entry version of the star squad: the front row only, every stat on the lowest band except boss HP. At tier 1 a level-99 team with full
+  # cultivation, sect skills and gear but ordinary summons wins on auto battle; a team without them loses (WEGO setting,
+  # measured by simulated battles).
+  star-squad-entry:
+    - { position: boss, roles: [physical, spell], bands: { physical: &entryBoss { maxHp: 3, attack: 5, physicalDefense: 5, magicDefense: 5, speed: 5 }, spell: *entryBoss } }
+    - { position: output, title: 狂攻, roles: [physical], bands: { physical: &entry { maxHp: 5, attack: 5, physicalDefense: 5, magicDefense: 5, speed: 5 } }, modelId: mhxy-2126 }
+    - { position: output, title: 诡法, roles: [spell], bands: { spell: *entry } }
+    - { position: seal, title: 神封, roles: [control], bands: { control: *entry } }
+    - { position: support, title: 长生, roles: [support], bands: { support: *entry } }
+  # Light version of the star squad: all ten seats, with attack and both defenses one band lower. At tier 1 the same
+  # level-99 team loses on auto battle and has to be commanded round by round (WEGO setting, measured the same way).
+  star-squad-light:
+    - { position: boss, roles: [physical, spell], bands: { physical: { maxHp: 0, attack: 1, physicalDefense: 4, magicDefense: 4, speed: 3 }, spell: { maxHp: 1, attack: 1, physicalDefense: 3, magicDefense: 1, speed: 5 } } }
+    - { position: output, title: 狂攻, roles: [physical], preset: physical, bands: { physical: &lightPhysical { maxHp: 2, attack: 3, physicalDefense: 4, magicDefense: 5 } }, modelId: mhxy-2126 }
+    - { position: output, title: 诡法, roles: [spell], preset: spell, bands: { spell: &lightSpell { maxHp: 2, attack: 2, physicalDefense: 5, magicDefense: 2, speed: 7 } } }
+    - { position: seal, title: 神封, roles: [control], preset: control, bands: { control: &lightControl { maxHp: 3, attack: 4, physicalDefense: 4, magicDefense: 3, speed: -2 } } }
+    - { position: support, title: 长生, roles: [support], preset: support, bands: { support: &lightSupport { maxHp: 2, attack: 5, physicalDefense: 3, magicDefense: 3, speed: 2 } } }
+    - { position: output, title: 狂攻, roles: [physical], preset: physical, bands: { physical: *lightPhysical }, modelId: mhxy-2128, summon: true }
+    - { position: output, title: 狂攻, roles: [physical], preset: physical, bands: { physical: *lightPhysical }, modelId: mhxy-2126, summon: true }
+    - { position: output, title: 诡法, roles: [spell], preset: spell, bands: { spell: *lightSpell }, summon: true }
+    - { position: seal, title: 神封, roles: [control], preset: control, bands: { control: *lightControl }, summon: true }
+    - { position: support, title: 长生, roles: [support], preset: support, bands: { support: *lightSupport }, summon: true }
   # Stargazer: reuses the four Tiangang follower types; the boss role is fixed by kind to physical or spell.
   stargazer-physical-squad:
     - { position: boss, roles: [physical] }

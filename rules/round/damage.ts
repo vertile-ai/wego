@@ -14,7 +14,7 @@ import { Battle } from "../battle";
 import { hasTaming, tamingOf, tamingDefenseBonus, tamingReductionBps, tamingStrengthChance } from "../beast-taming";
 import { hasNascentMastery } from "../nascent-spirit-traits";
 import { statusIsDispellable, statusIsNegative, statusIsPositive } from "../status-classes";
-import { masterySpiritBonus, SUMMON_SKILL, isGhostCreature, isHidden, isDefending, isSingleTargetSpell, pointsRatioBps, summonDamageBonusBps, summonIncomingDamageBonusBps, hasSneakAttack, summonDamageReductionBps, summonOutputPenaltyBps, summonSkillTier, summonSkillValue, timeFor } from "../summon-skills";
+import { masterySpiritBonus, meleeLifestealBps, SUMMON_SKILL, isGhostCreature, isHidden, isDefending, isSingleTargetSpell, pointsRatioBps, summonDamageBonusBps, summonIncomingDamageBonusBps, hasSneakAttack, summonDamageReductionBps, summonOutputPenaltyBps, summonSkillTier, summonSkillValue, timeFor } from "../summon-skills";
 import { getInventoryItem } from "../inventory";
 import { getSect } from "../sects";
 import { evaluateStarTalentPhysical, starTalentPhysicalRulesFor, TIANCE_BURST_SKILLS } from "../star-talent-physical";
@@ -1313,7 +1313,8 @@ export function applyDamage(
     && request.abilityId === "basicAttack" && (isAttack || request.trigger === "combo") && source.hasSummonSkill("peach-feast");
   const criticalChanceBps = criticalImmune ? 0 : peachFeast || request.abilityId === "summon_owner_fury" ? BASIS_POINTS
     : Math.max(0, rawCriticalChanceBps + entryCritical + (isMitigated ? accordCriticalBps(collector, source, target) : 0) + (fiendSpell ? 1000 : 0)
-      - (request.damageKind === "physical" ? targetStats.physicalCriticalResistanceBps ?? 0 : 0));
+      - (request.damageKind === "physical" ? targetStats.physicalCriticalResistanceBps ?? 0
+        : request.damageKind === "magic" ? targetStats.magicCriticalResistanceBps ?? 0 : 0));
   let criticalMultiplierBps = Math.max(
     BASIS_POINTS,
     request.damageKind === "physical"
@@ -2378,6 +2379,13 @@ export function applyDamage(
   }
   if (request.maximumAmount !== undefined) amount = Math.min(amount, request.maximumAmount);
   const afterCritical = amount;
+  // Block value, following Fantasy Westward Journey: flat, last, unaffected by percentages and crits; a hit still deals at least 1.
+  // Player tests there measured half the block value while defending. Pierce only ignores defense, so it does not touch this.
+  if (amount > 0 && isMitigated && request.damageKind === "physical" && !fixedShare && source.side !== target.side) {
+    const block = targetStats.physicalBlock ?? 0;
+    amount = Math.max(1, amount - (isDefending(target) && !ignoresDefend ? Math.floor(block / 2) : block));
+  }
+  const afterBlock = amount;
   if (amount > 0 && !fixedShare && source.side !== target.side) {
     if (target.hasSummonSkill("mhxy-super-invisibility") && isHidden(target)) amount = Math.floor(amount * 0.9);
     if (target.hasSummonSkill("mhxy-super-spirit-focus")) {
@@ -2953,7 +2961,9 @@ export function applyDamage(
     emitStatusRemovals(collector,nativeAction,source.id,target.id,target.removeStatuses(s => s.statusId === "stealthed"),"dispel");
   }
   if (isAttack && target.hasStatus("winterWard") && source.side !== target.side && source.isActive()) {
-    applyStatus(battle,collector,nativeAction,target.id,source,{kind:"status",statusId:"speedDown",amountBps:1500,remainingRounds:2},random,rules);
+    const ward = target.statuses.find(status => status.statusId === "winterWard");
+    applyStatus(battle, collector, nativeAction, target.id, source,
+      { kind: "status", statusId: "speedDown", amountBps: 1500, remainingRounds: 2 }, random, rules, undefined, ward?.sourceSkillId);
   }
   const moonBlessingTriggered = lifeGuardTriggered
     && lifeGuardStatus !== undefined
@@ -3182,6 +3192,7 @@ export function applyDamage(
     if (!superAbsorb) step("法术吸收", dungeonAdjustedAmount - absorbedElement);
     step("战魂与特殊结算", beforeCritical);
     step("暴击", afterCritical);
+    step("格挡值", afterBlock);
     step("召唤兽特殊减伤", beforeSuperAbsorb);
     if (superAbsorb) step("超级法术吸收", beforeLink);
     step("归虚同调", beforeProtection);
@@ -3781,14 +3792,16 @@ export function applyDamage(
 
   const superDrain = source.hasSummonSkill("mhxy-super-lifesteal") && source.side !== target.side && request.damageKind === "physical";
   const summonLifestealBps = superDrain ? 3_000 : source.side !== target.side && isMeleePhysical(request, source)
-    ? summonSkillValue(source, "lifesteal", 2_000, 3_000) || undefined
+    ? meleeLifestealBps(source) || undefined
     : undefined;
   const explicitSourceHealBps = resolution.transition
     ? request.sourceHealOnDefeatBps ?? request.sourceHealBps
     : request.sourceHealBps;
-  // Divine weapon drain: hero physical damage on an enemy; adds to transformation-card lifesteal, never to a skill's own drain.
-  const divineLifestealBps = source.kind === "hero" && source.side !== target.side && request.damageKind === "physical"
-    ? sourcePassives.divinePhysicalLifestealBps : undefined;
+  // Divine weapon lifesteal: hero physical or magic damage on an enemy, each with its own trait; the physical one adds to
+  // transformation-card lifesteal, neither adds to a skill's own drain.
+  const divineLifestealBps = source.kind !== "hero" || source.side === target.side ? undefined
+    : request.damageKind === "physical" ? sourcePassives.divinePhysicalLifestealBps
+      : request.damageKind === "magic" ? sourcePassives.divineMagicLifestealBps : undefined;
   const lifestealBps = summonLifestealBps === undefined && divineLifestealBps === undefined
     ? undefined : (summonLifestealBps ?? 0) + (divineLifestealBps ?? 0);
   const sourceHealBps = explicitSourceHealBps ?? lifestealBps;

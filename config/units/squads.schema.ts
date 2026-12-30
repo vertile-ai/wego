@@ -19,7 +19,7 @@ import { SECT_ROLES } from "../../rules/sect-ids";
 export const MONSTER_SQUAD_TEMPLATE_IDS = [
   "wanxiang-metal", "wanxiang-wood", "wanxiang-water", "wanxiang-fire", "wanxiang-earth", "wanxiang-chaos",
   "wuxing-tiance", "wuxing-lingxiao", "wuxing-mowang", "wuxing-longgong", "wuxing-sheji", "tribulation-finale",
-  "star-squad", "stargazer-physical-squad", "stargazer-spell-squad", "zodiac-squad", "zodiac-elite-squad", "yijie-squad",
+  "star-squad", "star-squad-entry", "star-squad-light", "stargazer-physical-squad", "stargazer-spell-squad", "zodiac-squad", "zodiac-elite-squad", "yijie-squad",
 ] as const;
 export type MonsterSquadTemplateId = (typeof MONSTER_SQUAD_TEMPLATE_IDS)[number];
 

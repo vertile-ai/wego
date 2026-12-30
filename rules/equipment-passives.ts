@@ -109,6 +109,8 @@ export interface EquipmentPassiveRuntime {
   guaHealBoostBps?: number;
   /** Divine weapon: share of HP actually removed by the hero's physical damage on an enemy that heals the hero. */
   divinePhysicalLifestealBps?: number;
+  /** Divine weapon: share of HP actually removed by the hero's magic damage on an enemy that heals the hero. */
+  divineMagicLifestealBps?: number;
   /** Divine weapon: percentage bonus on the hero's magic damage result. */
   divineMagicDamageBonusBps?: number;
   /** Divine weapon: extra percentage bonus on the hero's magic damage result, by spell element. */
@@ -469,6 +471,7 @@ const divineWeaponPassiveList: readonly EquipmentPassiveDefinition[] = DIVINE_WE
     slots: [],
     runtime: {
       ...(runtime.physicalLifestealBps ? { divinePhysicalLifestealBps: runtime.physicalLifestealBps } : {}),
+      ...(runtime.magicLifestealBps ? { divineMagicLifestealBps: runtime.magicLifestealBps } : {}),
       ...(runtime.magicDamageBonusBps ? { divineMagicDamageBonusBps: runtime.magicDamageBonusBps } : {}),
       ...(runtime.elementMagicDamageBonusBps ? { divineElementMagicDamageBonusBps: runtime.elementMagicDamageBonusBps } : {}),
     },

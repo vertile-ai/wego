@@ -186,14 +186,8 @@ export function deriveBuildStats(build: CharacterBuild): BaseStats {
     stats.fixedDamage = (stats.fixedDamage ?? 0) + agilityFixedDamage;
   }
 
-  // Life support skills are the fourth out-of-battle source: meditation adds fixed max mana, body strengthening raises max HP by a percentage.
+  // Life support skills are the fourth out-of-battle source: meditation adds fixed max mana; the body strengthening percentage is applied below with the other HP percentages.
   stats.maxMp += supportSkillMaxMp(build.supportSkills);
-  for (const [stat, bonusBps] of Object.entries(supportSkillMultipliersBps(build.supportSkills)) as Array<[
-    "maxHp",
-    number,
-  ]>) {
-    stats[stat] = stats[stat] * (10_000 + bonusBps) / 10_000;
-  }
 
   // The pure-attribute parts of divine powers are also folded into the panel out of battle: the battle side only sees a larger number
   // and does not need to know that names like "crit", "strong" or "swift" exist.
@@ -203,10 +197,15 @@ export function deriveBuildStats(build: CharacterBuild): BaseStats {
   // Divine weapon panel traits: flat stats beside the passive stats, percentages summed with "swiftness" / "vitality" on the same base.
   const divineContribution = divineWeaponPanelContribution(build.divineWeaponId, build.divineWeaponRank);
   applyModifiers(stats, divineContribution.stats);
+  // Body strengthening, the "strong" passive and the divine weapon add their HP percentages together on base HP; they do not multiply each other.
   const multipliersBps: Partial<Record<"maxHp" | "speed", number>> = { ...passiveContribution.multipliersBps };
-  for (const [stat, bonusBps] of Object.entries(divineContribution.multipliersBps) as Array<["maxHp" | "speed", number]>) {
-    multipliersBps[stat] = (multipliersBps[stat] ?? 0) + bonusBps;
+  for (const source of [divineContribution.multipliersBps, supportSkillMultipliersBps(build.supportSkills)]) {
+    for (const [stat, bonusBps] of Object.entries(source) as Array<["maxHp" | "speed", number]>) {
+      multipliersBps[stat] = (multipliersBps[stat] ?? 0) + bonusBps;
+    }
   }
+  // Base HP: everything before the percentage bonuses. Transformation cards take their HP percentage from this value.
+  stats.baseMaxHp = Math.floor(stats.maxHp);
   for (const [stat, bonusBps] of Object.entries(multipliersBps) as Array<[
     "maxHp" | "speed",
     number | undefined,

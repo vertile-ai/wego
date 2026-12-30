@@ -14,7 +14,7 @@ import { DEFAULT_COMBAT_RULES as rules } from "wego-engine/rules/rules";
 import { createFiveVFiveScenario } from "wego-engine/rules/scenario";
 import { getStarBurst } from "wego-engine/rules/star-burst";
 import { guiguComboChance, guiguDamageBonusBps, guiguDamageFlat } from "wego-engine/rules/star-talent-guigu";
-import { evaluateStarTalentLingyue } from "wego-engine/rules/star-talent-lingyue";
+import { applyLingyueInfusion, evaluateStarTalentLingyue } from "wego-engine/rules/star-talent-lingyue";
 import { evaluateStarTalentMagic } from "wego-engine/rules/star-talent-magic";
 import { evaluateStarTalentPhysical } from "wego-engine/rules/star-talent-physical";
 import { evaluateStarTalentSeal } from "wego-engine/rules/star-talent-seal";
@@ -470,4 +470,13 @@ test("qiankun pill also removes taunt", () => {
     { random: (() => 9_999) as any });
   expect((result.nextState as any).units[hero].statuses.some((status: any) => status.statusId === "taunted")).toBe(false);
   expect((result.events as any[]).some(event => event.type === "StatusRemoved" && event.statusId === "taunted" && event.targetId === hero)).toBe(true);
+});
+
+test("Liuguang infusion spends one mark on every star talent page", () => {
+  for (const starPower of [13100, 13137]) {
+    const actor = { ...scenario().units[ally], sectId: "lingyue", pathId: "flowing_light", starTalentIds: [starPower], starTalentPageId: pageOf(starPower) };
+    const marks = { marks: ["moon", "flower"], consumedMarksThisBattle: 0, consumedMarksThisRound: 0, infusionUses: 0 };
+    expect(applyLingyueInfusion(marks, actor, { roundNumber: 2 })).toMatchObject({ success: true, consumedMarks: ["moon"] });
+    expect(marks.marks).toEqual(["flower"]);
+  }
 });

@@ -3,7 +3,7 @@ import { Battle } from "wego-engine/rules/battle";
 import { deriveBuildStats, heroBaseStatsForLevel, type EquipmentDefinition } from "wego-engine/rules/build";
 import { withDivineWeaponPassives } from "wego-engine/rules/hero-panel";
 import {
-  DIVINE_REDEEM_COST, DIVINE_WEAPON_MAX_RANK, DIVINE_WEAPONS, divineRankBps, divineRankQuality, divineTalePoints, divineTemperCost,
+  DIVINE_REDEEM_COST, DIVINE_WEAPON_MAX_RANK, DIVINE_WEAPONS, divineRankBps, divineFightPoints, divineRankQuality, divineTemperCost,
   divineWeaponDefinition, divineWeaponPanelContribution, divineWeaponPassiveIds, divineWeaponRuntime, divineWeaponTraits,
 } from "wego-engine/rules/divine-weapons";
 import { buildEncounterEnemyUnits } from "wego-engine/rules/encounters";
@@ -54,6 +54,33 @@ test("drain: the hero heals 8% of the HP its physical damage removes; a skill's 
 
   // Spells never drain.
   expect(hitOnce("yinsha", { sourceId: mage, damageKind: "magic", basePower: 300 }).heal).toBeUndefined();
+});
+
+test("siphon: every magic weapon heals 4% of the HP its hero's spells remove, never from physical damage, ghosts or a skill's own drain", () => {
+  const magicWeapons = DIVINE_WEAPONS.filter(weapon => weapon.role === "法术");
+  expect(magicWeapons).toHaveLength(13);
+  // 400 x 100% = 400 bps at rank 9, 400 x 60% = 240 at rank 1.
+  for (const weapon of magicWeapons) {
+    expect(divineWeaponRuntime(weapon)?.magicLifestealBps).toBe(400);
+    expect(divineWeaponRuntime(weapon, 1)?.magicLifestealBps).toBe(240);
+  }
+  expect(divineWeaponTraits(magicWeapons[0]!, 1)[2]).toEqual({ label: "汲灵", text: "法术攻击实际扣除气血的2.4%转为自身气血" });
+
+  const spell = { sourceId: mage, damageKind: "magic", basePower: 300 };
+  expect(hitOnce(undefined, spell).heal).toBeUndefined();
+  const { damage, heal } = hitOnce("xuanxiao", spell);
+  const removed = damage.hpBefore - damage.hpAfter;
+  expect(removed).toBeGreaterThan(0);
+  expect(heal).toMatchObject({ amount: Math.floor(removed * 400 / 10_000), healSource: "lifesteal" });
+
+  // A spell with its own 20% drain heals 20%, with no 4% on top.
+  const skill = hitOnce("xuanxiao", { ...spell, sourceHealBps: 2_000 });
+  expect(skill.heal.amount).toBe(Math.floor((skill.damage.hpBefore - skill.damage.hpAfter) * 2_000 / 10_000));
+  expect(hitOnce("xuanxiao", { sourceId: hero, damageKind: "physical", basePower: 300 }).heal).toBeUndefined();
+  // Ghost creatures cannot be drained.
+  const ghost = hitOnce("xuanxiao", spell, units => { units[enemy].kind = "summon"; units[enemy].skillIds = ["ghost"]; });
+  expect(ghost.damage.hpBefore).toBeGreaterThan(ghost.damage.hpAfter);
+  expect(ghost.heal).toBeUndefined();
 });
 
 test("magic and element traits raise the magic damage result: 5% for every spell, another 5% for the matching element", () => {
@@ -115,8 +142,8 @@ test("ranks: strength 60% at rank 1 up 5% a rank, temper and redeem costs, tale 
   expect(costs).toEqual([200, 300, 500, 600, 700, 900, 1_000, 1_200, undefined]);
   // Rank 1 to rank 9 is 5400 points; with the 600 redeem, 6000.
   expect(costs.reduce<number>((sum, cost) => sum + (cost ?? 0), 0) + DIVINE_REDEEM_COST).toBe(6_000);
-  expect([1, 2, 3, 4, 5, 6].map(star => divineTalePoints(star, false))).toEqual([60, 100, 160, 250, 400, 640]);
-  expect([1, 2, 3, 4, 5, 6].map(star => divineTalePoints(star, true))).toEqual([120, 200, 320, 500, 800, 1_280]);
+  expect([1, 2, 3, 4, 5, 6].map(star => divineFightPoints(star, false))).toEqual([20, 32, 50, 80, 125, 200]);
+  expect([1, 2, 3, 4, 5, 6].map(star => divineFightPoints(star, true))).toEqual([40, 64, 100, 160, 250, 400]);
   expect([1, 3, 4, 6, 7, 9].map(divineRankQuality)).toEqual(["精良", "精良", "史诗", "史诗", "传说", "传说"]);
 });
 

@@ -122,14 +122,16 @@ function card(input: CardInput): TransformationCardDefinition {
   };
 }
 
-/** Converts the card's fixed and percentage modifiers into one fixed modifier; percentages use the pre-transformation panel as the base. */
+/** Converts the card's fixed and percentage modifiers into one fixed modifier; percentages use the pre-transformation panel as the base, and base HP for max HP. */
 export function transformationStatModifiers(
   definition: Pick<TransformationCardDefinition, "statModifiers" | "statPercentBps">,
   baseStats: BaseStats,
 ): Partial<BaseStats> {
   const result = { ...definition.statModifiers };
   for (const [key, bps] of Object.entries(definition.statPercentBps ?? {}) as Array<[TransformationPercentStat, number]>) {
-    result[key] = (result[key] ?? 0) + Math.trunc(baseStats[key] * bps / 10_000);
+    // The HP percentage counts base HP only, so body strengthening and the "strong" passive do not enlarge it.
+    const base = key === "maxHp" ? baseStats.baseMaxHp ?? baseStats.maxHp : baseStats[key];
+    result[key] = (result[key] ?? 0) + Math.trunc(base * bps / 10_000);
   }
   return result;
 }

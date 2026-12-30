@@ -402,7 +402,7 @@ const sharedLingjue: Partial<Record<SectId, SkillSpec>> = {
   },
   wuming_gu: {
     mpMultiplier: 6, requiresLingjue: true,
-    key: "finishing_wind", label: "魂飞斩", shape: "areaPhysical", energyCost: 8, maximumTargets: 4,
+    key: "finishing_wind", physicalRange: "ranged", label: "魂飞斩", shape: "areaPhysical", energyCost: 8, maximumTargets: 4,
     effect: { kind: "soulFormula", formula: "wuming-soul-slash" },
     description: "物理攻击四个敌人，主目标随机驱散一个正面或负面状态，其余状态有50%概率驱散；击倒目标后自身获得等同击倒人数的灭魂回合。",
   },
@@ -2436,7 +2436,7 @@ targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 90, targets:
           },
           {
             mpMultiplier: 1.5, minimumSkillLevel: 50,
-            key: "shadow_fan",
+            key: "shadow_fan", physicalRange: "ranged",
             label: "影风车",
             shape: "singlePhysical",
             requiresStatus: "stealthed",
@@ -2525,7 +2525,7 @@ targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 90, targets:
           },
           {
             mpMultiplier: 1, minimumSkillLevel: 80,
-            key: "dark_cut", label: "吹矢", shape: "singlePhysical", tags: ["physical", "hidden-weapon"], requiresStatus: "stealthed",
+            key: "dark_cut", physicalRange: "ranged", label: "吹矢", shape: "singlePhysical", tags: ["physical", "hidden-weapon"], requiresStatus: "stealthed",
             // The native text confirms each hit may stack magic poison; per-hit poisoning is handled by the resolver by skill id.
             effect: { kind: "multiDamage", accuracyCheck: "per-hit", damageKind: "physical", basePower: 200, hits: 3 },
             description: "潜行下使用暗器连续攻击目标3次，每次可能附加可叠加的魔法毒；使用后有50%概率获得非潜行使用影风车、吹矢、背刺的窗口。",
@@ -3040,7 +3040,7 @@ actionSpeedMultiplierBps: 18000,
         skills: [
           {
             mpMultiplier: 2, minimumSkillLevel: 1,
-            key: "wind_cut", label: "天刀破阵", shape: "areaPhysical", maximumTargets: 2,
+            key: "wind_cut", physicalRange: "ranged", label: "天刀破阵", shape: "areaPhysical", maximumTargets: 2,
             targetsBySkillLevel: [{ skillLevel: 0, targets: 3 }], targetsBySkillLevelVsSystemOnly: true,
             effect: { kind: "damage", damageKind: "physical", basePower: 230 },
             description: "物理攻击两个目标；对系统敌人时额外作用一个目标。",
@@ -3120,13 +3120,13 @@ actionSpeedMultiplierBps: 18000,
           },
           {
             mpMultiplier: 2.5, minimumSkillLevel: 130,
-            key: "void_dash", label: "云龙三现", shape: "singlePhysical", energyCost: 5,
+            key: "void_dash", physicalRange: "ranged", label: "云龙三现", shape: "singlePhysical", energyCost: 5,
             effect: { kind: "soulFormula", formula: "wuming-cloud-triple" },
             description: "连续发动三次物理攻击，除选中目标外优先攻击敌方宠物。",
           },
           {
             mpMultiplier: 2, minimumSkillLevel: 1,
-            key: "falling_edge", label: "天刀破阵", shape: "areaPhysical", maximumTargets: 2,
+            key: "falling_edge", physicalRange: "ranged", label: "天刀破阵", shape: "areaPhysical", maximumTargets: 2,
             targetsBySkillLevel: [{ skillLevel: 0, targets: 3 }], targetsBySkillLevelVsSystemOnly: true,
             effect: { kind: "damage", damageKind: "physical", basePower: 230 },
             description: "物理攻击两个目标；对系统敌人时额外作用一个目标。",

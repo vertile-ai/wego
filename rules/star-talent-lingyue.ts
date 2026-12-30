@@ -1049,7 +1049,7 @@ export function applyLingyueInfusion(
     abilityId: "lingyue-infuse",
     roundNumber: input.roundNumber,
     pageId,
-    talentIds,
+    talentIds: input.talentIds,
     markId: input.markId,
     roll: input.roll,
   });

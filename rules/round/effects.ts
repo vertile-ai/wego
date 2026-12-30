@@ -35,6 +35,7 @@ import { canSelectEnemy, findExtraTarget } from "./targets";
 import { applyZhenmoBossSkill } from "./tower";
 import { applyStarBossSkill } from "./star-boss";
 import { PlayerError } from "../../player-error";
+import { WHOLE_BATTLE_ROUNDS } from "../rage-abilities";
 
 /** The native text of Nulong Yin only confirms that repeat casts in the same round diminish; for now WEGO halves the skill term on each later cast (unconfirmed). */
 const DRAGON_ROAR_REPEAT_SKILL_MULTIPLIER_BPS = 5_000;
@@ -151,7 +152,7 @@ function boostSpecialtySkillEffect(effect: AbilityEffect, bonus: SpecialtySkillB
     };
   }
   if (effect.kind !== "status") return effect;
-  if (bonus.persistent) effect = { ...effect, remainingRounds: SPECIALTY_PERSISTENT_ROUNDS };
+  if (bonus.persistent) effect = { ...effect, remainingRounds: WHOLE_BATTLE_ROUNDS };
   switch (boost) {
     case "amount":
       return {
@@ -169,9 +170,6 @@ function boostSpecialtySkillEffect(effect: AbilityEffect, bonus: SpecialtySkillB
       return effect;
   }
 }
-
-/** Statuses lasting until battle end use the WEGO convention of 99 rounds. */
-const SPECIALTY_PERSISTENT_ROUNDS = 99;
 
 /** Multiplies a count or round count by the boost ratio: the integer part counts directly, the remainder adds one more with proportional chance. */
 export function scaleSpecialtyCount(count: number, multiplierBps: number, roll: () => number): number {

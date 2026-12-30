@@ -263,7 +263,7 @@ const starMoves: Record<number, StarMove> = {
     effect: { kind: "sequence", effects: [physical(15_000), { kind: "statusTransfer", mode: "negativeToTarget" }] },
     description: "对敌方目标造成150%物理伤害，并将自身异常状态全部转移给目标" },
   // Both wind_guard nodes require Yunlong Sanxian, but WEGO only gives that skill to duocui; it is granted when the node is learned, with the same parameters as duocui.
-  9724: { sectId: "wuming_gu", pathId: "wind_guard", label: "云龙三现", targetSide: "enemy", tags: ["physical"], maximumTargets: 1,
+  9724: { sectId: "wuming_gu", pathId: "wind_guard", label: "云龙三现", physicalRange: "ranged", targetSide: "enemy", tags: ["physical"], maximumTargets: 1,
     minimumSkillLevel: 130, mpCostMultiplier: 2.5, energyCost: 5, alsoGrantedBy: [9725],
     effect: { kind: "soulFormula", formula: "wuming-cloud-triple" }, description: "连续发动三次物理攻击，除选中目标外优先攻击敌方宠物。" },
 };

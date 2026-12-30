@@ -24,6 +24,13 @@ const ALL_ENEMIES = 5;
  */
 export const RAGE_ABILITY_ID_PREFIX = "rage_";
 
+/** WEGO rule: attack, defense and speed divine skills last the whole battle. This value does not count down. */
+export const WHOLE_BATTLE_ROUNDS = 99;
+
+export function isWholeBattleRageStatus(skillId: string | undefined, rounds: number): boolean {
+  return rounds >= WHOLE_BATTLE_ROUNDS && isRageAbilityId(skillId);
+}
+
 export function rageAbilityIdOf(stableId: string): string {
   return `${RAGE_ABILITY_ID_PREFIX}${stableId}`;
 }
@@ -189,38 +196,38 @@ const tacticalSpecs: readonly RageAbilitySpec[] = [
   {
     id: "incite", referenceName: "激励", rageCost: 40,
     targetSide: "ally", maximumTargets: 1,
-    description: "提高一名己方单位 10% 物理攻击，持续 12 回合，效果不叠加。",
-    effect: { kind: "status", statusId: "attackUp", remainingRounds: 12, amountBps: 1_000, attackScope: "physical" },
+    description: "提高一名己方单位 10% 物理攻击，持续到战斗结束，效果不叠加。",
+    effect: { kind: "status", statusId: "attackUp", remainingRounds: WHOLE_BATTLE_ROUNDS, amountBps: 1_000, attackScope: "physical" },
   },
   {
     id: "group_incite", referenceName: "群体激励", rageCost: 70,
     targetSide: "ally", maximumTargets: ALL_ALLIES,
-    description: "提高己方全体单位 5% 物理攻击，持续 12 回合，效果不叠加。",
-    effect: { kind: "status", statusId: "attackUp", remainingRounds: 12, amountBps: 500, attackScope: "physical" },
+    description: "提高己方全体单位 5% 物理攻击，持续到战斗结束，效果不叠加。",
+    effect: { kind: "status", statusId: "attackUp", remainingRounds: WHOLE_BATTLE_ROUNDS, amountBps: 500, attackScope: "physical" },
   },
   {
     id: "guard", referenceName: "守护", rageCost: 40,
     targetSide: "ally", maximumTargets: 1,
-    description: "提高一名己方单位 10% 物理防御，持续 12 回合，效果不叠加。",
-    effect: { kind: "status", statusId: "defenseUp", remainingRounds: 12, amountBps: 1_000, defenseScope: "physical" },
+    description: "提高一名己方单位 10% 物理防御，持续到战斗结束，效果不叠加。",
+    effect: { kind: "status", statusId: "defenseUp", remainingRounds: WHOLE_BATTLE_ROUNDS, amountBps: 1_000, defenseScope: "physical" },
   },
   {
     id: "group_guard", referenceName: "群体守护", rageCost: 80,
     targetSide: "ally", maximumTargets: ALL_ALLIES,
-    description: "提高己方全体单位 5% 物理防御，持续 12 回合，效果不叠加。",
-    effect: { kind: "status", statusId: "defenseUp", remainingRounds: 12, amountBps: 500, defenseScope: "physical" },
+    description: "提高己方全体单位 5% 物理防御，持续到战斗结束，效果不叠加。",
+    effect: { kind: "status", statusId: "defenseUp", remainingRounds: WHOLE_BATTLE_ROUNDS, amountBps: 500, defenseScope: "physical" },
   },
   {
     id: "haste", referenceName: "疾速", rageCost: 40,
     targetSide: "ally", maximumTargets: 1,
-    description: "提高一名己方单位 10% 速度，持续 12 回合，效果不叠加。",
-    effect: { kind: "status", statusId: "speedUp", remainingRounds: 12, amountBps: 1_000 },
+    description: "提高一名己方单位 10% 速度，持续到战斗结束，效果不叠加。",
+    effect: { kind: "status", statusId: "speedUp", remainingRounds: WHOLE_BATTLE_ROUNDS, amountBps: 1_000 },
   },
   {
     id: "group_haste", referenceName: "群体疾速", rageCost: 80,
     targetSide: "ally", maximumTargets: ALL_ALLIES,
-    description: "提高己方全体单位 5% 速度，持续 12 回合，效果不叠加。",
-    effect: { kind: "status", statusId: "speedUp", remainingRounds: 12, amountBps: 500 },
+    description: "提高己方全体单位 5% 速度，持续到战斗结束，效果不叠加。",
+    effect: { kind: "status", statusId: "speedUp", remainingRounds: WHOLE_BATTLE_ROUNDS, amountBps: 500 },
   },
   {
     id: "spell_ward", referenceName: "真元护法", rageCost: 60,
@@ -276,41 +283,41 @@ const tacticalSpecs: readonly RageAbilitySpec[] = [
   {
     id: "ceasefire", referenceName: "止戈", rageCost: 45,
     targetSide: "enemy", maximumTargets: 1,
-    description: "降低一名敌方单位等级 × 1.5 的物理攻击，持续 12 回合，效果不叠加。",
-    effect: { kind: "status", statusId: "attackDown", remainingRounds: 12, amountPerTargetLevel: 1.5, attackScope: "physical" },
+    description: "降低一名敌方单位等级 × 1.5 的物理攻击，持续到战斗结束，效果不叠加。",
+    effect: { kind: "status", statusId: "attackDown", remainingRounds: WHOLE_BATTLE_ROUNDS, amountPerTargetLevel: 1.5, attackScope: "physical" },
   },
   {
     id: "group_ceasefire", referenceName: "群体止戈", rageCost: 80,
     targetSide: "enemy", maximumTargets: ALL_ENEMIES,
     targetSelection: "all-enemies",
-    description: "降低敌方全体单位等级 × 0.75 的物理攻击，持续 12 回合，效果不叠加。",
-    effect: { kind: "status", statusId: "attackDown", remainingRounds: 12, amountPerTargetLevel: 0.75, attackScope: "physical" },
+    description: "降低敌方全体单位等级 × 0.75 的物理攻击，持续到战斗结束，效果不叠加。",
+    effect: { kind: "status", statusId: "attackDown", remainingRounds: WHOLE_BATTLE_ROUNDS, amountPerTargetLevel: 0.75, attackScope: "physical" },
   },
   {
     id: "armor_break", referenceName: "卸甲", rageCost: 40,
     targetSide: "enemy", maximumTargets: 1,
-    description: "降低一名敌方单位 10% 物理防御，持续 12 回合，效果不叠加。",
-    effect: { kind: "status", statusId: "defenseDown", remainingRounds: 12, amountBps: 1_000, defenseScope: "physical" },
+    description: "降低一名敌方单位 10% 物理防御，持续到战斗结束，效果不叠加。",
+    effect: { kind: "status", statusId: "defenseDown", remainingRounds: WHOLE_BATTLE_ROUNDS, amountBps: 1_000, defenseScope: "physical" },
   },
   {
     id: "group_armor_break", referenceName: "群体卸甲", rageCost: 80,
     targetSide: "enemy", maximumTargets: ALL_ENEMIES,
     targetSelection: "all-enemies",
-    description: "降低敌方全体单位 5% 物理防御，持续 12 回合，效果不叠加。",
-    effect: { kind: "status", statusId: "defenseDown", remainingRounds: 12, amountBps: 500, defenseScope: "physical" },
+    description: "降低敌方全体单位 5% 物理防御，持续到战斗结束，效果不叠加。",
+    effect: { kind: "status", statusId: "defenseDown", remainingRounds: WHOLE_BATTLE_ROUNDS, amountBps: 500, defenseScope: "physical" },
   },
   {
     id: "slow", referenceName: "迟滞", rageCost: 40,
     targetSide: "enemy", maximumTargets: 1,
-    description: "降低一名敌方单位 10% 速度，持续 12 回合，效果不叠加。",
-    effect: { kind: "status", statusId: "speedDown", remainingRounds: 12, amountBps: 1_000 },
+    description: "降低一名敌方单位 10% 速度，持续到战斗结束，效果不叠加。",
+    effect: { kind: "status", statusId: "speedDown", remainingRounds: WHOLE_BATTLE_ROUNDS, amountBps: 1_000 },
   },
   {
     id: "group_slow", referenceName: "群体迟滞", rageCost: 80,
     targetSide: "enemy", maximumTargets: ALL_ENEMIES,
     targetSelection: "all-enemies",
-    description: "降低敌方全体单位 5% 速度，持续 12 回合，效果不叠加。",
-    effect: { kind: "status", statusId: "speedDown", remainingRounds: 12, amountBps: 500 },
+    description: "降低敌方全体单位 5% 速度，持续到战斗结束，效果不叠加。",
+    effect: { kind: "status", statusId: "speedDown", remainingRounds: WHOLE_BATTLE_ROUNDS, amountBps: 500 },
   },
   {
     id: "hazard_evasion", referenceName: "化险为夷", rageCost: 40,

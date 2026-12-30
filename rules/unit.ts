@@ -61,7 +61,7 @@ import {
   XIAOYAO_DODGE_BONUS_BPS,
 } from "./character-skills";
 import { hasNativeTrait, nativeTraitEffects, type NativeTraitEffects } from "./native-character-traits";
-import { isRageAbilityId } from "./rage-abilities";
+import { isRageAbilityId, isWholeBattleRageStatus } from "./rage-abilities";
 import { getAbility } from "./abilities";
 import { meetsAbilitySkillLevel } from "./skill-level";
 
@@ -749,7 +749,8 @@ class StatusBook {
       if (status.statusId === "shield" && status.sourceSkillId === "summon_ink_conservation") {
         status = { ...status, amount: Math.floor(status.amount / 2) };
       }
-      const remainingRounds = status.remainingRounds - 1;
+      const remainingRounds = isWholeBattleRageStatus(status.sourceSkillId, status.remainingRounds)
+        ? status.remainingRounds : status.remainingRounds - 1;
       if (remainingRounds <= 0) {
         expired.push(status);
         continue;
@@ -987,7 +988,15 @@ class AttributeSheet {
           }
           break;
       }
-      if (status.statusId !== "warSoulTrueBody" || status.attribute !== "agility") continue;
+      if (status.statusId !== "warSoulTrueBody") continue;
+      if (status.attribute === "strength") effective.physicalCriticalChanceBps = (effective.physicalCriticalChanceBps ?? 0) + status.amountBps;
+      if (status.attribute === "intellect") effective.magicCriticalChanceBps = (effective.magicCriticalChanceBps ?? 0) + status.amountBps;
+      if (status.attribute === "guard") {
+        effective.physicalCriticalResistanceBps = (effective.physicalCriticalResistanceBps ?? 0) + status.amountBps;
+        effective.magicCriticalResistanceBps = (effective.magicCriticalResistanceBps ?? 0) + status.amountBps;
+      }
+      if (status.attribute !== "agility") continue;
+      effective.sealHitBps = (effective.sealHitBps ?? 0) + status.amountBps;
       effective.physicalHitRateBps = (effective.physicalHitRateBps ?? 10_000) + status.amountBps;
       effective.magicHitRateBps = (effective.magicHitRateBps ?? 10_000) + status.amountBps;
       effective.physicalDodgeRateBps = (effective.physicalDodgeRateBps ?? 0) + status.amountBps;

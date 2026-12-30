@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { getAbility } from "wego-engine/rules/abilities";
+import { Battle } from "wego-engine/rules/battle";
 import { FORMATION_MORALE_MAX } from "wego-engine/rules/formations";
 import { planMonsterOrders } from "wego-engine/rules/monster-ai";
 import { validateOrders } from "wego-engine/rules/order-validation";
@@ -32,6 +33,28 @@ const teach = (unit: any, abilityId: string) => {
 };
 const sturdy = (unit: any) => { unit.baseStats.maxHp = unit.hp = 50_000; };
 
+test("attack, defense and speed divine skills last until the battle ends", () => {
+  for (const [skill, holder, statusId] of [
+    ["incite", ally, "attackUp"], ["guard", ally, "defenseUp"], ["haste", ally, "speedUp"],
+    ["ceasefire", enemy, "attackDown"], ["armor_break", enemy, "defenseDown"], ["slow", enemy, "speedDown"],
+  ] as const) {
+    for (const group of [false, true]) {
+      const abilityId = `rage_${group ? "group_" : ""}${skill}`;
+      const initial = structuredClone(createFiveVFiveScenario("balanced", "pvp").initialState);
+      const caster = initial.units[hero]!;
+      if (caster.kind !== "hero") throw new Error("Expected a hero");
+      caster.abilityIds = [...caster.abilityIds ?? [], abilityId];
+      caster.equipmentRageAbilityIds = [abilityId];
+      caster.combatItemSlots = [{ itemId: "snake_gall_wine", quantity: 1, quality: 10 }];
+      let { state } = play(initial, [[hero, "useItem", hero, { itemSlot: 0 }]]);
+      ({ state } = play(state, [[hero, abilityId, group ? undefined : holder]]));
+      for (let round = 0; round < 100; round += 1) ({ state } = play(state, []));
+      expect(state.units[holder].statuses, abilityId).toContainEqual(expect.objectContaining({ statusId, sourceSkillId: abilityId }));
+      expect(getAbility(abilityId).description).toContain("持续到战斗结束");
+    }
+  }
+});
+
 describe("defend and protect", () => {
   test("defending halves physical damage for the whole round, even from a faster attacker, and leaves spells alone", () => {
     const taken = (defends: boolean) => {
@@ -47,6 +70,27 @@ describe("defend and protect", () => {
     expect(guarded.magic).toBe(open.magic);
     expect(guarded.order[0]).toBe(hero);
     expect(guarded.rage).toBeGreaterThan(0);
+  });
+
+  test("block value comes off each physical hit after the crit, by half while defending, and ignores spells", () => {
+    const taken = (block: number, critical: boolean, defends = false) => {
+      const state = scenario(units => {
+        sturdy(units[hero]);
+        units[hero].baseStats.physicalBlock = block;
+        units[enemy].baseStats.physicalCriticalChanceBps = critical ? 10_000 : 0;
+      });
+      const { events } = play(state, [[enemy, "basicAttack", hero], [mage, "sect_mowang_shan_eruption_ember_lance", hero],
+        ...(defends ? [[hero, "defend"] as Order] : [])]);
+      return [enemy, mage].map(sourceId => events("DamageApplied", { sourceId, targetId: hero })[0].amount as number);
+    };
+    const lost = (block: number, critical: boolean, defends?: boolean) => {
+      const plain = taken(0, critical, defends), blocked = taken(block, critical, defends);
+      return plain.map((amount, index) => amount - blocked[index]);
+    };
+    expect(lost(50, false)).toEqual([50, 0]);
+    expect(lost(50, true)).toEqual([50, 0]);
+    expect(lost(50, false, true)).toEqual([25, 0]);
+    expect(taken(100_000, false)[0]).toBe(1);
   });
 
   test("a protector takes 80% of the hit, once per command, and nothing when the attack is dodged", () => {
@@ -275,6 +319,27 @@ describe("equipment sets, formations, war souls and medicine", () => {
     expect(struck(50_000)).toEqual([]);
     expect(struck(15_000, 8)).toEqual([]);
     expect(struck(15_000)).toHaveLength(1);
+  });
+
+  test("a war soul body adds its strength to crit chance, crit resistance and seal hit", () => {
+    const unitWith = (attribute: string) => {
+      const state = scenario(units => { units[hero].statuses.push({ statusId: "warSoulTrueBody", sourceId: hero, remainingRounds: 3, attribute, amountBps: 3_700 } as any); });
+      return Battle.fromState(state).getUnit(hero).effectiveStats() as any;
+    };
+    const plain = Battle.fromState(scenario()).getUnit(hero).effectiveStats() as any;
+    const gained = (attribute: string, stat: string) => (unitWith(attribute)[stat] ?? 0) - (plain[stat] ?? 0);
+    expect(gained("strength", "physicalCriticalChanceBps")).toBe(3_700);
+    expect(gained("intellect", "magicCriticalChanceBps")).toBe(3_700);
+    expect(gained("guard", "physicalCriticalResistanceBps")).toBe(3_700);
+    expect(gained("guard", "magicCriticalResistanceBps")).toBe(3_700);
+    expect(gained("agility", "sealHitBps")).toBe(3_700);
+    // The guard body cuts spell crit chance (37% plus the sect's own 15%): the same roll crits without it and does not with it.
+    const criticals = (guarded: boolean) => play(scenario(units => {
+      sturdy(units[hero]);
+      units[mage].baseStats.magicCriticalChanceBps = 3_700;
+      if (guarded) units[hero].statuses.push({ statusId: "warSoulTrueBody", sourceId: hero, remainingRounds: 3, attribute: "guard", amountBps: 3_700 });
+    }), [[mage, "sect_mowang_shan_eruption_ember_lance", hero]], { "spell-critical": 2_000 }).events("DamageApplied", { targetId: hero })[0].critical === true;
+    expect([criticals(false), criticals(true)]).toEqual([true, false]);
   });
 
   test("when two heroes use a revival pill on one target, only the one that revives is spent", () => {

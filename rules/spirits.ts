@@ -49,11 +49,11 @@ export const WAR_SOUL_TRUE_BODY_TIERS = [
   { level: 100, amountBps: 3700, rounds: 5 },
 ] as const;
 export const WAR_SOUL_TRUE_BODIES: Record<SpiritAttribute, { label: string; effect: string }> = {
-  strength: { label: "金刚真身", effect: "物理伤害结果提高" },
+  strength: { label: "金刚真身", effect: "物理伤害结果与物理暴击率提高" },
   vitality: { label: "青木真身", effect: "存活时立即按气血上限回血，倒地不复活，受到的治疗提高" },
-  agility: { label: "疾风真身", effect: "速度、封印抵抗、物理与法术命中率和躲避率提高" },
-  intellect: { label: "赤魔真身", effect: "法术伤害结果提高" },
-  guard: { label: "玄岩真身", effect: "受到的伤害降低" },
+  agility: { label: "疾风真身", effect: "速度、封印命中、封印抵抗、物理与法术命中率和躲避率提高" },
+  intellect: { label: "赤魔真身", effect: "法术伤害结果与法术暴击率提高" },
+  guard: { label: "玄岩真身", effect: "受到的伤害降低，抗物理暴击与抗法术暴击提高" },
 };
 export const SPIRIT_HEART_ITEM = "elf_heart";
 export const SPIRIT_MOONSTONE_ITEM = "spirit_moonstone";

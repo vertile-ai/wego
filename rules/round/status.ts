@@ -1,6 +1,7 @@
 import { starEffectSkillId, starTalentEffectId } from "../star-talents";
 import { passive, buffValues } from "../treasures";
 import { getAbility, isAbilityId } from "../abilities";
+import { isWholeBattleRageStatus } from "../rage-abilities";
 import { Battle } from "../battle";
 import { GHOST_CHILD_SEAL_DAMAGE } from "../character-runes";
 import { applyGuixuFatal } from "./guixu";
@@ -304,13 +305,14 @@ export function applyStatus(
   const selfCost = sourceId === target.id && ["fatigued", "resting", "weakened", "skillLocked"].includes(effect.statusId);
   // When a normal status from the same skill is already on the target, reapplying fails without refreshing rounds, whoever casts it.
   const appliedSkillId = sourceSkillId ?? sourceAbility?.id ?? actionSkillId(collector, actionId, sourceId);
+  const wholeBattle = isWholeBattleRageStatus(appliedSkillId, effect.remainingRounds);
   if (!selfCost && !is11711Reversal
     && !(effect.statusId === "poison" && (effect.poisonKind ?? poisonKindOf(battle.findUnit(sourceId))) === "magic")
     && skillStatusAlreadyPresent(target, effect, appliedSkillId, sourceAbility)) {
     collector.emit({ type: "StatusBlocked", actionId, sourceId, targetId: target.id, statusId: effect.statusId, reason: "already-present" });
     return;
   }
-  if (!selfCost && statusIsNegative(effect) && effect.remainingRounds > 2) {
+  if (!wholeBattle && !selfCost && statusIsNegative(effect) && effect.remainingRounds > 2) {
     const physicalDuration = evaluateStarTalentPhysical({ actor: target.toState(), abilityId: "" }).stats;
     const sealDuration = evaluateStarTalentSeal({ actor: target.toState(), abilityId: "" }).stats;
     const reduction = Math.max(physicalDuration.negativeStatusDurationReductionRounds, sealDuration.negativeStatusDurationReductionRounds);
@@ -344,7 +346,7 @@ export function applyStatus(
     let amountPerTargetLevel = effect.amountPerTargetLevel;
     // Zhenxie Orange II: the original Zhige / group Zhige converts the attack reduction from target level;
     // the star-sky text only says "effect +3%", so using the current WEGO percentage setting it
-    // multiplies by 1.03, keeping the original skill's 12 rounds and no-stacking rule.
+    // multiplies by 1.03 without changing duration or stacking.
     if (effect.statusId === "attackDown"
       && supportSource !== undefined
       && (sourceAbility?.id === "rage_ceasefire" || sourceAbility?.id === "rage_group_ceasefire")
@@ -550,7 +552,7 @@ export function applyStatus(
     });
     return;
   }
-  if (immunity === "halved") {
+  if (!wholeBattle && immunity === "halved") {
     // Ghost skill: support effect durations received are halved, minimum 1 round.
     effect = { ...effect, remainingRounds: Math.max(1, Math.floor(effect.remainingRounds / 2)) };
   }
@@ -1001,7 +1003,7 @@ export function applyStatus(
 
   // Abnormal hexagram: on receiving a normal negative status (seals included), chance to reduce its rounds by 1; with only 1 round left it is cancelled.
   // "Negative" uses the same statusIsNegative check as dispel and transfer.
-  const abnormalShortenChanceBps = !selfCost && statusIsNegative(effect)
+  const abnormalShortenChanceBps = !wholeBattle && !selfCost && statusIsNegative(effect)
     ? clamp(equipmentPassivesOf(target).guaAbnormalShortenChanceBps ?? 0, 0, BASIS_POINTS)
     : 0;
   if (abnormalShortenChanceBps > 0) {
@@ -1040,7 +1042,7 @@ export function applyStatus(
   }
 
   // Speed hexagram: on gaining a normal buff, chance to add 1 round.
-  const buffExtendChanceBps = ORDINARY_BUFF_STATUS_IDS.has(effect.statusId) && "remainingRounds" in effect
+  const buffExtendChanceBps = !wholeBattle && ORDINARY_BUFF_STATUS_IDS.has(effect.statusId) && "remainingRounds" in effect
     ? clamp(equipmentPassivesOf(target).guaBuffExtendChanceBps ?? 0, 0, BASIS_POINTS)
     : 0;
   if (buffExtendChanceBps > 0) {
