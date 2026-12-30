@@ -140,6 +140,8 @@ export interface InventoryItemData {
   referenceSources: string[];
   mechanicsSource: ItemMechanicsSource;
   stackable: boolean;
+  uniqueInBag?: boolean;
+  canStoreInWarehouse?: boolean;
   /** Most items stackable in one slot; unlimited by default. */
   maxStack?: number;
   iconIndex: number;
@@ -885,6 +887,8 @@ const itemDefinitions: InventoryItemData[] = [
     referenceName: "传送石",
     label: "传送石",
     category: "quest",
+    uniqueInBag: true,
+    canStoreInWarehouse: false,
     description: "可在主城之间直接传送的灵石\n【使用方法】右键打开传送石面板，在各主城设置传送点并直接传送\n【注意事项】永久道具，使用不消耗；不可丢弃、不可出售",
     referenceSources: [],
     mechanicsSource: "project-rule",
@@ -897,6 +901,8 @@ const itemDefinitions: InventoryItemData[] = [
     referenceName: "碧水珠",
     label: "碧水珠",
     category: "quest",
+    uniqueInBag: true,
+    canStoreInWarehouse: false,
     description: "鲁青为人族访客炼成的避水灵珠，含在身上可在湖底呼吸\n【用途】持有时可经巢湖岸守门台的水门进入居巢国\n【注意事项】永久道具，不消耗；由支线“碧水之约”获得",
     referenceSources: [],
     mechanicsSource: "project-rule",
@@ -1288,10 +1294,12 @@ export function defineInventoryItem(item: InventoryItemData): InventoryItemDefin
     : unavailable("禁止在战斗中使用此物品。" + (item.mechanicsSource !== "project-rule" ? "战斗效果暂未开放。" : ""));
   const battleSummonUse = item.combatEffect?.kind === "hidden-weapon"
     ? unavailable("禁止召唤兽使用暗器；只能由人物在战斗中投掷。") : battleCharacterUse;
-  // Project rule: these permanent travel items stay in the bag, one of each.
-  const uniqueInBag = item.id === TELEPORT_STONE_ITEM_ID || item.id === BISHUI_PEARL_ITEM_ID;
-  return { ...item, uniqueInBag, canStoreInWarehouse: !uniqueInBag,
-    interactions: { bagRightClick, summonUse, battleCharacterUse, battleSummonUse } };
+  return {
+    ...item,
+    uniqueInBag: item.uniqueInBag ?? false,
+    canStoreInWarehouse: item.canStoreInWarehouse ?? true,
+    interactions: { bagRightClick, summonUse, battleCharacterUse, battleSummonUse },
+  };
 }
 
 /** Writes the quality as the second description line, which is where clients read it from. */

@@ -4,7 +4,15 @@ import { buyGood, sellGood } from "wego-engine/rules/economy/trade";
 import { createRewardPools, floatTier, rollJackpot } from "wego-engine/rules/economy/reward-pools";
 import { drawWeighted } from "wego-engine/rules/economy/draws";
 import { redeem } from "wego-engine/rules/economy/points";
-import { addInventoryItem, BISHUI_PEARL_ITEM_ID, TELEPORT_STONE_ITEM_ID } from "wego-engine/rules/inventory";
+import { addInventoryItem, BISHUI_PEARL_ITEM_ID, defineInventoryItem, getInventoryItem, TELEPORT_STONE_ITEM_ID } from "wego-engine/rules/inventory";
+
+test("bag uniqueness and warehouse eligibility are independent item settings", () => {
+  const item = getInventoryItem(TELEPORT_STONE_ITEM_ID);
+  expect(defineInventoryItem({ ...item, canStoreInWarehouse: true }))
+    .toMatchObject({ uniqueInBag: true, canStoreInWarehouse: true });
+  expect(defineInventoryItem({ ...item, uniqueInBag: false }))
+    .toMatchObject({ uniqueInBag: false, canStoreInWarehouse: false });
+});
 
 test("multiple grants of permanent travel items leave one of each in the bag", () => {
   let bag = addInventoryItem({ slots: [] }, TELEPORT_STONE_ITEM_ID, 3);
