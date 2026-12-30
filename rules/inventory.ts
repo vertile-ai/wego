@@ -1158,6 +1158,8 @@ export interface ItemEntryDefinition {
 }
 
 export interface InventoryItemDefinition extends InventoryItemData {
+  uniqueInBag: boolean;
+  canStoreInWarehouse: boolean;
   interactions: {
     bagRightClick: ItemEntryDefinition;
     summonUse: ItemEntryDefinition;
@@ -1286,7 +1288,10 @@ export function defineInventoryItem(item: InventoryItemData): InventoryItemDefin
     : unavailable("禁止在战斗中使用此物品。" + (item.mechanicsSource !== "project-rule" ? "战斗效果暂未开放。" : ""));
   const battleSummonUse = item.combatEffect?.kind === "hidden-weapon"
     ? unavailable("禁止召唤兽使用暗器；只能由人物在战斗中投掷。") : battleCharacterUse;
-  return { ...item, interactions: { bagRightClick, summonUse, battleCharacterUse, battleSummonUse } };
+  // Project rule: these permanent travel items stay in the bag, one of each.
+  const uniqueInBag = item.id === TELEPORT_STONE_ITEM_ID || item.id === BISHUI_PEARL_ITEM_ID;
+  return { ...item, uniqueInBag, canStoreInWarehouse: !uniqueInBag,
+    interactions: { bagRightClick, summonUse, battleCharacterUse, battleSummonUse } };
 }
 
 /** Writes the quality as the second description line, which is where clients read it from. */
@@ -1699,6 +1704,10 @@ export function addInventoryItem(
   }
   assertSlotQuality(item, quality);
 
+  if (item.uniqueInBag) {
+    if (state.slots.some(slot => slot?.itemId === itemId)) return state;
+    quantity = 1;
+  }
   const slots = cloneSlots(state.slots);
   const limit = item.maxStack ?? Number.POSITIVE_INFINITY;
   let remaining = quantity;

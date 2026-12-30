@@ -4,6 +4,18 @@ import { buyGood, sellGood } from "wego-engine/rules/economy/trade";
 import { createRewardPools, floatTier, rollJackpot } from "wego-engine/rules/economy/reward-pools";
 import { drawWeighted } from "wego-engine/rules/economy/draws";
 import { redeem } from "wego-engine/rules/economy/points";
+import { addInventoryItem, BISHUI_PEARL_ITEM_ID, TELEPORT_STONE_ITEM_ID } from "wego-engine/rules/inventory";
+
+test("multiple grants of permanent travel items leave one of each in the bag", () => {
+  let bag = addInventoryItem({ slots: [] }, TELEPORT_STONE_ITEM_ID, 3);
+  bag = addInventoryItem(bag, BISHUI_PEARL_ITEM_ID, 3);
+  bag = addInventoryItem(bag, TELEPORT_STONE_ITEM_ID);
+  bag = addInventoryItem(bag, BISHUI_PEARL_ITEM_ID);
+  expect(bag.slots).toEqual([
+    { itemId: TELEPORT_STONE_ITEM_ID, quantity: 1 },
+    { itemId: BISHUI_PEARL_ITEM_ID, quantity: 1 },
+  ]);
+});
 
 function sequence(values: number[]) {
   let index = 0;
