@@ -10,7 +10,7 @@ import type { AbilityDefinition, AbilityEffect, BattleEvent, RoundOrders, Status
 import { applyDamage } from "./damage";
 import { isWumingHaoming } from "./sect-wuming";
 import { type EventCollector, type RandomSource, WUMING_WIND_GUARD_HAOMING_SKILL_ID, oppositeSide, readRoll } from "./shared";
-import { applyStatus, isSealTypeStatusId } from "./status";
+import { applyStatus, emitStatusRemovals, isSealTypeStatusId } from "./status";
 import { summonUnderworldCompanions } from "./summoned-units";
 import { canSelectEnemy, removeStealth } from "./targets";
 
@@ -39,16 +39,7 @@ export function cleanseNonSealDebuffs(
   const removed = target.removeStatuses((status) => (
     statusIsNegative(status) && statusIsDispellable(status) && !isSealTypeStatusId(status.statusId)
   ));
-  for (const status of removed) {
-            collector.emit({
-              type: "StatusRemoved", removalReason: "dispel",
-              actionId,
-              sourceId,
-              targetId: target.id,
-              sourceSkillId: status.sourceSkillId, statusId: status.statusId,
-              statusSourceId: status.sourceId,
-            });
-  }
+  emitStatusRemovals(collector, actionId, sourceId, target.id, removed, "dispel");
 }
 
 /** Statuses added by a star burst always apply: the old status of the same name is removed first, with no hit check. */

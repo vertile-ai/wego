@@ -371,8 +371,8 @@ function expectedHit(
     const critMultiplierBps = ((kind === "physical" ? foeStats.physicalCriticalMultiplierBps : foeStats.magicCriticalMultiplierBps)
       ?? DEFAULT_CRITICAL_MULTIPLIER_BPS) + (kind === "magic" ? foeStats.dragonMagicCriticalDamageBonusBps ?? 0 : 0);
     const critFactor = 1 + Math.min(BASIS_POINTS, critBps) / BASIS_POINTS * (Math.max(BASIS_POINTS, critMultiplierBps) / BASIS_POINTS - 1);
-    const block = kind === "physical" ? targetStats.physicalBlock ?? 0 : 0;
-    return Math.max(Math.min(1, force), addCultivationFlat(force * critFactor, cultivation) - block) * (BASIS_POINTS - dodgeBps) / BASIS_POINTS;
+    const blockFactor = kind === "physical" ? Math.max(0, BASIS_POINTS - (targetStats.physicalBlockBps ?? 0)) / BASIS_POINTS : 1;
+    return Math.max(Math.min(1, force), addCultivationFlat(force * critFactor, cultivation) * blockFactor) * (BASIS_POINTS - dodgeBps) / BASIS_POINTS;
   };
   return flattenEffects(ability.effect).reduce((sum, part) => {
     if (part.kind === "damage" && (part.damageKind === "physical" || part.damageKind === "magic")) return sum + strike(part.damageKind, part.basePower);

@@ -151,6 +151,7 @@ export function applySoulEntry(
     for (const ally of afflicted) {
       for (const removed of ally.removeStatuses(status => statusIsNegative(status) && statusIsDispellable(status))) {
         collector.emit({ type: "StatusRemoved", removalReason: "dispel", actionId, sourceId: unit.id, targetId: ally.id,
+          ...(removed.statusId === "poison" ? { poisonKind: removed.poisonKind ?? "summon" } : {}),
           statusId: removed.statusId, statusSourceId: removed.sourceId, sourceSkillId: removed.sourceSkillId });
       }
     }

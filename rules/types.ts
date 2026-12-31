@@ -283,8 +283,8 @@ export interface BaseStats {
   magicCriticalMultiplierBps?: number;
   /** Spell crit resistance, offsetting the attacker's final spell crit rate. */
   magicCriticalResistanceBps?: number;
-  /** Block value: flat amount taken off each enemy physical hit after its crit, halved while defending. */
-  physicalBlock?: number;
+  /** Block: basis points taken off the final damage of each enemy physical hit, crit included. */
+  physicalBlockBps?: number;
   /** Character berserk chance from star resonance awakening power, stored in basis points. */
   berserkChanceBps?: number;
   /** Summon magic and agility points: Advanced Bingshuang, Mata Xiangyun and Hulu Xianfa scale their effects by allocated points. */
@@ -3313,6 +3313,7 @@ export type BattleEventInput =
   | {
       type: "StatusApplied";
       dispellable?: boolean;
+      poisonKind?: PoisonKind;
       sourceSkillId?: string;
       actionId: string;
       sourceId: UnitId;

@@ -822,6 +822,7 @@ function applyMowangStarTalentAfterAction(
       sourceId: actor.id,
       targetId: target.id,
       statusId: "poison",
+      poisonKind: boosted.poisonKind,
       sourceSkillId: boosted.sourceSkillId,
       remainingRounds: boosted.remainingRounds,
       amount: boosted.damage,

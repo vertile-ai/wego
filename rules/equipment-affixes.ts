@@ -38,7 +38,7 @@ export interface EquipmentAffix extends EquipmentAffixLine {
 type AffixStat = Extract<keyof BaseStats,
   | "maxHp" | "physicalAttack" | "magicAttack" | "healingFlat" | "fixedDamage"
   | "physicalCriticalChanceBps" | "magicCriticalChanceBps" | "sealHitBps" | "sealResistanceBps"
-  | "physicalDefenseIgnoreBps" | "physicalHitRateBps" | "physicalDefense" | "physicalCriticalResistanceBps" | "magicCriticalResistanceBps" | "physicalBlock">;
+  | "physicalDefenseIgnoreBps" | "physicalHitRateBps" | "physicalDefense" | "physicalCriticalResistanceBps" | "magicCriticalResistanceBps" | "physicalBlockBps">;
 
 export interface EquipmentAffixDefinition {
   id: EquipmentAffixId;
@@ -92,7 +92,7 @@ export const equipmentAffixList: readonly EquipmentAffixDefinition[] = [
   { id: "physical_defense", label: "防御", stat: "physicalDefense", gradeValues: [30, 40, 60], perStarStoneLevel: 8 },
   { id: "physical_critical_resistance", label: "抗物理暴击", stat: "physicalCriticalResistanceBps", gradeValues: [15, 20, 30], perStarStoneLevel: 4, rating: true },
   { id: "magic_critical_resistance", label: "抗法术暴击", stat: "magicCriticalResistanceBps", gradeValues: [15, 20, 30], perStarStoneLevel: 4, rating: true },
-  { id: "physical_block", label: "格挡值", stat: "physicalBlock", gradeValues: [30, 40, 60], perStarStoneLevel: 8 },
+  { id: "physical_block", label: "物理格挡", stat: "physicalBlockBps", gradeValues: [150, 200, 300], perStarStoneLevel: 12 },
   { id: "accuracy", label: "命中", stat: "physicalHitRateBps", gradeValues: [150, 200, 300], perStarStoneLevel: 40 },
 ];
 

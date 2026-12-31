@@ -335,6 +335,7 @@ export function resolveRoundEnd(
             sourceId: currentPoison.sourceId,
             targetId: unit.id,
             statusId: "poison",
+            poisonKind: currentPoison.poisonKind,
             sourceSkillId: currentPoison.sourceSkillId,
             remainingRounds: currentPoison.remainingRounds,
             amount: currentPoison.damage,

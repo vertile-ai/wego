@@ -2379,11 +2379,10 @@ export function applyDamage(
   }
   if (request.maximumAmount !== undefined) amount = Math.min(amount, request.maximumAmount);
   const afterCritical = amount;
-  // Block value, following Fantasy Westward Journey: flat, last, unaffected by percentages and crits; a hit still deals at least 1.
-  // Player tests there measured half the block value while defending. Pierce only ignores defense, so it does not touch this.
+  // Block (WEGO setting): takes a percentage off the final physical damage, crit included; a hit still deals at least 1.
+  // Pierce only ignores defense, so it does not touch this.
   if (amount > 0 && isMitigated && request.damageKind === "physical" && !fixedShare && source.side !== target.side) {
-    const block = targetStats.physicalBlock ?? 0;
-    amount = Math.max(1, amount - (isDefending(target) && !ignoresDefend ? Math.floor(block / 2) : block));
+    amount = Math.max(1, Math.floor(amount * Math.max(0, BASIS_POINTS - (targetStats.physicalBlockBps ?? 0)) / BASIS_POINTS));
   }
   const afterBlock = amount;
   if (amount > 0 && !fixedShare && source.side !== target.side) {
@@ -3192,7 +3191,7 @@ export function applyDamage(
     if (!superAbsorb) step("法术吸收", dungeonAdjustedAmount - absorbedElement);
     step("战魂与特殊结算", beforeCritical);
     step("暴击", afterCritical);
-    step("格挡值", afterBlock);
+    step("物理格挡", afterBlock);
     step("召唤兽特殊减伤", beforeSuperAbsorb);
     if (superAbsorb) step("超级法术吸收", beforeLink);
     step("归虚同调", beforeProtection);

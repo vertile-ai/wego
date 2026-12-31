@@ -1306,6 +1306,7 @@ export function applyStatus(
     statusId: status.statusId,
     sourceSkillId: status.sourceSkillId,
     remainingRounds: status.remainingRounds,
+    ...(status.statusId === "poison" ? { poisonKind: status.poisonKind ?? "summon" } : {}),
     amount,
     ...(amountBps === undefined ? {} : { amountBps }),
     attackScope,
@@ -1662,6 +1663,7 @@ export function emitStatusRemovals(
       targetId,
       statusId: status.statusId,
       sourceSkillId: status.sourceSkillId,
+      ...(status.statusId === "poison" ? { poisonKind: status.poisonKind ?? "summon" } : {}),
       ...(removalReason === undefined ? {} : { removalReason }),
       statusSourceId: status.sourceId,
     });

@@ -1332,6 +1332,7 @@ export function emitStarTalentStatusApplied(
     statusId: status.statusId,
     sourceSkillId: status.sourceSkillId,
     remainingRounds: status.remainingRounds,
+    ...(status.statusId === "poison" ? { poisonKind: status.poisonKind ?? "summon", amount: status.damage } : {}),
     ...(status.statusId === "sealed" ? { restriction: status.restriction } : {}),
     ...(sealResistanceBps === undefined ? {} : { sealResistanceBps }),
     ...(status.statusId === "sealImmune" && status.sealSectId !== undefined ? { sealSectId: status.sealSectId } : {}),

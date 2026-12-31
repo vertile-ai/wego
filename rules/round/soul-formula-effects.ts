@@ -1527,9 +1527,7 @@ function removeSoulPoisonStatuses(
     const statusId = status.statusId as string;
     return statusId === "poison" || statusId === "magicPoison" || statusId === "alcoholPoison";
   });
-  for (const status of removed) {
-    collector.emit({ type: "StatusRemoved", removalReason: "dispel", actionId, sourceId, targetId: target.id, sourceSkillId: status.sourceSkillId, statusId: status.statusId });
-  }
+  emitStatusRemovals(collector, actionId, sourceId, target.id, removed, "dispel");
 }
 
 function removeSectSeals(

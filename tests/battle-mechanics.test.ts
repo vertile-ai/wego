@@ -72,25 +72,22 @@ describe("defend and protect", () => {
     expect(guarded.rage).toBeGreaterThan(0);
   });
 
-  test("block value comes off each physical hit after the crit, by half while defending, and ignores spells", () => {
+  test("block takes a percentage off the final physical damage, crits and defending included, and ignores spells", () => {
     const taken = (block: number, critical: boolean, defends = false) => {
       const state = scenario(units => {
         sturdy(units[hero]);
-        units[hero].baseStats.physicalBlock = block;
+        units[hero].baseStats.physicalBlockBps = block;
         units[enemy].baseStats.physicalCriticalChanceBps = critical ? 10_000 : 0;
       });
       const { events } = play(state, [[enemy, "basicAttack", hero], [mage, "sect_mowang_shan_eruption_ember_lance", hero],
         ...(defends ? [[hero, "defend"] as Order] : [])]);
       return [enemy, mage].map(sourceId => events("DamageApplied", { sourceId, targetId: hero })[0].amount as number);
     };
-    const lost = (block: number, critical: boolean, defends?: boolean) => {
-      const plain = taken(0, critical, defends), blocked = taken(block, critical, defends);
-      return plain.map((amount, index) => amount - blocked[index]);
-    };
-    expect(lost(50, false)).toEqual([50, 0]);
-    expect(lost(50, true)).toEqual([50, 0]);
-    expect(lost(50, false, true)).toEqual([25, 0]);
-    expect(taken(100_000, false)[0]).toBe(1);
+    for (const [critical, defends] of [[false, false], [true, false], [false, true]]) {
+      const [physical, spell] = taken(0, critical, defends);
+      expect(taken(2_000, critical, defends)).toEqual([Math.floor(physical * 0.8), spell]);
+    }
+    expect(taken(10_000, false)[0]).toBe(1);
   });
 
   test("a protector takes 80% of the hit, once per command, and nothing when the attack is dodged", () => {

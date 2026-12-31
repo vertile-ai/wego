@@ -641,6 +641,13 @@ function hero(
   }, mode).toState();
 }
 
+function entryStealth(skillIds: readonly string[] = []) {
+  if (skillIds.includes("mhxy-super-invisibility")) return { sourceSkillId: "mhxy-super-invisibility", tier: 2, free: true };
+  if (skillIds.includes("phantom-entry")) return { sourceSkillId: "phantom-entry", tier: 1, free: true };
+  const tier = summonSkillValue({ hasSummonSkill: skill => skillIds.includes(skill) }, "invisibility", 1, 2);
+  return { sourceSkillId: tier === 2 ? "advanced-invisibility" : "invisibility", tier, free: false };
+}
+
 function summon(
   mode: BattleState["mode"],
   id: string,
@@ -667,12 +674,10 @@ function summon(
 
   const combinedTraits = [...new Set([...traits, ...(loadout?.traits ?? [])])];
   const skills = loadout?.skills ?? [];
-  const phantom = loadout?.skillIds?.includes("phantom-entry");
-  const superHidden = loadout?.skillIds?.includes("mhxy-super-invisibility");
-  const invisibilityTier = superHidden ? 2 : phantom ? 1 : summonSkillValue({ hasSummonSkill: skill => loadout?.skillIds?.includes(skill) ?? false }, "invisibility", 1, 2);
+  const stealth = entryStealth(loadout?.skillIds);
   // Stealth enters at the tier's minimum rounds; extra rounds are rolled by `assignEntryInvisibilityRolls` with this battle's seed.
-  const invisibilityCost = phantom || superHidden ? 0 : level * 3;
-  const entersHidden = invisibilityTier > 0 && baseStats.maxMp >= invisibilityCost;
+  const invisibilityCost = stealth.free ? 0 : level * 3;
+  const entersHidden = stealth.tier > 0 && baseStats.maxMp >= invisibilityCost;
 
   return new SummonUnit({
     id,
@@ -706,14 +711,14 @@ function summon(
         return sourceSkillId ? [{ statusId, sourceSkillId, sourceId: id, remainingRounds: 2 }] : [];
       }),
       ...(entersHidden
-        ? [{ statusId: "stealthed" as const, sourceId: id,
-            remainingRounds: invisibilityTier === 2 ? 3 : 2 }] : []),
+        ? [{ statusId: "stealthed" as const, sourceId: id, sourceSkillId: stealth.sourceSkillId,
+            remainingRounds: stealth.tier === 2 ? 3 : 2 }] : []),
       ...(loadout?.skillIds?.includes("birthright")
         ? [{ statusId: "shield" as const, sourceId: id, sourceSkillId: "birthright", remainingRounds: 2,
             amount: Math.floor((overrides.hp ?? baseStats.maxHp) * 0.3) }] : []),
       // Shengdao Zhi Jian: when carried, gains a shield of attack x 40% on entering battle.
       ...(loadout?.skillIds?.includes("holy-sword")
-        ? [{ statusId: "shield" as const, sourceId: id, remainingRounds: SUMMON_SKILL.holySwordEntryShieldRounds,
+        ? [{ statusId: "shield" as const, sourceId: id, sourceSkillId: "holy-sword", remainingRounds: SUMMON_SKILL.holySwordEntryShieldRounds,
             amount: Math.floor(baseStats.physicalAttack * SUMMON_SKILL.holySwordEntryShieldBps / 10_000) }] : []),
     ],
     ghostReviveHp: Math.max(1, Math.floor(baseStats.maxHp * 0.25)),
@@ -837,9 +842,8 @@ function action(actorId: string, abilityId: RoundOrder["abilityId"], targetIds?:
 export function assignEntryInvisibilityRolls(state: BattleState, random: RandomSource): void {
   for (const unit of Object.values(state.units).sort((left, right) => left.id.localeCompare(right.id))) {
     if (unit.kind !== "summon" || unit.speedRollBps !== undefined) continue;
-    const tier = unit.skillIds?.includes("mhxy-super-invisibility") ? 2 : unit.skillIds?.includes("phantom-entry") ? 1
-      : summonSkillValue({ hasSummonSkill: skill => unit.skillIds?.includes(skill) ?? false }, "invisibility", 1, 2);
-    const stealth = unit.statuses.find(status => status.statusId === "stealthed" && status.sourceId === unit.id && status.sourceSkillId === undefined);
+    const { tier, sourceSkillId } = entryStealth(unit.skillIds);
+    const stealth = unit.statuses.find(status => status.statusId === "stealthed" && status.sourceId === unit.id && status.sourceSkillId === sourceSkillId);
     if (tier === 0 || stealth === undefined) continue;
     const rollBps = random({ round: state.round, actionId: "entry", sourceId: unit.id, targetId: unit.id, checkId: "invisibility-rounds" });
     stealth.remainingRounds += Math.floor(rollBps * (tier === 2 ? 3 : 2) / BASIS_POINTS);
