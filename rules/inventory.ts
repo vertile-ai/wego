@@ -233,7 +233,7 @@ const TRADE_CENTER_REFERENCE_ITEMS: readonly InventoryItemData[] = [
     category: "material" as const,
     description: `${lead}\n【用途】使用后可获得${DRAGON_SOUL_PACK_ITEMS[id]}龙魂\n【主要来源】盘龙镇柱\n【使用方法】右键点击，整组一次用完\n【注意事项】需要先开启化龙鼎才可以使用`,
     referenceSources: [], mechanicsSource: "project-rule" as const, stackable: true, iconIndex: 5,
-    iconImage: "res://assets/ui/dragon-tripod/dragon-soul.png",
+    iconImage: "res://assets/ui/dragon-tripod/dragon-soul.webp",
   })),
   {
     entityId: 14022, id: "soul_wash_dew", referenceName: "洗髓露", label: "洗髓露",
@@ -264,7 +264,7 @@ const TRADE_CENTER_REFERENCE_ITEMS: readonly InventoryItemData[] = [
       ? `宠物的特殊饰物，用于改变宠物的造型、提高其各项资质\n【适用召唤兽】${item.appliesTo}\n【作用】从召唤兽面板选中已戴普通饰物的召唤兽后使用，换上特殊饰物外观，各项资质与资质上限再提高，加成见召唤兽面板\n【注意事项】须先戴普通饰物；戴上后不能取下，洗宠后饰物消失`
       : `宠物的饰物，用于改变宠物的造型、提高其各项资质\n【适用召唤兽】${item.appliesTo}\n【作用】从召唤兽面板选中后使用，换上饰物外观，各项资质与资质上限提高${NORMAL_ADORNMENT_APTITUDE_BONUS}点\n【注意事项】戴上后不能取下，洗宠后饰物消失`,
     referenceSources: item.nativeItemId ? [`原版物品 ${item.nativeItemId}`] : [], mechanicsSource: "project-rule" as const, stackable: true, iconIndex: 0,
-    iconImage: `res://assets/items/trade-native/${item.special ? "315102" : "315000"}.png`,
+    iconImage: `res://assets/items/trade-native/${item.special ? "315102" : "315000"}.webp`,
   })),
   {
     // Native item 30038; its appearance shares icon 310011 with the level-1 linglong flower.
@@ -329,7 +329,7 @@ function thirdTierMedicine(
     mechanicsSource: "project-rule",
     stackable: !qualityBearing,
     iconIndex: 0,
-    iconImage: `res://assets/items/trade-native/${nativeIconId}.png`,
+    iconImage: `res://assets/items/trade-native/${nativeIconId}.webp`,
     ...(qualityBearing ? { qualityBearing: true } : {}),
     combatUsable: true,
     combatEffect: { kind: "medicine", tier: 3, ...effect },
@@ -457,7 +457,7 @@ function secondTierMedicine([nativeId, id, name, flavor, effect]: typeof SECOND_
     stackable: true,
     maxStack: SECOND_TIER_MEDICINE_STACK,
     iconIndex: 0,
-    iconImage: `res://assets/items/trade-native/3${nativeId}.png`,
+    iconImage: `res://assets/items/trade-native/3${nativeId}.webp`,
     combatUsable: true,
     combatEffect: {
       kind: "medicine",
@@ -473,7 +473,7 @@ const blessingPill: InventoryItemData = {
   entityId: 15308, id: "mhxy-blessing-pill", referenceName: "仙露丸子", label: "仙露丸子", category: "material",
   description: "在召唤兽打书页洗炼四格赐福。未锁定、锁一格、锁两格分别消耗1、5、25个。",
   referenceSources: [], mechanicsSource: "project-rule", stackable: true, iconIndex: 0,
-  iconImage: "res://assets/items/icons/summon_rebirth_pill.png",
+  iconImage: "res://assets/items/icons/summon_rebirth_pill.webp",
 };
 const itemDefinitions: InventoryItemData[] = [
   ...(MHXY_SUMMON_SKILLS_ENABLED ? [blessingPill] : []),
@@ -484,21 +484,21 @@ const itemDefinitions: InventoryItemData[] = [
       entityId: 15900 + beast.nativeId - 3000, id: `${DIVINE_BEAST_SOURCE_PREFIX}${beast.nativeId}`, referenceName: label, label,
       category: "material", description: `${beast.name}灵力的本源\n【品质】传说\n【作用】在长安城神兽使者处，1个直接兑换${beast.name}`,
       referenceSources: [], mechanicsSource: "project-rule", stackable: true, iconIndex: 9,
-      iconImage: `res://assets/items/icons/divine-beast-source-${beast.nativeId}.png`,
+      iconImage: `res://assets/items/icons/divine-beast-source-${beast.nativeId}.webp`,
     };
   }),
   {
     entityId: 15309, id: IMMORTAL_BEAST_SOURCE_ITEM_ID, referenceName: "仙兽之源", label: "仙兽之源",
     category: "material", description: "仙兽灵气的本源\n【品质】传说\n【作用】在长安城神兽使者处，1个直接兑换仙兽翼龙，抵得上80个仙兽之灵",
     referenceSources: [], mechanicsSource: "project-rule", stackable: true, iconIndex: 9,
-    iconImage: "res://assets/items/icons/immortal-beast-source.png",
+    iconImage: "res://assets/items/icons/immortal-beast-source.webp",
   },
   {
     entityId: 12251, id: HIDDEN_WEAPON_ITEM_ID, referenceName: "梅花镖", label: "梅花镖",
     category: "equipment", description: "人物专用暗器\n【作用】战斗中投向一名存活敌人，造成固定伤害10，不消耗魔法、愤怒或能量\n【耐久】初始1000，实际投出即消耗1点，耗尽后保留但不能使用\n【补充耐久】背包右键花5000银两补充100耐久",
     referenceSources: ["幻唐志离线物品表12251、原生图标312251；战斗数值按本项目规则"],
     mechanicsSource: "project-rule", stackable: false, iconIndex: 0,
-    iconImage: "res://assets/items/hidden-weapons/312251.png",
+    iconImage: "res://assets/items/hidden-weapons/312251.webp",
     combatUsable: true, combatEffect: { kind: "hidden-weapon", baseDamage: 10 },
   },
   ...SPIRIT_MATERIALS.map((item, index): InventoryItemData => ({
@@ -662,7 +662,7 @@ const itemDefinitions: InventoryItemData[] = [
     mechanicsSource: "project-rule",
     stackable: true,
     iconIndex: 10,
-    iconImage: "res://assets/items/trade-native/329039.png",
+    iconImage: "res://assets/items/trade-native/329039.webp",
   },
   {
     entityId: 10013,
@@ -675,7 +675,7 @@ const itemDefinitions: InventoryItemData[] = [
     mechanicsSource: "project-rule",
     stackable: true,
     iconIndex: 11,
-    iconImage: "res://assets/items/trade-native/328990.png",
+    iconImage: "res://assets/items/trade-native/328990.webp",
   },
   {
     entityId: 10081,
@@ -688,7 +688,7 @@ const itemDefinitions: InventoryItemData[] = [
     mechanicsSource: "project-rule",
     stackable: true,
     iconIndex: 9,
-    iconImage: "res://assets/items/trade-native/312489.png",
+    iconImage: "res://assets/items/trade-native/312489.webp",
   },
   {
     entityId: 10082,
@@ -701,7 +701,7 @@ const itemDefinitions: InventoryItemData[] = [
     mechanicsSource: "project-rule",
     stackable: true,
     iconIndex: 10,
-    iconImage: "res://assets/items/trade-native/329039.png",
+    iconImage: "res://assets/items/trade-native/329039.webp",
   },
   {
     entityId: 10083,
@@ -714,7 +714,7 @@ const itemDefinitions: InventoryItemData[] = [
     mechanicsSource: "project-rule",
     stackable: true,
     iconIndex: 11,
-    iconImage: "res://assets/items/trade-native/328991.png",
+    iconImage: "res://assets/items/trade-native/328991.webp",
   },
   {
     // Native item 28998: in the reference game it raises tianpeng aptitude; WEGO setting changes it to a one-time tianpeng growth increase.
@@ -728,7 +728,7 @@ const itemDefinitions: InventoryItemData[] = [
     mechanicsSource: "project-rule",
     stackable: true,
     iconIndex: 12,
-    iconImage: "res://assets/items/trade-native/328998.png",
+    iconImage: "res://assets/items/trade-native/328998.webp",
   },
   ...TRANSFORMATION_CARDS.map((card, index): InventoryItemData => ({
     entityId: card.entityId,
@@ -754,7 +754,7 @@ const itemDefinitions: InventoryItemData[] = [
     referenceSources: [],
     mechanicsSource: "project-rule",
     stackable: true,
-    iconIndex: 5, iconImage: "res://assets/items/icons/affix-reroll-stone.png",
+    iconIndex: 5, iconImage: "res://assets/items/icons/affix-reroll-stone.webp",
   },
   {
     entityId: 15300,
@@ -767,7 +767,7 @@ const itemDefinitions: InventoryItemData[] = [
     mechanicsSource: "project-rule",
     stackable: true,
     iconIndex: 5,
-    iconImage: "res://assets/items/icons/guaranteed-passive-charm.png",
+    iconImage: "res://assets/items/icons/guaranteed-passive-charm.webp",
   },
   {
     entityId: 15301,
@@ -780,7 +780,7 @@ const itemDefinitions: InventoryItemData[] = [
     mechanicsSource: "project-rule",
     stackable: true,
     iconIndex: 5,
-    iconImage: "res://assets/items/icons/guaranteed-rage-ability-charm.png",
+    iconImage: "res://assets/items/icons/guaranteed-rage-ability-charm.webp",
   },
   {
     entityId: 15302,
@@ -799,42 +799,42 @@ const itemDefinitions: InventoryItemData[] = [
     referenceName: "超级灵能果", label: "超级灵能果", category: "material",
     description: "高端抽奖专属珍品\n【使用方法】右键选择一只宠物，将其实际成长率直接提升到当前参战等级档的红心标准\n【注意事项】已达红心时不能使用，不消耗道具",
     referenceSources: [], mechanicsSource: "project-rule", stackable: true,
-    iconIndex: 0, iconImage: "res://assets/items/icons/super-growth-fruit.png",
+    iconIndex: 0, iconImage: "res://assets/items/icons/super-growth-fruit.webp",
   },
   {
     entityId: 10096, id: SOUL_FRUIT_ITEM_ID,
     referenceName: "兽魂果", label: "兽魂果", category: "material",
     description: `由魔兽死后的魂魄凝结而成的果实，服用能提升召唤兽的能力\n【使用方法】右键选择一只本人召唤兽，或在召唤兽面板选中后点击使用\n【用途】召唤兽随机增加1点属性\n【使用上限】每只召唤兽可食用${SOUL_FRUIT_BASE_LIMIT}＋当前等级÷5＋2个（等级÷5向下取整）；吃满后改用糯米凉糕突破\n【主要来源】镇魔卫道、神魔之塔、天罡星与地煞星的奖池\n【注意事项】洗宠后食用记录与所加属性一并清空`,
     referenceSources: [], mechanicsSource: "project-rule", stackable: true,
-    iconIndex: 0, iconImage: "res://assets/items/trade-native/310096.png",
+    iconIndex: 0, iconImage: "res://assets/items/trade-native/310096.webp",
   },
   {
     entityId: 27500, id: GLUTINOUS_RICE_CAKE_ITEM_ID,
     referenceName: "糯米凉糕", label: "糯米凉糕", category: "material",
     description: "一种特制的美味糕点，可助召唤兽突破兽魂果的上限\n【使用方法】右键选择一只本人召唤兽，或在召唤兽面板选中后点击使用\n【用途】兽魂果吃满后，每个糯米凉糕突破1次，召唤兽随机增加1点属性，突破次数不设上限\n【注意事项】兽魂果未吃满时不能使用，不消耗道具",
     referenceSources: [], mechanicsSource: "project-rule", stackable: true,
-    iconIndex: 0, iconImage: "res://assets/items/trade-native/327500.png",
+    iconIndex: 0, iconImage: "res://assets/items/trade-native/327500.webp",
   },
   {
     entityId: 15306, id: GUSHEN_PILL_ITEM_ID,
     referenceName: "固神丹", label: "固神丹", category: "material",
     description: "打书时保护技能的丹药\n【使用方法】在召唤兽面板打书时勾选使用，并选择要保护的技能；这一本兽诀不会顶掉该技能，每本消耗一颗\n【注意事项】宠物只剩一个技能时无需保护，不能勾选",
     referenceSources: [], mechanicsSource: "project-rule", stackable: true,
-    iconIndex: 0, iconImage: "res://assets/items/icons/summon_rebirth_pill.png",
+    iconIndex: 0, iconImage: "res://assets/items/icons/summon_rebirth_pill.webp",
   },
   {
     entityId: 15307, id: SUPER_GUSHEN_PILL_ITEM_ID,
     referenceName: "超级固神丹", label: "超级固神丹", category: "material",
     description: "打书时锁住第二个技能的珍贵丹药\n【使用方法】在召唤兽面板打书时，先勾选固神丹保护一个技能，再勾选超级固神丹选择第二个技能；这一本兽诀两个技能都不会被顶掉，各消耗一颗\n【注意事项】必须同时使用固神丹，不能单独使用；两个技能不能相同；宠物只有两个技能时不能锁两个\n【主要来源】活动奖池第十档，交易中心不出售",
     referenceSources: [], mechanicsSource: "project-rule", stackable: true,
-    iconIndex: 0, iconImage: "res://assets/items/icons/summon_rebirth_pill.png",
+    iconIndex: 0, iconImage: "res://assets/items/icons/summon_rebirth_pill.webp",
   },
   {
     entityId: 15304, id: SHARK_MOUNT_ESSENCE_ITEM_ID,
     referenceName: "幽海冥鲨元神", label: "幽海冥鲨元神", category: "material",
     description: "高端抽奖专属坐骑元神\n【适配】幻唐大陆的 26 位人物；三界名将暂不可骑\n【使用方法】右键使用后永久获得幽海冥鲨坐骑，账号内人物共用\n【注意事项】已拥有该坐骑时不能使用，元神保留",
     referenceSources: [], mechanicsSource: "project-rule", stackable: true,
-    iconIndex: 0, iconImage: "res://assets/items/icons/shark-mount-essence-se.png",
+    iconIndex: 0, iconImage: "res://assets/items/icons/shark-mount-essence-se.webp",
   },
   {
     // The icon reuses the reference game's native "mount nascent spirit: flight" 318000.
@@ -842,7 +842,7 @@ const itemDefinitions: InventoryItemData[] = [
     referenceName: "腾云诀", label: "腾云诀", category: "material",
     description: "让坐骑腾云驾雾的秘诀\n【使用方法】骑上坐骑后右键使用，当前坐骑永久学会飞行；之后可在快捷栏使用飞行起飞、降落\n【注意事项】未骑坐骑或当前坐骑已会飞时不能使用，秘诀保留",
     referenceSources: [], mechanicsSource: "project-rule", stackable: true,
-    iconIndex: 0, iconImage: "res://assets/items/icons/mount-flight-scroll.png",
+    iconIndex: 0, iconImage: "res://assets/items/icons/mount-flight-scroll.webp",
   },
   ...Array.from({ length: MAX_STAR_STONE_LEVEL }, (_, index): InventoryItemData => ({
     // Level-10 and level-11 star stones were added after the level cap of 119, with ids in the free range from 12956.
@@ -855,7 +855,7 @@ const itemDefinitions: InventoryItemData[] = [
     referenceSources: ["https://xyq.17173.com/content/2014-12-16/20141216090150215_all.shtml", "梦幻西游客户端物品表4244星辉石与图标item120/4244"],
     mechanicsSource: "project-rule",
     stackable: true,
-    iconIndex: 5, iconImage: "res://assets/items/mhxy/star-radiance-stone.png",
+    iconIndex: 5, iconImage: "res://assets/items/mhxy/star-radiance-stone.webp",
   })),
   {
     entityId: 10031,
@@ -907,7 +907,7 @@ const itemDefinitions: InventoryItemData[] = [
     referenceSources: [],
     mechanicsSource: "project-rule",
     stackable: false,
-    iconIndex: 11, iconImage: "res://assets/items/icons/bishui-pearl.png",
+    iconIndex: 11, iconImage: "res://assets/items/icons/bishui-pearl.webp",
   },
   {
     entityId: 10069,
@@ -966,7 +966,7 @@ const itemDefinitions: InventoryItemData[] = [
     mechanicsSource: "project-rule",
     stackable: false,
     iconIndex: 6,
-    iconImage: "res://assets/items/treasure-map-icon.png",
+    iconImage: "res://assets/items/treasure-map-icon.webp",
     treasureMapKind: "normal",
   },
   {
@@ -980,7 +980,7 @@ const itemDefinitions: InventoryItemData[] = [
     mechanicsSource: "project-rule",
     stackable: false,
     iconIndex: 7,
-    iconImage: "res://assets/items/advanced-treasure-map-icon.png",
+    iconImage: "res://assets/items/advanced-treasure-map-icon.webp",
     treasureMapKind: "advanced",
   },
   {
@@ -1030,7 +1030,7 @@ const itemDefinitions: InventoryItemData[] = [
     mechanicsSource: "project-rule",
     stackable: true,
     iconIndex: 5,
-    iconImage: "res://assets/items/icons/myriad-spirit-sand.png",
+    iconImage: "res://assets/items/icons/myriad-spirit-sand.webp",
   },
   {
     entityId: 10067,
@@ -1055,7 +1055,7 @@ const itemDefinitions: InventoryItemData[] = [
     mechanicsSource: "project-rule",
     stackable: true,
     iconIndex: 5,
-    iconImage: "res://assets/items/trade-native/319804.png",
+    iconImage: "res://assets/items/trade-native/319804.webp",
   },
   ...Object.values(SUMMON_SKILL_CATALOG).map((skill): InventoryItemData => ({
     entityId: skill.bookEntityId,
@@ -1074,25 +1074,25 @@ const itemDefinitions: InventoryItemData[] = [
     entityId: 15620 + index, id: item.itemId, referenceName: item.label, label: item.label, category: "material",
     description: `元神专用的元宵\n【使用方法】在元神窗口的培养页选择本人元神食用\n【用途】提升元神的${item.label.slice(0, 2)}资质，资质越高每个加得越少\n【使用上限】每项资质最多${NASCENT_SPIRIT_PROGRESSION_RULES.yuanxiao.maximumUses}个，最多吃到${NASCENT_SPIRIT_PROGRESSION_RULES.yuanxiao.aptitudeCap}；戴元神饰物另加${NASCENT_SPIRIT_ADORNMENT_BONUS}`,
     referenceSources: [], mechanicsSource: "project-rule", stackable: true,
-    iconIndex: 0, iconImage: "res://assets/items/trade-native/327500.png",
+    iconIndex: 0, iconImage: "res://assets/items/trade-native/327500.webp",
   })),
   {
     entityId: 15625, id: NASCENT_SPIRIT_FRUIT_ITEM_ID, referenceName: "元灵果", label: "元灵果", category: "material",
     description: `元神唯一的长线培养果实，可以无限食用\n【使用方法】在元神窗口的培养页选择本人元神食用\n【用途】成长未满${NASCENT_SPIRIT_GROWTH_CAP}时每个提升成长${NASCENT_SPIRIT_FRUIT_GROWTH_STEP}；成长满后每个随机增加1点属性，不设上限\n【主要来源】镇魔卫道、神魔之塔等活动的奖池，交易中心不出售`,
     referenceSources: [], mechanicsSource: "project-rule", stackable: true,
-    iconIndex: 0, iconImage: "res://assets/items/trade-native/310095.png",
+    iconIndex: 0, iconImage: "res://assets/items/trade-native/310095.webp",
   },
   {
     entityId: 15627, id: NASCENT_SPIRIT_ESSENCE_ITEM_ID, referenceName: "元神之灵", label: "元神之灵", category: "material",
     description: `凝聚着元神灵气的灵液，可以化形为一只新元神\n【使用方法】右键使用，获得一只新元神，外观随机\n【初始属性】0级，五项资质${NASCENT_SPIRIT_GIFT.aptitudes.attack}，成长${NASCENT_SPIRIT_GIFT.growth}\n【主要来源】积分商店用 PVE 积分或 PVP 积分兑换，交易中心不出售\n【注意事项】玩家${NASCENT_SPIRIT_UNLOCK_LEVEL}级后才能使用，元神数量不限`,
     referenceSources: [], mechanicsSource: "project-rule", stackable: true,
-    iconIndex: 0, iconImage: "res://assets/items/mhxy/nascent-spirit-essence.png",
+    iconIndex: 0, iconImage: "res://assets/items/mhxy/nascent-spirit-essence.webp",
   },
   {
     entityId: 15626, id: NASCENT_SPIRIT_ADORNMENT_ITEM_ID, referenceName: "元神饰物", label: "元神饰物", category: "material",
     description: `元神的饰物\n【使用方法】在元神窗口的培养页选择本人元神佩戴\n【作用】五项资质与元宵上限各提高${NASCENT_SPIRIT_ADORNMENT_BONUS}点\n【注意事项】每只元神一件，戴上后不能取下`,
     referenceSources: [], mechanicsSource: "project-rule", stackable: true,
-    iconIndex: 0, iconImage: "res://assets/items/trade-native/315000.png",
+    iconIndex: 0, iconImage: "res://assets/items/trade-native/315000.webp",
   },
   ...TRADE_CENTER_REFERENCE_ITEMS,
   // Guixu proof: one stackable item per "kind x star level", with affixes fixed by kind.
@@ -1110,7 +1110,7 @@ const itemDefinitions: InventoryItemData[] = [
     mechanicsSource: "project-rule",
     stackable: true,
     // All star levels of one kind share one icon.
-    iconIndex: 8, iconImage: `res://assets/items/icons/guixu-proof-${kind.id.replaceAll("_", "-")}.png`,
+    iconIndex: 8, iconImage: `res://assets/items/icons/guixu-proof-${kind.id.replaceAll("_", "-")}.webp`,
   }))),
   ...formations.filter(formation => formation.id !== DEFAULT_FORMATION_ID).map((formation, index): InventoryItemData => ({
     entityId: 15310 + index, id: `${FORMATION_BOOK_PREFIX}${formation.id}`,

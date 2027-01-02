@@ -61,10 +61,10 @@ function gemDescription(gem: typeof gemDefinitions[number]): string {
 /** Item definitions for all equipment materials; while affixes are disabled, refining stones and star stones stay here so items players already own do not become unknown items. */
 export const equipmentMaterialItems = ([
   ...craftingMaterials,
-  { itemId: AFFIX_REROLL_STONE_ITEM_ID, label: "词条洗炼石", price: AFFIX_REROLL_STONE_PRICE, iconImage: "res://assets/items/icons/affix-reroll-stone.png" },
+  { itemId: AFFIX_REROLL_STONE_ITEM_ID, label: "词条洗炼石", price: AFFIX_REROLL_STONE_PRICE, iconImage: "res://assets/items/icons/affix-reroll-stone.webp" },
   ...Array.from({ length: MAX_STAR_STONE_LEVEL }, (_, index) => ({
     itemId: starStoneItemId(index + 1), label: `${index + 1}级星辉石`, price: 1_000 * 3 ** index,
-    iconImage: "res://assets/items/mhxy/star-radiance-stone.png",
+    iconImage: "res://assets/items/mhxy/star-radiance-stone.webp",
   })),
   ...gemDefinitions.flatMap((gem) => Array.from({ length: MAX_GEM_RANK }, (_, index) => ({
     itemId: gemItemId(gem.kind, index + 1),
