@@ -195,6 +195,18 @@ test("heavenly thunder can be cast with fewer than four enemies left", () => {
   }
 });
 
+test("Taiyi Thunder is the level-1 group thunder of both Qixing paths", () => {
+  for (const path of ["curse_script", "talisman_guard"]) {
+    const ability = `sect_qixing_fangcun_${path}_taiyi_thunder`;
+    expect(getAbility(ability)?.minimumSkillLevel).toBe(1);
+    const { state } = setup(units => learn(units["ours-seal"], ability));
+    const targets = Object.values<any>(state.units).filter(unit => unit.side === "enemy" && unit.condition === "active").map(unit => unit.id);
+    const { events } = round(state, "ours-seal", ability, targets.slice(0, 1));
+    const hit = new Set(events.filter(event => event.type === "DamageApplied").map((event: any) => event.targetId));
+    expect([events.filter(event => event.type === "ActionSkipped"), hit.size >= 2]).toEqual([[], true]);
+  }
+});
+
 test("Unstoppable lowers the caster's defense and spirit while fatigued", () => {
   const { battle } = setup();
   const unit = battle.getUnit(hero), before = unit.effectiveStats();

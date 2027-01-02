@@ -130,6 +130,12 @@ export const WALKING_CORPSE_DEFENSE_CAP_BPS = 3_000;
 export const WALKING_CORPSE_MAX_USES = WALKING_CORPSE_DEFENSE_CAP_BPS / WALKING_CORPSE_DEFENSE_STEP_BPS;
 export const TIANGONG_SUPPRESS_ABILITY_ID = "sect_lingxiao_tiangong_exorcist_seal_suppress";
 
+/** Taiyi Thunder itself, and Heavenly Thunder, which casts one Taiyi Thunder and shares its star effects (native 1426). */
+export function isTaiyiShenLeiAbilityId(abilityId: string | undefined): boolean {
+  return abilityId === "sect_qixing_fangcun_curse_script_taiyi_thunder"
+    || abilityId === "sect_qixing_fangcun_curse_script_dream_dominion";
+}
+
 export function isQixingCurseSpellAbility(ability: AbilityDefinition | undefined): boolean {
   return ability?.sectId === "qixing_fangcun"
     && ability.pathId === "curse_script"

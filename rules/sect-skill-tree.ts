@@ -33,7 +33,7 @@ export const SECT_HIT_DODGE_SLOT = 3;
 
 export const SECT_BIG_SKILLS: Readonly<Record<SectId, readonly SectBigSkill[]>> = {
   tiance: [
-    { name: "无双诀", nativeId: 1001, abilityIds: ["sect_tiance_breakthrough_1116", "sect_tiance_hidden_edge_1116", "sect_tiance_breakthrough_war_march", "sect_tiance_breakthrough_relentless_strike", "sect_tiance_breakthrough_chasing_edge", "sect_tiance_breakthrough_final_push", "sect_tiance_hidden_edge_war_march"] },
+    { name: "无双诀", nativeId: 1001, abilityIds: ["sect_tiance_breakthrough_1116", "sect_tiance_hidden_edge_1116", "sect_tiance_breakthrough_war_march", "sect_tiance_breakthrough_relentless_strike", "sect_tiance_breakthrough_chasing_edge", "sect_tiance_hidden_edge_chasing_edge", "sect_tiance_breakthrough_final_push", "sect_tiance_hidden_edge_war_march"] },
     { name: "不动如山", nativeId: 1004, abilityIds: ["sect_tiance_breakthrough_1105", "sect_tiance_hidden_edge_1105", "sect_tiance_breakthrough_linebreaker", "sect_tiance_hidden_edge_pursuit"] },
     { name: "其徐如林", nativeId: 1006, abilityIds: ["sect_tiance_breakthrough_1109", "sect_tiance_hidden_edge_1109"] },
     { name: "其疾如风", nativeId: 1007, abilityIds: [] },
@@ -42,7 +42,7 @@ export const SECT_BIG_SKILLS: Readonly<Record<SectId, readonly SectBigSkill[]>> 
     { name: "用兵之道", nativeId: 1005, abilityIds: ["sect_tiance_breakthrough_1108", "sect_tiance_hidden_edge_1108"] },
   ],
   lingxiao_tiangong: [
-    { name: "乾坤战气", nativeId: 1052, abilityIds: ["sect_lingxiao_tiangong_thunder_guard_2104", "sect_lingxiao_tiangong_wind_lightning_2104", "sect_lingxiao_tiangong_exorcist_seal_2104", "sect_lingxiao_tiangong_thunder_guard_thunder_cut", "sect_lingxiao_tiangong_thunder_guard_thunder_wrath", "sect_lingxiao_tiangong_thunder_guard_thunder_armor", "sect_lingxiao_tiangong_wind_lightning_arc_flash", "sect_lingxiao_tiangong_wind_lightning_borrowed_momentum", "sect_lingxiao_tiangong_exorcist_seal_thunder_tribulation", "sect_lingxiao_tiangong_wind_lightning_flame_wrath", "sect_lingxiao_tiangong_exorcist_seal_tower_wrath"] },
+    { name: "乾坤战气", nativeId: 1052, abilityIds: ["sect_lingxiao_tiangong_thunder_guard_2104", "sect_lingxiao_tiangong_wind_lightning_2104", "sect_lingxiao_tiangong_exorcist_seal_2104", "sect_lingxiao_tiangong_thunder_guard_thunder_cut", "sect_lingxiao_tiangong_wind_lightning_thunder_cut", "sect_lingxiao_tiangong_exorcist_seal_thunder_cut", "sect_lingxiao_tiangong_thunder_guard_thunder_wrath", "sect_lingxiao_tiangong_thunder_guard_thunder_armor", "sect_lingxiao_tiangong_wind_lightning_arc_flash", "sect_lingxiao_tiangong_wind_lightning_borrowed_momentum", "sect_lingxiao_tiangong_exorcist_seal_thunder_tribulation", "sect_lingxiao_tiangong_wind_lightning_flame_wrath", "sect_lingxiao_tiangong_exorcist_seal_tower_wrath"] },
     { name: "昊天镜", nativeId: 1054, abilityIds: ["sect_lingxiao_tiangong_exorcist_seal_pressure_ray", "sect_lingxiao_tiangong_exorcist_seal_contract_bind"] },
     { name: "千里眼", nativeId: 1053, abilityIds: [] },
     { name: "风火轮", nativeId: 1057, abilityIds: [] },
@@ -93,7 +93,7 @@ export const SECT_BIG_SKILLS: Readonly<Record<SectId, readonly SectBigSkill[]>> 
     { name: "步步生莲", nativeId: 1067, abilityIds: [] },
     { name: "莲花心法", nativeId: 1062, abilityIds: ["sect_nanhai_putuo_spring_rain_2216", "sect_nanhai_putuo_compassion_2216", "sect_nanhai_putuo_spring_rain_rain_touch", "sect_nanhai_putuo_compassion_rain_touch"] },
     { name: "观世音", nativeId: 1063, abilityIds: ["sect_nanhai_putuo_spring_rain_demon_circle", "sect_nanhai_putuo_spring_rain_kindle_life", "sect_nanhai_putuo_compassion_kindle_life"] },
-    { name: "自然法术", nativeId: 1065, abilityIds: ["sect_nanhai_putuo_compassion_sun_radiance", "sect_nanhai_putuo_compassion_water_spirit", "sect_nanhai_putuo_compassion_thunder_spirit"] },
+    { name: "自然法术", nativeId: 1065, abilityIds: ["sect_nanhai_putuo_compassion_sun_radiance", "sect_nanhai_putuo_compassion_water_spirit", "sect_nanhai_putuo_compassion_thunder_spirit", "sect_nanhai_putuo_spring_rain_thunder_spirit"] },
   ],
   pansi_ling: [
     { name: "绝情大法", nativeId: 1135, abilityIds: ["sect_pansi_ling_silk_bind_3409", "sect_pansi_ling_mourning_song_3409", "sect_pansi_ling_silk_bind_3418", "sect_pansi_ling_mourning_song_3418", "sect_pansi_ling_silk_bind_3408", "sect_pansi_ling_mourning_song_3408", "sect_pansi_ling_silk_bind_venom_thread", "sect_pansi_ling_mourning_song_venom_thread"] },
@@ -129,7 +129,7 @@ export const SECT_BIG_SKILLS: Readonly<Record<SectId, readonly SectBigSkill[]>> 
     { name: "七星步", nativeId: 1037, abilityIds: [] },
     { name: "道德经", nativeId: 1032, abilityIds: ["sect_qixing_fangcun_curse_script_1401", "sect_qixing_fangcun_talisman_guard_1401", "sect_qixing_fangcun_talisman_guard_binding_light", "sect_qixing_fangcun_talisman_guard_divine_seal", "sect_qixing_fangcun_talisman_guard_chaos_seal", "sect_qixing_fangcun_talisman_guard_soul_lock"] },
     { name: "符咒术", nativeId: 1034, abilityIds: ["sect_qixing_fangcun_curse_script_1420", "sect_qixing_fangcun_talisman_guard_1420", "sect_qixing_fangcun_curse_script_1405", "sect_qixing_fangcun_talisman_guard_1405", "sect_qixing_fangcun_curse_script_armor_break", "sect_qixing_fangcun_curse_script_soul_seal", "sect_qixing_fangcun_talisman_guard_armor_break", "sect_qixing_fangcun_talisman_guard_returning_seal"] },
-    { name: "净心咒", nativeId: 1036, abilityIds: ["sect_qixing_fangcun_curse_script_1421", "sect_qixing_fangcun_talisman_guard_1421"] },
+    { name: "净心咒", nativeId: 1036, abilityIds: ["sect_qixing_fangcun_curse_script_taiyi_thunder", "sect_qixing_fangcun_talisman_guard_taiyi_thunder", "sect_qixing_fangcun_curse_script_1421", "sect_qixing_fangcun_talisman_guard_1421"] },
   ],
   wuming_gu: [
     { name: "锋刃纵横", nativeId: 1138, abilityIds: ["sect_wuming_gu_wind_guard_wind_blessing", "sect_wuming_gu_wind_guard_harvest", "sect_wuming_gu_soul_harvest_harvest"] },
@@ -163,7 +163,7 @@ export const SECT_BIG_SKILLS: Readonly<Record<SectId, readonly SectBigSkill[]>> 
     { name: "控尸术", nativeId: 1126, abilityIds: ["sect_youming_difu_spirit_link_3322", "sect_youming_difu_dominion_3310", "sect_youming_difu_spirit_link_3310", "sect_youming_difu_nether_king_3310", "sect_youming_difu_dominion_corpse_blast", "sect_youming_difu_dominion_underworld_mark", "sect_youming_difu_spirit_link_corpse_blast", "sect_youming_difu_spirit_link_soul_fade", "sect_youming_difu_nether_king_corpse_blast", "sect_youming_difu_nether_king_underworld_mark"] },
     { name: "招魂幡", nativeId: 1125, abilityIds: ["sect_youming_difu_dominion_death_contract", "sect_youming_difu_dominion_dark_tether", "sect_youming_difu_dominion_dark_aura", "sect_youming_difu_spirit_link_death_contract", "sect_youming_difu_spirit_link_ghost_step", "sect_youming_difu_spirit_link_dark_aura", "sect_youming_difu_nether_king_death_contract", "sect_youming_difu_nether_king_dark_aura"] },
     { name: "百鬼夜行", nativeId: 1127, abilityIds: [] },
-    { name: "生死簿", nativeId: 1122, abilityIds: ["sect_youming_difu_dominion_life_death_judgment", "sect_youming_difu_dominion_nether_strike", "sect_youming_difu_dominion_shura_hunt", "sect_youming_difu_spirit_link_life_death_judgment", "sect_youming_difu_nether_king_life_death_judgment", "sect_youming_difu_nether_king_nether_strike", "sect_youming_difu_nether_king_shura_hunt"] },
+    { name: "生死簿", nativeId: 1122, abilityIds: ["sect_youming_difu_dominion_life_death_judgment", "sect_youming_difu_dominion_nether_strike", "sect_youming_difu_dominion_shura_hunt", "sect_youming_difu_spirit_link_shura_hunt", "sect_youming_difu_spirit_link_life_death_judgment", "sect_youming_difu_nether_king_life_death_judgment", "sect_youming_difu_nether_king_nether_strike", "sect_youming_difu_nether_king_shura_hunt"] },
     { name: "拘魂引", nativeId: 1123, abilityIds: ["sect_youming_difu_dominion_impermanence_call", "sect_youming_difu_spirit_link_underworld_bolt", "sect_youming_difu_nether_king_impermanence_call", "sect_youming_difu_nether_king_underworld_bolt"] },
     { name: "通灵诀", nativeId: 1124, abilityIds: ["sect_youming_difu_dominion_weakening_call", "sect_youming_difu_spirit_link_spirit_call", "sect_youming_difu_dominion_soul_journey", "sect_youming_difu_spirit_link_soul_journey", "sect_youming_difu_nether_king_soul_journey"] },
   ],

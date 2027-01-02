@@ -19,7 +19,7 @@ import { containsDamageEffect, containsStatusEffect } from "./effects";
 import { lingyueBattleStateOf } from "./lingyue";
 import { canReceiveCelestialHealing, isCelestialHealingAbility } from "./rune-destiny";
 import { isWanshouFlyStrike } from "./sect-wanshou";
-import { type EventCollector, type RandomSource, TIANGONG_SUPPRESS_ABILITY_ID, actionSkillLevel, clamp, friendlyOutputSectCountFor, oppositeSide, readRoll } from "./shared";
+import { type EventCollector, type RandomSource, TIANGONG_SUPPRESS_ABILITY_ID, actionSkillLevel, clamp, friendlyOutputSectCountFor, isTaiyiShenLeiAbilityId, oppositeSide, readRoll } from "./shared";
 import { starBurstTargetBonus } from "./star-burst";
 import { starTalentRoll } from "./star-talent-physical";
 import { hasSealNativeStarTalent } from "./star-talent-seal";
@@ -39,7 +39,7 @@ export function taiyiTargetCap(
   actor: { starTalentIds?: readonly number[]; starTalentPageId?: number },
   ability: AbilityDefinition,
 ): number | undefined {
-  if (ability.id !== "sect_qixing_fangcun_curse_script_dream_dominion") return undefined;
+  if (!isTaiyiShenLeiAbilityId(ability.id)) return undefined;
   return starTalentSealRulesFor(actor.starTalentIds ?? [], actor.starTalentPageId)
     .some(rule => rule.nativeSkillId === 7301) ? 3 : undefined;
 }
@@ -349,7 +349,7 @@ function selectTargets(
   // keeping sourceSkillId/sourceId as evidence; the abstract
   // fangcunMark is not treated as an attackable mark. Each extra candidate target rolls 30% independently.
   const isShenxiaoLeiFa = ability.id === "sect_qixing_fangcun_curse_script_star_bolt";
-  const isTaiyiShenLei = ability.id === "sect_qixing_fangcun_curse_script_dream_dominion";
+  const isTaiyiShenLei = isTaiyiShenLeiAbilityId(ability.id);
   const sealTalentEvaluation = isShenxiaoLeiFa
     ? evaluateStarTalentSeal({
       actor: actorState,

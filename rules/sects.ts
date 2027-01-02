@@ -458,6 +458,20 @@ maximumTargets: 4, targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skill
 
 // Both Pansi star talent paths share the base sect skills; path differences must not remove the shared skills.
 /** Taiyi Shenlei (Tiandao Shenlei): the sect skill of Quleizhou, usable by both Zhouhun and Tianshi. */
+/**
+ * Taiyi Thunder, the sect's level-1 basic damage skill, shared by both Qixing paths.
+ * Native 1419 (01343 PERFORM_DATA): skid 1036, min_sklv 1, MP lv*2, thunder fixed damage on several enemies,
+ * 3 targets from skill level 30 and 4 from 90. The power reuses the group fixed-damage setting of Pure Chant (project setting).
+ */
+const taiyiThunderSkill: SkillSpec = {
+  mpMultiplier: 2, minimumSkillLevel: 1,
+  key: "taiyi_thunder", label: "太乙神雷", shape: "areaMagic", element: "thunder",
+  maximumTargets: 4, targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 90, targets: 4 }],
+  effect: { kind: "fixedDamage", basePower: 420 },
+  description: "以雷系固定法术伤害攻击敌人，技能30/90级作用3/4个目标。",
+};
+
+/** Heavenly Thunder, native 1426: one Taiyi Thunder on 4 to 7 enemies, sharing Taiyi Thunder's star effects. */
 const heavenlyThunderSkill: SkillSpec = {
   minimumSkillLevel: 140,
   key: "dream_dominion",
@@ -619,6 +633,46 @@ const guiguSkills: SkillSpec[] = [
     description: "土系法术攻击一个敌方目标，攻击后获得3回合辰光状态；星图状态下延长至5回合。技能达到125级后才可使用。",
   },
 ];
+
+/** Native 1115, min_sklv 1: the Tiance level-1 group attack, shared by both paths. */
+const hundredBattlesSkill: SkillSpec = {
+  minimumSkillLevel: 1,
+  key: "chasing_edge",
+  label: "百战",
+  shape: "areaPhysical",
+  mpMultiplier: 0,
+  maximumTargets: 3,
+  targetsBySkillLevel: [{ skillLevel: 0, targets: 2 }, { skillLevel: 30, targets: 3 }],
+  effect: { kind: "sequence", effects: [{ kind: "damage", damageKind: "physical", basePower: 160 }, { kind: "selfDamage", hpBps: 500, basis: "current" }] },
+  description: "物理攻击多个敌方单位；技能30级以上作用3个目标，未达到时作用2个目标。玩家对战中伤害结果按群攻规则结算，并消耗自身当前气血。施放消耗当前气血的5%。",
+};
+
+/** Native 2108, min_sklv 1: the Lingxiao level-1 group attack, shared by all three paths. */
+const thunderCutSkill: SkillSpec = {
+  mpMultiplier: 2, minimumSkillLevel: 1,
+  key: "thunder_cut",
+  label: "雷霆斩",
+  shape: "areaPhysical",
+  maximumTargets: 4,
+  minimumTargets: 1,
+  targetSelection: "selected-plus-random",
+  targetsBySkillLevel: [{ skillLevel: 0, targets: 2 }, { skillLevel: 30, targets: 3 }, { skillLevel: 100, targets: 4 }],
+  effect: { kind: "damage", damageKind: "physical", basePower: 0 },
+  description: "对敌方多个单位造成物理伤害；技能30/100级作用3/4个目标。雷魂由哮天犬被动产生。",
+};
+
+/** Native 2205, min_sklv 1: the Putuo level-1 group spell, shared by both paths. */
+const thunderSpiritSkill: SkillSpec = {
+  mpMultiplier: 2, minimumSkillLevel: 1,
+  key: "thunder_spirit",
+  label: "雷灵诀",
+  shape: "areaMagic",
+  element: "thunder",
+  maximumTargets: 4,
+  targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 90, targets: 4 }],
+  effect: { kind: "fixedDamage", basePower: 420, injuryBps: 10_000, injuryChanceBps: 2_500 },
+  description: "以雷系固定法术伤害攻击敌人，25%几率造成伤势；技能30/90级作用3/4个目标。",
+};
 
 // Use the same group fixed-damage power as Pure Chant and Fire Spirit.
 const shuraHunt: SkillSpec = {
@@ -1004,17 +1058,7 @@ minimumHpBps: 1000,
             },
             description: "气血达到上限 50% 后连续攻击一个敌方单位；每段命中率逐步下降，首次未命中即停止，每次攻击消耗气血上限的1%，行动后虚弱两回合，只能等待或召唤，并降低自身双防。",
           },
-          {
-            minimumSkillLevel: 1,
-            key: "chasing_edge",
-            label: "百战",
-            shape: "areaPhysical",
-            mpMultiplier: 0,
-            maximumTargets: 3,
-            targetsBySkillLevel: [{ skillLevel: 0, targets: 2 }, { skillLevel: 30, targets: 3 }],
-            effect: { kind: "sequence", effects: [{ kind: "damage", damageKind: "physical", basePower: 160 }, { kind: "selfDamage", hpBps: 500, basis: "current" }] },
-            description: "物理攻击多个敌方单位；技能30级以上作用3个目标，未达到时作用2个目标。玩家对战中伤害结果按群攻规则结算，并消耗自身当前气血。施放消耗当前气血的5%。",
-          },
+          hundredBattlesSkill,
           {
             mpMultiplier: 0, minimumSkillLevel: 140, energyCost: 5,
             key: "final_push",
@@ -1034,6 +1078,7 @@ minimumHpBps: 1000,
         summary: "持续压制和快速补刀。",
         summaryEn: "Sustained pressure and fast follow-through.",
         skills: [
+          hundredBattlesSkill,
           {
 targetSide: "enemy", maximumTargets: 1,
             mpMultiplier: 0, minimumSkillLevel: 95, energyCost: 5,
@@ -1115,18 +1160,7 @@ requiresStatus: "battlePlanning", consumesStatus: "battlePlanning", prepareIfMis
         summary: "物理面伤和压防节奏。",
         summaryEn: "Physical area pressure and tempo.",
         skills: [
-          {
-            mpMultiplier: 2, minimumSkillLevel: 1,
-            key: "thunder_cut",
-            label: "雷霆斩",
-            shape: "areaPhysical",
-            maximumTargets: 4,
-            minimumTargets: 1,
-            targetSelection: "selected-plus-random",
-            targetsBySkillLevel: [{ skillLevel: 0, targets: 2 }, { skillLevel: 30, targets: 3 }, { skillLevel: 100, targets: 4 }],
-            effect: { kind: "damage", damageKind: "physical", basePower: 0 },
-            description: "对敌方多个单位造成物理伤害；技能30/100级作用3/4个目标。雷魂由哮天犬被动产生。",
-          },
+          thunderCutSkill,
           {
             mpMultiplier: 2.6, minimumSkillLevel: 70,
             key: "thunder_shock",
@@ -1211,6 +1245,7 @@ targetSelection: "all-enemies",
         summary: "稳定法术面伤和单点法击。",
         summaryEn: "Reliable area spells with a single-target finisher.",
         skills: [
+          thunderCutSkill,
           {
             mpMultiplier: 2, minimumSkillLevel: 35,
             key: "wind_call",
@@ -1295,6 +1330,7 @@ targetSelection: "all-enemies",
         summary: "封印优先，兼顾速度干扰。",
         summaryEn: "Prioritise seals with speed interference.",
         skills: [
+          thunderCutSkill,
           {
             // Native 2106 (01343 PERFORM_DATA): Qiankun Zhanqi level 35, MP lv*2.7, single enemy; success rate is not given natively and is a WEGO setting.
             mpMultiplier: 2.7, minimumSkillLevel: 35,
@@ -2179,6 +2215,7 @@ maximumTargets: 4, targetsBySkillLevel: [{ skillLevel: 35, targets: 2 }, { skill
         summary: "稳定单点和小范围恢复。",
         summaryEn: "Reliable single-target and small-group recovery.",
         skills: [
+          thunderSpiritSkill,
           {
             mpMultiplier: 2.5, minimumSkillLevel: 30,
             key: "demon_circle",
@@ -2271,17 +2308,7 @@ element: "fire", maximumTargets: 4, targetsBySkillLevel: [{ skillLevel: 30, targ
             effect: { kind: "fixedDamage", basePower: 420, injuryBps: 10_000, injuryChanceBps: 2_500 },
             description: "以水系固定法术伤害攻击敌人，对普通怪物伤害增加，25%几率造成伤势；技能30/90级作用3/4个目标。",
           },
-          {
-            mpMultiplier: 2, minimumSkillLevel: 1,
-            key: "thunder_spirit",
-            label: "雷灵诀",
-            shape: "areaMagic",
-            element: "thunder",
-            maximumTargets: 4,
-            targetsBySkillLevel: [{ skillLevel: 30, targets: 3 }, { skillLevel: 90, targets: 4 }],
-            effect: { kind: "fixedDamage", basePower: 420, injuryBps: 10_000, injuryChanceBps: 2_500 },
-            description: "以雷系固定法术伤害攻击敌人，25%几率造成伤势；技能30/90级作用3/4个目标。",
-          },
+          thunderSpiritSkill,
           {
             mpMultiplier: 2, minimumSkillLevel: 18,
             key: "rain_touch",
@@ -2667,7 +2694,7 @@ actionSpeedMultiplierBps: 18000,
         summaryEn: "Protect key rounds with seals and support.",
         skills: [
           {
-            minimumSkillLevel: 50,
+            minimumSkillLevel: 1,
             // Reference client data PERFORM_DATA 2412/skid1085; amounts reuse existing WEGO settings for fixed damage and hit reduction.
             key: "illusion_spell", label: "迷幻术", shape: "areaMagic", element: "fire", maximumTargets: 3, mpMultiplier: 2.5,
             effect: { kind: "sequence", effects: [
@@ -2880,7 +2907,9 @@ actionSpeedMultiplierBps: 18000,
             description: "消耗 8 点能量，使一个敌方单位进入三回合雷法符；本回合受到过法术伤害时，回合末追加一次神霄雷法，倒地后状态消失。",
           },
           heavenlyThunderSkill,
+          taiyiThunderSkill,
           {
+            // Native 1402: min_sklv 10.
             mpMultiplier: 2, minimumSkillLevel: 10,
             key: "star_bolt",
             label: "神霄雷法",
@@ -2988,6 +3017,7 @@ actionSpeedMultiplierBps: 18000,
             description: "天师专属封印，限制目标使用愤怒特技，不限制消耗愤怒的门派技能。",
           },
           heavenlyThunderSkill,
+          taiyiThunderSkill,
           {
             mpMultiplier: 2.5, minimumSkillLevel: 20,
             key: "chaos_seal",
@@ -3304,6 +3334,7 @@ energyCost: 4,
         summary: "以友方增益和敌方干扰调节战局。",
         summaryEn: "Balance the field with ally buffs and enemy disruption.",
         skills: [
+          shuraHunt,
           lifeDeathJudgment,
           {
             minimumSkillLevel: 30,

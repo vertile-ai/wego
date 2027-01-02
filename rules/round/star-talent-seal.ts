@@ -11,7 +11,7 @@ import { applyDamage } from "./damage";
 import { applyHeal } from "./healing";
 import { applyStarTalentLifeBreath } from "./sect-wuzhuang";
 import { applySealAbilityFollowUp, applyStealthPoison, gainStarHarvestShield, isOwnPansiSeal, markStatus, recordSealAbilityUse, resolveRemovedSeals, rewardAnimalPoisonDefeat, settleSharedDrunk } from "./star-talent-seal-nodes";
-import { type EventCollector, type RandomSource, type StarTalentDamageEvent, isQixingCurseSpellAbility, oppositeSide, readRoll } from "./shared";
+import { type EventCollector, type RandomSource, type StarTalentDamageEvent, isQixingCurseSpellAbility, isTaiyiShenLeiAbilityId, oppositeSide, readRoll } from "./shared";
 import { starTalentCannotCast } from "./star-talent-magic";
 import { applyStarTalentSetStatus, hasStarTalentRoundMarker, starTalentDefeatEventsForAction, starTalentRoll } from "./star-talent-physical";
 import { applyStatus, isSealTypeStatusId } from "./status";
@@ -532,7 +532,7 @@ export function applyStarTalentSealAfterAction(
   // already-downed targets get no new talisman mark. Mark sources all use the separate thunder talisman skill id,
   // so 11210/11207 do not mistake another system's spellMarked of the same name.
   const isShenxiaoLeiFa = ability.id === "sect_qixing_fangcun_curse_script_star_bolt";
-  const isTaiyiShenLei = ability.id === "sect_qixing_fangcun_curse_script_dream_dominion";
+  const isTaiyiShenLei = isTaiyiShenLeiAbilityId(ability.id);
   const isQixingCurseSpell = isQixingCurseSpellAbility(ability);
   const qixingDamageEvents = collector.events.filter((event): event is Extract<BattleEvent, { type: "DamageApplied" }> => (
     event.type === "DamageApplied"

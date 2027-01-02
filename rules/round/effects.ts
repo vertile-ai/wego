@@ -393,7 +393,7 @@ export function applyEffect(
             : sourceAbility?.id === "summon_frightening_sword" && target.kind === "summon" && source.mp > target.mp
             ? (effect.damageMultiplierBps ?? BASIS_POINTS) + Math.floor(4_000 * Math.min(1,
                 (source.toState().attributePoints?.strength ?? 0) / Math.max(1, source.level * 5)))
-            : ["sect_tiance_breakthrough_chasing_edge", "sect_tianmo_li_shadow_strike_silent_kill"].includes(sourceAbility?.id ?? "")
+            : ["sect_tiance_breakthrough_chasing_edge", "sect_tiance_hidden_edge_chasing_edge", "sect_tianmo_li_shadow_strike_silent_kill"].includes(sourceAbility?.id ?? "")
               && battle.mode === "pvp" && sourceAbility?.ignoresGroupAttackRule !== true ? 5_000 : effect.damageMultiplierBps),
           damageTags: effect.damageTags,
           defenseIgnoreBps: effect.defenseIgnoreBps,

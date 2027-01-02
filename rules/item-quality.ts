@@ -36,8 +36,6 @@ const NAMED: Record<Exclude<ItemQualityName, "普通">, readonly string[]> = {
   ],
 };
 
-/** The best advanced books by price; other advanced books are one step lower. */
-const TOP_ADVANCED_BOOKS = new Set(["summon_skill_book_advanced-critical", "summon_skill_book_advanced-invisibility", "summon_skill_book_advanced-lifesteal"]);
 const GEM_KINDS: readonly GemKind[] = ["sun", "moon", "ruby", "black", "relic", "mystery", "blue", "red", "yellow", "green"];
 const GEM_MAX_RANK = 12;
 const STAR_QUALITIES: readonly ItemQualityName[] = ["普通", "优秀", "精良", "史诗", "传说"];
@@ -52,7 +50,8 @@ const assign = (itemId: string, quality: ItemQualityName | undefined) => { if (q
 
 for (const item of SUMMON_ADORNMENT_ITEMS) assign(item.id, itemQualityOfValue(item.price));
 for (const skill of Object.values(SUMMON_SKILL_CATALOG)) {
-  assign(skill.bookItemId, skill.special ? "传说" : skill.tier === "normal" ? "优秀" : TOP_ADVANCED_BOOKS.has(skill.bookItemId) ? "史诗" : "精良");
+  // WEGO setting (user, 2027-01-01): beast-skill books are graded by tier only, matching their three icons.
+  assign(skill.bookItemId, skill.special ? "传说" : skill.tier === "normal" ? "精良" : "史诗");
 }
 for (const kind of GEM_KINDS) for (let rank = 1; rank <= GEM_MAX_RANK; rank++) assign(gemItemId(kind, rank), rankQuality(rank));
 for (let level = 1; level <= MAX_STAR_STONE_LEVEL; level++) assign(starStoneItemId(level), rankQuality(level));

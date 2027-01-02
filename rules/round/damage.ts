@@ -42,7 +42,7 @@ import { lingyueBattleStateOf } from "./lingyue";
 import { applyMingwangHeavyHitCurse } from "./sect-mingwang";
 import { hasTianceAmbush } from "./sect-tiance";
 import { isWumingHaoming } from "./sect-wuming";
-import { type DamageRequest, type EventCollector, type RandomSource, type StarTalentDamageEvent, characterOf, clamp, consumeDouturnFirstAction, damageOriginOf, friendlyOutputSectCountFor, oppositeSide, readRoll, traitOf } from "./shared";
+import { type DamageRequest, type EventCollector, type RandomSource, type StarTalentDamageEvent, characterOf, clamp, consumeDouturnFirstAction, damageOriginOf, friendlyOutputSectCountFor, isTaiyiShenLeiAbilityId, oppositeSide, readRoll, traitOf } from "./shared";
 import { applySoulCounterAttack, applySoulSkillsOnHit, applySoulStealOnHit, soulDamageResultBonusBps } from "./soul-skill-effects";
 import { transferFangcunMarks } from "./star-talent-curse";
 import { actionTriggeredStarTalent } from "./star-talent-magic";
@@ -847,7 +847,7 @@ export function applyDamage(
     friendlyOutputSectCount: friendlyOutputSectCountFor(battle, source.side),
     abilityIsShenxiaoLeiFa: request.abilityId === "sect_qixing_fangcun_curse_script_star_bolt",
     isPassiveDamage: damageOriginOf(request) === "passive",
-    abilityIsTaiyiShenLei: request.abilityId === "sect_qixing_fangcun_curse_script_dream_dominion",
+    abilityIsTaiyiShenLei: isTaiyiShenLeiAbilityId(request.abilityId),
     carriesPiaoMiao: source.hasStatus("firstAttackImmune"),
     targetHasFangcunMark: target.statuses.some((status) => isFangcunSpellMarkFrom(status, source.id)),
     targetFangcunMarkCount: target.statuses.filter((status) => isFangcunSpellMarkFrom(status, source.id))
@@ -1274,7 +1274,7 @@ export function applyDamage(
             + (request.abilityId === "summon_blazing_heart" && target.hasStatus("burningHeart")
               && summonSkillTier(source, "magic-critical") > 0 ? BASIS_POINTS : 0)
             + (battle.mode === "pve"
-              && request.abilityId?.endsWith("_dream_dominion") === true
+              && (request.abilityId?.endsWith("_dream_dominion") === true || request.abilityId?.endsWith("_taiyi_thunder") === true)
               && (hasSealNativeStarTalent(source, 8763) || hasSealNativeStarTalent(source, 8750))
               ? 2_000
               : 0)

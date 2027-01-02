@@ -278,6 +278,11 @@ export type RageMode = "normal" | "locked" | "none";
  * Rage rules depend only on battle mode, side and unit kind:
  * outside player battles the enemy side is always locked at the cap, enemy summons included; summons otherwise have no rage; all other units are normal.
  */
+/** Entry energy follows the PvP rule for every side except PvE monsters (project rule, user decision 2027-01-01). */
+export function entryEnergyMode(mode: BattleState["mode"], side: UnitState["side"]): BattleState["mode"] {
+  return mode === "pve" && side === "enemy" ? "pve" : "pvp";
+}
+
 export function rageModeFor(mode: BattleState["mode"], side: UnitState["side"], kind: UnitKind): RageMode {
   if (mode === "pve" && side === "enemy") return "locked";
   if (kind === "summon") return "none";
@@ -1181,7 +1186,7 @@ export abstract class BattleUnit {
       abilityId, clamp(snapshot.skillEnergy?.[abilityId] ?? this.entrySkillEnergy(abilityId, cap), 0, cap),
     ]));
     this.currentSetEnergy = Math.min(getSetEnergyCap(snapshot.setLoadout) ?? 0,
-      Math.max(0, snapshot.setEnergy ?? getSetEntryEnergy(snapshot.setLoadout, mode) ?? 0));
+      Math.max(0, snapshot.setEnergy ?? getSetEntryEnergy(snapshot.setLoadout, entryEnergyMode(mode, snapshot.side)) ?? 0));
     this.setRageFirstUseConsumed = snapshot.setRageFirstUseConsumed === true;
     this.currentStarBurst = kind === "hero" ? Math.min(STAR_BURST_MAX, Math.max(0, snapshot.starBurst ?? 0)) : 0;
     this.currentStarBurstRound = snapshot.starBurstRound;
@@ -1331,7 +1336,10 @@ export abstract class BattleUnit {
   }
 
   private entrySkillEnergy(abilityId: AbilityId, cap: number): number {
-    return Math.min(cap, this.mode === "pvp" ? PVP_ENTRY_ENERGY : getAbility(abilityId)?.energyCost ?? cap);
+    // Player-controlled sides enter with PVP_ENTRY_ENERGY in every battle; only PvE monsters enter with one full cast.
+    // 战魂真身 starts from 0 in PvP (project rule, user decision 2027-01-01).
+    if (abilityId === WAR_SOUL_TRUE_BODY_ABILITY && this.mode === "pvp") return 0;
+    return Math.min(cap, entryEnergyMode(this.mode, this.side) === "pvp" ? PVP_ENTRY_ENERGY : getAbility(abilityId)?.energyCost ?? cap);
   }
 
   initializeSkillEnergy(): void {
